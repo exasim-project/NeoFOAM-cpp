@@ -179,11 +179,11 @@ push_results() {
 
     # The weekly develop run (PR_NUMBER=no-pr) keeps a history, one folder per date and commit,
     # instead of overwriting the results of the previous week
-    local results_branch="NeoFOAM_PR_${PR_NUMBER}"
+    local results_branch="NeoFOAM-solver_PR_${PR_NUMBER}"
     local results_path="${RESULTS_DIR}"
     if [[ "${PR_NUMBER}" == "no-pr" ]]; then
-        results_branch="NeoFOAM_develop"
-        results_path="NeoFOAM/develop/$(date -u +%Y-%m-%d)_$(git -C .. rev-parse --short HEAD)/${CI_RUNNER_DESCRIPTION}"
+        results_branch="NeoFOAM-solver_develop"
+        results_path="NeoFOAM-solver/develop/$(date -u +%Y-%m-%d)_$(git -C .. rev-parse --short HEAD)/${CI_RUNNER_DESCRIPTION}"
     fi
 
     git checkout "${results_branch}" || git checkout -b "${results_branch}"

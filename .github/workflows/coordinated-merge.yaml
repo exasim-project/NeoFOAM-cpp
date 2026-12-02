@@ -12,7 +12,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.MERGE_TOKEN }}
       NEON_REPO: exasim-project/NeoN
-      FOAM_REPO: exasim-project/NeoFOAM
+      FOAM_REPO: ${{ github.repository }}
       BRANCH_NAME: ${{ github.head_ref }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
 
