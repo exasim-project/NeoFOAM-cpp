@@ -30,13 +30,16 @@ jobs:
       skip-validation: ${{ steps.skip-labels.outputs.skip-validation }}
 
     if: >
-      github.event_name != 'pull_request' ||
-      !contains(github.event.pull_request.labels.*.name, 'skip-build')
+      github.repository == 'exasim-project/NeoFOAM-solver' &&
+      (github.event_name != 'pull_request' ||
+      !contains(github.event.pull_request.labels.*.name, 'skip-build'))
 
     env:
       LRZ_GROUP: greole
       LRZ_HOST: gitlab-ce.lrz.de
-      REPO_NAME: ${{ github.event.repository.name }}
+      # Path of the mirror project on LRZ GitLab (gitlab-ce.lrz.de/greole/neofoam-solver);
+      # also sent as TRIGGER_SOURCE, which .gitlab-ci.yml matches on
+      REPO_NAME: neofoam-solver
       MAX_WAIT_MINUTES: 1440
       LRZ_GITLAB_PROJECT_TOKEN: ${{ secrets.LRZ_GITLAB_PROJECT_TOKEN }}
       LRZ_GITLAB_TRIGGER_TOKEN: ${{ secrets.LRZ_GITLAB_TRIGGER_TOKEN }}
@@ -105,7 +108,7 @@ jobs:
         run: |
           ./ci/github/trigger_pipeline.sh \
             "${{ steps.branch.outputs.branch }}" \
-            "variables[TRIGGER_SOURCE]=${{ github.event.repository.name }}" \
+            "variables[TRIGGER_SOURCE]=${REPO_NAME}" \
             "variables[BENCHMARK]=false" \
             "variables[SKIP_NVIDIA]=${{ steps.skip-labels.outputs.skip-nvidia }}" \
             "variables[SKIP_AMD]=${{ steps.skip-labels.outputs.skip-amd }}" \
@@ -129,7 +132,9 @@ jobs:
     env:
       LRZ_GROUP: greole
       LRZ_HOST: gitlab-ce.lrz.de
-      REPO_NAME: ${{ github.event.repository.name }}
+      # Path of the mirror project on LRZ GitLab (gitlab-ce.lrz.de/greole/neofoam-solver);
+      # also sent as TRIGGER_SOURCE, which .gitlab-ci.yml matches on
+      REPO_NAME: neofoam-solver
       BRANCH: ${{ needs.build-and-test.outputs.branch }}
       SKIP_NVIDIA: ${{ needs.build-and-test.outputs.skip-nvidia }}
       SKIP_AMD: ${{ needs.build-and-test.outputs.skip-amd }}
@@ -151,7 +156,7 @@ jobs:
         run: |
           ./ci/github/trigger_pipeline.sh \
             "${BRANCH}" \
-            "variables[TRIGGER_SOURCE]=${{ github.event.repository.name }}" \
+            "variables[TRIGGER_SOURCE]=${REPO_NAME}" \
             "variables[SKIP_NVIDIA]=${SKIP_NVIDIA}" \
             "variables[SKIP_AMD]=${SKIP_AMD}" \
             "variables[SKIP_INTEL]=${SKIP_INTEL}" \
