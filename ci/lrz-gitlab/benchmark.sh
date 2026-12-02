@@ -167,14 +167,14 @@ push_results() {
     git config user.email "gitlab-ci@users.noreply.github.com"
     git config user.name "GitLab CI"
 
-    git checkout "NeoFOAM_PR_${PR_NUMBER}" || git checkout -b "NeoFOAM_PR_${PR_NUMBER}"
+    git checkout "NeoFOAM-solver_PR_${PR_NUMBER}" || git checkout -b "NeoFOAM-solver_PR_${PR_NUMBER}"
     mkdir -p "${RESULTS_DIR}"
     cp -r ../${RESULTS_DIR}/* "${RESULTS_DIR}"
 
     git add .
     git commit -m "Benchmarks from GitLab pipeline ${RUN_IDENTIFIER}" || echo "No changes to commit"
     git pull --rebase || true
-    git push origin "NeoFOAM_PR_${PR_NUMBER}"
+    git push origin "NeoFOAM-solver_PR_${PR_NUMBER}"
 }
 
 ### Main execution ###

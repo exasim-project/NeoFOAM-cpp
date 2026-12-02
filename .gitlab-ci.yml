@@ -54,7 +54,7 @@
 # ============================================================
 .variables-for-benchmarking:
   variables:
-    RESULTS_DIR: "NeoFOAM/${PR_NUMBER}/${CI_RUNNER_DESCRIPTION}"
+    RESULTS_DIR: "NeoFOAM-solver/${PR_NUMBER}/${CI_RUNNER_DESCRIPTION}"
     RUN_IDENTIFIER: "${CI_PIPELINE_ID}"
     REPO_NAME: "NeoFOAM-BenchmarkData"
     TARGET_REPO: "github.com/exasim-project/${REPO_NAME}.git"
@@ -62,40 +62,40 @@
 # ============================================================
 #  Rule blocks
 # ============================================================
-# Triggered from NeoFOAM – testing
+# Triggered from NeoFOAM-solver – testing
 .rules-neofoam-testing:
   rules:
     - if: '$GPU_VENDOR == "nvidia" && $SKIP_NVIDIA != "true" &&
-           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "NeoFOAM" &&
+           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "neofoam-solver" &&
            $BENCHMARK != "true"'
       when: always
 
     - if: '$GPU_VENDOR == "amd" && $SKIP_AMD != "true" &&
-           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "NeoFOAM" &&
+           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "neofoam-solver" &&
            $BENCHMARK != "true"'
       when: always
 
     - if: '$GPU_VENDOR == "intel" && $SKIP_INTEL != "true" &&
-           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "NeoFOAM" &&
+           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "neofoam-solver" &&
            $BENCHMARK != "true"'
       when: always
     - when: never
 
-# Triggered from NeoFOAM – benchmarking
+# Triggered from NeoFOAM-solver – benchmarking
 .rules-neofoam-benchmarking:
   rules:
     - if: '$GPU_VENDOR == "nvidia" && $SKIP_NVIDIA != "true" &&
-           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "NeoFOAM" &&
+           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "neofoam-solver" &&
            $BENCHMARK == "true"'
       when: always
 
     - if: '$GPU_VENDOR == "amd" && $SKIP_AMD != "true" &&
-           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "NeoFOAM" &&
+           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "neofoam-solver" &&
            $BENCHMARK == "true"'
       when: always
 
     - if: '$GPU_VENDOR == "intel" && $SKIP_INTEL != "true" &&
-           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "NeoFOAM" &&
+           $CI_PIPELINE_SOURCE == "trigger" && $TRIGGER_SOURCE == "neofoam-solver" &&
            $BENCHMARK == "true"'
       when: always
     - when: never
