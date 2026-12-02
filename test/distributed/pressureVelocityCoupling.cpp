@@ -32,7 +32,7 @@ TEST_CASE("Distributed PressureVelocityCoupling")
     float epsilonII = 1e-13;
     Foam::Time& runTime = *timePtr;
 
-    auto [execName, exec] = GENERATE(allAvailableExecutor());
+    auto [execName, exec] = GENERATE(distributedSolverExecutor());
 
     auto rt = nf::createAdapterRunTime(runTime, exec);
     auto& mesh = rt.mesh;

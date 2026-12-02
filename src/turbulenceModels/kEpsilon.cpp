@@ -1,7 +1,29 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 NeoFOAM authors
 
-#include "NeoN/NeoN.hpp"
+#include "NeoN/core/database/fieldCollection.hpp"
+#include "NeoN/core/database/oldTimeCollection.hpp"
+#include "NeoN/core/executor/executor.hpp"
+#include "NeoN/core/parallelAlgorithms.hpp"
+#include "NeoN/core/primitives/symmTensor.hpp"
+#include "NeoN/core/primitives/tensor.hpp"
+#include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/core/tokenList.hpp"
+#include "NeoN/core/vector/vector.hpp"
+#include "NeoN/dsl/coeff.hpp"
+#include "NeoN/dsl/ddt.hpp"
+#include "NeoN/dsl/explicit.hpp"
+#include "NeoN/dsl/implicit.hpp"
+#include "NeoN/dsl/solver.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/boundaryContext.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/surfaceBoundaryFactory.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/volumeBoundaryFactory.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
+#include "NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp"
+#include "NeoN/finiteVolume/cellCentred/operators/surfaceIntegrate.hpp"
+#include "NeoN/mesh/unstructured/unstructuredMesh.hpp"
 
 #include "NeoFOAM/fvcc/boundary/volume/kqRWallFunction.hpp"
 #include "NeoFOAM/turbulenceModels/kEpsilon.hpp"
@@ -381,7 +403,8 @@ void KEpsilon::correct(
                  patchID < static_cast<NeoN::localIdx>(epsilonBCs.size());
                  ++patchID)
             {
-                if (epsilonBCs[static_cast<size_t>(patchID)].name() != "epsilonWallFunction")
+                if (epsilonBCs[static_cast<NeoN::sizeType>(patchID)].name()
+                    != "epsilonWallFunction")
                     continue;
                 const auto [start, end] = epsilon.boundaryData().range(patchID);
                 NeoN::parallelFor(
@@ -435,7 +458,7 @@ void KEpsilon::correct(
         for (NeoN::localIdx patchID = 0; patchID < static_cast<NeoN::localIdx>(epsilonBCs.size());
              ++patchID)
         {
-            if (epsilonBCs[static_cast<size_t>(patchID)].name() != "epsilonWallFunction")
+            if (epsilonBCs[static_cast<NeoN::sizeType>(patchID)].name() != "epsilonWallFunction")
             {
                 continue;
             }
@@ -551,11 +574,13 @@ void KEpsilon::correct(
     // of OpenFOAM's epsilonWallFunction, which fixes epsilon in the wall-adjacent cells via
     // manipulateMatrix/fvMatrix::setValues rather than solving for them. Without it the
     // near-wall dissipation is under-predicted, the eps/k destruction of k is too weak, and
-    // k runs high through the whole boundary layer. Mirrors the omega pin in KOmegaSST.
+    // k runs high through the whole boundary layer. Mirrors the omega pin in KOmegaSST,
+    // which likewise constrains before relaxing.
     if (anyEpsilonWF)
     {
         epsEqn.setConstraints(epsilonWallMask_, epsilonWallValue_);
     }
+    epsEqn.relax(); // OpenFOAM kEpsilon.C: epsEqn.ref().relax()
     epsEqn.solve();
 
     // Bound ε > 0. A plain clamp pins an undershooting cell at the floor, and ν_t = Cμ k²/ε then
@@ -582,7 +607,7 @@ void KEpsilon::correct(
         for (NeoN::localIdx patchID = 0; patchID < static_cast<NeoN::localIdx>(epsilonBCs.size());
              ++patchID)
         {
-            if (epsilonBCs[static_cast<size_t>(patchID)].name() != "epsilonWallFunction")
+            if (epsilonBCs[static_cast<NeoN::sizeType>(patchID)].name() != "epsilonWallFunction")
             {
                 continue;
             }
@@ -627,6 +652,7 @@ void KEpsilon::correct(
         k,
         rt
     );
+    kEqn.relax(); // OpenFOAM kEpsilon.C: kEqn.ref().relax()
     kEqn.solve();
 
     // Bound k >= kMin
@@ -817,10 +843,7 @@ KEpsilonModel::KEpsilonModel(RunTime& rt, const nnfvcc::VolumeField<scalar>& nu)
     auto& solverDict = rt.fvSolutionDict.subDict("solvers");
     for (const auto* f : {"k", "epsilon", "kFinal", "epsilonFinal"})
     {
-        if (solverDict.isDict(f))
-        {
-            solverDict.subDict(f) = mapFvSolution(solverDict.subDict(f));
-        }
+        mapSolverSettings(solverDict, f);
     }
 }
 

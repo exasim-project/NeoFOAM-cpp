@@ -3,7 +3,11 @@
 
 #pragma once
 
-#include "NeoN/NeoN.hpp"
+#include "NeoN/dsl/solver.hpp"
+#include "NeoN/dsl/spatialOperator.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
+#include "NeoN/linearAlgebra/linearSystem.hpp"
+#include "NeoN/linearAlgebra/solver.hpp"
 
 #include "NeoFOAM/datastructures/pde.hpp"
 #include "NeoFOAM/datastructures/runTime.hpp"
@@ -69,7 +73,7 @@ private:
 
     static NeoN::la::Solver createCachedSolver(VolumeField& field, RunTime& rt)
     {
-        auto solverDict = rt.fvSolutionDict.subDict("solvers").subDict(field.name);
+        auto solverDict = solverSettings(rt.fvSolutionDict.subDict("solvers"), field.name);
         PDEType::stripNeoFOAMKeys(solverDict);
         return NeoN::la::Solver(field.exec(), solverDict);
     }

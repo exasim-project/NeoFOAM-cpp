@@ -1,7 +1,29 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2025 NeoFOAM authors
 
-#include "NeoN/NeoN.hpp"
+#include "NeoN/core/database/database.hpp"
+#include "NeoN/core/database/fieldCollection.hpp"
+#include "NeoN/core/database/oldTimeCollection.hpp"
+#include "NeoN/core/executor/executor.hpp"
+#include "NeoN/core/parallelAlgorithms.hpp"
+#include "NeoN/core/primitives/symmTensor.hpp"
+#include "NeoN/core/primitives/tensor.hpp"
+#include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/core/tokenList.hpp"
+#include "NeoN/core/vector/vector.hpp"
+#include "NeoN/dsl/coeff.hpp"
+#include "NeoN/dsl/ddt.hpp"
+#include "NeoN/dsl/explicit.hpp"
+#include "NeoN/dsl/implicit.hpp"
+#include "NeoN/dsl/solver.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/boundaryContext.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/surfaceBoundaryFactory.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/volumeBoundaryFactory.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
+#include "NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp"
+#include "NeoN/mesh/unstructured/unstructuredMesh.hpp"
 
 #include "NeoFOAM/turbulenceModels/spalartAllmarasDDES.hpp"
 #include "NeoFOAM/auxiliary/bound.hpp"
@@ -310,13 +332,9 @@ SpalartAllmarasDDES::SpalartAllmarasDDES(RunTime& rt, const nnfvcc::VolumeField<
     gradNuTildaOp_ = gradSchemePtr(rt, "grad(nuTilda)");
 
     auto& solverDict = rt.fvSolutionDict.subDict("solvers");
-    if (solverDict.isDict("nuTilda"))
+    for (const auto* f : {"nuTilda", "nuTildaFinal"})
     {
-        solverDict.subDict("nuTilda") = mapFvSolution(solverDict.subDict("nuTilda"));
-    }
-    if (solverDict.isDict("nuTildaFinal"))
-    {
-        solverDict.subDict("nuTildaFinal") = mapFvSolution(solverDict.subDict("nuTildaFinal"));
+        mapSolverSettings(solverDict, f);
     }
 }
 
@@ -539,6 +557,7 @@ void SpalartAllmarasDDES::correct(
         nuTilda,
         rt
     );
+    nuTildaEqn.relax(); // OpenFOAM SpalartAllmarasBase.C: nuTildaEqn.ref().relax()
     nuTildaEqn.solve();
 
     // Bound nuTilda >= 0. bound() refills cells that undershot to zero or below from the

@@ -71,9 +71,19 @@ collect_system_info() {
 # -------------------------
 # Step 1: Prepare NeoN
 # -------------------------
+NEON_URL=https://gitlab-ce.lrz.de/greole/neon.git
+
+# A coordinated NeoN branch only lives as long as its PR: once that is merged the
+# branch is deleted, but NEON_BRANCH still names it. Fall back to develop instead of
+# failing the clone -- develop is what the submodule pin tracks anyway.
+if ! git ls-remote --exit-code --heads "$NEON_URL" "$NEON_BRANCH" >/dev/null 2>&1; then
+    echo "NeoN branch '$NEON_BRANCH' does not exist; falling back to develop"
+    NEON_BRANCH=develop
+fi
+
 echo "=== Cloning NeoN (branch=$NEON_BRANCH) ==="
 git clone --depth 1 --single-branch --branch "$NEON_BRANCH" \
-    https://gitlab-ce.lrz.de/greole/neon.git ../NeoN
+    "$NEON_URL" ../NeoN
 
 # -------------------------
 # Step 2: Configure and build NeoFOAM for benchmarking
@@ -167,14 +177,23 @@ push_results() {
     git config user.email "gitlab-ci@users.noreply.github.com"
     git config user.name "GitLab CI"
 
-    git checkout "NeoFOAM_PR_${PR_NUMBER}" || git checkout -b "NeoFOAM_PR_${PR_NUMBER}"
-    mkdir -p "${RESULTS_DIR}"
-    cp -r ../${RESULTS_DIR}/* "${RESULTS_DIR}"
+    # The weekly develop run (PR_NUMBER=no-pr) keeps a history, one folder per date and commit,
+    # instead of overwriting the results of the previous week
+    local results_branch="NeoFOAM_PR_${PR_NUMBER}"
+    local results_path="${RESULTS_DIR}"
+    if [[ "${PR_NUMBER}" == "no-pr" ]]; then
+        results_branch="NeoFOAM_develop"
+        results_path="NeoFOAM/develop/$(date -u +%Y-%m-%d)_$(git -C .. rev-parse --short HEAD)/${CI_RUNNER_DESCRIPTION}"
+    fi
+
+    git checkout "${results_branch}" || git checkout -b "${results_branch}"
+    mkdir -p "${results_path}"
+    cp -r ../${RESULTS_DIR}/* "${results_path}"
 
     git add .
     git commit -m "Benchmarks from GitLab pipeline ${RUN_IDENTIFIER}" || echo "No changes to commit"
     git pull --rebase || true
-    git push origin "NeoFOAM_PR_${PR_NUMBER}"
+    git push origin "${results_branch}"
 }
 
 ### Main execution ###
