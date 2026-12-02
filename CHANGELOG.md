@@ -11,7 +11,7 @@
 - Added forceCoeffs functionObject and required infrastructure e.g. IO helpers [#265](https://github.com/exasim-project/NeoFOAM/pull/265)
 
 ## Development
-- Point CI at this repository: mirror branches to and trigger the LRZ GitLab project greole/neofoam-solver, build this repository (not NeoFOAM) in the CPU workflows, and merge this repository's PR in coordinated merges [#XXX](https://github.com/exasim-project/NeoFOAM-solver/pull/XXX)
+- Point CI at this repository: mirror branches to and trigger the LRZ GitLab project greole/neofoam-solver, build this repository (not NeoFOAM) in the CPU workflows, and merge this repository's PR in coordinated merges [#35](https://github.com/exasim-project/NeoFOAM-solver/pull/35)
 - Update submodule regularly by dependabot [#209](https://github.com/exasim-project/NeoFOAM/pull/209)
 - Allow auto grabbing version from submodule without initialization and update the documentation [#210](https://github.com/exasim-project/NeoFOAM/pull/210)
 
