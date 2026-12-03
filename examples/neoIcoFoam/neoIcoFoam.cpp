@@ -44,30 +44,28 @@ int main(int argc, char* argv[])
 
 #include "createFields.H"
 
-        auto& solverDict = rt.fvSolutionDict.subDict("solvers");
-        solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));
-        solverDict.subDict("U") = nf::mapFvSolution(solverDict.subDict("U"));
-        auto& schemesDict = rt.fvSchemesDict;
-        schemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
+        nf::createMappedFvSolutionDicts(rt);
+        rt.fvSchemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
 
-        fvcc::VectorCollection& vectorCollection =
-            fvcc::VectorCollection::instance(rt.db, "VectorCollection");
+        // p, phi and U are references to the fields registered in the VectorCollection
+        auto [p, phi, U] = nf::createIncompressibleFields(rt, ofP, ofU, ofPhi);
+        auto nu = nf::createUniformSurfaceField(rt, "nu", viscosity.value());
 
-        auto& p = nf::constructAndRegister(vectorCollection, rt, ofP, false);
-        auto& U = nf::constructAndRegister(vectorCollection, rt, ofU, false);
-
-        auto nuBCs = fvcc::createCalculatedBCs<fvcc::SurfaceBoundary<NeoN::scalar>>(rt.nfMesh);
-        fvcc::SurfaceField<NeoN::scalar> nu(rt.exec, "nu", rt.nfMesh, nuBCs);
-        NeoN::fill(nu.internalVector(), viscosity.value());
-        NeoN::fill(nu.boundaryData().value(), viscosity.value());
-
-        NeoN::Logging::info("Creating phi");
-        auto& phi = nf::constructAndRegister(vectorCollection, rt, ofPhi, false);
         NeoN::scalar cumulativeContErr = 0.0;
 
         auto uSolver = nf::Solver(U, rt);
         auto pSolver = nf::Solver(p, rt);
-        // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+        // fvSchemes is read once at startup, so the U ddt scheme cannot change during the run.
+        // steadyState is rejected: icoFoam has no under-relaxation, so a steady iteration
+        // diverges (OpenFOAM's icoFoam crashes on the cavity case within a few steps).
+        const auto ddtSchemeU = nf::ddtScheme(rt, U);
+        NF_ASSERT(
+            ddtSchemeU == fvcc::DdtScheme::BDF1 || ddtSchemeU == fvcc::DdtScheme::BDF2,
+            "neoIcoFoam: only Euler/backward ddt schemes are supported; use neoSimpleFoam for "
+            "steady cases"
+        );
+        // * * ** * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
         NeoN::Logging::info("Starting time loop");
         while (runTime.loop())
@@ -81,6 +79,7 @@ int main(int argc, char* argv[])
             // Logging supports string formatting
             NeoN::Logging::info("Time = {}", rt.t);
 
+            // TODO 1a, check if we can rotate all registered fields via the database/collection
             fvcc::rotateOldTimes(U);
             fvcc::rotateOldTimes(phi);
 
@@ -91,14 +90,15 @@ int main(int argc, char* argv[])
             // Momentum predictor
             nf::PDE<NeoN::Vec3> UEqn(
                 dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(nu, U)
-            );
+                // TODO 2a enable -1.0 * dsl::exp::grad(p)) here
+                // add a branch / PR to NeoN for == support
 
-            const auto ddtScheme = UEqn.ddtScheme();
+            );
 
             if (piso.momentumPredictor())
             {
                 // NOTE solve on a temporary clone of UEqn; owned LS stores assembly without rhs
-                // TODO use a free function here
+                // TODO 2b if 2a is solved uSolver.solve(UEqn); should be enough
                 uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));
             }
             else
@@ -122,9 +122,10 @@ int main(int argc, char* argv[])
                         NeoN::TokenList({std::string("linear")})
                     )
                         .interpolate(crAU);
+                // TODO 7: can we set the name at construction?
                 rAU.name = "rAUf";
 
-                auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtScheme);
+                auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);
 
                 // TODO additionally missing
                 // Foam::adjustPhi(phiHbyA, U, p);
@@ -135,6 +136,7 @@ int main(int argc, char* argv[])
                 while (piso.correctNonOrthogonal())
                 {
                     // Pressure corrector
+                    // TODO 4 cant we use the constructor without p and rt argument here?
                     nf::PDE<NeoN::scalar> pEqn(
                         NeoN::dsl::imp::laplacian(rAU, p) - NeoN::dsl::exp::div(phiHbyA),
                         p,
@@ -143,9 +145,10 @@ int main(int argc, char* argv[])
 
                     // updateFaceVelocity reconstructs phi from this pressure system; keep the
                     // non-orthogonal faceFluxCorrection so the reconstruction can add it back.
-                    // TODO find a more suitable spot
+                    // TODO 5 find a more suitable spot
                     pEqn.linearSystem().keepFaceFluxCorrection(true);
 
+                    // TODO 6 move the this guard into pEqn.setReference
                     if (ofP.needReference() && pRefCell >= 0)
                     {
                         pEqn.setReference(pRefCell, pRefValue);

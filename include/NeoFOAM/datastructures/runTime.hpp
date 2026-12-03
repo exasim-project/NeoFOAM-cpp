@@ -9,6 +9,8 @@
 #include "NeoN/core/executor/executor.hpp"
 #include "NeoN/core/mpi/environment.hpp"
 #include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
+#include "NeoN/finiteVolume/cellCentred/operators/ddtOperator.hpp"
 #include "NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp"
 #include "NeoN/mesh/unstructured/unstructuredMesh.hpp"
 
@@ -68,6 +70,23 @@ inline const fvcc::GradOperatorFactory<NeoN::Vec3>&
 gradScheme(RunTime& runTime, const std::string& gradEntry)
 {
     return *gradSchemePtr(runTime, gradEntry);
+}
+
+
+/**@brief Returns the ddt scheme configured in fvSchemes for @p field.
+ *
+ * Resolves "ddt(<field>)" with the "default" fallback and parses it with NeoN's
+ * DdtOperator, so it matches the scheme a PDE containing ddt(field) would use. Reads
+ * fvSchemesDict on each call, so call it after mapFvSchemes() and outside the time loop.
+ */
+template<typename ValueType>
+fvcc::DdtScheme ddtScheme(const RunTime& runTime, fvcc::VolumeField<ValueType>& field)
+{
+    NeoN::Dictionary schemes = runTime.fvSchemesDict;
+    expandDdtDefault(schemes, field.name);
+    fvcc::DdtOperator<ValueType> op(NeoN::dsl::Operator::Type::Implicit, field);
+    op.read(schemes);
+    return op.scheme();
 }
 
 
