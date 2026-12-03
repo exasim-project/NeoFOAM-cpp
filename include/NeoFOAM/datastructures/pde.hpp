@@ -196,7 +196,9 @@ public:
      *
      * In parallel only rank 0 can hold the reference cell (NeoN's SetReference applies it
      * there only). setRefCell puts a pRefCell entry on the master; a pRefPoint can land on
-     * any rank, which is reported as an error instead of silently dropping the reference.
+     * any rank, which is reported as an error when the reference is applied (at solve time,
+     * where the RunTime is known also for an expression-only PDE) instead of silently
+     * dropping the reference.
      *
      * @param pRefCell  Local cell index, signed so -1 survives builds where localIdx is
      *                  unsigned (NeoN_US_IDX).
@@ -207,30 +209,26 @@ public:
         {
             return;
         }
-
-        // Accept the call in serial (MPI not initialised — mpiRank is the
-        // sentinel -1, which would compare unequal to 0 if cast to NeoN::sizeType)
-        // and on rank 0 in parallel. SetReference::operator() further guards
-        // the matrix mutation against non-rank-0 in initialised MPI.
-        // When runTime_ is null (1-arg constructor path), default to accepting
-        // on all ranks — SetReference::operator() guards non-rank-0 internally.
-        if (runTime_ != nullptr)
-        {
-            const auto& mpiEnv = runTime_->mpiEnvironment;
-            if (mpiEnv.isInitialized() && mpiEnv.rank() != 0)
-            {
-                NF_ERROR_EXIT(
-                    "PDE::setReference: the reference cell of '"
-                    << (psi_ != nullptr ? psi_->name : std::string("?")) << "' is on MPI rank "
-                    << mpiEnv.rank()
-                    << ", but only rank 0 can hold it. Set the <field>RefCell entry "
-                       "(a cell index on the master) instead of <field>RefPoint."
-                );
-            }
-        }
         needReference_ = true;
         pRefCell_ = static_cast<NeoN::localIdx>(pRefCell);
         pRefValue_ = pRefValue;
+    }
+
+    /** @brief Keep the non-orthogonal face flux correction of the assembled system.
+     *
+     * Required when the flux is reconstructed from this system (updateFaceVelocity), as
+     * OpenFOAM's fvMatrix::flux() adds faceFluxCorrectionPtr_. Can be called before the
+     * first solve of an expression-only PDE: the flag is applied to the linear system once
+     * it is bound. The linear system is cached in the RunTime per field, so the flag also
+     * stays set for later PDEs of the same field.
+     */
+    void keepFaceFluxCorrection(bool keep = true)
+    {
+        keepFaceFluxCorrection_ = keep;
+        if (ls_ != nullptr)
+        {
+            ls_->keepFaceFluxCorrection(keep);
+        }
     }
 
     /** @brief When true, selects the <field>Final relaxation factor and solver subdict. */
@@ -402,6 +400,7 @@ public:
         {
             if (needReference_)
             {
+                checkReferenceOnRank0(rt);
                 NeoN::dsl::SetReference<ValueType> refFunct(pRefCell_, pRefValue_);
                 refFunct(*ls_);
             }
@@ -510,6 +509,7 @@ public:
         {
             if (needReference_)
             {
+                checkReferenceOnRank0(*runTime_);
                 detail::applySetReference(ls, pRefCell_, pRefValue_);
             }
         }
@@ -605,6 +605,26 @@ public:
 
 private:
 
+    /** @brief Stop with an error when a reference cell was set on an MPI rank other than 0.
+     *
+     * PDE and NeoN's SetReference only apply the reference on rank 0, so a reference cell
+     * on another rank (possible with <field>RefPoint) would otherwise be dropped silently.
+     */
+    void checkReferenceOnRank0(const RunTime& rt) const
+    {
+        const auto& mpiEnv = rt.mpiEnvironment;
+        if (mpiEnv.isInitialized() && mpiEnv.rank() != 0)
+        {
+            NF_ERROR_EXIT(
+                "PDE::setReference: the reference cell of '"
+                << (psi_ != nullptr ? psi_->name : std::string("?")) << "' is on MPI rank "
+                << mpiEnv.rank()
+                << ", but only rank 0 can hold it. Set the <field>RefCell entry "
+                   "(a cell index on the master) instead of <field>RefPoint."
+            );
+        }
+    }
+
     /** @brief initialize field and runTime on first use (1-arg constructor path) */
     void initIfNeeded(VolumeField& psi, RunTime& rt)
     {
@@ -643,6 +663,10 @@ private:
                 }
             }
         );
+        if (keepFaceFluxCorrection_)
+        {
+            ls_->keepFaceFluxCorrection(*keepFaceFluxCorrection_);
+        }
     }
 
     // Per-component name (Ux/Uy/Uz) when a vector field is solved as separate
@@ -690,6 +714,8 @@ private:
     // reallocate the matrix each step, defeating the solver's caches keyed on its storage.
     LinearSystem* ls_;
     bool needReference_ = false;
+    // Set by keepFaceFluxCorrection(); applied to ls_ when it is bound (empty: leave ls_ as is)
+    std::optional<bool> keepFaceFluxCorrection_ {};
     NeoN::localIdx pRefCell_ = 0;
     NeoN::scalar pRefValue_ = 0.0;
     bool finalIter_ = false;

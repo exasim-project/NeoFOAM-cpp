@@ -215,6 +215,11 @@ int main(int argc, char* argv[])
 
                         pEqn.setFinalIter(finalIter);
 
+                        // updateFaceVelocity reconstructs phi from this pressure system; keep
+                        // the non-orthogonal faceFluxCorrection so the reconstruction can add it
+                        // back (without it phi misses the correction on non-orthogonal meshes)
+                        pEqn.keepFaceFluxCorrection(true);
+
                         // no-op when pRefCell is -1 (no reference needed, or not on this rank)
                         pEqn.setReference(pRefCell, pRefValue);
 

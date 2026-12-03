@@ -300,6 +300,9 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
 
                     pEqn.setFinalIter(finalIter);
 
+                    // as neoPimpleFoam: updateFaceVelocity reconstructs phi from this system
+                    pEqn.keepFaceFluxCorrection(true);
+
                     // no-op when pRefCell is -1 (no reference needed, or not on this rank)
                     pEqn.setReference(pRefCell, pRefValue);
 
