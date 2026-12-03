@@ -2,10 +2,22 @@
 # SPDX-FileCopyrightText: 2023 NeoFOAM authors
 
 [files]
-extend-exclude = ["third_party/*", "doc/Doxyfile.in"]
+extend-exclude = [
+    "third_party/*",
+    "doc/Doxyfile.in",
+]
+
+[default]
+extend-ignore-identifiers-re = ["nuTilda"]
 
 [default.extend-words]
 nd = "nd"
 ot = "OT"
+PRECICE = "PRECICE"
+# German "oder" appears verbatim in a translated Linux error message
+# shown in doc/how-to/install.rst.
+oder = "oder"
 ilda = "ilda"
 tilda = "tilda"
+# The (occ)DrivAer car model.
+aer = "aer"

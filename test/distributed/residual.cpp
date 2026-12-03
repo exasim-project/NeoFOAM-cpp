@@ -30,7 +30,7 @@ TEST_CASE("DistributedL1Residual")
     }
 
     Foam::Time& runTime = *timePtr;
-    auto [execName, exec] = GENERATE(allAvailableExecutor());
+    auto [execName, exec] = GENERATE(distributedSolverExecutor());
 
     auto rt = nf::createAdapterRunTime(runTime, exec);
     auto& mesh = rt.mesh;

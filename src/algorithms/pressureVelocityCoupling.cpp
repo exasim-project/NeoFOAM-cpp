@@ -1,7 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2025 NeoFOAM authors
 
-#include "NeoN/NeoN.hpp"
+#include "NeoN/core/dictionary.hpp"
+#include "NeoN/core/error.hpp"
+#include "NeoN/core/input.hpp"
+#include "NeoN/core/parallelAlgorithms.hpp"
+#include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/core/tokenList.hpp"
+#include "NeoN/core/vector/vector.hpp"
+#include "NeoN/dsl/coeff.hpp"
+#include "NeoN/dsl/explicit.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/surfaceBoundaryFactory.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/volumeBoundaryFactory.hpp"
+#include "NeoN/finiteVolume/cellCentred/faceNormalGradient/faceNormalGradient.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
+#include "NeoN/finiteVolume/cellCentred/interpolation/surfaceInterpolation.hpp"
+#include "NeoN/finiteVolume/cellCentred/operators/gaussGreenGrad.hpp"
+#include "NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp"
+#include "NeoN/linearAlgebra/matrix.hpp"
 
 #include "NeoFOAM/algorithms/pressureVelocityCoupling.hpp"
 #include "Kokkos_Core.hpp"
@@ -29,7 +47,7 @@ void constrainHbyA(
             parallelFor(
                 hByA.exec(),
                 hByA.boundaryData().range(patchi),
-                NEON_LAMBDA(const size_t bfacei) { hByABcValue[bfacei] = uBcValue[bfacei]; }
+                NEON_LAMBDA(const NeoN::sizeType bfacei) { hByABcValue[bfacei] = uBcValue[bfacei]; }
             );
         }
     }
@@ -211,11 +229,41 @@ computeRAtU(const PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU)
 }
 
 
+namespace
+{
+
+/* @brief The snGradSchemes entry for fieldName, mirroring fvc::snGrad's lookup. */
+NeoN::Input readSnGradScheme(const NeoN::Dictionary& fvSchemes, const std::string& fieldName)
+{
+    if (fvSchemes.contains("snGradSchemes"))
+    {
+        const NeoN::Dictionary& snGradSchemes = fvSchemes.subDict("snGradSchemes");
+        // Unlike gradSchemes, snGradSchemes falls through to "default" in OpenFOAM, and
+        // cases usually only set that. A multi-word scheme ("limited corrected 0.33")
+        // converts to a TokenList, a single-word one ("corrected") to a plain string.
+        for (const std::string& key : {"snGrad(" + fieldName + ")", std::string("default")})
+        {
+            if (snGradSchemes.isType<NeoN::TokenList>(key))
+            {
+                return snGradSchemes.get<NeoN::TokenList>(key);
+            }
+            if (snGradSchemes.isType<std::string>(key))
+            {
+                return NeoN::TokenList({snGradSchemes.get<std::string>(key)});
+            }
+        }
+    }
+    return NeoN::TokenList({std::string("corrected")});
+}
+
+} // namespace
+
 void addConsistentFluxCorrection(
     nnfvcc::SurfaceField<scalar>& phiHbyA,
     const nnfvcc::VolumeField<scalar>& rAU,
     const nnfvcc::VolumeField<scalar>& rAtU,
-    const nnfvcc::VolumeField<scalar>& p
+    const nnfvcc::VolumeField<scalar>& p,
+    const NeoN::Dictionary& fvSchemes
 )
 {
     const auto exec = phiHbyA.exec();
@@ -235,8 +283,7 @@ void addConsistentFluxCorrection(
         nnfvcc::SurfaceInterpolation<scalar>(exec, mesh, NeoN::TokenList({std::string("linear")}));
     auto drAUf = linear.interpolate(drAU);
 
-    auto sng =
-        nnfvcc::FaceNormalGradient<scalar>(exec, mesh, NeoN::TokenList({std::string("corrected")}));
+    auto sng = nnfvcc::FaceNormalGradient<scalar>(exec, mesh, readSnGradScheme(fvSchemes, p.name));
     auto snGradP = sng.faceNormalGrad(p);
 
     const auto nInternalFaces = mesh.nInternalFaces();
@@ -333,7 +380,7 @@ void updateFaceVelocity(
     NeoN::parallelFor(
         exec,
         {0, nInternalFaces},
-        NEON_LAMBDA(const size_t facei) {
+        NEON_LAMBDA(const NeoN::sizeType facei) {
             auto own = static_cast<std::size_t>(owner[facei]);
             auto nei = static_cast<std::size_t>(neighbour[facei]);
 
@@ -359,8 +406,8 @@ void updateFaceVelocity(
 
     NeoN::parallelFor(
         exec,
-        {0, static_cast<size_t>(mesh.nBoundaryFaces())},
-        NEON_LAMBDA(const size_t bfacei) {
+        {0, static_cast<NeoN::sizeType>(mesh.nBoundaryFaces())},
+        NEON_LAMBDA(const NeoN::sizeType bfacei) {
             scalar bflux =
                 (rhsValue[bfacei] - mValue.values[bfacei] * internalP[faceCells[bfacei]]);
             bvalue[bfacei] = bPredValue[bfacei] - bflux;
@@ -380,7 +427,7 @@ void updateFaceVelocity(
         NeoN::parallelFor(
             exec,
             {0, nProcFaces},
-            NEON_LAMBDA(const size_t procFacei) {
+            NEON_LAMBDA(const NeoN::sizeType procFacei) {
                 auto bfacei = nBoundaryFaces + procFacei;
                 auto own = static_cast<std::size_t>(faceCells[bfacei]);
                 auto coupling = nlValues[rowOrderV[procFacei]];
@@ -453,7 +500,7 @@ nnfvcc::SurfaceField<scalar> flux(const nnfvcc::VolumeField<Vec3>& volField)
     NeoN::parallelFor(
         exec,
         {0, nInternalFaces},
-        NEON_LAMBDA(const size_t facei) {
+        NEON_LAMBDA(const NeoN::sizeType facei) {
             auto own = static_cast<std::size_t>(owner[facei]);
             auto nei = static_cast<std::size_t>(neighbour[facei]);
 
@@ -466,7 +513,9 @@ nnfvcc::SurfaceField<scalar> flux(const nnfvcc::VolumeField<Vec3>& volField)
     NeoN::parallelFor(
         exec,
         {0, nBoundaryFaces},
-        NEON_LAMBDA(const size_t faceBCI) { bvalue[faceBCI] = bSf[faceBCI] & volFieldBc[faceBCI]; }
+        NEON_LAMBDA(const NeoN::sizeType faceBCI) {
+            bvalue[faceBCI] = bSf[faceBCI] & volFieldBc[faceBCI];
+        }
     );
 
     // Processor-boundary faces.
@@ -478,8 +527,8 @@ nnfvcc::SurfaceField<scalar> flux(const nnfvcc::VolumeField<Vec3>& volField)
     NeoN::parallelFor(
         exec,
         {0, nProcFaces},
-        NEON_LAMBDA(const size_t proci) {
-            auto faceBCI = static_cast<size_t>(nBoundaryFaces) + proci;
+        NEON_LAMBDA(const NeoN::sizeType proci) {
+            auto faceBCI = static_cast<NeoN::sizeType>(nBoundaryFaces) + proci;
             auto own = static_cast<std::size_t>(procFaceCells[faceBCI]);
             auto w = bndWeights[faceBCI];
             auto faceVal = w * (volFieldIn[own] - volFieldBc[faceBCI]) + volFieldBc[faceBCI];

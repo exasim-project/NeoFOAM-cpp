@@ -30,7 +30,7 @@ TEST_CASE("DistributedMomentum")
 
     float epsilon = 1e-32;
     Foam::Time& runTime = *timePtr;
-    auto [execName, exec] = GENERATE(allAvailableExecutor());
+    auto [execName, exec] = GENERATE(distributedSolverExecutor());
 
     auto rt = nf::createAdapterRunTime(runTime, exec);
     auto& mesh = rt.mesh;

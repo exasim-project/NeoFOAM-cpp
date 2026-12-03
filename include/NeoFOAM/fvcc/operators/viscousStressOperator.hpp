@@ -4,7 +4,25 @@
 
 #pragma once
 
-#include "NeoN/NeoN.hpp"
+#include "NeoN/core/dictionary.hpp"
+#include "NeoN/core/error.hpp"
+#include "NeoN/core/executor/executor.hpp"
+#include "NeoN/core/input.hpp"
+#include "NeoN/core/primitives/tensor.hpp"
+#include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/core/runtimeSelectionFactory.hpp"
+#include "NeoN/core/tokenList.hpp"
+#include "NeoN/core/vector/vector.hpp"
+#include "NeoN/dsl/coeff.hpp"
+#include "NeoN/dsl/explicit.hpp"
+#include "NeoN/dsl/implicit.hpp"
+#include "NeoN/dsl/operator.hpp"
+#include "NeoN/dsl/spatialOperator.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
+#include "NeoN/finiteVolume/cellCentred/interpolation/linear.hpp"
+#include "NeoN/finiteVolume/cellCentred/interpolation/surfaceInterpolation.hpp"
+#include "NeoN/linearAlgebra/linearSystem.hpp"
+#include "NeoN/mesh/unstructured/unstructuredMesh.hpp"
 
 #include "NeoFOAM/fvcc/operators/devStress.hpp"
 
@@ -270,3 +288,26 @@ inline SpatialOperator<Vec3> viscousStress(
 }
 
 } // namespace NeoN::dsl::exp
+
+
+namespace NeoFOAM
+{
+
+/** @brief Build the explicit viscous-stress SpatialOperator inside libNeoFOAM.
+ *
+ * Thin out-of-line wrapper around ``NeoN::dsl::exp::viscousStress``. The
+ * ``ViscousStressOperator``'s assembly-time ``read()`` resolves the "Gauss"
+ * strategy through ``ViscousStressOperatorFactory``'s runtime-selection table,
+ * which is populated by the ``GaussViscousStress`` self-registration compiled
+ * into libNeoFOAM. Instantiating the operator (and its type-erased model thunks)
+ * here — rather than inline in a ``-fvisibility=hidden`` Python-binding TU —
+ * keeps the factory lookup bound to libNeoFOAM's populated table instead of a
+ * private, empty per-module copy.
+ */
+NeoN::dsl::SpatialOperator<NeoN::Vec3> makeViscousStress(
+    const NeoN::finiteVolume::cellCentred::VolumeField<NeoN::scalar>& nu,
+    const NeoN::finiteVolume::cellCentred::VolumeField<NeoN::scalar>& nut,
+    const NeoN::finiteVolume::cellCentred::VolumeField<NeoN::Tensor>& gradU
+);
+
+} // namespace NeoFOAM

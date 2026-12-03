@@ -3,7 +3,12 @@
 
 #pragma once
 
-#include "NeoN/NeoN.hpp"
+#include "NeoN/core/database/oldTimeCollection.hpp"
+#include "NeoN/core/primitives/tensor.hpp"
+#include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/core/runtimeSelectionFactory.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
 #include "NeoFOAM/datastructures/runTime.hpp"
 
 namespace nnfvcc = NeoN::finiteVolume::cellCentred;
@@ -94,5 +99,16 @@ public:
     /** @brief Write model-owned fields (nuTilda, nut, …) to disk. */
     virtual void write(MeshAdapter& mesh) const = 0;
 };
+
+/**
+ * @brief Out-of-line wrapper around TurbulenceModel::create.
+ *
+ * Force-registers the built-in models in libNeoFOAM's runtime-selection table
+ * before dispatching, so the factory resolves the model name even when the model
+ * is only ever reached through the -fvisibility=hidden Python bindings (where the
+ * automatic static self-registration can be elided). addSubType() is idempotent.
+ */
+std::unique_ptr<TurbulenceModel>
+createTurbulenceModel(RunTime& rt, const nnfvcc::VolumeField<NeoN::scalar>& nu);
 
 } // namespace NeoFOAM

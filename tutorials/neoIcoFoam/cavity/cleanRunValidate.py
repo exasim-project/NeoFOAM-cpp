@@ -3,17 +3,18 @@
 #
 # SPDX-License-Identifier: Unlicense
 
-import sys
-import subprocess
-import shutil
-import logging
 import argparse
-import numpy as np
+import logging
+import os
+import shutil
+import subprocess
+import sys
 import time
-
 from pathlib import Path
-from foamlib import FoamCase
 from typing import Tuple
+
+import numpy as np
+from foamlib import FoamCase
 
 # =========================================================
 #  Logging Setup
@@ -24,6 +25,10 @@ logging.basicConfig(
     datefmt="%H:%M:%S",
 )
 logger = logging.getLogger(__name__)
+
+# The CI exports MPIEXEC, the launcher matching the libmpi the solver links.
+MPIEXEC = os.environ.get("MPIEXEC") or "mpirun"
+
 
 # =========================================================
 #  Utility: locate the repository root
@@ -53,6 +58,7 @@ def run(cmd: list[str], cwd: Path = None) -> None:
         logger.error(f"Command failed: {' '.join(cmd)}")
         sys.exit(e.returncode)
 
+
 # =========================================================
 #  Clean Functionality
 # =========================================================
@@ -68,13 +74,14 @@ def rm_path(p: Path) -> None:
     except Exception as e:
         logger.error(f"Failed to remove {p}: {e}")
 
+
 def clean_case(case_path: Path) -> None:
     logger.info("Cleaning case (Allclean equivalent)...")
     # Remove time dirs
     for d in case_path.iterdir():
         if d.is_dir():
             try:
-                float(d.name)   # test if folder is a time directory
+                float(d.name)  # test if folder is a time directory
                 rm_path(d)
             except ValueError:
                 pass
@@ -95,6 +102,7 @@ def clean_case(case_path: Path) -> None:
 
     logger.info("Allclean complete.")
 
+
 # =========================================================
 #  Allrun Functionality
 # =========================================================
@@ -108,7 +116,43 @@ def restore0_dir(case_path: Path) -> None:
     shutil.copytree(zero_orig, zero)
     logger.info("Restored 0/ from 0.orig/")
 
-def run_case(case_path: Path, preset: str = "develop", mode: str = "serial") -> None:
+
+def log_gpu_mapping(n_ranks: int) -> None:
+    """Log the visible GPUs and the GPU each MPI rank will pick."""
+    gpus = []
+    if shutil.which("nvidia-smi"):
+        out = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout
+        gpus = [line for line in out.splitlines() if line.startswith("GPU")]
+    logger.info(f"Visible GPUs: {len(gpus)}")
+    for gpu in gpus:
+        logger.info(f"  {gpu}")
+    logger.info(f"CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES', '<unset>')}")
+    # Kokkos maps each rank to device (local rank % device count)
+    probe = subprocess.run(
+        [
+            MPIEXEC,
+            "-n",
+            str(n_ranks),
+            "sh",
+            "-c",
+            # OpenMPI and MPICH (hydra) name the rank variables differently.
+            "echo ${OMPI_COMM_WORLD_RANK:-$PMI_RANK}"
+            " ${OMPI_COMM_WORLD_LOCAL_RANK:-$MPI_LOCALRANKID}",
+        ],
+        capture_output=True,
+        text=True,
+    ).stdout
+    for line in sorted(probe.splitlines()):
+        rank, local = line.split()
+        device = int(local) % len(gpus) if gpus else "?"
+        logger.info(f"  rank {rank} (local rank {local}) -> GPU {device}")
+    if gpus and n_ranks > len(gpus):
+        logger.warning(f"{n_ranks} ranks share {len(gpus)} GPU(s)")
+
+
+def run_case(
+    case_path: Path, preset: str = "develop", mode: str = "serial", n_ranks: int = 2
+) -> None:
     logger.info("Starting Allrun workflow...")
 
     foamfile = case_path / "cavity.foam"
@@ -118,8 +162,9 @@ def run_case(case_path: Path, preset: str = "develop", mode: str = "serial") -> 
     blockmesh_log = open(case_path / "log.blockMesh", "w")
     logger.info("Running blockMesh")
     try:
-        subprocess.check_call(["blockMesh"], cwd=case_path,
-                              stdout=blockmesh_log, stderr=subprocess.STDOUT)
+        subprocess.check_call(
+            ["blockMesh"], cwd=case_path, stdout=blockmesh_log, stderr=subprocess.STDOUT
+        )
     except subprocess.CalledProcessError as e:
         logger.error("blockMesh failed.")
         sys.exit(e.returncode)
@@ -130,8 +175,12 @@ def run_case(case_path: Path, preset: str = "develop", mode: str = "serial") -> 
         decompose_log = open(case_path / "log.decomposePar", "w")
         logger.info("Running decomposePar")
         try:
-            subprocess.check_call(["decomposePar"], cwd=case_path,
-                                  stdout=decompose_log, stderr=subprocess.STDOUT)
+            subprocess.check_call(
+                ["decomposePar"],
+                cwd=case_path,
+                stdout=decompose_log,
+                stderr=subprocess.STDOUT,
+            )
         except subprocess.CalledProcessError as e:
             logger.error("decomposePar failed.")
             sys.exit(e.returncode)
@@ -147,12 +196,12 @@ def run_case(case_path: Path, preset: str = "develop", mode: str = "serial") -> 
     logger.info("Running neoIcoFoam")
     try:
         if mode == "parallel":
-            run_args = ["mpirun", "-n", "4", str(solver), "-parallel"]
+            log_gpu_mapping(n_ranks)
+            run_args = [MPIEXEC, "-n", str(n_ranks), str(solver), "-parallel"]
         else:
             run_args = [str(solver)]
 
-        subprocess.check_call(run_args, cwd=case_path,
-                              stdout=neo_log, stderr=subprocess.STDOUT)
+        subprocess.check_call(run_args, cwd=case_path, stdout=neo_log, stderr=subprocess.STDOUT)
     except subprocess.CalledProcessError as e:
         logger.error("neoIcoFoam failed.")
         print(e)
@@ -163,8 +212,12 @@ def run_case(case_path: Path, preset: str = "develop", mode: str = "serial") -> 
         reconstruct_log = open(case_path / "log.reconstructPar", "w")
         logger.info("Running recontsructPar")
         try:
-            subprocess.check_call(["reconstructPar"], cwd=case_path,
-                                  stdout=reconstruct_log, stderr=subprocess.STDOUT)
+            subprocess.check_call(
+                ["reconstructPar"],
+                cwd=case_path,
+                stdout=reconstruct_log,
+                stderr=subprocess.STDOUT,
+            )
         except subprocess.CalledProcessError as e:
             logger.error("reconstructPar failed.")
             sys.exit(e.returncode)
@@ -172,6 +225,7 @@ def run_case(case_path: Path, preset: str = "develop", mode: str = "serial") -> 
             reconstruct_log.close()
 
     logger.info("Allrun completed.")
+
 
 # =========================================================
 #  Data Extraction
@@ -182,6 +236,7 @@ def computeRe(case: FoamCase) -> Tuple[float, float]:
     Re = 1.0 / nu
     logger.info(f"nu = {nu:.6g}; Computed Re = {Re:.3f}")
     return nu, Re
+
 
 def detect_latest_time(case_path: Path) -> float:
     times = []
@@ -195,6 +250,7 @@ def detect_latest_time(case_path: Path) -> float:
         raise RuntimeError("No time directories found!")
     return max(times)
 
+
 def load_ghia_header(filename: Path) -> np.ndarray:
     with open(filename, "r") as f:
         for line in f:
@@ -206,11 +262,13 @@ def load_ghia_header(filename: Path) -> np.ndarray:
                     return np.array(nums)
     raise RuntimeError("Could not extract Re header from Ghia file.")
 
+
 def select_ghia_column(GHIA_RE_VALUES: np.ndarray, Re: float) -> Tuple[int, int]:
     Re_rounded = GHIA_RE_VALUES[np.argmin(np.abs(GHIA_RE_VALUES - Re))]
     col_index = np.where(GHIA_RE_VALUES == Re_rounded)[0][0] + 1
     logger.info(f"-> Selecting Ghia Re={Re_rounded}, column={col_index}")
     return Re_rounded, col_index
+
 
 # =========================================================
 #  Centreline Extraction
@@ -243,6 +301,89 @@ def extract_centreline(x, y, U_int, line_value, is_vertical=True):
         idx = np.argsort(vals)
         return np.array(vals)[idx], np.array(comp)[idx]
 
+
+# =========================================================
+#  Parallel vs serial trajectory comparison
+# =========================================================
+TRAJECTORY_FIELDS = ("U", "p")
+# tight linear solver tolerance so serial/parallel differences reflect the
+# decomposition, not where the iterative solvers happen to stop
+TRAJECTORY_SOLVER_TOL = 1e-9
+
+
+def snapshot_fields(case_path: Path) -> dict[float, dict[str, np.ndarray]]:
+    """Internal fields of every written time > 0, keyed by time."""
+    return {
+        t.time: {f: np.asarray(t[f].internal_field) for f in TRAJECTORY_FIELDS}
+        for t in FoamCase(case_path)
+        if t.time > 0
+    }
+
+
+def compare_trajectories(
+    serial: dict[float, dict[str, np.ndarray]],
+    parallel: dict[float, dict[str, np.ndarray]],
+    tol: float,
+) -> bool:
+    """Max abs difference per field and time, relative to the serial field's max."""
+    if not serial or sorted(serial) != sorted(parallel):
+        logger.error(f"Written times differ: serial={sorted(serial)} parallel={sorted(parallel)}")
+        return False
+    ok = True
+    for t in sorted(serial):
+        for f in TRAJECTORY_FIELDS:
+            ref, val = serial[t][f], parallel[t][f]
+            scale = max(float(np.max(np.abs(ref))), np.finfo(float).tiny)
+            err = float(np.max(np.abs(val - ref))) / scale
+            logger.info(f"t={t:g} {f}: relative max difference {err:.3e}")
+            ok &= err <= tol
+    return ok
+
+
+def run_trajectory_check(
+    case_path: Path, preset: str, end_time: float, tol: float, subdomains: list[int]
+) -> None:
+    """Run a short serial case and compare each parallel decomposition against it."""
+    dicts = [
+        case_path / "system" / name for name in ("controlDict", "decomposeParDict", "fvSolution")
+    ]
+    originals = [d.read_text() for d in dicts]
+    failed = []
+    try:
+        case = FoamCase(case_path)
+        case.control_dict["endTime"] = end_time
+        case.control_dict["writeInterval"] = end_time / 5
+        logger.info(f"Shortened run: endTime={end_time:g}, writeInterval={end_time / 5:g}")
+        for field in TRAJECTORY_FIELDS:
+            case.fv_solution["solvers"][field]["tolerance"] = TRAJECTORY_SOLVER_TOL
+        logger.info(f"Linear solver tolerance: {TRAJECTORY_SOLVER_TOL:g}")
+
+        clean_case(case_path)
+        run_case(case_path, preset, "serial")
+        serial = snapshot_fields(case_path)
+
+        logger.info(f"Tolerance: tol-trajectory={tol:.3e}")
+        for n in subdomains:
+            logger.info(f"=== Parallel run on {n} subdomains ===")
+            case.decompose_par_dict["numberOfSubdomains"] = n
+            case.decompose_par_dict["coeffs"]["n"] = [n, 1, 1]
+            clean_case(case_path)
+            run_case(case_path, preset, "parallel", n)
+            if compare_trajectories(serial, snapshot_fields(case_path), tol):
+                logger.info(f"{n} subdomains: trajectory matches serial.")
+            else:
+                logger.error(f"{n} subdomains: trajectory deviates from serial.")
+                failed.append(n)
+    finally:
+        for d, text in zip(dicts, originals):
+            d.write_text(text)
+
+    if failed:
+        logger.error(f"Parallel trajectory check failed for subdomains {failed}.")
+        sys.exit(2)
+    logger.info("All parallel trajectories match serial.")
+
+
 # =========================================================
 #  Main
 # =========================================================
@@ -253,10 +394,34 @@ def main() -> None:
         parser.add_argument("--clean", action="store_true", help="Clean case only")
         parser.add_argument("--run", action="store_true", help="Run solver only")
         parser.add_argument("--case", type=str, default=".", help="Case directory")
-        parser.add_argument("--mode", type=str, default="serial", help="Case directory")
-        parser.add_argument("--preset", type=str, default="develop", help="CMake preset name (used in build/<preset>/bin/)")
+        parser.add_argument(
+            "--mode",
+            choices=("serial", "parallel"),
+            default="serial",
+            help="serial: full Ghia validation; parallel: short trajectory check vs serial",
+        )
+        parser.add_argument(
+            "--preset",
+            type=str,
+            default="develop",
+            help="CMake preset name (used in build/<preset>/bin/)",
+        )
         parser.add_argument("--tol-u", type=float, default=5e-2)
         parser.add_argument("--tol-v", type=float, default=5e-2)
+        parser.add_argument(
+            "--end-time",
+            type=float,
+            default=0.5,
+            help="endTime of the shortened serial/parallel comparison run",
+        )
+        parser.add_argument("--tol-trajectory", type=float, default=1e-2)
+        parser.add_argument(
+            "--subdomains",
+            type=int,
+            nargs="+",
+            default=[4],
+            help="subdomain counts compared against serial in parallel mode",
+        )
         args = parser.parse_args()
 
         case_path = Path(args.case).resolve()
@@ -268,6 +433,13 @@ def main() -> None:
 
         if args.run and not args.clean:
             run_case(case_path, args.preset)
+            return
+
+        # Parallel: compare a short run against serial instead of the full validation
+        if args.mode == "parallel":
+            run_trajectory_check(
+                case_path, args.preset, args.end_time, args.tol_trajectory, args.subdomains
+            )
             return
 
         # Default: clean + run + validate
@@ -323,6 +495,7 @@ def main() -> None:
     finally:
         elapsed = time.perf_counter() - start_time
         logger.info(f"Total runtime: {elapsed:.2f} seconds")
+
 
 if __name__ == "__main__":
     main()

@@ -1,7 +1,30 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2025 NeoFOAM authors
 
-#include "NeoN/NeoN.hpp"
+#include "NeoN/core/database/fieldCollection.hpp"
+#include "NeoN/core/database/oldTimeCollection.hpp"
+#include "NeoN/core/executor/executor.hpp"
+#include "NeoN/core/memory/allocator.hpp"
+#include "NeoN/core/memory/umpire.hpp"
+#include "NeoN/core/parallelAlgorithms.hpp"
+#include "NeoN/core/primitives/symmTensor.hpp"
+#include "NeoN/core/primitives/tensor.hpp"
+#include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/core/tokenList.hpp"
+#include "NeoN/core/vector/vector.hpp"
+#include "NeoN/dsl/coeff.hpp"
+#include "NeoN/dsl/ddt.hpp"
+#include "NeoN/dsl/explicit.hpp"
+#include "NeoN/dsl/implicit.hpp"
+#include "NeoN/dsl/solver.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/boundaryContext.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/surfaceBoundaryFactory.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/volumeBoundaryFactory.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
+#include "NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp"
+#include "NeoN/mesh/unstructured/unstructuredMesh.hpp"
 
 #include "NeoFOAM/turbulenceModels/kOmegaSST.hpp"
 #include "NeoFOAM/auxiliary/readers.hpp"
@@ -298,7 +321,8 @@ void KOmegaSST::correct(
             for (NeoN::localIdx patchID = 0; patchID < static_cast<NeoN::localIdx>(omegaBCs.size());
                  ++patchID)
             {
-                if (omegaBCs[static_cast<size_t>(patchID)].name() != "omegaWallFunction") continue;
+                if (omegaBCs[static_cast<NeoN::sizeType>(patchID)].name() != "omegaWallFunction")
+                    continue;
                 const auto [start, end] = omega.boundaryData().range(patchID);
                 NeoN::parallelFor(
                     exec_,
@@ -341,7 +365,7 @@ void KOmegaSST::correct(
         for (NeoN::localIdx patchID = 0; patchID < static_cast<NeoN::localIdx>(omegaBCs.size());
              ++patchID)
         {
-            if (omegaBCs[static_cast<size_t>(patchID)].name() != "omegaWallFunction")
+            if (omegaBCs[static_cast<NeoN::sizeType>(patchID)].name() != "omegaWallFunction")
             {
                 continue;
             }
@@ -396,6 +420,7 @@ void KOmegaSST::correct(
     {
         omegaEqn.setConstraints(omegaWallMaskTmp_, omegaWallValueTmp_);
     }
+    omegaEqn.relax(); // OpenFOAM kOmegaSSTBase.C: omegaEqn.ref().relax()
     omegaEqn.solve();
 
     bound(omega, KOSST_OMEGA_MIN, boundCache_);
@@ -428,6 +453,7 @@ void KOmegaSST::correct(
         k,
         rt
     );
+    kEqn.relax(); // OpenFOAM kOmegaSSTBase.C: kEqn.ref().relax()
     kEqn.solve();
 
     bound(k, kMin_, boundCache_);
@@ -700,10 +726,7 @@ KOmegaSSTModel::KOmegaSSTModel(RunTime& rt, const nnfvcc::VolumeField<scalar>& n
     auto& solverDict = rt.fvSolutionDict.subDict("solvers");
     for (const auto* f : {"k", "omega", "kFinal", "omegaFinal"})
     {
-        if (solverDict.isDict(f))
-        {
-            solverDict.subDict(f) = mapFvSolution(solverDict.subDict(f));
-        }
+        mapSolverSettings(solverDict, f);
     }
 }
 
