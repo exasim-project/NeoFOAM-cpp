@@ -17,11 +17,13 @@
 - Added forceCoeffs functionObject and required infrastructure e.g. IO helpers [#265](https://github.com/exasim-project/NeoFOAM/pull/265)
 
 ## Development
+- Add `createIncompressibleFields` and `createUniformSurfaceField` helpers and use them, together with `createMappedFvSolutionDicts`, to deduplicate the field setup of neoIcoFoam, neoPisoFoam, neoPimpleFoam and neoSimpleFoam [#XXX](https://github.com/exasim-project/NeoFOAM-solver/pull/XXX)
 - Point CI at this repository: mirror branches to and trigger the LRZ GitLab project greole/neofoam-solver, build this repository (not NeoFOAM) in the CPU workflows, and merge this repository's PR in coordinated merges [#35](https://github.com/exasim-project/NeoFOAM-solver/pull/35)
 - Update submodule regularly by dependabot [#209](https://github.com/exasim-project/NeoFOAM/pull/209)
 - Allow auto grabbing version from submodule without initialization and update the documentation [#210](https://github.com/exasim-project/NeoFOAM/pull/210)
 
 ## Fixes
+- Reject non-transient ddt schemes in neoIcoFoam, neoPisoFoam and neoPimpleFoam at startup: the old neoPimpleFoam guard compared against `None` and let `steadyState` through, and `ddtFluxCorr` then applied a BDF1 correction where OpenFOAM's steadyState `ddtCorr` is zero. The U ddt scheme is now resolved once from fvSchemes via the new `ddtScheme(rt, field)` helper instead of from each step's `UEqn` [#XXX](https://github.com/exasim-project/NeoFOAM-solver/pull/XXX)
 - Fix spurious bad_any_cast errors when reading fixedValue boundaries [#194](https://github.com/exasim-project/NeoFOAM/pull/194)
 - Distributed/restart robustness: preserve OpenFOAM BC types and promote vector BC components on read for restart; default the smoothSolver preconditioner to diagonal (avoids a ParIc FPE on the non-symmetric momentum matrix) [#310](https://github.com/exasim-project/NeoFOAM/pull/310)
 - kEpsilon/neoSimpleFoam OpenFOAM parity: resolve limitedLinear's TVD limiter gradient through `gradSchemes/grad(<field>)` (and linearUpwind's key through `default`) instead of a hardcoded Gauss-Green gradient; zero the accumulating `surfaceIntegrate` target so the dilatation `divU` cannot amplify by 1/V per iteration; assign constrained values into the field as `fvMatrix::setValues` does; pin near-wall epsilon, evaluate nut on boundary faces and take the wall-function `y` from `nearWallDist`; keep the `bounded` convection prefix; translate the `totalPressure` and `pressureInletOutletVelocity` boundaries [#407](https://github.com/exasim-project/NeoFOAM/pull/407)

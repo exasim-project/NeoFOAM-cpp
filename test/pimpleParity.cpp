@@ -231,6 +231,13 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
         return {mi, mf};
     };
 
+    const auto ddtSchemeU = nf::ddtScheme(rt, U);
+    NF_ASSERT(
+        ddtSchemeU == fvcc::DdtScheme::BDF1 || ddtSchemeU == fvcc::DdtScheme::BDF2,
+        "neoPimpleFoam: only Euler/backward ddt schemes are supported; use neoSimpleFoam "
+        "for steady cases"
+    );
+
     // --- Time loop (verbatim mirror of neoPimpleFoam.cpp lines 137-291) ---
     while (runTime.loop())
     {
@@ -255,11 +262,6 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
                 rt
             );
 
-            const auto ddtScheme = UEqn.ddtScheme();
-            NF_ASSERT(
-                ddtScheme != fvcc::DdtScheme::None,
-                "neoPimpleFoam: steadyState ddt unsupported in v1 (BDF1/BDF2 only)"
-            );
 
             UEqn.setFinalIter(finalIter);
             UEqn.relax(); // pimpleFoam/UEqn.H: UEqn.relax()
@@ -285,7 +287,7 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
                 nnfvcc::SurfaceField<NeoN::scalar> rAU = surfInterpol.interpolate(crAU);
                 rAU.name = "rAUf";
 
-                auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtScheme);
+                auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);
 
                 while (piso.correctNonOrthogonal())
                 {

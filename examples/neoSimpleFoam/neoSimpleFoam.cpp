@@ -53,25 +53,19 @@ int main(int argc, char* argv[])
 
 #include "createFields.H"
 
+        nf::createMappedFvSolutionDicts(rt);
         auto& solverDict = rt.fvSolutionDict.subDict("solvers");
-        solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));
-        solverDict.subDict("U") = nf::mapFvSolution(solverDict.subDict("U"));
         for (const auto& field : {"k", "omega", "epsilon"})
         {
             if (solverDict.contains(field))
+            {
                 solverDict.subDict(field) = nf::mapFvSolution(solverDict.subDict(field));
+            }
         }
-        auto& schemesDict = rt.fvSchemesDict;
-        schemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
+        rt.fvSchemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
 
-        fvcc::VectorCollection& vectorCollection =
-            fvcc::VectorCollection::instance(rt.db, "VectorCollection");
-
-        auto& p = nf::constructAndRegister(vectorCollection, rt, ofP, false);
-        auto& U = nf::constructAndRegister(vectorCollection, rt, ofU, false);
-
-        NeoN::Logging::info("Creating phi");
-        auto& phi = nf::constructAndRegister(vectorCollection, rt, ofPhi, false);
+        // p, phi and U are references to the fields registered in the VectorCollection
+        auto [p, phi, U] = nf::createIncompressibleFields(rt, ofP, ofU, ofPhi);
 
         auto nu = nf::constructFrom(rt.exec, rt.nfMesh, tnu());
 

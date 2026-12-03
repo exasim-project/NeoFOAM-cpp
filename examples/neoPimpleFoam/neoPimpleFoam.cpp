@@ -56,17 +56,10 @@ int main(int argc, char* argv[])
 #include "createFields.H"
 
         nf::createMappedFvSolutionDicts(rt);
-        auto& schemesDict = rt.fvSchemesDict;
-        schemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
+        rt.fvSchemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
 
-        fvcc::VectorCollection& vectorCollection =
-            fvcc::VectorCollection::instance(rt.db, "VectorCollection");
-
-        auto& p = nf::constructAndRegister(vectorCollection, rt, ofP, false);
-        auto& U = nf::constructAndRegister(vectorCollection, rt, ofU, false);
-
-        NeoN::Logging::info("Creating phi");
-        auto& phi = nf::constructAndRegister(vectorCollection, rt, ofPhi, false);
+        // p, phi and U are references to the fields registered in the VectorCollection
+        auto [p, phi, U] = nf::createIncompressibleFields(rt, ofP, ofU, ofPhi);
 
         auto nu = nf::constructFrom(rt.exec, rt.nfMesh, tnu());
 
@@ -120,6 +113,16 @@ int main(int argc, char* argv[])
             return {mi, mf};
         };
 
+        // fvSchemes is read once at startup, so the U ddt scheme cannot change during the run.
+        // steadyState is rejected: ddtFluxCorr would apply a BDF1 correction where OpenFOAM's
+        // steadyState ddtCorr is zero.
+        const auto ddtSchemeU = nf::ddtScheme(rt, U);
+        NF_ASSERT(
+            ddtSchemeU == fvcc::DdtScheme::BDF1 || ddtSchemeU == fvcc::DdtScheme::BDF2,
+            "neoPimpleFoam: only Euler/backward ddt schemes are supported; use neoSimpleFoam "
+            "for steady cases"
+        );
+
         // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
         NeoN::Logging::info("Starting time loop");
@@ -166,12 +169,6 @@ int main(int argc, char* argv[])
                     + dsl::exp::viscousStress(nu, turb->nut(), gradU)
                 );
 
-                const auto ddtScheme = UEqn.ddtScheme();
-                NF_ASSERT(
-                    ddtScheme != fvcc::DdtScheme::None,
-                    "neoPimpleFoam: steadyState ddt unsupported in v1 (BDF1/BDF2 only)"
-                );
-
                 UEqn.setFinalIter(finalIter);
                 UEqn.relax(); // pimpleFoam/UEqn.H: UEqn.relax()
 
@@ -201,7 +198,7 @@ int main(int argc, char* argv[])
                     rAU.name = "rAUf";
 
                     auto phiHbyA =
-                        nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtScheme);
+                        nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);
 
                     // TODO additionally missing:
                     // TODO adjustPhi(phiHbyA, U, p);
