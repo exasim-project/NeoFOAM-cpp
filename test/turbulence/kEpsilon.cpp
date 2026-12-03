@@ -335,8 +335,9 @@ TEST_CASE("kEpsilon: KEpsilonModel starts k and epsilon without old times (BDF1 
     auto& epsilon = registered("epsilon");
     auto& nut = registered("nut");
 
-    REQUIRE(fvcc::oldTimeLevel(k) == 0);
-    REQUIRE(fvcc::oldTimeLevel(epsilon) == 0);
+    // NOTE oldTimeLevel cannot be queried before the first rotation: its const lookup of the
+    // old-time collection throws until a rotation has created it. Level 1 after the first
+    // rotation shows k and epsilon had no old time before (otherwise it would be 2).
 
     // first time step: one old time, so a backward ddt runs its BDF1 startup step
     nf::rotateOldTimes(rt);

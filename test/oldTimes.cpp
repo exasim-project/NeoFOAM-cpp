@@ -40,7 +40,18 @@ TEST_CASE("rotateOldTimes(collection) rotates only fields marked with keepOldTim
         mesh,
         Foam::dimensionedVector(Foam::dimVelocity, Foam::vector(1, 2, 3))
     );
-    Foam::surfaceScalarField ofPhi("phi", Foam::fvc::flux(ofU));
+    Foam::surfaceScalarField ofPhi(
+        Foam::IOobject(
+            "phi",
+            runTime.timeName(),
+            mesh,
+            Foam::IOobject::NO_READ,
+            Foam::IOobject::NO_WRITE,
+            Foam::IOobject::NO_REGISTER
+        ),
+        mesh,
+        Foam::dimensionedScalar(Foam::dimVelocity * Foam::dimArea, 1.0)
+    );
 
     auto& T = nf::constructAndRegister(collection, rt, ofT, false);
     auto& U = nf::constructAndRegister(collection, rt, ofU, false);
@@ -51,9 +62,10 @@ TEST_CASE("rotateOldTimes(collection) rotates only fields marked with keepOldTim
 
     SECTION("marking allocates nothing on " + execName)
     {
+        // NOTE oldTimeLevel cannot be queried here: its const lookup of the old-time
+        // collection throws until a rotation has created it
         REQUIRE(collection.size() == 3);
-        REQUIRE(fvcc::oldTimeLevel(U) == 0);
-        REQUIRE(fvcc::oldTimeLevel(phi) == 0);
+        REQUIRE_FALSE(rt.db.contains("VectorCollection_oldTime"));
     }
 
     SECTION("marked fields gain one old time per rotation, up to two, on " + execName)
