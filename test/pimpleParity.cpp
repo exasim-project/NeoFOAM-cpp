@@ -208,6 +208,8 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
     fvcc::GaussGreenGrad gradOp(rt.exec, rt.nfMesh);
 
     auto& phi = nf::constructAndRegister(vectorCollection, rt, ofPhi, false);
+    nf::keepOldTimes(U);
+    nf::keepOldTimes(phi);
 
     auto surfInterpol = fvcc::SurfaceInterpolation<NeoN::scalar>(
         rt.exec,
@@ -241,8 +243,7 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
     // --- Time loop (verbatim mirror of neoPimpleFoam.cpp lines 137-291) ---
     while (runTime.loop())
     {
-        fvcc::rotateOldTimes(U);
-        fvcc::rotateOldTimes(phi);
+        nf::rotateOldTimes(rt);
 
         auto [maxCoNum, meanCoNum] = fvcc::computeCoNum(phi, rt.dt);
         nf::syncRunTimes(runTime, rt, maxCoNum);

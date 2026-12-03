@@ -23,6 +23,7 @@ target_sources(
           "auxiliary/comparison.cpp"
           "auxiliary/bound.cpp"
           "auxiliary/incompressibleFields.cpp"
+          "auxiliary/oldTimes.cpp"
           "datastructures/meshAdapter.cpp"
           "datastructures/databaseWrapper.cpp"
           "datastructures/pde.cpp"

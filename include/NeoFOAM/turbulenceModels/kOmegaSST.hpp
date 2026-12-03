@@ -303,9 +303,6 @@ public:
     /** @brief Write k, omega and nut fields to disk. */
     void write(MeshAdapter& mesh) const override;
 
-    /** @brief Rotate k, omega and nut old-time levels for BDF2. */
-    void rotateOldTimes() override;
-
 private:
 
     const nnfvcc::VolumeField<scalar>& nu_;

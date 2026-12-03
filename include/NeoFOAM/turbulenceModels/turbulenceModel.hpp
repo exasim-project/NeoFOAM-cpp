@@ -93,8 +93,15 @@ public:
      */
     virtual void updateGradU(const nnfvcc::VolumeField<NeoN::Vec3>& U) = 0;
 
-    /** @brief Rotate time-dependent fields for BDF2 time advancement. */
-    virtual void rotateOldTimes() = 0;
+    /**
+     * @brief Rotate old times of fields the model keeps outside the solver's VectorCollection.
+     *
+     * Fields registered in the solver's "VectorCollection" and marked with keepOldTimes() are
+     * rotated by the solver's rotateOldTimes(rt); models only override this for fields in a
+     * model-owned database (e.g. SpalartAllmarasDDES::nuTilda). Call it once per time step,
+     * next to rotateOldTimes(rt).
+     */
+    virtual void rotateOldTimes() {}
 
     /** @brief Write model-owned fields (nuTilda, nut, …) to disk. */
     virtual void write(MeshAdapter& mesh) const = 0;

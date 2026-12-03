@@ -5,6 +5,7 @@
 #include "NeoN/finiteVolume/cellCentred/boundary/surfaceBoundaryFactory.hpp"
 
 #include "NeoFOAM/auxiliary/incompressibleFields.hpp"
+#include "NeoFOAM/auxiliary/oldTimes.hpp"
 #include "NeoFOAM/auxiliary/readers.hpp"
 
 namespace NeoFOAM
@@ -24,6 +25,10 @@ IncompressibleFields createIncompressibleFields(
     auto& p = constructAndRegister(collection, rt, ofP, false);
     auto& U = constructAndRegister(collection, rt, ofU, false);
     auto& phi = constructAndRegister(collection, rt, ofPhi, false);
+
+    // ddt(U) needs the old U and ddtFluxCorr the old U and phi; p keeps no old times
+    keepOldTimes(U);
+    keepOldTimes(phi);
 
     return {p, phi, U};
 }
