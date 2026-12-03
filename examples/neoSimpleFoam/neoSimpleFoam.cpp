@@ -262,7 +262,7 @@ int main(int argc, char* argv[])
 
                     // Required so updateFaceVelocity can subtract the non-orthogonal
                     // faceFluxCorrection and keep phi consistent with the corrected snGrad.
-                    pEqn.linearSystem().keepFaceFluxCorrection(true);
+                    pEqn.keepFaceFluxCorrection(true);
 
                     // no-op when pRefCell is -1 (no reference needed, or not on this rank)
                     pEqn.setReference(pRefCell, pRefValue);

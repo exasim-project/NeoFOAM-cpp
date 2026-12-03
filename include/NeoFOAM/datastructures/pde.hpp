@@ -212,6 +212,23 @@ public:
         pRefValue_ = pRefValue;
     }
 
+    /** @brief Keep the non-orthogonal face flux correction of the assembled system.
+     *
+     * Required when the flux is reconstructed from this system (updateFaceVelocity), as
+     * OpenFOAM's fvMatrix::flux() adds faceFluxCorrectionPtr_. Can be called before the
+     * first solve of an expression-only PDE: the flag is applied to the linear system once
+     * it is bound. The linear system is cached in the RunTime per field, so the flag also
+     * stays set for later PDEs of the same field.
+     */
+    void keepFaceFluxCorrection(bool keep = true)
+    {
+        keepFaceFluxCorrection_ = keep;
+        if (ls_ != nullptr)
+        {
+            ls_->keepFaceFluxCorrection(keep);
+        }
+    }
+
     /** @brief When true, selects the <field>Final relaxation factor and solver subdict. */
     void setFinalIter(bool finalIter) { finalIter_ = finalIter; }
 
@@ -653,6 +670,10 @@ private:
                 }
             }
         );
+        if (keepFaceFluxCorrection_)
+        {
+            ls_->keepFaceFluxCorrection(*keepFaceFluxCorrection_);
+        }
     }
 
     // Per-component name (Ux/Uy/Uz) when a vector field is solved as separate
@@ -700,6 +721,8 @@ private:
     // reallocate the matrix each step, defeating the solver's caches keyed on its storage.
     LinearSystem* ls_;
     bool needReference_ = false;
+    // Set by keepFaceFluxCorrection(); applied to ls_ when it is bound (empty: leave ls_ as is)
+    std::optional<bool> keepFaceFluxCorrection_ {};
     std::optional<NeoN::localIdx> pRefCell_;
     NeoN::scalar pRefValue_ = 0.0;
     bool finalIter_ = false;

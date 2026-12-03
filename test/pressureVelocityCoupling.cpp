@@ -611,7 +611,7 @@ TEST_CASE("PressureVelocityCoupling")
         );
 
         // updateFaceVelocity below reconstructs phi from this system; keep the faceFluxCorrection.
-        pEqn.linearSystem().keepFaceFluxCorrection(true);
+        pEqn.keepFaceFluxCorrection(true);
 
         auto& solverDict = rt.fvSolutionDict.subDict("solvers");
         solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));
@@ -630,6 +630,30 @@ TEST_CASE("PressureVelocityCoupling")
         nf::updateFaceVelocity(nfPhi, pEqn, nfPhi0);
         REQUIRE_THAT(nfPhi0, EqualsInternal(ofPhi0, ApproxScalar(1e-15)));
         REQUIRE_THAT(nfPhi0.boundaryData(), EqualsBoundary(ofPhi0, ApproxScalar(1e-15)));
+    }
+
+    SECTION("keepFaceFluxCorrection on an expression-only pEqn")
+    {
+        auto& solverDict = rt.fvSolutionDict.subDict("solvers");
+        solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));
+
+        auto forAUf =
+            NeoFOAM::randDimField<Foam::surfaceScalarField>(mesh, {0, 0, 1, 0, 0}, "rAUf");
+        auto nfrAUf = NeoFOAM::constructFrom(rt.exec, rt.nfMesh, forAUf);
+
+        auto pSolver = nf::Solver(nfP, rt);
+
+        // the linear system is cached in rt per field, so start from a known state
+        nf::PDE<NeoN::scalar> pEqnOff(dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi));
+        pEqnOff.keepFaceFluxCorrection(false);
+        pSolver.assemble(pEqnOff);
+        REQUIRE_FALSE(pEqnOff.linearSystem().keepFaceFluxCorrection());
+
+        // set before the linear system is bound: applied when pSolver binds p and rt
+        nf::PDE<NeoN::scalar> pEqn(dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi));
+        pEqn.keepFaceFluxCorrection(true);
+        pSolver.assemble(pEqn);
+        REQUIRE(pEqn.linearSystem().keepFaceFluxCorrection());
     }
 
     SECTION("assemble pEqn")
