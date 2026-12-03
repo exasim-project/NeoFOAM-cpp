@@ -28,6 +28,7 @@
 #include "NeoFOAM/fvcc/boundary/volume/kqRWallFunction.hpp"
 #include "NeoFOAM/turbulenceModels/kEpsilon.hpp"
 #include "NeoFOAM/auxiliary/bound.hpp"
+#include "NeoFOAM/auxiliary/oldTimes.hpp"
 #include "NeoFOAM/auxiliary/readers.hpp"
 #include "NeoFOAM/auxiliary/writers.hpp"
 #include "NeoFOAM/compatibility/fvSolution.hpp"
@@ -835,10 +836,16 @@ KEpsilonModel::KEpsilonModel(RunTime& rt, const nnfvcc::VolumeField<scalar>& nu)
 
     auto& vc = fvcc::VectorCollection::instance(rt.db, "VectorCollection");
 
-    k_ = &NeoFOAM::constructAndRegister(vc, rt, readOFScalarFieldKEps(rt.mesh, "k"), true);
+    // k and epsilon are registered without old times and marked for rotation, so the solver's
+    // rotateOldTimes(rt) gives them one old time at the first step (BDF1 startup), like U.
+    // Registering them with old times would make that first rotation the second one and run
+    // the first step as BDF2 with two identical old values.
+    k_ = &NeoFOAM::constructAndRegister(vc, rt, readOFScalarFieldKEps(rt.mesh, "k"), false);
     epsilon_ =
-        &NeoFOAM::constructAndRegister(vc, rt, readOFScalarFieldKEps(rt.mesh, "epsilon"), true);
+        &NeoFOAM::constructAndRegister(vc, rt, readOFScalarFieldKEps(rt.mesh, "epsilon"), false);
     nut_ = &NeoFOAM::constructAndRegister(vc, rt, readOFScalarFieldKEps(rt.mesh, "nut"), false);
+    keepOldTimes(*k_);
+    keepOldTimes(*epsilon_);
 
     auto& solverDict = rt.fvSolutionDict.subDict("solvers");
     for (const auto* f : {"k", "epsilon", "kFinal", "epsilonFinal"})
@@ -868,12 +875,6 @@ const nnfvcc::VolumeField<scalar>& KEpsilonModel::nut() const { return *nut_; }
 const nnfvcc::VolumeField<NeoN::Tensor>& KEpsilonModel::gradU() const { return model_.gradU(); }
 
 void KEpsilonModel::updateGradU(const nnfvcc::VolumeField<Vec3>& U) { model_.updateGradU(U); }
-
-void KEpsilonModel::rotateOldTimes()
-{
-    fvcc::rotateOldTimes(*k_);
-    fvcc::rotateOldTimes(*epsilon_);
-}
 
 void KEpsilonModel::write(MeshAdapter& mesh) const
 {

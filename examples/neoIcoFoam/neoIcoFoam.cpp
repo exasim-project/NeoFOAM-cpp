@@ -79,9 +79,8 @@ int main(int argc, char* argv[])
             // Logging supports string formatting
             NeoN::Logging::info("Time = {}", rt.t);
 
-            // TODO 1a, check if we can rotate all registered fields via the database/collection
-            fvcc::rotateOldTimes(U);
-            fvcc::rotateOldTimes(phi);
+            // rotates every field marked with keepOldTimes (here U and phi)
+            nf::rotateOldTimes(rt);
 
             auto [maxCoNum, meanCoNum] = fvcc::computeCoNum(phi, rt.dt);
             NeoN::Logging::info("Courant Number mean: {} max: {}", meanCoNum, maxCoNum);

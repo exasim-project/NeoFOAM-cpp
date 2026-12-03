@@ -35,7 +35,8 @@ struct IncompressibleFields
  * @brief Convert the OpenFOAM p, U and phi fields to NeoN and register them in the
  * "VectorCollection" of the run time's database.
  *
- * Old times are not stored here; the solver loop calls rotateOldTimes itself.
+ * U and phi are marked with keepOldTimes(), so rotateOldTimes(rt) at the start of each time
+ * step rotates them; p keeps no old times. No old times are allocated here.
  */
 IncompressibleFields createIncompressibleFields(
     RunTime& rt,

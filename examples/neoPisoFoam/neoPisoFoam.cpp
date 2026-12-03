@@ -91,8 +91,9 @@ int main(int argc, char* argv[])
             rt.t = runTime.time().value();
             NeoN::Logging::info("Time = {}", rt.t);
 
-            fvcc::rotateOldTimes(U);
-            fvcc::rotateOldTimes(phi);
+            // rotates every field marked with keepOldTimes (U, phi and e.g. k/epsilon);
+            // turb->rotateOldTimes() covers fields in a model-owned database (SA's nuTilda)
+            nf::rotateOldTimes(rt);
             turb->rotateOldTimes();
 
             auto [maxCoNum, meanCoNum] = fvcc::computeCoNum(phi, rt.dt);
