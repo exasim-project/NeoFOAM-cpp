@@ -97,10 +97,8 @@ TEST_CASE("PressureSetReference")
             nfP,
             rt
         );
-        if (ofp.needReference() && pRefCell >= 0)
-        {
-            pEqn.setReference(static_cast<NeoN::localIdx>(pRefCell), pRefValue);
-        }
+        // unconditional, as in the solvers: setReference ignores a negative pRefCell
+        pEqn.setReference(pRefCell, pRefValue);
 
         auto stats = pEqn.solve();
 
@@ -126,5 +124,47 @@ TEST_CASE("PressureSetReference")
         REQUIRE(finalResNorm < initResNorm);
 
         REQUIRE_THAT(nfP, EqualsInternal(ofp, ApproxScalar(1e-12)));
+    }
+
+    SECTION("negative pRefCell leaves the system unchanged on " + execName)
+    {
+        ofU.primitiveFieldRef() = Foam::vector(1.0, 0.0, 0.0);
+        ofU.correctBoundaryConditions();
+        Foam::surfaceScalarField ofPhi(
+            Foam::IOobject(
+                "phi",
+                runTime.timeName(),
+                mesh,
+                Foam::IOobject::NO_READ,
+                Foam::IOobject::NO_WRITE
+            ),
+            fvc::flux(ofU)
+        );
+        auto nfPhi = NeoFOAM::constructFrom(rt.exec, rt.nfMesh, ofPhi);
+        auto forAUf =
+            NeoFOAM::randDimField<Foam::surfaceScalarField>(mesh, {0, 0, 1, 0, 0}, "rAUfNF");
+        auto nfrAUf = NeoFOAM::constructFrom(rt.exec, rt.nfMesh, forAUf);
+
+        // OpenFOAM reference: the same system without a reference cell
+        Foam::fvScalarMatrix ofpEqn(fvm::laplacian(forAUf, ofp) == fvc::div(ofPhi));
+
+        nf::PDE<NeoN::scalar> pEqn(
+            dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi),
+            nfP,
+            rt
+        );
+        // -1 is what setRefCell returns when no reference is needed or the cell is on
+        // another rank; the diagonal must not be doubled and the source not shifted
+        pEqn.setReference(-1, 5.0);
+        pEqn.solve();
+
+        REQUIRE_THAT(
+            pEqn.linearSystem().matrix().diag(),
+            EqualsInternal(ofpEqn.diag(), ApproxScalar(epsilon))
+        );
+        REQUIRE_THAT(
+            pEqn.linearSystem().rhs(),
+            EqualsInternal(ofpEqn.source(), ApproxScalar(epsilon))
+        );
     }
 }

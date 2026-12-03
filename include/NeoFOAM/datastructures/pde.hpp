@@ -188,26 +188,49 @@ public:
         return NeoN::finiteVolume::cellCentred::DdtScheme::None;
     }
 
-    void setReference(NeoN::localIdx pRefCell, NeoN::scalar pRefValue)
+    /** @brief Pin the solution in cell @p pRefCell to @p pRefValue.
+     *
+     * As OpenFOAM's fvMatrix::setReference, a negative @p pRefCell is ignored, so solvers can
+     * pass the result of Foam::setRefCell unconditionally: it is -1 when the field needs no
+     * reference (a boundary fixes its value) and on every rank that does not own the cell.
+     *
+     * In parallel only rank 0 can hold the reference cell (NeoN's SetReference applies it
+     * there only). setRefCell puts a pRefCell entry on the master; a pRefPoint can land on
+     * any rank, which is reported as an error instead of silently dropping the reference.
+     *
+     * @param pRefCell  Local cell index, signed so -1 survives builds where localIdx is
+     *                  unsigned (NeoN_US_IDX).
+     */
+    void setReference(NeoN::label pRefCell, NeoN::scalar pRefValue)
     {
+        if (pRefCell < 0)
+        {
+            return;
+        }
+
         // Accept the call in serial (MPI not initialised — mpiRank is the
         // sentinel -1, which would compare unequal to 0 if cast to NeoN::sizeType)
         // and on rank 0 in parallel. SetReference::operator() further guards
         // the matrix mutation against non-rank-0 in initialised MPI.
         // When runTime_ is null (1-arg constructor path), default to accepting
         // on all ranks — SetReference::operator() guards non-rank-0 internally.
-        bool accept = true;
         if (runTime_ != nullptr)
         {
             const auto& mpiEnv = runTime_->mpiEnvironment;
-            accept = !mpiEnv.isInitialized() || mpiEnv.rank() == 0;
+            if (mpiEnv.isInitialized() && mpiEnv.rank() != 0)
+            {
+                NF_ERROR_EXIT(
+                    "PDE::setReference: the reference cell of '"
+                    << (psi_ != nullptr ? psi_->name : std::string("?")) << "' is on MPI rank "
+                    << mpiEnv.rank()
+                    << ", but only rank 0 can hold it. Set the <field>RefCell entry "
+                       "(a cell index on the master) instead of <field>RefPoint."
+                );
+            }
         }
-        if (accept)
-        {
-            needReference_ = true;
-            pRefCell_ = pRefCell;
-            pRefValue_ = pRefValue;
-        }
+        needReference_ = true;
+        pRefCell_ = static_cast<NeoN::localIdx>(pRefCell);
+        pRefValue_ = pRefValue;
     }
 
     /** @brief When true, selects the <field>Final relaxation factor and solver subdict. */
