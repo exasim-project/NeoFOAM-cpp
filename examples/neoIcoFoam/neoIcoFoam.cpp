@@ -147,11 +147,8 @@ int main(int argc, char* argv[])
                     // TODO 5 find a more suitable spot
                     pEqn.linearSystem().keepFaceFluxCorrection(true);
 
-                    // TODO 6 move the this guard into pEqn.setReference
-                    if (ofP.needReference() && pRefCell >= 0)
-                    {
-                        pEqn.setReference(pRefCell, pRefValue);
-                    }
+                    // no-op when pRefCell is -1 (no reference needed, or not on this rank)
+                    pEqn.setReference(pRefCell, pRefValue);
 
                     pSolver.solve(pEqn);
 

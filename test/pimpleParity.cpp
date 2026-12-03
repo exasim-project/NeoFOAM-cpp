@@ -300,10 +300,8 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
 
                     pEqn.setFinalIter(finalIter);
 
-                    if (ofP.needReference() && pRefCell >= 0)
-                    {
-                        pEqn.setReference(pRefCell, pRefValue);
-                    }
+                    // no-op when pRefCell is -1 (no reference needed, or not on this rank)
+                    pEqn.setReference(pRefCell, pRefValue);
 
                     auto statsP = pEqn.solve();
                     if (!havePRes)

@@ -193,8 +193,16 @@ public:
         return NeoN::finiteVolume::cellCentred::DdtScheme::None;
     }
 
-    /** @brief Pin pRefCell to pRefValue. pRefCell is a local cell index; ranks that do not own
-     *         the reference cell pass a negative index. */
+    /** @brief Pin the solution in cell @p pRefCell to @p pRefValue.
+     *
+     * As OpenFOAM's fvMatrix::setReference, a negative @p pRefCell pins nothing, so solvers can
+     * pass the result of (NeoFOAM::)setRefCell unconditionally: it is -1 when the field needs no
+     * reference (a boundary fixes its value) and on every rank that does not own the cell. In
+     * parallel the rank that owns the cell pins it.
+     *
+     * @param pRefCell  Local cell index, signed so -1 survives builds where localIdx is
+     *                  unsigned (NeoN_US_IDX).
+     */
     void setReference(NeoN::label pRefCell, NeoN::scalar pRefValue)
     {
         needReference_ = true;

@@ -96,10 +96,8 @@ TEST_CASE("PressureSetReference")
             nfP,
             rt
         );
-        if (ofp.needReference() && pRefCell >= 0)
-        {
-            pEqn.setReference(static_cast<NeoN::localIdx>(pRefCell), pRefValue);
-        }
+        // unconditional, as in the solvers: setReference ignores a negative pRefCell
+        pEqn.setReference(pRefCell, pRefValue);
 
         auto stats = pEqn.solve();
 
