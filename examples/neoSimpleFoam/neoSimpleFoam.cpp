@@ -15,6 +15,7 @@ Description
 #include "NeoFOAM/NeoFOAM.hpp"
 #include "NeoFOAM/compatibility/fvSolution.hpp"
 #include "NeoFOAM/fvOptions/fvOptions.hpp"
+#include "NeoFOAM/auxiliary/prevIter.hpp"
 
 #include "fvCFD.H"
 #include "simpleControl.H"
@@ -91,6 +92,10 @@ int main(int argc, char* argv[])
             rt.t = runTime.time().value();
             NeoN::Logging::info("Time = {}", rt.t);
 
+            // as simpleControl::loop(): store the previous iteration of the fields with a
+            // field relaxation factor, which nf::relax blends against
+            nf::storePrevIterFields(rt);
+
             // as simpleFoam's solve(UEqn == -fvc::grad(p)): the rhs is added per solve only, so
             // UEqn's stored system (used for rAU, rAtU and HbyA) excludes grad(p)
             nf::PDE<NeoN::Vec3> UEqn(
@@ -117,6 +122,8 @@ int main(int argc, char* argv[])
                 nf::constrainHbyA(U, p, hByA);
 
                 // SIMPLEC: rAtU absorbs off-diagonal coupling; for plain SIMPLE crAtU == crAU.
+                // TODO 6: what is this, can this be handled as part of the NeoFOAM library instead
+                // of the solver
                 const bool consistent = simple.consistent();
                 fvcc::VolumeField<NeoN::scalar> crAtU =
                     consistent ? nf::computeRAtU(UEqn, crAU) : crAU;
@@ -126,14 +133,13 @@ int main(int argc, char* argv[])
 
                 auto phiHbyA = nf::flux(hByA);
 
+                // TODO 6: what is this, can this be handled as part of the NeoFOAM library instead
+                // of the solver
                 if (consistent)
                 {
                     nf::addConsistentFluxCorrection(phiHbyA, crAU, crAtU, p, rt.fvSchemesDict);
                     nf::subtractConsistentHbyA(hByA, crAU, crAtU, p);
                 }
-
-                // TODO 5: can't we use the fieldDatabase for that?
-                auto pPrev = NeoN::dsl::fieldRelaxationSnapshot(p);
 
                 // TODO 5: in openFoam this happens somewhere else and not in the toplevel solver
                 // totalPressure needs phi and U to subtract the dynamic head on inflow
@@ -175,13 +181,9 @@ int main(int argc, char* argv[])
                 }
                 nf::reportContinuityError(phi, rt, cumulativeContErr);
 
-                // TODO 4: in openFoam this happens somewhere else and not in the toplevel solver
-                NeoN::dsl::applyFieldRelaxation(
-                    p,
-                    pPrev,
-                    nf::lookupFieldRelaxation(rt.fvSolutionDict, "p", false)
-                        .value_or(NeoN::scalar(1))
-                );
+                // simpleFoam/pEqn.H: explicitly relax pressure for the momentum corrector,
+                // p.relax(); the boundary is re-evaluated instead of relaxed, see nf::relax
+                nf::relax(p, rt);
                 p.correctBoundaryConditions(pCtx);
 
                 nf::updateVelocity(hByA, crAtU, p, U, rt);
