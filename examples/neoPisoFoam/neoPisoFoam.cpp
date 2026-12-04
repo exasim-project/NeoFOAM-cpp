@@ -99,11 +99,12 @@ int main(int argc, char* argv[])
             NeoN::Logging::info("Courant Number mean: {} max: {}", meanCoNum, maxCoNum);
             nf::syncRunTimes(runTime, rt, maxCoNum);
 
-            // Momentum predictor
-            // TODO 2. check if == can be used
+            // Momentum predictor, as pisoFoam's solve(UEqn == -fvc::grad(p)): the rhs is added
+            // per solve only, so UEqn's stored system (used for rAU and HbyA) excludes grad(p)
             nf::PDE<NeoN::Vec3> UEqn(
                 dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
-                + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU())
+                    + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU())
+                == -1.0 * dsl::exp::grad(p)
             );
 
             UEqn.relax(); // pisoFoam/UEqn.H: UEqn.relax()
@@ -111,8 +112,7 @@ int main(int argc, char* argv[])
             // Without the predictor, computeRAUandHByA binds, assembles and relaxes UEqn itself
             if (piso.momentumPredictor())
             {
-            // TODO 2. check if == can be used
-                uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));
+                uSolver.solve(UEqn);
             }
 
             // --- PISO loop
@@ -138,8 +138,7 @@ int main(int argc, char* argv[])
                     // Pressure corrector
                     // p and rt are bound by pSolver.solve, as for UEqn
                     nf::PDE<NeoN::scalar> pEqn(
-            // TODO 2. check if == can be used
-                        NeoN::dsl::imp::laplacian(rAU, p) - NeoN::dsl::exp::div(phiHbyA)
+                        dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA)
                     );
 
                     // updateFaceVelocity reconstructs phi from this pressure system; keep the

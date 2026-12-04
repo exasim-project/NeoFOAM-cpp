@@ -164,9 +164,12 @@ int main(int argc, char* argv[])
                 }
                 const auto& gradU = *gradUPtr;
 
+                // as pimpleFoam's solve(UEqn == -fvc::grad(p)): the rhs is added per solve only,
+                // so UEqn's stored system (used for rAU and HbyA) excludes grad(p)
                 nf::PDE<NeoN::Vec3> UEqn(
                     dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
-                    + dsl::exp::viscousStress(nu, turb->nut(), gradU)
+                        + dsl::exp::viscousStress(nu, turb->nut(), gradU)
+                    == -1.0 * dsl::exp::grad(p)
                 );
 
                 UEqn.setFinalIter(finalIter);
@@ -176,7 +179,7 @@ int main(int argc, char* argv[])
                 // it reads the relaxed diagonal either way
                 if (piso.momentumPredictor())
                 {
-                    auto statsU = uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));
+                    auto statsU = uSolver.solve(UEqn);
                     residuals["U"] = reduceU(statsU);
                 }
 
@@ -205,7 +208,7 @@ int main(int argc, char* argv[])
                     {
                         // Pressure corrector
                         nf::PDE<NeoN::scalar> pEqn(
-                            NeoN::dsl::imp::laplacian(rAU, p) - NeoN::dsl::exp::div(phiHbyA)
+                            dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA)
                         );
 
                         pEqn.setFinalIter(finalIter);
