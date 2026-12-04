@@ -154,41 +154,7 @@ int main(int argc, char* argv[])
                 // field relaxation factor, which nf::relax blends against
                 nf::storePrevIterFields(rt);
 
-                // On the first outer corrector reuse turb->gradU() (already at U^n) to avoid
-                // an extra grad(U) allocation; later correctors update localGradU in place.
-                const fvcc::VolumeField<NeoN::Tensor>* gradUPtr = nullptr;
-                if (pimpleLoop.firstIter())
-                {
-                    gradUPtr = &turb->gradU();
-                }
-                else
-                {
-                    nf::gradScheme(rt, "grad(U)").gradTensor(U, localGradU, dsl::Coeff {});
-                    // Refill the processor tail with neighbour-cell gradients (see above).
-                    localGradU.correctBoundaryConditions();
-                    gradUPtr = &localGradU;
-                }
-                const auto& gradU = *gradUPtr;
-
-                // as pimpleFoam's solve(UEqn == -fvc::grad(p)): the rhs is added per solve only,
-                // so UEqn's stored system (used for rAU and HbyA) excludes grad(p)
-                nf::PDE<NeoN::Vec3> UEqn(
-                    dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
-                        + dsl::exp::viscousStress(nu, turb->nut(), gradU)
-                    == -1.0 * dsl::exp::grad(p)
-                );
-
-                UEqn.setFinalIter(finalIter);
-                UEqn.relax();              // pimpleFoam/UEqn.H: UEqn.relax()
-                fvOptions.constrain(UEqn); // pimpleFoam/UEqn.H: fvOptions.constrain(UEqn)
-
-                // Without the predictor, computeRAUandHByA binds, assembles and relaxes UEqn, so
-                // it reads the relaxed diagonal either way
-                if (piso.momentumPredictor())
-                {
-                    auto statsU = uSolver.solve(UEqn);
-                    residuals["U"] = reduceU(statsU);
-                }
+#include "UEqn.H"
 
                 std::pair<NeoN::scalar, NeoN::scalar> pRes {};
                 bool havePRes = false;
@@ -196,62 +162,7 @@ int main(int argc, char* argv[])
                 // --- PISO inner-corrector loop (Foam::pisoControl)
                 while (piso.correct())
                 {
-                    NeoN::Logging::info("PISO loop");
-                    auto [crAU, hByA] = nf::computeRAUandHByA(UEqn, uSolver);
-                    nf::constrainHbyA(U, p, hByA);
-
-                    nnfvcc::SurfaceField<NeoN::scalar> rAU = surfInterpol.interpolate(crAU);
-                    rAU.name = "rAUf";
-
-                    auto phiHbyA =
-                        nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);
-
-                    // TODO additionally missing:
-                    // TODO adjustPhi(phiHbyA, U, p);
-                    // TODO constrainPressure(p, U, phiHbyA, rAU);
-
-                    // Non-orthogonal pressure corrector loop
-                    while (piso.correctNonOrthogonal())
-                    {
-                        // Pressure corrector
-                        nf::PDE<NeoN::scalar> pEqn(
-                            dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA)
-                        );
-
-                        pEqn.setFinalIter(finalIter);
-
-                        // updateFaceVelocity reconstructs phi from this pressure system; keep
-                        // the non-orthogonal faceFluxCorrection so the reconstruction can add it
-                        // back (without it phi misses the correction on non-orthogonal meshes)
-                        pEqn.keepFaceFluxCorrection(true);
-
-                        // no-op when pRefCell is -1 (no reference needed, or not on this rank)
-                        pEqn.setReference(pRefCell, pRefValue);
-
-                        // the post-solve refresh sees the registered fields (e.g. phi for inletOutlet)
-                        pEqn.setBoundaryContext(nf::boundaryContext(rt));
-                        auto statsP = pSolver.solve(pEqn);
-                        if (!havePRes)
-                        {
-                            pRes = {statsP.entries[0].initResNorm, statsP.entries[0].finalResNorm};
-                            havePRes = true;
-                        }
-
-                        if (piso.finalNonOrthogonalIter())
-                        {
-                            nf::updateFaceVelocity(phiHbyA, pEqn, phi);
-                        }
-                    }
-
-                    // pimpleFoam/pEqn.H: explicitly relax pressure for the momentum corrector,
-                    // p.relax(); the boundary is re-evaluated instead of relaxed, see nf::relax
-                    nf::relax(p, rt, finalIter);
-                    nf::correctBoundaryConditions(p, rt);
-
-                    nf::reportContinuityError(phi, rt, cumulativeContErr);
-
-                    nf::updateVelocity(hByA, crAU, p, U, rt);
-                    nf::correctBoundaryConditions(U, rt);
+#include "pEqn.H"
                 }
 
                 if (havePRes)
