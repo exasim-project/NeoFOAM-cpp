@@ -1,0 +1,69 @@
+\doxysection{Neo\+FOAM\+::Incompressible\+Fields Struct Reference}
+\hypertarget{structNeoFOAM_1_1IncompressibleFields}{}\label{structNeoFOAM_1_1IncompressibleFields}\index{NeoFOAM::IncompressibleFields@{NeoFOAM::IncompressibleFields}}
+
+
+References to the primary fields of an incompressible solver.  
+
+
+
+
+{\ttfamily \#include $<$incompressible\+Fields.\+hpp$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \& \mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields_a17ec8b040727fdc88110fe98d63889cf}{p}}
+\item 
+Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Surface\+Field$<$ Neo\+N\+::scalar $>$ \& \mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields_a33e5ea799ae76285d6cdad03d0300ffc}{phi}}
+\item 
+Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$ Neo\+N\+::\+Vec3 $>$ \& \mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields_a8e6e79ef3e4d53f79531e41a2a645363}{U}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+References to the primary fields of an incompressible solver. 
+
+The members are references to the fields owned by the run time\textquotesingle{}s Vector\+Collection, so a structured binding such as {\ttfamily auto \mbox{[}\doxylink{structNeoFOAM_1_1IncompressibleFields_a17ec8b040727fdc88110fe98d63889cf}{p}, \doxylink{structNeoFOAM_1_1IncompressibleFields_a33e5ea799ae76285d6cdad03d0300ffc}{phi}, \doxylink{structNeoFOAM_1_1IncompressibleFields_a8e6e79ef3e4d53f79531e41a2a645363}{U}\mbox{]} = create\+Incompressible\+Fields(...)} binds p, phi and U to the registered fields without copying them. 
+
+Definition at line \mbox{\hyperlink{incompressibleFields_8hpp_source_l00027}{27}} of file \mbox{\hyperlink{incompressibleFields_8hpp_source}{incompressible\+Fields.\+hpp}}.
+
+
+
+\label{doc-variable-members}
+\Hypertarget{structNeoFOAM_1_1IncompressibleFields_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structNeoFOAM_1_1IncompressibleFields_a17ec8b040727fdc88110fe98d63889cf}\index{NeoFOAM::IncompressibleFields@{NeoFOAM::IncompressibleFields}!p@{p}}
+\index{p@{p}!NeoFOAM::IncompressibleFields@{NeoFOAM::IncompressibleFields}}
+\doxysubsubsection{\texorpdfstring{p}{p}}
+{\footnotesize\ttfamily \label{structNeoFOAM_1_1IncompressibleFields_a17ec8b040727fdc88110fe98d63889cf} 
+Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$Neo\+N\+::scalar$>$\& Neo\+FOAM\+::\+Incompressible\+Fields\+::p}
+
+
+
+Definition at line \mbox{\hyperlink{incompressibleFields_8hpp_source_l00029}{29}} of file \mbox{\hyperlink{incompressibleFields_8hpp_source}{incompressible\+Fields.\+hpp}}.
+
+\Hypertarget{structNeoFOAM_1_1IncompressibleFields_a33e5ea799ae76285d6cdad03d0300ffc}\index{NeoFOAM::IncompressibleFields@{NeoFOAM::IncompressibleFields}!phi@{phi}}
+\index{phi@{phi}!NeoFOAM::IncompressibleFields@{NeoFOAM::IncompressibleFields}}
+\doxysubsubsection{\texorpdfstring{phi}{phi}}
+{\footnotesize\ttfamily \label{structNeoFOAM_1_1IncompressibleFields_a33e5ea799ae76285d6cdad03d0300ffc} 
+Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Surface\+Field$<$Neo\+N\+::scalar$>$\& Neo\+FOAM\+::\+Incompressible\+Fields\+::phi}
+
+
+
+Definition at line \mbox{\hyperlink{incompressibleFields_8hpp_source_l00030}{30}} of file \mbox{\hyperlink{incompressibleFields_8hpp_source}{incompressible\+Fields.\+hpp}}.
+
+\Hypertarget{structNeoFOAM_1_1IncompressibleFields_a8e6e79ef3e4d53f79531e41a2a645363}\index{NeoFOAM::IncompressibleFields@{NeoFOAM::IncompressibleFields}!U@{U}}
+\index{U@{U}!NeoFOAM::IncompressibleFields@{NeoFOAM::IncompressibleFields}}
+\doxysubsubsection{\texorpdfstring{U}{U}}
+{\footnotesize\ttfamily \label{structNeoFOAM_1_1IncompressibleFields_a8e6e79ef3e4d53f79531e41a2a645363} 
+Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$Neo\+N\+::\+Vec3$>$\& Neo\+FOAM\+::\+Incompressible\+Fields\+::U}
+
+
+
+Definition at line \mbox{\hyperlink{incompressibleFields_8hpp_source_l00031}{31}} of file \mbox{\hyperlink{incompressibleFields_8hpp_source}{incompressible\+Fields.\+hpp}}.
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/auxiliary/\mbox{\hyperlink{incompressibleFields_8hpp}{incompressible\+Fields.\+hpp}}\end{DoxyCompactItemize}

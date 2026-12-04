@@ -1,0 +1,26 @@
+\doxysection{/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/auxiliary/prev\+Iter.hpp File Reference}
+\hypertarget{prevIter_8hpp}{}\label{prevIter_8hpp}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/prevIter.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/prevIter.hpp}}
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}Neo\+N/core/primitives/scalar.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/core/primitives/vec3.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/fields/volume\+Field.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+FOAM/datastructures/run\+Time.\+hpp"{}}\newline
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceNeoFOAM}{Neo\+FOAM}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{namespaceNeoFOAM_a97b64fcc8c76f423b62de79413cee51d}{Neo\+FOAM\+::store\+Prev\+Iter\+Fields}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
+\begin{DoxyCompactList}\small\item\em Store the previous iteration of every field that has a field relaxation factor, as Open\+FOAM\textquotesingle{}s solution\+Control\+::store\+Prev\+Iter\+Fields() does in simple\+Control\+::loop() and at the start of each PIMPLE outer corrector. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespaceNeoFOAM_af7a746d619588ad63385212f3ddaaa09}{Neo\+FOAM\+::relax}} (Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \&field, \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt, bool final\+Iter=false)
+\begin{DoxyCompactList}\small\item\em Explicitly relax field towards its previous iteration, as Open\+FOAM\textquotesingle{}s Geometric\+Field\+::relax()\+: psi = prev\+Iter + alpha\texorpdfstring{$\ast$}{*}(psi -\/ prev\+Iter). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespaceNeoFOAM_a9aed0aa80de0930a0597aaacde527bf8}{Neo\+FOAM\+::relax}} (Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$ Neo\+N\+::\+Vec3 $>$ \&field, \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt, bool final\+Iter=false)
+\begin{DoxyCompactList}\small\item\em \doxylink{namespaceNeoFOAM_af7a746d619588ad63385212f3ddaaa09}{relax()} for a vector field. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const std\+::string \mbox{\hyperlink{namespaceNeoFOAM_a5fafdfb8564e1d02f6de19c0f0713e8f}{Neo\+FOAM\+::prev\+Iter\+Key}} = "{}prev\+Iter"{}
+\begin{DoxyCompactList}\small\item\em Key of a field\textquotesingle{}s previous-\/iteration values in its Vector\+Document. \end{DoxyCompactList}\end{DoxyCompactItemize}

@@ -1,0 +1,86 @@
+\doxysection{Neo\+FOAM\+::Fv\+Options Class Reference}
+\hypertarget{classNeoFOAM_1_1FvOptions}{}\label{classNeoFOAM_1_1FvOptions}\index{NeoFOAM::FvOptions@{NeoFOAM::FvOptions}}
+
+
+\doxylink{namespaceNeoFOAM}{Neo\+FOAM}\textquotesingle{}s counterpart of Open\+FOAM\textquotesingle{}s fv\+Options ({\ttfamily \#include "{}create\+Fv\+Options.\+H"{}}).  
+
+
+
+
+{\ttfamily \#include $<$fv\+Options.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classNeoFOAM_1_1FvOptions_ad31ceb375911bbca406944bb3536513e}{Fv\+Options}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
+\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1FvOptions_a04b16cc450fe615fc78a3c716b6f3c55}{constrain}} (\mbox{\hyperlink{classNeoFOAM_1_1PDE}{PDE}}$<$ Neo\+N\+::\+Vec3 $>$ \&eqn)
+\begin{DoxyCompactList}\small\item\em As Open\+FOAM\textquotesingle{}s {\ttfamily fv\+Options.\+constrain(eqn)}\+: the options that apply to the equation\textquotesingle{}s field and are active constrain its system after relaxation. \end{DoxyCompactList}\item 
+std\+::size\+\_\+t \mbox{\hyperlink{classNeoFOAM_1_1FvOptions_a0b45f7d27810ed3d6896b43c7c914f8b}{size}} () const
+\begin{DoxyCompactList}\small\item\em The number of options of a supported type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{namespaceNeoFOAM}{Neo\+FOAM}\textquotesingle{}s counterpart of Open\+FOAM\textquotesingle{}s fv\+Options ({\ttfamily \#include "{}create\+Fv\+Options.\+H"{}}). 
+
+Reads the case\textquotesingle{}s fv\+Options with Open\+FOAM\textquotesingle{}s own fv\+::options, so the file lookup (constant/fv\+Options, else system/fv\+Options), the cell selection (all, cell\+Zone, cell\+Set, points, geometric, ...), the time window (time\+Start, duration), {\ttfamily active} and the fields an option applies to are Open\+FOAM\textquotesingle{}s. Options of a supported type are applied to \doxylink{namespaceNeoN}{NeoN} equations; the others are reported at construction as not applied.
+
+Supported\+: velocity\+Damping\+Constraint (constrain, see apply\+Velocity\+Damping).
+
+Use it as Open\+FOAM\textquotesingle{}s solvers use fv\+Options\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{nf::FvOptions\ fvOptions(rt);}
+\DoxyCodeLine{...}
+\DoxyCodeLine{UEqn.relax();}
+\DoxyCodeLine{fvOptions.constrain(UEqn);}
+
+\end{DoxyCode}
+ 
+
+Definition at line \mbox{\hyperlink{fvOptions_8hpp_source_l00044}{44}} of file \mbox{\hyperlink{fvOptions_8hpp_source}{fv\+Options.\+hpp}}.
+
+
+
+\label{doc-constructors}
+\Hypertarget{classNeoFOAM_1_1FvOptions_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classNeoFOAM_1_1FvOptions_ad31ceb375911bbca406944bb3536513e}\index{NeoFOAM::FvOptions@{NeoFOAM::FvOptions}!FvOptions@{FvOptions}}
+\index{FvOptions@{FvOptions}!NeoFOAM::FvOptions@{NeoFOAM::FvOptions}}
+\doxysubsubsection{\texorpdfstring{FvOptions()}{FvOptions()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1FvOptions_ad31ceb375911bbca406944bb3536513e} 
+Neo\+FOAM\+::\+Fv\+Options\+::\+Fv\+Options (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&}]{rt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classNeoFOAM_1_1FvOptions_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classNeoFOAM_1_1FvOptions_a04b16cc450fe615fc78a3c716b6f3c55}\index{NeoFOAM::FvOptions@{NeoFOAM::FvOptions}!constrain@{constrain}}
+\index{constrain@{constrain}!NeoFOAM::FvOptions@{NeoFOAM::FvOptions}}
+\doxysubsubsection{\texorpdfstring{constrain()}{constrain()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1FvOptions_a04b16cc450fe615fc78a3c716b6f3c55} 
+void Neo\+FOAM\+::\+Fv\+Options\+::constrain (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNeoFOAM_1_1PDE}{PDE}}$<$ Neo\+N\+::\+Vec3 $>$ \&}]{eqn}{}\end{DoxyParamCaption})}
+
+
+
+As Open\+FOAM\textquotesingle{}s {\ttfamily fv\+Options.\+constrain(eqn)}\+: the options that apply to the equation\textquotesingle{}s field and are active constrain its system after relaxation. 
+
+Registers the constraint with \doxylink{classNeoFOAM_1_1PDE_a87f3e231001f4ab8c5dc44bc973b39ea}{PDE\+::set\+Post\+Relax\+Constraint}, so it runs when the equation is assembled and relaxed (by its solve or by compute\+RAUand\+HByA); the field name and whether an option is active are checked then. Call it after {\ttfamily eqn.\+relax()}, like Open\+FOAM. Replaces a post-\/relaxation constraint set before. \Hypertarget{classNeoFOAM_1_1FvOptions_a0b45f7d27810ed3d6896b43c7c914f8b}\index{NeoFOAM::FvOptions@{NeoFOAM::FvOptions}!size@{size}}
+\index{size@{size}!NeoFOAM::FvOptions@{NeoFOAM::FvOptions}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1FvOptions_a0b45f7d27810ed3d6896b43c7c914f8b} 
+std\+::size\+\_\+t Neo\+FOAM\+::\+Fv\+Options\+::size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+The number of options of a supported type. 
+
+
+
+Definition at line \mbox{\hyperlink{fvOptions_8hpp_source_l00062}{62}} of file \mbox{\hyperlink{fvOptions_8hpp_source}{fv\+Options.\+hpp}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/fv\+Options/\mbox{\hyperlink{fvOptions_8hpp}{fv\+Options.\+hpp}}\end{DoxyCompactItemize}

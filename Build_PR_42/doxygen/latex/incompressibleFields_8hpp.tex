@@ -1,0 +1,27 @@
+\doxysection{/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/auxiliary/incompressible\+Fields.hpp File Reference}
+\hypertarget{incompressibleFields_8hpp}{}\label{incompressibleFields_8hpp}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp}}
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}Neo\+N/core/primitives/scalar.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/core/primitives/vec3.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/fields/surface\+Field.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/fields/volume\+Field.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+FOAM/datastructures/run\+Time.\+hpp"{}}\newline
+{\ttfamily \#include "{}vol\+Fields.\+H"{}}\newline
+{\ttfamily \#include "{}surface\+Fields.\+H"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields}{Neo\+FOAM\+::\+Incompressible\+Fields}}
+\begin{DoxyCompactList}\small\item\em References to the primary fields of an incompressible solver. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceNeoFOAM}{Neo\+FOAM}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields}{Incompressible\+Fields}} \mbox{\hyperlink{namespaceNeoFOAM_a7650e3bef60dd5ed75b5c7812218fa46}{Neo\+FOAM\+::create\+Incompressible\+Fields}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt, const Foam\+::vol\+Scalar\+Field \&ofP, const Foam\+::vol\+Vector\+Field \&ofU, const Foam\+::surface\+Scalar\+Field \&of\+Phi)
+\begin{DoxyCompactList}\small\item\em Convert the Open\+FOAM p, U and phi fields to \doxylink{namespaceNeoN}{NeoN} and register them in the "{}\+Vector\+Collection"{} of the run time\textquotesingle{}s database. \end{DoxyCompactList}\item 
+Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Surface\+Field$<$ Neo\+N\+::scalar $>$ \mbox{\hyperlink{namespaceNeoFOAM_ad2523cd69c0d41744a174c7feb96e702}{Neo\+FOAM\+::create\+Uniform\+Surface\+Field}} (const \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt, const std\+::string \&name, Neo\+N\+::scalar value)
+\begin{DoxyCompactList}\small\item\em Create a surface field with calculated boundary conditions whose internal and boundary values are all set to value. \end{DoxyCompactList}\end{DoxyCompactItemize}
