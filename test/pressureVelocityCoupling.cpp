@@ -132,6 +132,27 @@ TEST_CASE("PressureVelocityCoupling")
         REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, ApproxScalar(1e-15)));
     }
 
+    SECTION("rAU binds an expression-only PDE via its solver" + execName)
+    {
+        // as neoIcoFoam with the momentum predictor off: UEqn is neither bound nor assembled
+        {
+            auto& solverDict = rt.fvSolutionDict.subDict("solvers");
+            solverDict.subDict("U") = nf::mapFvSolution(solverDict.subDict("U"));
+        }
+        auto uSolver = nf::Solver(nfU, rt);
+        nf::PDE<NeoN::Vec3> exprUEqn(
+            dsl::imp::ddt(nfU) + dsl::imp::div(nfPhi, nfU) - dsl::imp::laplacian(nfNu, nfU)
+        );
+        Foam::volScalarField forAU("rAU", 1.0 / ofUEqn.A());
+
+        auto nfrAU = nf::computeRAU(exprUEqn, uSolver);
+
+        REQUIRE(exprUEqn.assembled());
+        REQUIRE(&exprUEqn.getField() == &nfU);
+        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, ApproxScalar(1e-15)));
+        REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, ApproxScalar(1e-15)));
+    }
+
     SECTION("rAU of an unassembled PDE is relaxed" + execName)
     {
         // as OpenFOAM's UEqn.relax() before the predictor check: the lazy assembly relaxes too

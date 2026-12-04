@@ -88,13 +88,10 @@ int main(int argc, char* argv[])
 
             // Momentum predictor, as icoFoam's solve(UEqn == -fvc::grad(p)): the rhs is added
             // per solve only, so UEqn's stored system (used for rAU and HbyA) excludes grad(p).
-            // UEqn is bound to U and rt, so computeRAUandHByA can assemble it when the momentum
-            // predictor is off.
+            // U and rt are bound by uSolver, as for pEqn
             nf::PDE<NeoN::Vec3> UEqn(
                 dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(nu, U)
-                    == -1.0 * dsl::exp::grad(p),
-                U,
-                rt
+                == -1.0 * dsl::exp::grad(p)
             );
 
             if (piso.momentumPredictor())
@@ -106,8 +103,8 @@ int main(int argc, char* argv[])
             while (piso.correct())
             {
                 NeoN::Logging::info("PISO loop");
-                // assembles UEqn first if the momentum predictor did not
-                auto [crAU, hByA] = nf::computeRAUandHByA(UEqn);
+                // uSolver binds and assembles UEqn if the momentum predictor did not
+                auto [crAU, hByA] = nf::computeRAUandHByA(UEqn, uSolver);
                 nf::constrainHbyA(U, p, hByA);
 
                 nn::SurfaceField<NeoN::scalar> rAU =

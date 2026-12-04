@@ -71,6 +71,17 @@ nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr)
     return rAU;
 }
 
+nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr, Solver<Vec3>& solver)
+{
+    return computeRAU(solver.bind(expr));
+}
+
+std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
+computeRAUandHByA(PDE<Vec3>& expr, Solver<Vec3>& solver)
+{
+    return computeRAUandHByA(solver.bind(expr));
+}
+
 std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
 computeRAUandHByA(PDE<Vec3>& expr)
 {
