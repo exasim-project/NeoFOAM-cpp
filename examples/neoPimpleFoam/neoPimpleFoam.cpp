@@ -13,6 +13,7 @@ Description
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/auxiliary/boundaryContext.hpp"
 #include "NeoFOAM/fvOptions/fvOptions.hpp"
 #include "NeoFOAM/auxiliary/prevIter.hpp"
 #include "NeoFOAM/solutionControl/pimpleControl.hpp"
@@ -233,7 +234,7 @@ int main(int argc, char* argv[])
                             pRes = {statsP.entries[0].initResNorm, statsP.entries[0].finalResNorm};
                             havePRes = true;
                         }
-                        p.correctBoundaryConditions();
+                        nf::correctBoundaryConditions(p, rt);
 
                         if (piso.finalNonOrthogonalIter())
                         {
@@ -244,12 +245,12 @@ int main(int argc, char* argv[])
                     // pimpleFoam/pEqn.H: explicitly relax pressure for the momentum corrector,
                     // p.relax(); the boundary is re-evaluated instead of relaxed, see nf::relax
                     nf::relax(p, rt, finalIter);
-                    p.correctBoundaryConditions();
+                    nf::correctBoundaryConditions(p, rt);
 
                     nf::reportContinuityError(phi, rt, cumulativeContErr);
 
                     nf::updateVelocity(hByA, crAU, p, U, rt);
-                    U.correctBoundaryConditions();
+                    nf::correctBoundaryConditions(U, rt);
                 }
 
                 if (havePRes)

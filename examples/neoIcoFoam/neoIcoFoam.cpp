@@ -4,6 +4,7 @@
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/auxiliary/boundaryContext.hpp"
 
 #include "fvCFD.H"
 #include "pisoControl.H"
@@ -141,7 +142,7 @@ int main(int argc, char* argv[])
                     pEqn.setReference(pRefCell, pRefValue);
 
                     pSolver.solve(pEqn);
-                    p.correctBoundaryConditions();
+                    nf::correctBoundaryConditions(p, rt);
 
                     if (piso.finalNonOrthogonalIter())
                     {
@@ -151,7 +152,7 @@ int main(int argc, char* argv[])
                 nf::reportContinuityError(phi, rt, cumulativeContErr);
 
                 nf::updateVelocity(hByA, crAU, p, U, rt);
-                U.correctBoundaryConditions();
+                nf::correctBoundaryConditions(U, rt);
             }
 
             // writes the fields registered with autoWrite(): p, U and phi

@@ -4,6 +4,7 @@
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/auxiliary/boundaryContext.hpp"
 #include "NeoFOAM/fvOptions/fvOptions.hpp"
 #include "NeoFOAM/turbulenceModels/turbulenceModel.hpp"
 
@@ -155,7 +156,7 @@ int main(int argc, char* argv[])
                     pEqn.setReference(pRefCell, pRefValue);
 
                     pSolver.solve(pEqn);
-                    p.correctBoundaryConditions();
+                    nf::correctBoundaryConditions(p, rt);
 
                     if (piso.finalNonOrthogonalIter())
                     {
@@ -165,7 +166,7 @@ int main(int argc, char* argv[])
                 nf::reportContinuityError(phi, rt, cumulativeContErr);
 
                 nf::updateVelocity(hByA, crAU, p, U, rt);
-                U.correctBoundaryConditions();
+                nf::correctBoundaryConditions(U, rt);
             }
 
             turb->correct(U, phi, rt);
