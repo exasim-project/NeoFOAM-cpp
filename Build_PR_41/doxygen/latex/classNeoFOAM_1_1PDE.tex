@@ -1,0 +1,476 @@
+\doxysection{Neo\+FOAM\+::PDE\texorpdfstring{$<$}{<} Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classNeoFOAM_1_1PDE}{}\label{classNeoFOAM_1_1PDE}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+
+
+{\ttfamily \#include $<$pde.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classNeoFOAM_1_1PDE_a9b9b5f338d5735c4c87db4a7078af7b7}{PDE}} (dsl\+::\+Expression$<$ Value\+Type $>$ expr, Volume\+Field \&psi, \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time)
+\item 
+\mbox{\hyperlink{classNeoFOAM_1_1PDE_afe89f7c2cc2b14ba2ee67cf0fc0007a3}{PDE}} (dsl\+::\+Expression$<$ Value\+Type $>$ expr)
+\begin{DoxyCompactList}\small\item\em Construct from expression only; field and \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time} are injected on first assemble(psi, rt) or solve\+With(...) call via \doxylink{classNeoFOAM_1_1Solver}{Solver}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classNeoFOAM_1_1PDE_a205a2f17e1acf34b2680fc64938f684f}{PDE}} (const PDE \&expr)
+\item 
+\mbox{\hyperlink{classNeoFOAM_1_1PDE_acecf556258338282a6889b1f41e29c66}{\texorpdfstring{$\sim$}{\string~}\+PDE}} ()=default
+\item 
+Volume\+Field \& \mbox{\hyperlink{classNeoFOAM_1_1PDE_a8f488c7dde2cc7af7ccb7f36f281fd64}{get\+Field}} ()
+\item 
+const Volume\+Field \& \mbox{\hyperlink{classNeoFOAM_1_1PDE_a031fe58a92a80b14e6e816ab072ef4a6}{get\+Field}} () const
+\item 
+Linear\+System \& \mbox{\hyperlink{classNeoFOAM_1_1PDE_aafad1165797856d53499711ff62179ef}{linear\+System}} ()
+\item 
+const Linear\+System \& \mbox{\hyperlink{classNeoFOAM_1_1PDE_a7b203369c580927ccc815e15c22f8b00}{linear\+System}} () const
+\item 
+Neo\+N\+::dsl\+::\+Expression$<$ Value\+Type $>$ \& \mbox{\hyperlink{classNeoFOAM_1_1PDE_a51e777f02dfbf8d741e419c6ed888984}{expression}} ()
+\item 
+const Neo\+N\+::\+Executor \& \mbox{\hyperlink{classNeoFOAM_1_1PDE_a6124deb553b982751886de1708f0e784}{exec}} () const
+\item 
+Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Ddt\+Scheme \mbox{\hyperlink{classNeoFOAM_1_1PDE_ab2716b01b290ac4b25ae1aa190caacc2}{ddt\+Scheme}} () const
+\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE_a8c05477f30ffc1c48c4ddab49a242dcd}{set\+Reference}} (Neo\+N\+::local\+Idx p\+Ref\+Cell, Neo\+N\+::scalar p\+Ref\+Value)
+\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE_a417158d7d8fe6e2ae14c3c38846ec4e5}{set\+Final\+Iter}} (bool final\+Iter)
+\begin{DoxyCompactList}\small\item\em When true, selects the $<$field$>$Final relaxation factor and solver subdict. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE_aa41e67da8b250b98b05523dfac095d7b}{relax}} (bool on=true)
+\begin{DoxyCompactList}\small\item\em Request {\ttfamily relaxation\+Factors.\+equations} under-\/relaxation of this matrix. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE_a338407b6cbbaa03ee6e6ecfb3e92311b}{set\+Constraints}} (const Neo\+N\+::\+Vector$<$ Neo\+N\+::scalar $>$ \&mask, const Neo\+N\+::\+Vector$<$ Value\+Type $>$ \&values)
+\begin{DoxyCompactList}\small\item\em Hard-\/pin a set of cells to prescribed values after assembly (omega wall function). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE_aa7b6d093be9d569706cd32f01423481e}{set\+Constraints\+Owned}} (const Neo\+N\+::\+Vector$<$ Neo\+N\+::scalar $>$ \&mask, const Neo\+N\+::\+Vector$<$ Value\+Type $>$ \&values)
+\begin{DoxyCompactList}\small\item\em As set\+Constraints, but the \doxylink{classNeoFOAM_1_1PDE}{PDE} keeps its own copies of the mask/values so the caller need not keep them alive until \doxylink{classNeoFOAM_1_1PDE_a3eccef0cca8ad0a5e1b6fd201f7de9ec}{solve()} — used by the Python one-\/shot epsilon-\/wall-\/cell pin helper (epsilon\+Wall\+Function). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE_a3400eaa82ea060c1121a55a5081e073c}{set\+Post\+Relax\+Constraint}} (std\+::function$<$ void(Linear\+System \&)$>$ constraint)
+\begin{DoxyCompactList}\small\item\em Register a constraint applied to the assembled system after relaxation. \end{DoxyCompactList}\item 
+Linear\+System \& \mbox{\hyperlink{classNeoFOAM_1_1PDE_a2a2fa7f9b085a058f1e7b924f1b0e1e7}{assemble}} ()
+\begin{DoxyCompactList}\small\item\em assemble the linear system owned by the solver based on the current expression \end{DoxyCompactList}\item 
+Linear\+System \& \mbox{\hyperlink{classNeoFOAM_1_1PDE_a3a0dac10bb3bbffc085808ed1a1abe8e}{assemble}} (Volume\+Field \&psi, \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
+\begin{DoxyCompactList}\small\item\em assemble using injected field and run\+Time (for lazy-\/init \doxylink{classNeoFOAM_1_1PDE}{PDE}) \end{DoxyCompactList}\item 
+Linear\+System \& \mbox{\hyperlink{classNeoFOAM_1_1PDE_ac954c403df709636e037cbee61e34c87}{assemble\+And\+Relax}} ()
+\begin{DoxyCompactList}\small\item\em Assemble and relax the owned ls\+\_\+ without solving. \end{DoxyCompactList}\item 
+Linear\+System \mbox{\hyperlink{classNeoFOAM_1_1PDE_af19e0574b1af46fb251bb24ee07745a3}{assemble}} (dsl\+::\+Spatial\+Operator$<$ Neo\+N\+::\+Vec3 $>$ \&\&rhs)
+\begin{DoxyCompactList}\small\item\em assemble the linear system with an additional rhs term \end{DoxyCompactList}\item 
+Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE_a3eccef0cca8ad0a5e1b6fd201f7de9ec}{solve}} ()
+\item 
+Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE_a9dae51af6b9261856d966c005ba6161f}{solve}} (dsl\+::\+Spatial\+Operator$<$ Neo\+N\+::\+Vec3 $>$ \&\&rhs)
+\begin{DoxyCompactList}\small\item\em solve expression with additional rhs \end{DoxyCompactList}\item 
+Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE_a7f596d1a369eed02b7b8c67b62d5fcc5}{solve\+With}} (Neo\+N\+::la\+::\+Solver \&solver, Volume\+Field \&psi, \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
+\begin{DoxyCompactList}\small\item\em solve using a pre-\/created, cached Neo\+N\+::la\+::\+Solver \end{DoxyCompactList}\item 
+Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE_aa64f310fed73bd46e69f5cab2efe6e0e}{solve\+With}} (Neo\+N\+::la\+::\+Solver \&solver, Volume\+Field \&psi, \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt, dsl\+::\+Spatial\+Operator$<$ Value\+Type $>$ \&\&rhs)
+\begin{DoxyCompactList}\small\item\em solve with additional rhs using a pre-\/created, cached Neo\+N\+::la\+::\+Solver \end{DoxyCompactList}\item 
+Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE_a91129ef920cfc8d012c48de8b07bf76f}{solve\+Impl}} (dsl\+::\+Expression$<$ Value\+Type $>$ \&expr, Linear\+System \&ls)
+\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE_a4c15a065bb06a1478a0cd95ee73c283b}{relax\+Owned\+Ls}} ()
+\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE_a8e5051d98881beed7f212fa3d57df440}{apply\+Relaxation}} (Linear\+System \&ls, Volume\+Field \&psi, const \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{classNeoFOAM_1_1PDE_aa8f97899b5aa932feb2387936fcafd2e}{strip\+Neo\+FOAMKeys}} (Neo\+N\+::\+Dictionary \&dict)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$\newline
+class Neo\+FOAM\+::\+PDE$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$}
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00081}{81}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+
+
+\label{doc-constructors}
+\Hypertarget{classNeoFOAM_1_1PDE_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classNeoFOAM_1_1PDE_a9b9b5f338d5735c4c87db4a7078af7b7}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!PDE@{PDE}}
+\index{PDE@{PDE}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{PDE()}{PDE()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a9b9b5f338d5735c4c87db4a7078af7b7} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+\mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::\+PDE (\begin{DoxyParamCaption}\item[{dsl\+::\+Expression$<$ Value\+Type $>$}]{expr}{, }\item[{Volume\+Field \&}]{psi}{, }\item[{\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&}]{run\+Time}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00092}{92}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_afe89f7c2cc2b14ba2ee67cf0fc0007a3}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!PDE@{PDE}}
+\index{PDE@{PDE}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{PDE()}{PDE()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_afe89f7c2cc2b14ba2ee67cf0fc0007a3} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+\mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::\+PDE (\begin{DoxyParamCaption}\item[{dsl\+::\+Expression$<$ Value\+Type $>$}]{expr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Construct from expression only; field and \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time} are injected on first assemble(psi, rt) or solve\+With(...) call via \doxylink{classNeoFOAM_1_1Solver}{Solver}. 
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00139}{139}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a205a2f17e1acf34b2680fc64938f684f}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!PDE@{PDE}}
+\index{PDE@{PDE}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{PDE()}{PDE()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a205a2f17e1acf34b2680fc64938f684f} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+\mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::\+PDE (\begin{DoxyParamCaption}\item[{const PDE$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$ \&}]{expr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00146}{146}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_acecf556258338282a6889b1f41e29c66}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!````~PDE@{\texorpdfstring{$\sim$}{\string~}PDE}}
+\index{````~PDE@{\texorpdfstring{$\sim$}{\string~}PDE}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}PDE()}{\string~PDE()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_acecf556258338282a6889b1f41e29c66} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+\mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::\texorpdfstring{$\sim$}{\string~}\mbox{\hyperlink{classNeoFOAM_1_1PDE_a9b9b5f338d5735c4c87db4a7078af7b7}{PDE}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classNeoFOAM_1_1PDE_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classNeoFOAM_1_1PDE_a8e5051d98881beed7f212fa3d57df440}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!applyRelaxation@{applyRelaxation}}
+\index{applyRelaxation@{applyRelaxation}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{applyRelaxation()}{applyRelaxation()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a8e5051d98881beed7f212fa3d57df440} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::apply\+Relaxation (\begin{DoxyParamCaption}\item[{Linear\+System \&}]{ls}{, }\item[{Volume\+Field \&}]{psi}{, }\item[{const \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&}]{rt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00587}{587}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a2a2fa7f9b085a058f1e7b924f1b0e1e7}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!assemble@{assemble}}
+\index{assemble@{assemble}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{assemble()}{assemble()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a2a2fa7f9b085a058f1e7b924f1b0e1e7} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Linear\+System \& \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::assemble (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+assemble the linear system owned by the solver based on the current expression 
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00274}{274}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_af19e0574b1af46fb251bb24ee07745a3}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!assemble@{assemble}}
+\index{assemble@{assemble}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{assemble()}{assemble()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_af19e0574b1af46fb251bb24ee07745a3} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Linear\+System \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::assemble (\begin{DoxyParamCaption}\item[{dsl\+::\+Spatial\+Operator$<$ Neo\+N\+::\+Vec3 $>$ \&\&}]{rhs}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+assemble the linear system with an additional rhs term 
+
+the following assembly logic is applied
+\begin{DoxyEnumerate}
+\item the "{}owned"{} linear system gets assembled
+\item a copy of the assembled linear system is made and the rhs is assembled
+\item the new linear system with rhs is returned 
+\end{DoxyEnumerate}
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00310}{310}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a3a0dac10bb3bbffc085808ed1a1abe8e}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!assemble@{assemble}}
+\index{assemble@{assemble}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{assemble()}{assemble()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a3a0dac10bb3bbffc085808ed1a1abe8e} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Linear\+System \& \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::assemble (\begin{DoxyParamCaption}\item[{Volume\+Field \&}]{psi}{, }\item[{\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&}]{rt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+assemble using injected field and run\+Time (for lazy-\/init \doxylink{classNeoFOAM_1_1PDE}{PDE}) 
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00282}{282}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_ac954c403df709636e037cbee61e34c87}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!assembleAndRelax@{assembleAndRelax}}
+\index{assembleAndRelax@{assembleAndRelax}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{assembleAndRelax()}{assembleAndRelax()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_ac954c403df709636e037cbee61e34c87} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Linear\+System \& \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::assemble\+And\+Relax (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assemble and relax the owned ls\+\_\+ without solving. 
+
+Ensures compute\+RAUand\+HByA reads the relaxed diagonal even when the momentum predictor is disabled. Without \doxylink{classNeoFOAM_1_1PDE_aa41e67da8b250b98b05523dfac095d7b}{relax()} (or with no relaxation factor configured), this is a plain \doxylink{classNeoFOAM_1_1PDE_a2a2fa7f9b085a058f1e7b924f1b0e1e7}{assemble()}. 
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00296}{296}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_ab2716b01b290ac4b25ae1aa190caacc2}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!ddtScheme@{ddtScheme}}
+\index{ddtScheme@{ddtScheme}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{ddtScheme()}{ddtScheme()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_ab2716b01b290ac4b25ae1aa190caacc2} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Ddt\+Scheme \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::ddt\+Scheme (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00182}{182}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a6124deb553b982751886de1708f0e784}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!exec@{exec}}
+\index{exec@{exec}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{exec()}{exec()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a6124deb553b982751886de1708f0e784} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+const Neo\+N\+::\+Executor \& \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::exec (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00179}{179}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a51e777f02dfbf8d741e419c6ed888984}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!expression@{expression}}
+\index{expression@{expression}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{expression()}{expression()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a51e777f02dfbf8d741e419c6ed888984} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Neo\+N\+::dsl\+::\+Expression$<$ Value\+Type $>$ \& \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::expression (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00177}{177}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a8f488c7dde2cc7af7ccb7f36f281fd64}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!getField@{getField}}
+\index{getField@{getField}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{getField()}{getField()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a8f488c7dde2cc7af7ccb7f36f281fd64} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Volume\+Field \& \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::get\+Field (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00154}{154}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a031fe58a92a80b14e6e816ab072ef4a6}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!getField@{getField}}
+\index{getField@{getField}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{getField()}{getField()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a031fe58a92a80b14e6e816ab072ef4a6} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+const Volume\+Field \& \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::get\+Field (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00156}{156}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_aafad1165797856d53499711ff62179ef}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!linearSystem@{linearSystem}}
+\index{linearSystem@{linearSystem}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{linearSystem()}{linearSystem()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_aafad1165797856d53499711ff62179ef} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Linear\+System \& \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::linear\+System (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00159}{159}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a7b203369c580927ccc815e15c22f8b00}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!linearSystem@{linearSystem}}
+\index{linearSystem@{linearSystem}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{linearSystem()}{linearSystem()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a7b203369c580927ccc815e15c22f8b00} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+const Linear\+System \& \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::linear\+System (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00168}{168}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_aa41e67da8b250b98b05523dfac095d7b}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!relax@{relax}}
+\index{relax@{relax}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{relax()}{relax()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_aa41e67da8b250b98b05523dfac095d7b} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::relax (\begin{DoxyParamCaption}\item[{bool}]{on}{ = {\ttfamily true}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Request {\ttfamily relaxation\+Factors.\+equations} under-\/relaxation of this matrix. 
+
+Mirrors {\ttfamily Foam\+::fv\+Matrix\+::relax()}\+: Open\+FOAM relaxes a matrix only where the solver explicitly asks for it — the momentum and turbulence transport equations — and never the pressure equation, whose Poisson operator would become a Helmholtz one. Relaxation is therefore opt-\/in and OFF by default; the flag is read after assembly, so call it any time before \doxylink{classNeoFOAM_1_1PDE_a3eccef0cca8ad0a5e1b6fd201f7de9ec}{solve()}/assemble\+And\+Relax(). 
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00228}{228}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a4c15a065bb06a1478a0cd95ee73c283b}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!relaxOwnedLs@{relaxOwnedLs}}
+\index{relaxOwnedLs@{relaxOwnedLs}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{relaxOwnedLs()}{relaxOwnedLs()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a4c15a065bb06a1478a0cd95ee73c283b} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::relax\+Owned\+Ls (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00582}{582}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a338407b6cbbaa03ee6e6ecfb3e92311b}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!setConstraints@{setConstraints}}
+\index{setConstraints@{setConstraints}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{setConstraints()}{setConstraints()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a338407b6cbbaa03ee6e6ecfb3e92311b} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::set\+Constraints (\begin{DoxyParamCaption}\item[{const Neo\+N\+::\+Vector$<$ Neo\+N\+::scalar $>$ \&}]{mask}{, }\item[{const Neo\+N\+::\+Vector$<$ Value\+Type $>$ \&}]{values}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Hard-\/pin a set of cells to prescribed values after assembly (omega wall function). 
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00232}{232}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_aa7b6d093be9d569706cd32f01423481e}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!setConstraintsOwned@{setConstraintsOwned}}
+\index{setConstraintsOwned@{setConstraintsOwned}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{setConstraintsOwned()}{setConstraintsOwned()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_aa7b6d093be9d569706cd32f01423481e} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::set\+Constraints\+Owned (\begin{DoxyParamCaption}\item[{const Neo\+N\+::\+Vector$<$ Neo\+N\+::scalar $>$ \&}]{mask}{, }\item[{const Neo\+N\+::\+Vector$<$ Value\+Type $>$ \&}]{values}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+As set\+Constraints, but the \doxylink{classNeoFOAM_1_1PDE}{PDE} keeps its own copies of the mask/values so the caller need not keep them alive until \doxylink{classNeoFOAM_1_1PDE_a3eccef0cca8ad0a5e1b6fd201f7de9ec}{solve()} — used by the Python one-\/shot epsilon-\/wall-\/cell pin helper (epsilon\+Wall\+Function). 
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00241}{241}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a417158d7d8fe6e2ae14c3c38846ec4e5}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!setFinalIter@{setFinalIter}}
+\index{setFinalIter@{setFinalIter}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{setFinalIter()}{setFinalIter()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a417158d7d8fe6e2ae14c3c38846ec4e5} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::set\+Final\+Iter (\begin{DoxyParamCaption}\item[{bool}]{final\+Iter}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+When true, selects the $<$field$>$Final relaxation factor and solver subdict. 
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00218}{218}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a3400eaa82ea060c1121a55a5081e073c}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!setPostRelaxConstraint@{setPostRelaxConstraint}}
+\index{setPostRelaxConstraint@{setPostRelaxConstraint}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{setPostRelaxConstraint()}{setPostRelaxConstraint()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a3400eaa82ea060c1121a55a5081e073c} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::set\+Post\+Relax\+Constraint (\begin{DoxyParamCaption}\item[{std\+::function$<$ void(Linear\+System \&)$>$}]{constraint}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Register a constraint applied to the assembled system after relaxation. 
+
+\doxylink{namespaceNeoFOAM}{Neo\+FOAM}\textquotesingle{}s analogue of Open\+FOAM\textquotesingle{}s {\ttfamily fv\+Options.\+constrain(eqn)} (e.\+g. the velocity\+Damping\+Constraint, see \doxylink{velocityDamping_8hpp}{Neo\+FOAM/algorithms/velocity\+Damping.\+hpp}). simple\+Foam\textquotesingle{}s UEqn.\+H orders these as \begin{DoxyVerb}UEqn.relax();
+fvOptions.constrain(UEqn);
+solve(UEqn == -fvc::grad(p));
+\end{DoxyVerb}
+
+
+so the callback runs AFTER relaxation (also when no relaxation is requested) and BEFORE the rhs term is added, the reference cell is set and the system is solved. It operates on the owned linear system, hence it is also seen by compute\+RAUand\+HByA (as it is in Open\+FOAM, where the constrained diagonal feeds r\+AU). Unlike \doxylink{classNeoFOAM_1_1PDE_a338407b6cbbaa03ee6e6ecfb3e92311b}{set\+Constraints()}, which pins cell values, this may modify the system arbitrarily. 
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00268}{268}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a8c05477f30ffc1c48c4ddab49a242dcd}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!setReference@{setReference}}
+\index{setReference@{setReference}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{setReference()}{setReference()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a8c05477f30ffc1c48c4ddab49a242dcd} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::set\+Reference (\begin{DoxyParamCaption}\item[{Neo\+N\+::local\+Idx}]{p\+Ref\+Cell}{, }\item[{Neo\+N\+::scalar}]{p\+Ref\+Value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00195}{195}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a3eccef0cca8ad0a5e1b6fd201f7de9ec}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!solve@{solve}}
+\index{solve@{solve}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{solve()}{solve()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a3eccef0cca8ad0a5e1b6fd201f7de9ec} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::solve (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00320}{320}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a9dae51af6b9261856d966c005ba6161f}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!solve@{solve}}
+\index{solve@{solve}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{solve()}{solve()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a9dae51af6b9261856d966c005ba6161f} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::solve (\begin{DoxyParamCaption}\item[{dsl\+::\+Spatial\+Operator$<$ Neo\+N\+::\+Vec3 $>$ \&\&}]{rhs}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+solve expression with additional rhs 
+
+This function will create two versions of the linear system corresponding to the expression
+\begin{DoxyEnumerate}
+\item the owned linear system without rhs is assembled and stored
+\item a temporary linear system with rhs assembled and solved 
+\end{DoxyEnumerate}
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00332}{332}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a91129ef920cfc8d012c48de8b07bf76f}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!solveImpl@{solveImpl}}
+\index{solveImpl@{solveImpl}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{solveImpl()}{solveImpl()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a91129ef920cfc8d012c48de8b07bf76f} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::solve\+Impl (\begin{DoxyParamCaption}\item[{dsl\+::\+Expression$<$ Value\+Type $>$ \&}]{expr}{, }\item[{Linear\+System \&}]{ls}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00500}{500}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a7f596d1a369eed02b7b8c67b62d5fcc5}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!solveWith@{solveWith}}
+\index{solveWith@{solveWith}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{solveWith()}{solveWith()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a7f596d1a369eed02b7b8c67b62d5fcc5} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::solve\+With (\begin{DoxyParamCaption}\item[{Neo\+N\+::la\+::\+Solver \&}]{solver}{, }\item[{Volume\+Field \&}]{psi}{, }\item[{\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&}]{rt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+solve using a pre-\/created, cached Neo\+N\+::la\+::\+Solver 
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00372}{372}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_aa64f310fed73bd46e69f5cab2efe6e0e}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!solveWith@{solveWith}}
+\index{solveWith@{solveWith}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{solveWith()}{solveWith()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_aa64f310fed73bd46e69f5cab2efe6e0e} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::solve\+With (\begin{DoxyParamCaption}\item[{Neo\+N\+::la\+::\+Solver \&}]{solver}{, }\item[{Volume\+Field \&}]{psi}{, }\item[{\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&}]{rt}{, }\item[{dsl\+::\+Spatial\+Operator$<$ Value\+Type $>$ \&\&}]{rhs}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+solve with additional rhs using a pre-\/created, cached Neo\+N\+::la\+::\+Solver 
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00446}{446}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_aa8f97899b5aa932feb2387936fcafd2e}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}!stripNeoFOAMKeys@{stripNeoFOAMKeys}}
+\index{stripNeoFOAMKeys@{stripNeoFOAMKeys}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType, SystemMatrixType $>$}}
+\doxysubsubsection{\texorpdfstring{stripNeoFOAMKeys()}{stripNeoFOAMKeys()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_aa8f97899b5aa932feb2387936fcafd2e} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx, typename System\+Matrix\+Type = Neo\+N\+::la\+::\+CSRMatrix$<$\+Matrix\+Value\+Type, Index\+Type$>$$>$ \\
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type, System\+Matrix\+Type $>$\+::strip\+Neo\+FOAMKeys (\begin{DoxyParamCaption}\item[{Neo\+N\+::\+Dictionary \&}]{dict}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00601}{601}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/datastructures/\mbox{\hyperlink{pde_8hpp}{pde.\+hpp}}\end{DoxyCompactItemize}

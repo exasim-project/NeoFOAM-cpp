@@ -1,0 +1,79 @@
+\doxysection{solver.\+hpp}
+\hypertarget{solver_8hpp_source}{}\label{solver_8hpp_source}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/datastructures/solver.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/datastructures/solver.hpp}}
+\mbox{\hyperlink{solver_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00001}00001\ \textcolor{comment}{//\ SPDX-\/License-\/Identifier:\ GPL-\/3.0-\/or-\/later}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2025\ NeoFOAM\ authors}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/dsl/solver.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}NeoN/dsl/spatialOperator.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}NeoN/linearAlgebra/linearSystem.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}NeoN/linearAlgebra/solver.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pde_8hpp}{NeoFOAM/datastructures/pde.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{runTime_8hpp}{NeoFOAM/datastructures/runTime.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00015}00015\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoN_1_1dsl}{dsl}}\ =\ \mbox{\hyperlink{namespaceNeoN_1_1dsl}{NeoN::dsl}};}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00017}00017\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM}{NeoFOAM}}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00018}00018\ \{}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00033}00033\ \textcolor{keyword}{template}<}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00034}00034\ \ \ \ \ \textcolor{keyword}{typename}\ ValueType,}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00035}00035\ \ \ \ \ \textcolor{keyword}{typename}\ MatrixValueType\ =\ NeoN::scalar,}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00036}00036\ \ \ \ \ \textcolor{keyword}{typename}\ IndexType\ =\ NeoN::localIdx,}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00037}00037\ \ \ \ \ \textcolor{keyword}{typename}\ SystemMatrixType\ =\ NeoN::la::CSRMatrix<MatrixValueType,\ IndexType>>}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00038}\mbox{\hyperlink{classNeoFOAM_1_1Solver}{00038}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1Solver_a26a3d218e028031eda98b120dc745830}{Solver}}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00039}00039\ \{}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00040}00040\ \ \ \ \ \textcolor{keyword}{using\ }VolumeField\ =\ NeoN::finiteVolume::cellCentred::VolumeField<ValueType>;}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00041}00041\ \ \ \ \ \textcolor{keyword}{using\ }PDEType\ =\ \mbox{\hyperlink{classNeoFOAM_1_1PDE}{PDE<ValueType,\ MatrixValueType,\ IndexType,\ SystemMatrixType>}};}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00042}00042\ \ \ \ \ \textcolor{keyword}{using\ }LinearSystemType\ =\ NeoN::la::LinearSystem<MatrixValueType,\ ValueType,\ SystemMatrixType>;}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00044}00044\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00047}\mbox{\hyperlink{classNeoFOAM_1_1Solver_a26a3d218e028031eda98b120dc745830}{00047}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1Solver_a26a3d218e028031eda98b120dc745830}{Solver}}(VolumeField\&\ field,\ \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ rt)}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00048}00048\ \ \ \ \ \ \ \ \ :\ field\_(field)}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00049}00049\ \ \ \ \ \ \ \ \ ,\ rt\_(rt)}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00050}00050\ \ \ \ \ \ \ \ \ ,\ cachedSolver\_(createCachedSolver(field,\ rt))}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00051}00051\ \ \ \ \ \{\}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00054}\mbox{\hyperlink{classNeoFOAM_1_1Solver_ada78d736c79f9320ecfa5a2bff33606f}{00054}}\ \ \ \ \ NeoN::la::SolverStats\ \mbox{\hyperlink{classNeoFOAM_1_1Solver_ada78d736c79f9320ecfa5a2bff33606f}{solve}}(PDEType\&\ pde)\ \{\ \textcolor{keywordflow}{return}\ pde.\mbox{\hyperlink{classNeoFOAM_1_1PDE_a7f596d1a369eed02b7b8c67b62d5fcc5}{solveWith}}(cachedSolver\_,\ field\_,\ rt\_);\ \}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00057}\mbox{\hyperlink{classNeoFOAM_1_1Solver_a4490caaf60c97732948b0406ca78aab6}{00057}}\ \ \ \ \ NeoN::la::SolverStats\ \mbox{\hyperlink{classNeoFOAM_1_1Solver_a4490caaf60c97732948b0406ca78aab6}{solve}}(PDEType\&\ pde,\ dsl::SpatialOperator<ValueType>\&\&\ rhs)}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00058}00058\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00059}00059\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ pde.\mbox{\hyperlink{classNeoFOAM_1_1PDE_a7f596d1a369eed02b7b8c67b62d5fcc5}{solveWith}}(cachedSolver\_,\ field\_,\ rt\_,\ std::move(rhs));}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00060}00060\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00063}\mbox{\hyperlink{classNeoFOAM_1_1Solver_acfada76f2f9fd487b18b7af791728474}{00063}}\ \ \ \ \ LinearSystemType\&\ \mbox{\hyperlink{classNeoFOAM_1_1Solver_acfada76f2f9fd487b18b7af791728474}{assemble}}(PDEType\&\ pde)\ \{\ \textcolor{keywordflow}{return}\ pde.\mbox{\hyperlink{classNeoFOAM_1_1PDE_a2a2fa7f9b085a058f1e7b924f1b0e1e7}{assemble}}(field\_,\ rt\_);\ \}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00066}\mbox{\hyperlink{classNeoFOAM_1_1Solver_ab48eb920fad638682aad9bc82706ae84}{00066}}\ \ \ \ \ LinearSystemType\&\ \mbox{\hyperlink{classNeoFOAM_1_1Solver_ab48eb920fad638682aad9bc82706ae84}{assembleAndRelax}}(PDEType\&\ pde)}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00067}00067\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00068}00068\ \ \ \ \ \ \ \ \ pde.\mbox{\hyperlink{classNeoFOAM_1_1PDE_a2a2fa7f9b085a058f1e7b924f1b0e1e7}{assemble}}(field\_,\ rt\_);}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00069}00069\ \ \ \ \ \ \ \ \ pde.\mbox{\hyperlink{classNeoFOAM_1_1PDE_a4c15a065bb06a1478a0cd95ee73c283b}{relaxOwnedLs}}();}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ pde.\mbox{\hyperlink{classNeoFOAM_1_1PDE_aafad1165797856d53499711ff62179ef}{linearSystem}}();}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00071}00071\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00073}00073\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00075}00075\ \ \ \ \ \textcolor{keyword}{static}\ NeoN::la::Solver\ createCachedSolver(VolumeField\&\ field,\ \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ rt)}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00076}00076\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00077}00077\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ solverDict\ =\ \mbox{\hyperlink{namespaceNeoFOAM_a767c1c39b482e365574ff872327ae9f1}{solverSettings}}(rt.\mbox{\hyperlink{structNeoFOAM_1_1RunTime_aa1b497275ede724281d9a6a8540e5080}{fvSolutionDict}}.subDict(\textcolor{stringliteral}{"{}solvers"{}}),\ field.name);}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1PDE_aa8f97899b5aa932feb2387936fcafd2e}{PDEType::stripNeoFOAMKeys}}(solverDict);}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00079}00079\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NeoN::la::Solver(field.exec(),\ solverDict);}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00080}00080\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00082}00082\ \ \ \ \ VolumeField\&\ field\_;}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00083}00083\ \ \ \ \ RunTime\&\ rt\_;}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00084}00084\ \ \ \ \ NeoN::la::Solver\ cachedSolver\_;}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00085}00085\ \};}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00087}00087\ \textcolor{comment}{//\ Deduction\ guide:\ Solver(field,\ rt)\ deduces\ ValueType\ from\ the\ VolumeField\ argument.}}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00088}00088\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ ValueType>}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00089}\mbox{\hyperlink{namespaceNeoFOAM_aecef654291f22551aa7a3b014e46cb67}{00089}}\ \mbox{\hyperlink{namespaceNeoFOAM_aecef654291f22551aa7a3b014e46cb67}{Solver}}(NeoN::finiteVolume::cellCentred::VolumeField<ValueType>\&,\ \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&)\ -\/>\ \mbox{\hyperlink{classNeoFOAM_1_1Solver}{Solver<ValueType>}};}
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{solver_8hpp_source_l00091}00091\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM}}
+
+\end{DoxyCode}

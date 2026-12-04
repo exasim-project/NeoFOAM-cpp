@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1Solver" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::Solver</compoundname>
+    <includes refid="solver_8hpp" local="no">solver.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename ValueType</type>
+      </param>
+      <param>
+        <type>typename MatrixValueType</type>
+        <defval>NeoN::scalar</defval>
+      </param>
+      <param>
+        <type>typename IndexType</type>
+        <defval>NeoN::localIdx</defval>
+      </param>
+      <param>
+        <type>typename SystemMatrixType</type>
+        <defval>NeoN::la::CSRMatrix&lt;MatrixValueType, IndexType&gt;</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classNeoFOAM_1_1Solver_1a0bbb1ae141b670a23d3fe0ac1b8767f9" prot="private" static="no">
+        <type>NeoN::finiteVolume::cellCentred::VolumeField&lt; ValueType &gt;</type>
+        <definition>using NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::VolumeField =  NeoN::finiteVolume::cellCentred::VolumeField&lt;ValueType&gt;</definition>
+        <argsstring></argsstring>
+        <name>VolumeField</name>
+        <qualifiedname>NeoFOAM::Solver::VolumeField</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="40" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classNeoFOAM_1_1Solver_1af29c8a307536435878d9e98894d08d03" prot="private" static="no">
+        <type><ref refid="classNeoFOAM_1_1PDE" kindref="compound">PDE</ref>&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;</type>
+        <definition>using NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::PDEType =  PDE&lt;ValueType, MatrixValueType, IndexType, SystemMatrixType&gt;</definition>
+        <argsstring></argsstring>
+        <name>PDEType</name>
+        <qualifiedname>NeoFOAM::Solver::PDEType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="41" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classNeoFOAM_1_1Solver_1a746b3e8f7b2f9de6337afd7df608bafc" prot="private" static="no">
+        <type>NeoN::la::LinearSystem&lt; MatrixValueType, ValueType, SystemMatrixType &gt;</type>
+        <definition>using NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::LinearSystemType =  NeoN::la::LinearSystem&lt;MatrixValueType, ValueType, SystemMatrixType&gt;</definition>
+        <argsstring></argsstring>
+        <name>LinearSystemType</name>
+        <qualifiedname>NeoFOAM::Solver::LinearSystemType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="42" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classNeoFOAM_1_1Solver_1af1c84b5fbda6da293bd27dd6a050ddb9" prot="private" static="no" mutable="no">
+        <type>VolumeField &amp;</type>
+        <definition>VolumeField&amp; NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::field_</definition>
+        <argsstring></argsstring>
+        <name>field_</name>
+        <qualifiedname>NeoFOAM::Solver::field_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="82" column="17" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1Solver_1a7dce3424979703ad808b90426d1629d3" prot="private" static="no" mutable="no">
+        <type><ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref> &amp;</type>
+        <definition>RunTime&amp; NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::rt_</definition>
+        <argsstring></argsstring>
+        <name>rt_</name>
+        <qualifiedname>NeoFOAM::Solver::rt_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="83" column="13" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1Solver_1a21f1a7f9feb8d69d6604b1d09c3b6b3c" prot="private" static="no" mutable="no">
+        <type>NeoN::la::Solver</type>
+        <definition>NeoN::la::Solver NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::cachedSolver_</definition>
+        <argsstring></argsstring>
+        <name>cachedSolver_</name>
+        <qualifiedname>NeoFOAM::Solver::cachedSolver_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="84" column="22" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="84" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1Solver_1a26a3d218e028031eda98b120dc745830" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::Solver</definition>
+        <argsstring>(VolumeField &amp;field, RunTime &amp;rt)</argsstring>
+        <name>Solver</name>
+        <qualifiedname>NeoFOAM::Solver::Solver</qualifiedname>
+        <param>
+          <type>VolumeField &amp;</type>
+          <declname>field</declname>
+        </param>
+        <param>
+          <type><ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref> &amp;</type>
+          <declname>rt</declname>
+        </param>
+        <briefdescription>
+<para>Construct and cache the <ref refid="namespaceNeoN" kindref="compound">NeoN</ref> solver for <computeroutput>field</computeroutput> using <computeroutput>rt&apos;s</computeroutput> fvSolution dict. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="47" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="47" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1Solver_1ada78d736c79f9320ecfa5a2bff33606f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>NeoN::la::SolverStats</type>
+        <definition>NeoN::la::SolverStats NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::solve</definition>
+        <argsstring>(PDEType &amp;pde)</argsstring>
+        <name>solve</name>
+        <qualifiedname>NeoFOAM::Solver::solve</qualifiedname>
+        <param>
+          <type>PDEType &amp;</type>
+          <declname>pde</declname>
+        </param>
+        <briefdescription>
+<para>Assemble and solve <computeroutput>pde</computeroutput> using the cached solver. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="54" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="54" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1Solver_1a4490caaf60c97732948b0406ca78aab6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>NeoN::la::SolverStats</type>
+        <definition>NeoN::la::SolverStats NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::solve</definition>
+        <argsstring>(PDEType &amp;pde, dsl::SpatialOperator&lt; ValueType &gt; &amp;&amp;rhs)</argsstring>
+        <name>solve</name>
+        <qualifiedname>NeoFOAM::Solver::solve</qualifiedname>
+        <param>
+          <type>PDEType &amp;</type>
+          <declname>pde</declname>
+        </param>
+        <param>
+          <type>dsl::SpatialOperator&lt; ValueType &gt; &amp;&amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Assemble and solve <computeroutput>pde</computeroutput> with an additional explicit RHS term. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="57" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="57" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1Solver_1acfada76f2f9fd487b18b7af791728474" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>LinearSystemType &amp;</type>
+        <definition>LinearSystemType &amp; NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::assemble</definition>
+        <argsstring>(PDEType &amp;pde)</argsstring>
+        <name>assemble</name>
+        <qualifiedname>NeoFOAM::Solver::assemble</qualifiedname>
+        <param>
+          <type>PDEType &amp;</type>
+          <declname>pde</declname>
+        </param>
+        <briefdescription>
+<para>Assemble the linear system of <computeroutput>pde</computeroutput> without solving. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="63" column="22" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="63" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1Solver_1ab48eb920fad638682aad9bc82706ae84" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>LinearSystemType &amp;</type>
+        <definition>LinearSystemType &amp; NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::assembleAndRelax</definition>
+        <argsstring>(PDEType &amp;pde)</argsstring>
+        <name>assembleAndRelax</name>
+        <qualifiedname>NeoFOAM::Solver::assembleAndRelax</qualifiedname>
+        <param>
+          <type>PDEType &amp;</type>
+          <declname>pde</declname>
+        </param>
+        <briefdescription>
+<para>Assemble and apply equation relaxation without solving. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="66" column="22" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="66" bodyend="71"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1Solver_1a487ce447fe85d848decda554ce661c4f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>NeoN::la::Solver</type>
+        <definition>static NeoN::la::Solver NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType, SystemMatrixType &gt;::createCachedSolver</definition>
+        <argsstring>(VolumeField &amp;field, RunTime &amp;rt)</argsstring>
+        <name>createCachedSolver</name>
+        <qualifiedname>NeoFOAM::Solver::createCachedSolver</qualifiedname>
+        <param>
+          <type>VolumeField &amp;</type>
+          <declname>field</declname>
+        </param>
+        <param>
+          <type><ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref> &amp;</type>
+          <declname>rt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="75" column="29" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="75" bodyend="80"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Caches a NeoN::la::Solver instance for a given field to avoid reconstructing it (and re-parsing the solver dictionary) on every time-step iteration. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Usage: <programlisting><codeline><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>uSolver<sp/>=<sp/>nf::Solver(U,<sp/>rt);<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>once<sp/>before<sp/>the<sp/>time<sp/>loop</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>inside<sp/>the<sp/>loop:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">nf::PDE&lt;NeoN::Vec3&gt;<sp/>UEqn(dsl::imp::ddt(U)<sp/>+<sp/>...);</highlight></codeline>
+<codeline><highlight class="normal">uSolver.solve(UEqn,<sp/>-1.0<sp/>*<sp/>dsl::exp::grad(p));<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>momentum<sp/>predictor</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">uSolver.assemble(UEqn);<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>or<sp/>explicit<sp/>assembly<sp/>only</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" line="38" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp" bodystart="39" bodyend="85"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1Solver_1acfada76f2f9fd487b18b7af791728474" prot="public" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>assemble</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1ab48eb920fad638682aad9bc82706ae84" prot="public" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>assembleAndRelax</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1a21f1a7f9feb8d69d6604b1d09c3b6b3c" prot="private" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>cachedSolver_</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1a487ce447fe85d848decda554ce661c4f" prot="private" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>createCachedSolver</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1af1c84b5fbda6da293bd27dd6a050ddb9" prot="private" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>field_</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1a746b3e8f7b2f9de6337afd7df608bafc" prot="private" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>LinearSystemType</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1af29c8a307536435878d9e98894d08d03" prot="private" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>PDEType</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1a7dce3424979703ad808b90426d1629d3" prot="private" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>rt_</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1ada78d736c79f9320ecfa5a2bff33606f" prot="public" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>solve</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1a4490caaf60c97732948b0406ca78aab6" prot="public" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>solve</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1a26a3d218e028031eda98b120dc745830" prot="public" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>Solver</name></member>
+      <member refid="classNeoFOAM_1_1Solver_1a0bbb1ae141b670a23d3fe0ac1b8767f9" prot="private" virt="non-virtual"><scope>NeoFOAM::Solver</scope><name>VolumeField</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
