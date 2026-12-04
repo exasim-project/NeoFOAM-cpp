@@ -25,6 +25,7 @@ target_sources(
           "auxiliary/incompressibleFields.cpp"
           "auxiliary/oldTimes.cpp"
           "auxiliary/prevIter.cpp"
+          "auxiliary/boundaryContext.cpp"
           "datastructures/meshAdapter.cpp"
           "datastructures/databaseWrapper.cpp"
           "datastructures/pde.cpp"

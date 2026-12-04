@@ -4,6 +4,7 @@
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/auxiliary/boundaryContext.hpp"
 
 #include "fvCFD.H"
 #include "pisoControl.H"
@@ -140,6 +141,8 @@ int main(int argc, char* argv[])
                     // no-op when pRefCell is -1 (no reference needed, or not on this rank)
                     pEqn.setReference(pRefCell, pRefValue);
 
+                    // the post-solve refresh sees the registered fields (e.g. phi for inletOutlet)
+                    pEqn.setBoundaryContext(nf::boundaryContext(rt));
                     pSolver.solve(pEqn);
 
                     if (piso.finalNonOrthogonalIter())
@@ -150,7 +153,7 @@ int main(int argc, char* argv[])
                 nf::reportContinuityError(phi, rt, cumulativeContErr);
 
                 nf::updateVelocity(hByA, crAU, p, U, rt);
-                U.correctBoundaryConditions();
+                nf::correctBoundaryConditions(U, rt);
             }
 
             // writes the fields registered with autoWrite(): p, U and phi

@@ -13,6 +13,7 @@ Description
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/auxiliary/boundaryContext.hpp"
 #include "NeoFOAM/fvOptions/fvOptions.hpp"
 #include "NeoFOAM/auxiliary/prevIter.hpp"
 #include "NeoFOAM/solutionControl/pimpleControl.hpp"
@@ -227,6 +228,8 @@ int main(int argc, char* argv[])
                         // no-op when pRefCell is -1 (no reference needed, or not on this rank)
                         pEqn.setReference(pRefCell, pRefValue);
 
+                        // the post-solve refresh sees the registered fields (e.g. phi for inletOutlet)
+                        pEqn.setBoundaryContext(nf::boundaryContext(rt));
                         auto statsP = pSolver.solve(pEqn);
                         if (!havePRes)
                         {
@@ -243,12 +246,12 @@ int main(int argc, char* argv[])
                     // pimpleFoam/pEqn.H: explicitly relax pressure for the momentum corrector,
                     // p.relax(); the boundary is re-evaluated instead of relaxed, see nf::relax
                     nf::relax(p, rt, finalIter);
-                    p.correctBoundaryConditions();
+                    nf::correctBoundaryConditions(p, rt);
 
                     nf::reportContinuityError(phi, rt, cumulativeContErr);
 
                     nf::updateVelocity(hByA, crAU, p, U, rt);
-                    U.correctBoundaryConditions();
+                    nf::correctBoundaryConditions(U, rt);
                 }
 
                 if (havePRes)

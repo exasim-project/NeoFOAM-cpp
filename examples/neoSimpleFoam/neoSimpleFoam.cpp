@@ -13,6 +13,7 @@ Description
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/auxiliary/boundaryContext.hpp"
 #include "NeoFOAM/compatibility/fvSolution.hpp"
 #include "NeoFOAM/fvOptions/fvOptions.hpp"
 #include "NeoFOAM/auxiliary/prevIter.hpp"
@@ -118,6 +119,10 @@ int main(int argc, char* argv[])
 
             // SIMPLE / SIMPLEC pressure-velocity coupling (single pass, no inner PISO loop)
             {
+                // TODO 7: OpenFOAM handles this via #include pEqn.H to keep the code short.
+                // can we use a lambda function pEqnUpdate(...) defined in pEqn.hpp to shorten
+                // all these verbose details?
+
                 auto [crAU, hByA] = nf::computeRAUandHByA(UEqn, uSolver);
                 nf::constrainHbyA(U, p, hByA);
 
@@ -141,13 +146,6 @@ int main(int argc, char* argv[])
                     nf::subtractConsistentHbyA(hByA, crAU, crAtU, p);
                 }
 
-                // TODO 5: in openFoam this happens somewhere else and not in the toplevel solver
-                // totalPressure needs phi and U to subtract the dynamic head on inflow
-                // faces; without them it degenerates to a fixedValue at p0.
-                fvcc::BoundaryContext pCtx;
-                pCtx.insert("phi", phi);
-                pCtx.insert("U", U);
-
                 while (simple.correctNonOrthogonal())
                 {
                     // Refresh the pressure boundary BEFORE assembly. OpenFOAM's fvMatrix
@@ -155,7 +153,7 @@ int main(int argc, char* argv[])
                     // total-pressure value built from the current phi/U is what the laplacian
                     // discretises; correcting only after the solve would assemble every
                     // iteration against the previous one's boundary value.
-                    p.correctBoundaryConditions(pCtx);
+                    nf::correctBoundaryConditions(p, rt);
 
                     // p and rt are bound by pSolver.solve, as for UEqn
                     nf::PDE<NeoN::scalar> pEqn(
@@ -170,8 +168,9 @@ int main(int argc, char* argv[])
                     pEqn.setReference(pRefCell, pRefValue);
 
                     // the post-solve refresh (fvMatrix::solveSegregated's
-                    // psi.correctBoundaryConditions()) needs phi and U for totalPressure
-                    pEqn.setBoundaryContext(pCtx);
+                    // psi.correctBoundaryConditions()) sees the registered fields, e.g. phi and
+                    // U for totalPressure
+                    pEqn.setBoundaryContext(nf::boundaryContext(rt));
                     pSolver.solve(pEqn);
 
                     if (simple.finalNonOrthogonalIter())
@@ -184,10 +183,10 @@ int main(int argc, char* argv[])
                 // simpleFoam/pEqn.H: explicitly relax pressure for the momentum corrector,
                 // p.relax(); the boundary is re-evaluated instead of relaxed, see nf::relax
                 nf::relax(p, rt);
-                p.correctBoundaryConditions(pCtx);
+                nf::correctBoundaryConditions(p, rt);
 
                 nf::updateVelocity(hByA, crAtU, p, U, rt);
-                U.correctBoundaryConditions();
+                nf::correctBoundaryConditions(U, rt);
             }
 
             turb->correct(U, phi, rt);
