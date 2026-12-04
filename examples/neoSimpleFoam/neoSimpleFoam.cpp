@@ -78,6 +78,10 @@ int main(int argc, char* argv[])
         );
         NeoN::scalar cumulativeContErr = 0.0;
 
+        // solve UEqn and pEqn, which are built from their expressions alone and bound here
+        auto uSolver = nf::Solver(U, rt);
+        auto pSolver = nf::Solver(p, rt);
+
         // as OpenFOAM's createFvOptions.H; only supported option types are applied
         nf::FvOptions fvOptions(rt);
 
@@ -89,13 +93,10 @@ int main(int argc, char* argv[])
 
             // as simpleFoam's solve(UEqn == -fvc::grad(p)): the rhs is added per solve only, so
             // UEqn's stored system (used for rAU, rAtU and HbyA) excludes grad(p)
-            // TODO 3: use the version without U and rt in the ctor
-            nf::PDESolver<NeoN::Vec3> UEqn(
+            nf::PDE<NeoN::Vec3> UEqn(
                 dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
-                        + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU())
-                    == -1.0 * dsl::exp::grad(p),
-                U,
-                rt
+                    + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU())
+                == -1.0 * dsl::exp::grad(p)
             );
 
             // simpleFoam/UEqn.H: UEqn.relax()
@@ -104,15 +105,15 @@ int main(int argc, char* argv[])
             // simpleFoam/UEqn.H: fvOptions.constrain(UEqn), applied to the relaxed system
             fvOptions.constrain(UEqn);
 
-            // Without the predictor, computeRAUandHByA assembles and relaxes UEqn itself
+            // Without the predictor, computeRAUandHByA binds, assembles and relaxes UEqn itself
             if (simple.momentumPredictor())
             {
-                UEqn.solve();
+                uSolver.solve(UEqn);
             }
 
             // SIMPLE / SIMPLEC pressure-velocity coupling (single pass, no inner PISO loop)
             {
-                auto [crAU, hByA] = nf::computeRAUandHByA(UEqn);
+                auto [crAU, hByA] = nf::computeRAUandHByA(UEqn, uSolver);
                 nf::constrainHbyA(U, p, hByA);
 
                 // SIMPLEC: rAtU absorbs off-diagonal coupling; for plain SIMPLE crAtU == crAU.
@@ -131,6 +132,7 @@ int main(int argc, char* argv[])
                     nf::subtractConsistentHbyA(hByA, crAU, crAtU, p);
                 }
 
+                // TODO 5: can't we use the fieldDatabase for that?
                 auto pPrev = NeoN::dsl::fieldRelaxationSnapshot(p);
 
                 // TODO 5: in openFoam this happens somewhere else and not in the toplevel solver
@@ -149,11 +151,9 @@ int main(int argc, char* argv[])
                     // iteration against the previous one's boundary value.
                     p.correctBoundaryConditions(pCtx);
 
-                    // TODO 3 use the ctor without p, rt
-                    nf::PDESolver<NeoN::scalar> pEqn(
-                        dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA),
-                        p,
-                        rt
+                    // p and rt are bound by pSolver.solve, as for UEqn
+                    nf::PDE<NeoN::scalar> pEqn(
+                        dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA)
                     );
 
                     // Required so updateFaceVelocity can subtract the non-orthogonal
@@ -163,7 +163,7 @@ int main(int argc, char* argv[])
                     // no-op when pRefCell is -1 (no reference needed, or not on this rank)
                     pEqn.setReference(pRefCell, pRefValue);
 
-                    pEqn.solve();
+                    pSolver.solve(pEqn);
                     // Mirrors the psi.correctBoundaryConditions() that closes
                     // fvMatrix::solveSegregated, so the boundary tracks the new solution.
                     p.correctBoundaryConditions(pCtx);
