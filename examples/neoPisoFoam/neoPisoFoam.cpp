@@ -4,6 +4,7 @@
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/fvOptions/fvOptions.hpp"
 #include "NeoFOAM/turbulenceModels/turbulenceModel.hpp"
 
 #include "fvCFD.H"
@@ -57,13 +58,16 @@ int main(int argc, char* argv[])
 
         turb->validate(U);
 
-        // TODO: surface interpolation also instantiated in turbulence model -> doubled?!
+        // TODO 0: surface interpolation also instantiated in turbulence model -> doubled?!
         auto surfInterpol = fvcc::SurfaceInterpolation<NeoN::scalar>(
             rt.exec,
             rt.nfMesh,
             NeoN::TokenList({std::string("linear")})
         );
         NeoN::scalar cumulativeContErr = 0.0;
+
+        // as OpenFOAM's createFvOptions.H; only supported option types are applied
+        nf::FvOptions fvOptions(rt);
 
         auto uSolver = nf::Solver(U, rt);
         auto pSolver = nf::Solver(p, rt);
@@ -107,7 +111,8 @@ int main(int argc, char* argv[])
                 == -1.0 * dsl::exp::grad(p)
             );
 
-            UEqn.relax(); // pisoFoam/UEqn.H: UEqn.relax()
+            UEqn.relax();              // pisoFoam/UEqn.H: UEqn.relax()
+            fvOptions.constrain(UEqn); // pisoFoam/UEqn.H: fvOptions.constrain(UEqn)
 
             // Without the predictor, computeRAUandHByA binds, assembles and relaxes UEqn itself
             if (piso.momentumPredictor())
@@ -143,7 +148,7 @@ int main(int argc, char* argv[])
 
                     // updateFaceVelocity reconstructs phi from this pressure system; keep the
                     // non-orthogonal faceFluxCorrection so the reconstruction can add it back.
-                    // TODO find a more suitable spot
+                    // TODO 1: find a more suitable spot
                     pEqn.keepFaceFluxCorrection(true);
 
                     // no-op when pRefCell is -1 (no reference needed, or not on this rank)
