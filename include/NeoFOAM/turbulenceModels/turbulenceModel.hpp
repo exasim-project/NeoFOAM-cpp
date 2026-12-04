@@ -23,6 +23,9 @@ namespace NeoFOAM
  * instantiated by name through `TurbulenceModel::create(rt, nu)`, which reads
  * the model name from constant/turbulenceProperties.  Models own all transport
  * scalars (nuTilda, nut, …) and map their own solver subdicts in their constructors.
+ * Transported fields with a time derivative are registered in the RunTime's
+ * "VectorCollection" and marked with keepOldTimes(), so the solver's rotateOldTimes(rt)
+ * rotates them together with U and phi.
  */
 class TurbulenceModel :
     public NeoN::RuntimeSelectionFactory<
@@ -92,16 +95,6 @@ public:
      * reads the U^n gradU() left by the previous step's correct().
      */
     virtual void updateGradU(const nnfvcc::VolumeField<NeoN::Vec3>& U) = 0;
-
-    /**
-     * @brief Rotate old times of fields the model keeps outside the solver's VectorCollection.
-     *
-     * Fields registered in the solver's "VectorCollection" and marked with keepOldTimes() are
-     * rotated by the solver's rotateOldTimes(rt); models only override this for fields in a
-     * model-owned database (e.g. SpalartAllmarasDDES::nuTilda). Call it once per time step,
-     * next to rotateOldTimes(rt).
-     */
-    virtual void rotateOldTimes() {}
 
     /** @brief Write model-owned fields (nuTilda, nut, …) to disk. */
     virtual void write(MeshAdapter& mesh) const = 0;

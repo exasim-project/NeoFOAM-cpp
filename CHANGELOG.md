@@ -18,6 +18,7 @@
 - Added forceCoeffs functionObject and required infrastructure e.g. IO helpers [#265](https://github.com/exasim-project/NeoFOAM/pull/265)
 
 ## Development
+- SpalartAllmarasDDES built from a RunTime registers nuTilda in the solver's field collection, marked with `keepOldTimes`, so `rotateOldTimes(rt)` rotates it like k, epsilon and omega; neoPisoFoam and neoPimpleFoam no longer call `turb->rotateOldTimes()`, and `TurbulenceModel::rotateOldTimes()` is removed. Constructed without a database (tests), nuTilda stays in the model-owned database and `SpalartAllmarasDDES::rotateOldTimes()` rotates it [#XXX](https://github.com/exasim-project/NeoFOAM-cpp/pull/XXX)
 - Add `createIncompressibleFields` and `createUniformSurfaceField` helpers and use them, together with `createMappedFvSolutionDicts`, to deduplicate the field setup of neoIcoFoam, neoPisoFoam, neoPimpleFoam and neoSimpleFoam [#XXX](https://github.com/exasim-project/NeoFOAM-cpp/pull/XXX)
 - Point CI at this repository: mirror branches to and trigger the LRZ GitLab project greole/neofoam-solver, build this repository (not NeoFOAM) in the CPU workflows, and merge this repository's PR in coordinated merges [#35](https://github.com/exasim-project/NeoFOAM-solver/pull/35)
 - Update submodule regularly by dependabot [#209](https://github.com/exasim-project/NeoFOAM/pull/209)

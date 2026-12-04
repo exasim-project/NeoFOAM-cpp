@@ -91,19 +91,16 @@ int main(int argc, char* argv[])
             rt.t = runTime.time().value();
             NeoN::Logging::info("Time = {}", rt.t);
 
-            // rotates every field marked with keepOldTimes (U, phi and e.g. k/epsilon);
-            // turb->rotateOldTimes() covers fields in a model-owned database (SA's nuTilda)
-            // TODO 1. can we make rotateOldTimes variadic so that can be called
-            // nf::rotateOldTimes(rt); and nf::rotateOldTimes(rt, turb);
+            // rotates every field marked with keepOldTimes (U, phi and the turbulence model's
+            // transported fields, e.g. nuTilda or k/epsilon)
             nf::rotateOldTimes(rt);
-            turb->rotateOldTimes();
 
             auto [maxCoNum, meanCoNum] = fvcc::computeCoNum(phi, rt.dt);
             NeoN::Logging::info("Courant Number mean: {} max: {}", meanCoNum, maxCoNum);
             nf::syncRunTimes(runTime, rt, maxCoNum);
 
             // Momentum predictor
-            // TODO check if == can be used
+            // TODO 2. check if == can be used
             nf::PDE<NeoN::Vec3> UEqn(
                 dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
                 + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU())
@@ -114,6 +111,7 @@ int main(int argc, char* argv[])
             // Without the predictor, computeRAUandHByA binds, assembles and relaxes UEqn itself
             if (piso.momentumPredictor())
             {
+            // TODO 2. check if == can be used
                 uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));
             }
 
@@ -140,6 +138,7 @@ int main(int argc, char* argv[])
                     // Pressure corrector
                     // p and rt are bound by pSolver.solve, as for UEqn
                     nf::PDE<NeoN::scalar> pEqn(
+            // TODO 2. check if == can be used
                         NeoN::dsl::imp::laplacian(rAU, p) - NeoN::dsl::exp::div(phiHbyA)
                     );
 
@@ -168,6 +167,7 @@ int main(int argc, char* argv[])
             turb->correct(U, phi, rt);
 
             runTime.write();
+            // TODO 3 can we handle write via our runtime like in OpenFOAM
             if (runTime.outputTime())
             {
                 NeoN::Logging::info("Writing p");

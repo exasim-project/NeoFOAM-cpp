@@ -27,6 +27,7 @@
 
 #include "NeoFOAM/turbulenceModels/spalartAllmarasDDES.hpp"
 #include "NeoFOAM/auxiliary/bound.hpp"
+#include "NeoFOAM/auxiliary/oldTimes.hpp"
 #include "NeoFOAM/auxiliary/writers.hpp"
 #include "NeoFOAM/auxiliary/readers.hpp"
 #include "NeoFOAM/compatibility/fvSolution.hpp"
@@ -323,7 +324,8 @@ nnfvcc::VolumeField<scalar> buildDelta(const NeoN::Executor& exec, MeshAdapter& 
 // ============================================================
 
 SpalartAllmarasDDES::SpalartAllmarasDDES(RunTime& rt, const nnfvcc::VolumeField<scalar>& nu)
-    : SpalartAllmarasDDES(rt.exec, rt.mesh, nu)
+    // nuTilda joins the solver's field collection, so rotateOldTimes(rt) rotates it with U and phi
+    : SpalartAllmarasDDES(rt.exec, rt.mesh, nu, &rt.db)
 {
     // Replace the default Gauss grad operators with the gradSchemes-configured ones from
     // the RunTime cache, so grad(U)/grad(nuTilda) honour the chosen scheme (e.g. cellLimited)
@@ -341,7 +343,8 @@ SpalartAllmarasDDES::SpalartAllmarasDDES(RunTime& rt, const nnfvcc::VolumeField<
 SpalartAllmarasDDES::SpalartAllmarasDDES(
     const NeoN::Executor& exec,
     MeshAdapter& meshAdapter,
-    const nnfvcc::VolumeField<scalar>& nu
+    const nnfvcc::VolumeField<scalar>& nu,
+    NeoN::Database* fieldDb
 )
     : SpalartAllmarasDDES(
         exec,
@@ -349,7 +352,8 @@ SpalartAllmarasDDES::SpalartAllmarasDDES(
         nu,
         buildWallDist(exec, meshAdapter),
         buildNearWallDist(exec, meshAdapter),
-        buildDelta(exec, meshAdapter)
+        buildDelta(exec, meshAdapter),
+        fieldDb
     )
 {
     // Read initial nuTilda and nut from the current time directory.
@@ -387,7 +391,8 @@ SpalartAllmarasDDES::SpalartAllmarasDDES(
     const nnfvcc::VolumeField<scalar>& nu,
     const nnfvcc::VolumeField<scalar>& wallDist,
     const nnfvcc::VolumeField<scalar>& nearWallDist,
-    const nnfvcc::VolumeField<scalar>& delta
+    const nnfvcc::VolumeField<scalar>& delta,
+    NeoN::Database* fieldDb
 )
     : exec_(exec)
     , mesh_(mesh)
@@ -396,7 +401,8 @@ SpalartAllmarasDDES::SpalartAllmarasDDES(
     , nearWallDist_(nearWallDist)
     , delta_(delta)
     , turbDb_()
-    , nuTilda_(registerNuTilda(turbDb_, exec, mesh))
+    , ownsNuTildaDb_(fieldDb == nullptr)
+    , nuTilda_(registerNuTilda(fieldDb != nullptr ? *fieldDb : turbDb_, exec, mesh))
     , nut_(exec, "nut", mesh, fvcc::createCalculatedBCs<nnfvcc::VolumeBoundary<scalar>>(mesh))
     , surfNu_(
           exec,
@@ -435,6 +441,11 @@ SpalartAllmarasDDES::SpalartAllmarasDDES(
     , cw1_(coeffs_.Cb1 / (coeffs_.kappa * coeffs_.kappa) + (1.0 + coeffs_.Cb2) / coeffs_.sigmaNut)
 {
     surfInterp_.interpolate(nu_, surfNu_);
+    if (!ownsNuTildaDb_)
+    {
+        // rotated by the solver's rotateOldTimes(rt), like k/epsilon/omega
+        keepOldTimes(nuTilda_);
+    }
 }
 
 nnfvcc::VolumeField<scalar>& SpalartAllmarasDDES::registerNuTilda(
@@ -608,7 +619,13 @@ void SpalartAllmarasDDES::correct(
     correct(U, phi, nuTilda_, nut_, rt);
 }
 
-void SpalartAllmarasDDES::rotateOldTimes() { fvcc::rotateOldTimes(nuTilda_); }
+void SpalartAllmarasDDES::rotateOldTimes()
+{
+    if (ownsNuTildaDb_)
+    {
+        fvcc::rotateOldTimes(nuTilda_);
+    }
+}
 
 void SpalartAllmarasDDES::write(MeshAdapter& mesh) const
 {

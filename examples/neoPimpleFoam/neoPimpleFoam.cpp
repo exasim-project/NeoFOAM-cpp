@@ -130,10 +130,9 @@ int main(int argc, char* argv[])
         {
             NeoN::Logging::info("Time = {}", rt.t);
 
-            // rotates every field marked with keepOldTimes (U, phi and e.g. k/epsilon);
-            // turb->rotateOldTimes() covers fields in a model-owned database (SA's nuTilda)
+            // rotates every field marked with keepOldTimes (U, phi and the turbulence model's
+            // transported fields, e.g. nuTilda or k/epsilon)
             nf::rotateOldTimes(rt);
-            turb->rotateOldTimes();
 
             auto [maxCoNum, meanCoNum] = fvcc::computeCoNum(phi, rt.dt);
             NeoN::Logging::info("Courant Number mean: {} max: {}", meanCoNum, maxCoNum);
