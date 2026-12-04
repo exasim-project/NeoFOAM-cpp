@@ -13,11 +13,10 @@ Description
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/auxiliary/boundaryContext.hpp"
 #include "NeoFOAM/compatibility/fvSolution.hpp"
-// Included explicitly rather than relying on the generated NeoFOAM.hpp: that header is
-// produced by a `file(GLOB_RECURSE ... *.hpp)` in include/CMakeLists.txt WITHOUT
-// CONFIGURE_DEPENDS, so a newly added header is invisible until someone re-runs cmake.
-#include "NeoFOAM/algorithms/velocityDamping.hpp"
+#include "NeoFOAM/fvOptions/fvOptions.hpp"
+#include "NeoFOAM/auxiliary/prevIter.hpp"
 
 #include "fvCFD.H"
 #include "simpleControl.H"
@@ -25,7 +24,6 @@ Description
 
 #include <memory>
 #include <string>
-#include <vector>
 
 using Foam::Info;
 using Foam::endl;
@@ -53,25 +51,21 @@ int main(int argc, char* argv[])
 
 #include "createFields.H"
 
+        nf::createMappedFvSolutionDicts(rt);
         auto& solverDict = rt.fvSolutionDict.subDict("solvers");
-        solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));
-        solverDict.subDict("U") = nf::mapFvSolution(solverDict.subDict("U"));
+        // TODO 2 move this out of the solver to a corresponding NeoFOAM library part
+        // this should be also available for other solver that provide turbulence
         for (const auto& field : {"k", "omega", "epsilon"})
         {
             if (solverDict.contains(field))
+            {
                 solverDict.subDict(field) = nf::mapFvSolution(solverDict.subDict(field));
+            }
         }
-        auto& schemesDict = rt.fvSchemesDict;
-        schemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
+        rt.fvSchemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
 
-        fvcc::VectorCollection& vectorCollection =
-            fvcc::VectorCollection::instance(rt.db, "VectorCollection");
-
-        auto& p = nf::constructAndRegister(vectorCollection, rt, ofP, false);
-        auto& U = nf::constructAndRegister(vectorCollection, rt, ofU, false);
-
-        NeoN::Logging::info("Creating phi");
-        auto& phi = nf::constructAndRegister(vectorCollection, rt, ofPhi, false);
+        // p, phi and U are references to the fields registered in the VectorCollection
+        auto [p, phi, U] = nf::createIncompressibleFields(rt, ofP, ofU, ofPhi);
 
         auto nu = nf::constructFrom(rt.exec, rt.nfMesh, tnu());
 
@@ -86,90 +80,12 @@ int main(int argc, char* argv[])
         );
         NeoN::scalar cumulativeContErr = 0.0;
 
-        // ---- fvOptions: velocityDampingConstraint ------------------------------------------
-        // NeoFOAM has no fvOptions layer. Rather than let a case that ships
-        // system/fvOptions run silently without its constraints, read the one
-        // constraint this solver supports and apply it through PDE::setPostRelaxConstraint.
-        // Anything else in the file is reported as unsupported instead of ignored.
-        struct VelocityDamping
-        {
-            std::string name;
-            NeoN::scalar UMax;
-            NeoN::scalar C;
-        };
-        std::vector<VelocityDamping> dampings;
-        {
-            Foam::IOobject fvOptionsHeader(
-                "fvOptions",
-                runTime.system(),
-                mesh,
-                Foam::IOobject::READ_IF_PRESENT,
-                Foam::IOobject::NO_WRITE
-            );
+        // solve UEqn and pEqn, which are built from their expressions alone and bound here
+        auto uSolver = nf::Solver(U, rt);
+        auto pSolver = nf::Solver(p, rt);
 
-            if (fvOptionsHeader.typeHeaderOk<Foam::IOdictionary>(false))
-            {
-                Foam::IOdictionary fvOptionsDict(fvOptionsHeader);
-                for (const Foam::entry& e : fvOptionsDict)
-                {
-                    if (!e.isDict()) continue;
-                    const Foam::dictionary& sub = e.dict();
-                    const Foam::word type = sub.getOrDefault<Foam::word>("type", Foam::word::null);
-
-                    if (type != "velocityDampingConstraint")
-                    {
-                        NeoN::Logging::warn(
-                            "fvOptions '{}' has type '{}', which NeoFOAM does not implement -- "
-                            "it is NOT applied (OpenFOAM would apply it).",
-                            std::string(e.keyword()),
-                            std::string(type)
-                        );
-                        continue;
-                    }
-
-                    // fv::option::active_, read from the option dict itself.
-                    if (!sub.getOrDefault<Foam::Switch>("active", true))
-                    {
-                        NeoN::Logging::info(
-                            "fvOptions '{}': velocityDampingConstraint inactive, skipped",
-                            std::string(e.keyword())
-                        );
-                        continue;
-                    }
-
-                    // fv::option puts coefficients in <type>Coeffs when present, else the
-                    // dict itself.
-                    const Foam::dictionary& coeffs =
-                        sub.optionalSubDict(type + "Coeffs", Foam::keyType::LITERAL);
-
-                    const Foam::word mode = coeffs.getOrDefault<Foam::word>("selectionMode", "all");
-                    if (mode != "all")
-                    {
-                        NeoN::Logging::warn(
-                            "fvOptions '{}': selectionMode '{}' is not supported (only 'all'); "
-                            "the constraint is NOT applied.",
-                            std::string(e.keyword()),
-                            std::string(mode)
-                        );
-                        continue;
-                    }
-
-                    // OpenFOAM applies every option, so their diagonal contributions accumulate.
-                    dampings.push_back(
-                        {std::string(e.keyword()),
-                         coeffs.get<Foam::scalar>("UMax"),
-                         coeffs.getOrDefault<Foam::scalar>("C", 1.0)}
-                    );
-                    const VelocityDamping& d = dampings.back();
-                    NeoN::Logging::info(
-                        "fvOptions '{}': velocityDampingConstraint active, UMax = {}, C = {}",
-                        d.name,
-                        d.UMax,
-                        d.C
-                    );
-                }
-            }
-        }
+        // as OpenFOAM's createFvOptions.H; only supported option types are applied
+        nf::FvOptions fvOptions(rt);
 
         NeoN::Logging::info("Starting time loop");
         while (runTime.loop())
@@ -177,140 +93,17 @@ int main(int argc, char* argv[])
             rt.t = runTime.time().value();
             NeoN::Logging::info("Time = {}", rt.t);
 
-            nf::PDESolver<NeoN::Vec3> UEqn(
-                dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
-                    + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU()),
-                U,
-                rt
-            );
+            // as simpleControl::loop(): store the previous iteration of the fields with a
+            // field relaxation factor, which nf::relax blends against
+            nf::storePrevIterFields(rt);
 
-            // simpleFoam/UEqn.H: UEqn.relax()
-            UEqn.relax();
-
-            // simpleFoam/UEqn.H: fvOptions.constrain(UEqn), applied to the relaxed system before
-            // -grad(p) is added and before the solve. Registered per step because UEqn is
-            // rebuilt each iteration.
-            if (!dampings.empty())
-            {
-                UEqn.setPostRelaxConstraint(
-                    [&](auto& ls)
-                    {
-                        for (const auto& d : dampings)
-                        {
-                            if (d.UMax <= 0.0) continue;
-                            Foam::label nDamped = static_cast<Foam::label>(
-                                nf::applyVelocityDamping(ls, U, d.UMax, d.C)
-                            );
-                            Foam::reduce(nDamped, Foam::sumOp<Foam::label>());
-                            NeoN::Logging::info(
-                                "{}: velocityDampingConstraint damped {} cells, with max limit {}",
-                                d.name,
-                                nDamped,
-                                d.UMax
-                            );
-                        }
-                    }
-                );
-            }
-
-            if (simple.momentumPredictor())
-            {
-                UEqn.solve(-1.0 * dsl::exp::grad(p));
-            }
-            else
-            {
-                UEqn.assembleAndRelax();
-            }
-
-            // SIMPLE / SIMPLEC pressure-velocity coupling (single pass, no inner PISO loop)
-            {
-                auto [crAU, hByA] = nf::computeRAUandHByA(UEqn);
-                nf::constrainHbyA(U, p, hByA);
-
-                // SIMPLEC: rAtU absorbs off-diagonal coupling; for plain SIMPLE crAtU == crAU.
-                const bool consistent = simple.consistent();
-                fvcc::VolumeField<NeoN::scalar> crAtU =
-                    consistent ? nf::computeRAtU(UEqn, crAU) : crAU;
-
-                fvcc::SurfaceField<NeoN::scalar> rAU = surfInterpol.interpolate(crAtU);
-                rAU.name = "rAUf";
-
-                auto phiHbyA = nf::flux(hByA);
-
-                if (consistent)
-                {
-                    nf::addConsistentFluxCorrection(phiHbyA, crAU, crAtU, p, rt.fvSchemesDict);
-                    nf::subtractConsistentHbyA(hByA, crAU, crAtU, p);
-                }
-
-                auto pPrev = NeoN::dsl::fieldRelaxationSnapshot(p);
-
-                // totalPressure needs phi and U to subtract the dynamic head on inflow
-                // faces; without them it degenerates to a fixedValue at p0.
-                fvcc::BoundaryContext pCtx;
-                pCtx.insert("phi", phi);
-                pCtx.insert("U", U);
-
-                while (simple.correctNonOrthogonal())
-                {
-                    // Refresh the pressure boundary BEFORE assembly. OpenFOAM's fvMatrix
-                    // constructor calls psi.boundaryField().updateCoeffs(), so the
-                    // total-pressure value built from the current phi/U is what the laplacian
-                    // discretises; correcting only after the solve would assemble every
-                    // iteration against the previous one's boundary value.
-                    p.correctBoundaryConditions(pCtx);
-
-                    nf::PDESolver<NeoN::scalar> pEqn(
-                        NeoN::dsl::imp::laplacian(rAU, p) - NeoN::dsl::exp::div(phiHbyA),
-                        p,
-                        rt
-                    );
-
-                    // Required so updateFaceVelocity can subtract the non-orthogonal
-                    // faceFluxCorrection and keep phi consistent with the corrected snGrad.
-                    pEqn.linearSystem().keepFaceFluxCorrection(true);
-
-                    if (ofP.needReference() && pRefCell >= 0)
-                    {
-                        pEqn.setReference(pRefCell, pRefValue);
-                    }
-
-                    pEqn.solve();
-                    // Mirrors the psi.correctBoundaryConditions() that closes
-                    // fvMatrix::solveSegregated, so the boundary tracks the new solution.
-                    p.correctBoundaryConditions(pCtx);
-
-                    if (simple.finalNonOrthogonalIter())
-                    {
-                        nf::updateFaceVelocity(phiHbyA, pEqn, phi);
-                    }
-                }
-                nf::reportContinuityError(phi, rt, cumulativeContErr);
-
-                NeoN::dsl::applyFieldRelaxation(
-                    p,
-                    pPrev,
-                    nf::lookupFieldRelaxation(rt.fvSolutionDict, "p", false)
-                        .value_or(NeoN::scalar(1))
-                );
-                p.correctBoundaryConditions(pCtx);
-
-                nf::updateVelocity(hByA, crAtU, p, U, rt);
-                U.correctBoundaryConditions();
-            }
+#include "UEqn.H"
+#include "pEqn.H"
 
             turb->correct(U, phi, rt);
 
+            // writes the fields registered with autoWrite(): p, U, phi and the turbulence fields
             runTime.write();
-            if (runTime.outputTime())
-            {
-                NeoN::Logging::info("Writing p");
-                write(p, mesh);
-                NeoN::Logging::info("Writing U");
-                write(U, mesh);
-                NeoN::Logging::info("Writing turbulence variables");
-                turb->write(mesh);
-            }
 
             runTime.printExecutionTime(Info);
         }

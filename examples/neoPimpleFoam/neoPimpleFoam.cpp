@@ -13,6 +13,9 @@ Description
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/auxiliary/boundaryContext.hpp"
+#include "NeoFOAM/fvOptions/fvOptions.hpp"
+#include "NeoFOAM/auxiliary/prevIter.hpp"
 #include "NeoFOAM/solutionControl/pimpleControl.hpp"
 #include "NeoFOAM/turbulenceModels/turbulenceModel.hpp"
 
@@ -56,17 +59,10 @@ int main(int argc, char* argv[])
 #include "createFields.H"
 
         nf::createMappedFvSolutionDicts(rt);
-        auto& schemesDict = rt.fvSchemesDict;
-        schemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
+        rt.fvSchemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
 
-        fvcc::VectorCollection& vectorCollection =
-            fvcc::VectorCollection::instance(rt.db, "VectorCollection");
-
-        auto& p = nf::constructAndRegister(vectorCollection, rt, ofP, false);
-        auto& U = nf::constructAndRegister(vectorCollection, rt, ofU, false);
-
-        NeoN::Logging::info("Creating phi");
-        auto& phi = nf::constructAndRegister(vectorCollection, rt, ofPhi, false);
+        // p, phi and U are references to the fields registered in the VectorCollection
+        auto [p, phi, U] = nf::createIncompressibleFields(rt, ofP, ofU, ofPhi);
 
         auto nu = nf::constructFrom(rt.exec, rt.nfMesh, tnu());
 
@@ -102,6 +98,9 @@ int main(int argc, char* argv[])
 
         NeoN::scalar cumulativeContErr = 0.0;
 
+        // as OpenFOAM's createFvOptions.H; only supported option types are applied
+        nf::FvOptions fvOptions(rt);
+
         auto uSolver = nf::Solver(U, rt);
         auto pSolver = nf::Solver(p, rt);
 
@@ -120,6 +119,16 @@ int main(int argc, char* argv[])
             return {mi, mf};
         };
 
+        // fvSchemes is read once at startup, so the U ddt scheme cannot change during the run.
+        // steadyState is rejected: ddtFluxCorr would apply a BDF1 correction where OpenFOAM's
+        // steadyState ddtCorr is zero.
+        const auto ddtSchemeU = nf::ddtScheme(rt, U);
+        NF_ASSERT(
+            ddtSchemeU == fvcc::DdtScheme::BDF1 || ddtSchemeU == fvcc::DdtScheme::BDF2,
+            "neoPimpleFoam: only Euler/backward ddt schemes are supported; use neoSimpleFoam "
+            "for steady cases"
+        );
+
         // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
         NeoN::Logging::info("Starting time loop");
@@ -127,9 +136,9 @@ int main(int argc, char* argv[])
         {
             NeoN::Logging::info("Time = {}", rt.t);
 
-            fvcc::rotateOldTimes(U);
-            fvcc::rotateOldTimes(phi);
-            turb->rotateOldTimes();
+            // rotates every field marked with keepOldTimes (U, phi and the turbulence model's
+            // transported fields, e.g. nuTilda or k/epsilon)
+            nf::rotateOldTimes(rt);
 
             auto [maxCoNum, meanCoNum] = fvcc::computeCoNum(phi, rt.dt);
             NeoN::Logging::info("Courant Number mean: {} max: {}", meanCoNum, maxCoNum);
@@ -141,51 +150,11 @@ int main(int argc, char* argv[])
                 NeoN::Logging::info("PIMPLE outer corrector");
                 const bool finalIter = pimpleLoop.finalIter();
 
-                // Snapshot p at the TOP of each outer corrector (deep copy of
-                // the internal vector) so we can blend against it after the pressure solve.
-                auto prevP = NeoN::dsl::fieldRelaxationSnapshot(p);
+                // as pimpleControl::loop(): store the previous iteration of the fields with a
+                // field relaxation factor, which nf::relax blends against
+                nf::storePrevIterFields(rt);
 
-                // On the first outer corrector reuse turb->gradU() (already at U^n) to avoid
-                // an extra grad(U) allocation; later correctors update localGradU in place.
-                const fvcc::VolumeField<NeoN::Tensor>* gradUPtr = nullptr;
-                if (pimpleLoop.firstIter())
-                {
-                    gradUPtr = &turb->gradU();
-                }
-                else
-                {
-                    nf::gradScheme(rt, "grad(U)").gradTensor(U, localGradU, dsl::Coeff {});
-                    // Refill the processor tail with neighbour-cell gradients (see above).
-                    localGradU.correctBoundaryConditions();
-                    gradUPtr = &localGradU;
-                }
-                const auto& gradU = *gradUPtr;
-
-                nf::PDE<NeoN::Vec3> UEqn(
-                    dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
-                    + dsl::exp::viscousStress(nu, turb->nut(), gradU)
-                );
-
-                const auto ddtScheme = UEqn.ddtScheme();
-                NF_ASSERT(
-                    ddtScheme != fvcc::DdtScheme::None,
-                    "neoPimpleFoam: steadyState ddt unsupported in v1 (BDF1/BDF2 only)"
-                );
-
-                UEqn.setFinalIter(finalIter);
-                UEqn.relax(); // pimpleFoam/UEqn.H: UEqn.relax()
-
-                if (piso.momentumPredictor())
-                {
-                    auto statsU = uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));
-                    residuals["U"] = reduceU(statsU);
-                }
-                else
-                {
-                    // Relax unconditionally so computeRAUandHByA reads the relaxed diagonal
-                    // regardless of whether the momentum predictor runs.
-                    uSolver.assembleAndRelax(UEqn);
-                }
+#include "UEqn.H"
 
                 std::pair<NeoN::scalar, NeoN::scalar> pRes {};
                 bool havePRes = false;
@@ -193,61 +162,7 @@ int main(int argc, char* argv[])
                 // --- PISO inner-corrector loop (Foam::pisoControl)
                 while (piso.correct())
                 {
-                    NeoN::Logging::info("PISO loop");
-                    auto [crAU, hByA] = nf::computeRAUandHByA(UEqn);
-                    nf::constrainHbyA(U, p, hByA);
-
-                    nnfvcc::SurfaceField<NeoN::scalar> rAU = surfInterpol.interpolate(crAU);
-                    rAU.name = "rAUf";
-
-                    auto phiHbyA =
-                        nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtScheme);
-
-                    // TODO additionally missing:
-                    // TODO adjustPhi(phiHbyA, U, p);
-                    // TODO constrainPressure(p, U, phiHbyA, rAU);
-
-                    // Non-orthogonal pressure corrector loop
-                    while (piso.correctNonOrthogonal())
-                    {
-                        // Pressure corrector
-                        nf::PDE<NeoN::scalar> pEqn(
-                            NeoN::dsl::imp::laplacian(rAU, p) - NeoN::dsl::exp::div(phiHbyA)
-                        );
-
-                        pEqn.setFinalIter(finalIter);
-
-                        if (ofP.needReference() && pRefCell >= 0)
-                        {
-                            pEqn.setReference(pRefCell, pRefValue);
-                        }
-
-                        auto statsP = pSolver.solve(pEqn);
-                        if (!havePRes)
-                        {
-                            pRes = {statsP.entries[0].initResNorm, statsP.entries[0].finalResNorm};
-                            havePRes = true;
-                        }
-                        p.correctBoundaryConditions();
-
-                        if (piso.finalNonOrthogonalIter())
-                        {
-                            nf::updateFaceVelocity(phiHbyA, pEqn, phi);
-                        }
-                    }
-
-                    NeoN::dsl::applyFieldRelaxation(
-                        p,
-                        prevP,
-                        nf::lookupFieldRelaxation(rt.fvSolutionDict, p.name, finalIter)
-                            .value_or(1.0)
-                    );
-                    p.correctBoundaryConditions();
-
-                    nf::reportContinuityError(phi, rt, cumulativeContErr);
-
-                    nf::updateVelocity(hByA, crAU, p, U, rt);
-                    U.correctBoundaryConditions();
+#include "pEqn.H"
                 }
 
                 if (havePRes)
@@ -258,16 +173,8 @@ int main(int argc, char* argv[])
 
             turb->correct(U, phi, rt);
 
+            // writes the fields registered with autoWrite(): p, U, phi and the turbulence fields
             runTime.write();
-            if (runTime.outputTime())
-            {
-                NeoN::Logging::info("Writing p");
-                write(p, mesh);
-                NeoN::Logging::info("Writing U");
-                write(U, mesh);
-                NeoN::Logging::info("Writing turbulence variables");
-                turb->write(mesh);
-            }
 
             runTime.printExecutionTime(Info);
         }

@@ -98,6 +98,8 @@ importoflibrary(
   EXTRA_LINK_TARGET
   ${_NF_PSTREAM_EXTRA})
 importoflibrary(forces INCLUDE_LN functionObjects/forces)
+# fv::options and its option types (e.g. velocityDampingConstraint), read by NeoFOAM::FvOptions
+importoflibrary(fvOptions)
 
 # pybFoam compatibility.
 #

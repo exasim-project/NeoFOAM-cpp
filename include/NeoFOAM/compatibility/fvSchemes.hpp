@@ -47,6 +47,17 @@ std::unique_ptr<fvcc::GradOperatorFactory<NeoN::Vec3>> makeGradOperator(
 );
 
 /**
+ * @brief Fill a missing "ddt(<fieldName>)" entry in ddtSchemes from its "default" entry.
+ *
+ * NeoN's DdtOperator only looks up the field-specific key. A "default none" entry is not
+ * copied, so a missing field-specific key still fails in DdtOperator::read().
+ *
+ * @param schemesDict  The mapped fvSchemes dictionary, modified in place.
+ * @param fieldName    Name of the field whose ddt entry is filled.
+ */
+void expandDdtDefault(NeoN::Dictionary& schemesDict, const std::string& fieldName);
+
+/**
  * @brief Fill missing specific scheme keys from the "default" entry in each scheme sub-dict.
  *
  * NeoN operators look up explicit keys (e.g. "laplacian(nuEff,U)") and do not fall back to
@@ -88,18 +99,7 @@ NeoN::Dictionary expandSchemeDefaults(
         }
     };
 
-    // ddt: DdtOperator::read() expects std::string, not TokenList — insert directly
-    if (resolved.contains("ddtSchemes"))
-    {
-        auto& ddtSub = resolved.subDict("ddtSchemes");
-        const std::string ddtKey = "ddt(" + fieldName + ")";
-        if (!ddtSub.contains(ddtKey) && ddtSub.contains("default")
-            && ddtSub.template isType<std::string>("default"))
-        {
-            const auto& def = ddtSub.get<std::string>("default");
-            if (def != "none") ddtSub.insert(ddtKey, def);
-        }
-    }
+    expandDdtDefault(resolved, fieldName);
     fillDefault("gradSchemes", "grad(" + fieldName + ")");
 
     // div and laplacian need the flux/gamma names from each operator's config

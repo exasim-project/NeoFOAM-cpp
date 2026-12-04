@@ -53,13 +53,9 @@ void constrainHbyA(
     }
 }
 
-nnfvcc::VolumeField<scalar> computeRAU(const PDE<Vec3>& expr)
+nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr)
 {
-    const auto& ls = expr.linearSystem();
-    NF_ASSERT(
-        ls.matrix().values().size() > 0,
-        "computeRAU: linear system not assembled - call PDE::assemble() before reading rAU"
-    );
+    const auto& ls = expr.assembleIfNeeded();
     const auto& mesh = expr.getField().mesh();
 
     auto rABCs = nnfvcc::createExtrapolatedBCs<nnfvcc::VolumeBoundary<scalar>>(mesh);
@@ -75,17 +71,23 @@ nnfvcc::VolumeField<scalar> computeRAU(const PDE<Vec3>& expr)
     return rAU;
 }
 
-std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
-computeRAUandHByA(const PDE<Vec3>& expr)
+nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr, Solver<Vec3>& solver)
 {
+    return computeRAU(solver.bind(expr));
+}
+
+std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
+computeRAUandHByA(PDE<Vec3>& expr, Solver<Vec3>& solver)
+{
+    return computeRAUandHByA(solver.bind(expr));
+}
+
+std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
+computeRAUandHByA(PDE<Vec3>& expr)
+{
+    const auto& ls = expr.assembleIfNeeded();
     const auto& u = expr.getField();
     const auto& mesh = u.mesh();
-    const auto& ls = expr.linearSystem();
-    NF_ASSERT(
-        ls.matrix().values().size() > 0,
-        "computeRAUandHByA: linear system not assembled - call PDE::assemble() before "
-        "reading rAU/HbyA"
-    );
 
     auto rABCs = nnfvcc::createExtrapolatedBCs<nnfvcc::VolumeBoundary<scalar>>(mesh);
     auto rAU = nnfvcc::VolumeField<scalar>(expr.exec(), "rAU", mesh, rABCs);
@@ -147,15 +149,11 @@ computeRAUandHByA(const PDE<Vec3>& expr)
 
 
 nnfvcc::VolumeField<scalar>
-computeRAtU(const PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU)
+computeRAtU(PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU)
 {
+    const auto& ls = expr.assembleIfNeeded();
     const auto& u = expr.getField();
     const auto& mesh = u.mesh();
-    const auto& ls = expr.linearSystem();
-    NF_ASSERT(
-        ls.matrix().values().size() > 0,
-        "computeRAtU: linear system not assembled - call PDESolver::assemble() before reading rAtU"
-    );
 
     auto rAtUBCs = nnfvcc::createExtrapolatedBCs<nnfvcc::VolumeBoundary<scalar>>(mesh);
     auto rAtU = nnfvcc::VolumeField<scalar>(expr.exec(), "rAtU", mesh, rAtUBCs);

@@ -157,3 +157,66 @@ TEST_CASE("(backward) ddt implicit matches OpenFOAM", "[ddt][backward]")
         }
     }
 }
+
+TEST_CASE("ddtScheme resolves the fvSchemes entry of a field", "[ddt]")
+{
+    Foam::Time& runTime = *timePtr;
+    NeoN::mpi::Environment mpiEnviron;
+
+    NeoN::Database db;
+    fvcc::VectorCollection& fieldCol = fvcc::VectorCollection::instance(db, "VectorCollection");
+
+    auto [execName, exec] = GENERATE(allAvailableExecutor());
+
+    auto meshPtr = NeoFOAM::createMesh(exec, runTime);
+    NeoFOAM::MeshAdapter& mesh = *meshPtr;
+
+    // the test case above advances the shared runTime; T is only on disk at time 0
+    runTime.setDeltaT(1);
+    runTime.setTime(0.0, 0);
+    auto rt = nf::createAdapterRunTime(runTime, exec);
+
+    auto ofT =nf::randomScalarField(mesh, "T");
+    auto& nfT = NeoFOAM::constructAndRegister(fieldCol, rt, ofT, false);
+
+    auto setDdtSchemes = [&rt](std::initializer_list<std::pair<std::string, std::string>> entries)
+    {
+        NeoN::Dictionary ddtSchemes;
+        for (const auto& [key, value] : entries)
+        {
+            ddtSchemes.insert(key, value);
+        }
+        rt.fvSchemesDict.insert("ddtSchemes", ddtSchemes);
+    };
+
+    SECTION("field-specific entry wins over default on " + execName)
+    {
+        setDdtSchemes({{"default", "BDF1"}, {"ddt(T)", "BDF2"}});
+        REQUIRE(nf::ddtScheme(rt, nfT) == fvcc::DdtScheme::BDF2);
+    }
+
+    SECTION("default is used when the field has no entry on " + execName)
+    {
+        setDdtSchemes({{"default", "BDF1"}, {"ddt(U)", "BDF2"}});
+        REQUIRE(nf::ddtScheme(rt, nfT) == fvcc::DdtScheme::BDF1);
+    }
+
+    SECTION("steadyState is reported as SteadyState on " + execName)
+    {
+        setDdtSchemes({{"default", "steadyState"}});
+        REQUIRE(nf::ddtScheme(rt, nfT) == fvcc::DdtScheme::SteadyState);
+    }
+
+    SECTION("missing ddtSchemes falls back to BDF1 on " + execName)
+    {
+        rt.fvSchemesDict.remove("ddtSchemes");
+        REQUIRE(nf::ddtScheme(rt, nfT) == fvcc::DdtScheme::BDF1);
+    }
+
+    SECTION("fvSchemesDict is not modified on " + execName)
+    {
+        setDdtSchemes({{"default", "BDF2"}});
+        nf::ddtScheme(rt, nfT);
+        REQUIRE_FALSE(rt.fvSchemesDict.subDict("ddtSchemes").contains("ddt(T)"));
+    }
+}

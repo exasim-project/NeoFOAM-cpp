@@ -4,6 +4,7 @@
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/auxiliary/boundaryContext.hpp"
 
 #include "fvCFD.H"
 #include "pisoControl.H"
@@ -19,7 +20,7 @@ using Foam::nl;
 // demonstrate where things are implemented
 namespace fvc = Foam::fvc;
 namespace dsl = NeoN::dsl;
-namespace fvcc = NeoN::finiteVolume::cellCentred;
+namespace nn = NeoN::finiteVolume::cellCentred;
 namespace nf = NeoFOAM;
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -44,30 +45,28 @@ int main(int argc, char* argv[])
 
 #include "createFields.H"
 
-        auto& solverDict = rt.fvSolutionDict.subDict("solvers");
-        solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));
-        solverDict.subDict("U") = nf::mapFvSolution(solverDict.subDict("U"));
-        auto& schemesDict = rt.fvSchemesDict;
-        schemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
+        nf::createMappedFvSolutionDicts(rt);
+        rt.fvSchemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
 
-        fvcc::VectorCollection& vectorCollection =
-            fvcc::VectorCollection::instance(rt.db, "VectorCollection");
+        // p, phi and U are references to the fields registered in the VectorCollection
+        auto [p, phi, U] = nf::createIncompressibleFields(rt, ofP, ofU, ofPhi);
+        auto nu = nf::createUniformSurfaceField(rt, "nu", viscosity.value());
 
-        auto& p = nf::constructAndRegister(vectorCollection, rt, ofP, false);
-        auto& U = nf::constructAndRegister(vectorCollection, rt, ofU, false);
-
-        auto nuBCs = fvcc::createCalculatedBCs<fvcc::SurfaceBoundary<NeoN::scalar>>(rt.nfMesh);
-        fvcc::SurfaceField<NeoN::scalar> nu(rt.exec, "nu", rt.nfMesh, nuBCs);
-        NeoN::fill(nu.internalVector(), viscosity.value());
-        NeoN::fill(nu.boundaryData().value(), viscosity.value());
-
-        NeoN::Logging::info("Creating phi");
-        auto& phi = nf::constructAndRegister(vectorCollection, rt, ofPhi, false);
         NeoN::scalar cumulativeContErr = 0.0;
 
         auto uSolver = nf::Solver(U, rt);
         auto pSolver = nf::Solver(p, rt);
-        // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+        // fvSchemes is read once at startup, so the U ddt scheme cannot change during the run.
+        // steadyState is rejected: icoFoam has no under-relaxation, so a steady iteration
+        // diverges (OpenFOAM's icoFoam crashes on the cavity case within a few steps).
+        const auto ddtSchemeU = nf::ddtScheme(rt, U);
+        NF_ASSERT(
+            ddtSchemeU == nn::DdtScheme::BDF1 || ddtSchemeU == nn::DdtScheme::BDF2,
+            "neoIcoFoam: only Euler/backward ddt schemes are supported; use neoSimpleFoam for "
+            "steady cases"
+        );
+        // * * ** * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
         NeoN::Logging::info("Starting time loop");
         while (runTime.loop())
@@ -81,50 +80,44 @@ int main(int argc, char* argv[])
             // Logging supports string formatting
             NeoN::Logging::info("Time = {}", rt.t);
 
-            fvcc::rotateOldTimes(U);
-            fvcc::rotateOldTimes(phi);
+            // rotates every field marked with keepOldTimes (here U and phi)
+            nf::rotateOldTimes(rt);
 
-            auto [maxCoNum, meanCoNum] = fvcc::computeCoNum(phi, rt.dt);
+            auto [maxCoNum, meanCoNum] = nn::computeCoNum(phi, rt.dt);
             NeoN::Logging::info("Courant Number mean: {} max: {}", meanCoNum, maxCoNum);
             nf::syncRunTimes(runTime, rt, maxCoNum);
 
-            // Momentum predictor
+            // Momentum predictor, as icoFoam's solve(UEqn == -fvc::grad(p)): the rhs is added
+            // per solve only, so UEqn's stored system (used for rAU and HbyA) excludes grad(p).
+            // U and rt are bound by uSolver, as for pEqn
             nf::PDE<NeoN::Vec3> UEqn(
                 dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(nu, U)
+                == -1.0 * dsl::exp::grad(p)
             );
-
-            const auto ddtScheme = UEqn.ddtScheme();
 
             if (piso.momentumPredictor())
             {
-                // NOTE solve on a temporary clone of UEqn; owned LS stores assembly without rhs
-                // TODO use a free function here
-                uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));
-            }
-            else
-            {
-                // NOTE since computing rAU and HbyA requires an assembled system matrix we
-                // explicitly trigger assembly here.
-                uSolver.assemble(UEqn);
+                uSolver.solve(UEqn);
             }
 
             // --- PISO loop
             while (piso.correct())
             {
                 NeoN::Logging::info("PISO loop");
-                auto [crAU, hByA] = nf::computeRAUandHByA(UEqn);
+                // uSolver binds and assembles UEqn if the momentum predictor did not
+                auto [crAU, hByA] = nf::computeRAUandHByA(UEqn, uSolver);
                 nf::constrainHbyA(U, p, hByA);
 
-                nnfvcc::SurfaceField<NeoN::scalar> rAU =
-                    fvcc::SurfaceInterpolation<NeoN::scalar>(
-                        rt.exec,
-                        rt.nfMesh,
-                        NeoN::TokenList({std::string("linear")})
-                    )
-                        .interpolate(crAU);
+                nn::SurfaceField<NeoN::scalar> rAU = nn::SurfaceInterpolation<NeoN::scalar>(
+                                                         rt.exec,
+                                                         rt.nfMesh,
+                                                         NeoN::TokenList({std::string("linear")})
+                )
+                                                         .interpolate(crAU);
+                // TODO 7: can we set the name at construction?
                 rAU.name = "rAUf";
 
-                auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtScheme);
+                auto phiHbyA = nf::flux(hByA) + rAU * nn::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);
 
                 // TODO additionally missing
                 // Foam::adjustPhi(phiHbyA, U, p);
@@ -135,24 +128,21 @@ int main(int argc, char* argv[])
                 while (piso.correctNonOrthogonal())
                 {
                     // Pressure corrector
+                    // p and rt are bound by pSolver.solve, as for UEqn
                     nf::PDE<NeoN::scalar> pEqn(
-                        NeoN::dsl::imp::laplacian(rAU, p) - NeoN::dsl::exp::div(phiHbyA),
-                        p,
-                        rt
+                        dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA)
                     );
 
                     // updateFaceVelocity reconstructs phi from this pressure system; keep the
                     // non-orthogonal faceFluxCorrection so the reconstruction can add it back.
-                    // TODO find a more suitable spot
-                    pEqn.linearSystem().keepFaceFluxCorrection(true);
+                    // TODO 5 find a more suitable spot
+                    pEqn.keepFaceFluxCorrection(true);
 
-                    if (ofP.needReference() && pRefCell >= 0)
-                    {
-                        pEqn.setReference(pRefCell, pRefValue);
-                    }
+                    // no-op when pRefCell is -1 (no reference needed, or not on this rank)
+                    pEqn.setReference(pRefCell, pRefValue);
 
                     pSolver.solve(pEqn);
-                    p.correctBoundaryConditions();
+                    nf::correctBoundaryConditions(p, rt);
 
                     if (piso.finalNonOrthogonalIter())
                     {
@@ -162,17 +152,11 @@ int main(int argc, char* argv[])
                 nf::reportContinuityError(phi, rt, cumulativeContErr);
 
                 nf::updateVelocity(hByA, crAU, p, U, rt);
-                U.correctBoundaryConditions();
+                nf::correctBoundaryConditions(U, rt);
             }
 
+            // writes the fields registered with autoWrite(): p, U and phi
             runTime.write();
-            if (runTime.outputTime())
-            {
-                NeoN::Logging::info("Writing p");
-                write(p, mesh);
-                NeoN::Logging::info("Writing U");
-                write(U, mesh);
-            }
 
             runTime.printExecutionTime(Info);
         }

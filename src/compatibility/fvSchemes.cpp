@@ -52,6 +52,27 @@ void updateDdtSchemes(NeoN::Dictionary& schemeDict)
     }
 }
 
+void expandDdtDefault(NeoN::Dictionary& schemesDict, const std::string& fieldName)
+{
+    if (!schemesDict.contains("ddtSchemes"))
+    {
+        return;
+    }
+
+    // DdtOperator::read() expects std::string, not TokenList, so insert the string directly
+    auto& ddtSub = schemesDict.subDict("ddtSchemes");
+    const std::string ddtKey = "ddt(" + fieldName + ")";
+    if (!ddtSub.contains(ddtKey) && ddtSub.contains("default")
+        && ddtSub.isType<std::string>("default"))
+    {
+        const auto& def = ddtSub.get<std::string>("default");
+        if (def != "none")
+        {
+            ddtSub.insert(ddtKey, def);
+        }
+    }
+}
+
 // The reconstruction gradient of linearUpwind arrives as a *key* into gradSchemes, e.g.
 // "div(phi,U) bounded Gauss linearUpwind limited" alongside "limited cellLimited Gauss
 // linear 1". NeoN holds no gradSchemes table, so it cannot resolve that key and falls back
