@@ -11,6 +11,7 @@
 #include "NeoN/core/primitives/vec3.hpp"
 #include "NeoN/core/vector/vector.hpp"
 #include "NeoN/core/view.hpp"
+#include "NeoN/dsl/equation.hpp"
 #include "NeoN/dsl/expression.hpp"
 #include "NeoN/dsl/optimizer.hpp"
 #include "NeoN/dsl/solver.hpp"
@@ -139,9 +140,27 @@ public:
         , ls_(nullptr)
     {}
 
+    /** @brief Construct from an equation `lhs == rhs`, as OpenFOAM's `solve(UEqn == -grad(p))`.
+     *
+     * The lhs becomes the stored expression: assemble() and the owned linear system hold the
+     * lhs only, so computeRAUandHByA reads the diagonal and H operator without the rhs (e.g.
+     * the pressure gradient of a momentum equation). The rhs is added to the system for each
+     * solve and removed again afterwards. It must be explicit.
+     */
+    PDE(dsl::Equation<ValueType> eqn, VolumeField& psi, RunTime& runTime)
+        : PDE(eqn.lhs(), psi, runTime)
+    {
+        setRhs(eqn.rhs());
+    }
+
+    /** @brief Expression-only form of PDE(Equation, VolumeField&, RunTime&); field and RunTime
+     *  are injected by the first assemble(psi, rt) or solveWith(...) call via Solver. */
+    PDE(dsl::Equation<ValueType> eqn) : PDE(eqn.lhs()) { setRhs(eqn.rhs()); }
+
     PDE(const PDE& expr)
         : psi_(expr.psi_)
         , expr_(expr.expr_)
+        , rhs_(expr.rhs_)
         , runTime_(expr.runTime_)
         , ls_(expr.ls_) {};
 
@@ -326,6 +345,7 @@ public:
      */
     LinearSystem assemble(dsl::SpatialOperator<NeoN::Vec3>&& rhs)
     {
+        requireNoEquationRhs();
         auto rhsExpr = dsl::Expression<ValueType>(-1.0 * rhs);
         rhsExpr.read(NeoFOAM::expandSchemeDefaults(runTime_->fvSchemesDict, rhsExpr, psi_->name));
         auto ls = LinearSystem(assemble());
@@ -348,6 +368,7 @@ public:
      */
     NeoN::la::SolverStats solve(dsl::SpatialOperator<NeoN::Vec3>&& rhs)
     {
+        requireNoEquationRhs();
         // Assemble and relax the owned ls_ so computeRAUandHByA reads the relaxed diagonal.
         // Apply -grad p to ls_->rhs() in place (avoids copying the matrix), snapshot the rhs
         // beforehand and restore it after solve so ls_ retains the H-system for computeRAUandHByA.
@@ -406,6 +427,14 @@ public:
             }
         }
 
+        // rhs of `lhs == rhs`: add it for this solve only, so ls_ keeps the lhs system
+        std::optional<NeoN::Vector<ValueType>> savedRhs;
+        if (rhs_)
+        {
+            savedRhs.emplace(ls_->rhs());
+            addEquationRhs(*ls_, psi, rt);
+        }
+
         auto solverDict = rt.fvSolutionDict.subDict("solvers");
         const std::string finalKey = psi.name + "Final";
         const bool useFinal = finalIter_ && NeoFOAM::hasSolverSettings(solverDict, finalKey);
@@ -431,6 +460,11 @@ public:
             stats = solver.solve(*ls_, psi.internalVector());
         }
 
+        if (savedRhs)
+        {
+            ls_->rhs() = *savedRhs;
+        }
+
         reportSolverStats(stats, fieldSolverDict);
         return stats;
     }
@@ -443,6 +477,7 @@ public:
         dsl::SpatialOperator<ValueType>&& rhs
     )
     {
+        requireNoEquationRhs();
         initIfNeeded(psi, rt);
 
         expr_.read(NeoFOAM::expandSchemeDefaults(rt.fvSchemesDict, expr_, psi.name));
@@ -514,6 +549,15 @@ public:
             }
         }
 
+        // rhs of `lhs == rhs`: add it for this solve only, so ls keeps the lhs system. Added
+        // before the fixed-value constraints, which must have the last word on their rows.
+        std::optional<NeoN::Vector<ValueType>> savedRhs;
+        if (rhs_)
+        {
+            savedRhs.emplace(ls.rhs());
+            addEquationRhs(ls, *psi_, *runTime_);
+        }
+
         if constexpr (std::is_same_v<ValueType, NeoN::scalar>)
         {
             if (constraintMask_ != nullptr)
@@ -565,6 +609,11 @@ public:
         );
         auto stats = solver->solve(ls, psi_->internalVector());
 
+        if (savedRhs)
+        {
+            ls.rhs() = *savedRhs;
+        }
+
         reportSolverStats(stats, fieldSolverDict);
 
         return stats;
@@ -604,6 +653,44 @@ public:
     }
 
 private:
+
+    /** @brief Store the rhs of `lhs == rhs`, which must be explicit.
+     *
+     * It is applied as an explicit source per solve; an implicit term there would need its own
+     * matrix contribution, which would then also end up in the stored lhs system.
+     */
+    void setRhs(const dsl::Expression<ValueType>& rhs)
+    {
+        NF_ASSERT(
+            rhs.temporalOperators().empty(),
+            "PDE: the rhs of `lhs == rhs` must not contain temporal operators; move them to the lhs"
+        );
+        for (const auto& op : rhs.spatialOperators())
+        {
+            NF_ASSERT(
+                op.getType() == dsl::Operator::Type::Explicit,
+                "PDE: the rhs of `lhs == rhs` must be explicit; move implicit terms to the lhs"
+            );
+        }
+        rhs_ = rhs;
+    }
+
+    /** @brief Add the rhs of `lhs == rhs` to @p ls as an explicit source (ls.rhs += rhs * V). */
+    void addEquationRhs(LinearSystem& ls, const VolumeField& psi, const RunTime& rt) const
+    {
+        auto rhsExpr = dsl::Expression<ValueType>(-1.0 * *rhs_);
+        rhsExpr.read(NeoFOAM::expandSchemeDefaults(rt.fvSchemesDict, rhsExpr, psi.name));
+        rhsExpr.assembleExplicitSource(ls, psi.mesh());
+    }
+
+    /** @brief Fail when an extra rhs is passed to a PDE that already has one from `==`. */
+    void requireNoEquationRhs() const
+    {
+        NF_ASSERT(
+            !rhs_.has_value(),
+            "PDE: built from `lhs == rhs`; solve or assemble it without an additional rhs"
+        );
+    }
 
     /** @brief Stop with an error when a reference cell was set on an MPI rank other than 0.
      *
@@ -708,6 +795,8 @@ private:
 
     VolumeField* psi_;
     dsl::Expression<ValueType> expr_;
+    // rhs of `lhs == rhs` (explicit only); added to the system per solve, never stored in ls_
+    std::optional<dsl::Expression<ValueType>> rhs_ {};
     RunTime* runTime_;
     // The linear system stored in the RunTime controlDict under "linearSystem<field>". Held by
     // pointer, not copied: a PDE is typically constructed every time step, and a copy would

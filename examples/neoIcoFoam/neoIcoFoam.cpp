@@ -19,7 +19,7 @@ using Foam::nl;
 // demonstrate where things are implemented
 namespace fvc = Foam::fvc;
 namespace dsl = NeoN::dsl;
-namespace fvcc = NeoN::finiteVolume::cellCentred;
+namespace nn = NeoN::finiteVolume::cellCentred;
 namespace nf = NeoFOAM;
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -61,7 +61,7 @@ int main(int argc, char* argv[])
         // diverges (OpenFOAM's icoFoam crashes on the cavity case within a few steps).
         const auto ddtSchemeU = nf::ddtScheme(rt, U);
         NF_ASSERT(
-            ddtSchemeU == fvcc::DdtScheme::BDF1 || ddtSchemeU == fvcc::DdtScheme::BDF2,
+            ddtSchemeU == nn::DdtScheme::BDF1 || ddtSchemeU == nn::DdtScheme::BDF2,
             "neoIcoFoam: only Euler/backward ddt schemes are supported; use neoSimpleFoam for "
             "steady cases"
         );
@@ -82,28 +82,26 @@ int main(int argc, char* argv[])
             // rotates every field marked with keepOldTimes (here U and phi)
             nf::rotateOldTimes(rt);
 
-            auto [maxCoNum, meanCoNum] = fvcc::computeCoNum(phi, rt.dt);
+            auto [maxCoNum, meanCoNum] = nn::computeCoNum(phi, rt.dt);
             NeoN::Logging::info("Courant Number mean: {} max: {}", meanCoNum, maxCoNum);
             nf::syncRunTimes(runTime, rt, maxCoNum);
 
-            // Momentum predictor
+            // Momentum predictor, as icoFoam's solve(UEqn == -fvc::grad(p)): the rhs is added
+            // per solve only, so UEqn's stored system (used for rAU and HbyA) excludes grad(p)
             nf::PDE<NeoN::Vec3> UEqn(
                 dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(nu, U)
-                // TODO 2a enable -1.0 * dsl::exp::grad(p)) here
-                // add a branch / PR to NeoN for == support
-
+                == -1.0 * dsl::exp::grad(p)
             );
 
             if (piso.momentumPredictor())
             {
-                // NOTE solve on a temporary clone of UEqn; owned LS stores assembly without rhs
-                // TODO 2b if 2a is solved uSolver.solve(UEqn); should be enough
-                uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));
+                uSolver.solve(UEqn);
             }
             else
             {
                 // NOTE since computing rAU and HbyA requires an assembled system matrix we
                 // explicitly trigger assembly here.
+                // TODO 9 remove this from here, give the Eqn an assembled flag
                 uSolver.assemble(UEqn);
             }
 
@@ -111,11 +109,12 @@ int main(int argc, char* argv[])
             while (piso.correct())
             {
                 NeoN::Logging::info("PISO loop");
+                // TODO 9 call assemble in computeRAUandHbyA make sure to trigger assembly only if not yet assembled (flag)
                 auto [crAU, hByA] = nf::computeRAUandHByA(UEqn);
                 nf::constrainHbyA(U, p, hByA);
 
-                nnfvcc::SurfaceField<NeoN::scalar> rAU =
-                    fvcc::SurfaceInterpolation<NeoN::scalar>(
+                nn::SurfaceField<NeoN::scalar> rAU =
+                    nn::SurfaceInterpolation<NeoN::scalar>(
                         rt.exec,
                         rt.nfMesh,
                         NeoN::TokenList({std::string("linear")})
@@ -124,7 +123,7 @@ int main(int argc, char* argv[])
                 // TODO 7: can we set the name at construction?
                 rAU.name = "rAUf";
 
-                auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);
+                auto phiHbyA = nf::flux(hByA) + rAU * nn::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);
 
                 // TODO additionally missing
                 // Foam::adjustPhi(phiHbyA, U, p);
@@ -137,7 +136,7 @@ int main(int argc, char* argv[])
                     // Pressure corrector
                     // p and rt are bound by pSolver.solve, as for UEqn
                     nf::PDE<NeoN::scalar> pEqn(
-                        NeoN::dsl::imp::laplacian(rAU, p) - NeoN::dsl::exp::div(phiHbyA)
+                        dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA)
                     );
 
                     // updateFaceVelocity reconstructs phi from this pressure system; keep the

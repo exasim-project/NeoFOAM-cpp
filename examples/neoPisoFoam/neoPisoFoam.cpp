@@ -93,6 +93,8 @@ int main(int argc, char* argv[])
 
             // rotates every field marked with keepOldTimes (U, phi and e.g. k/epsilon);
             // turb->rotateOldTimes() covers fields in a model-owned database (SA's nuTilda)
+            // TODO 1. can we make rotateOldTimes variadic so that can be called
+            // nf::rotateOldTimes(rt); and nf::rotateOldTimes(rt, turb);
             nf::rotateOldTimes(rt);
             turb->rotateOldTimes();
 
@@ -101,6 +103,7 @@ int main(int argc, char* argv[])
             nf::syncRunTimes(runTime, rt, maxCoNum);
 
             // Momentum predictor
+            // TODO check if == can be used
             nf::PDE<NeoN::Vec3> UEqn(
                 dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
                 + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU())
