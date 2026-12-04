@@ -70,9 +70,10 @@ void assignFixedValues(
 
 /*@brief extends expression by giving access to assembled matrix
  * @note used in neoIcoFOAM directly instead of dsl::expression
- * TODO: implement flag if matrix is assembled or not -> if not assembled call assemble
- * for dependent operations like discrete momentum fields
- * needs storage for assembled matrix? and whether update is needed like for rAU and HbyA
+ *
+ * The PDE tracks whether its linear system has been assembled, so dependent operations like
+ * computeRAUandHByA can call assembleIfNeeded() instead of requiring the solver loop to
+ * assemble explicitly when the momentum predictor is off.
  */
 template<
     typename ValueType,
@@ -162,7 +163,8 @@ public:
         , expr_(expr.expr_)
         , rhs_(expr.rhs_)
         , runTime_(expr.runTime_)
-        , ls_(expr.ls_) {};
+        , ls_(expr.ls_)
+        , assembled_(expr.assembled_) {};
 
     ~PDE() = default;
 
@@ -311,6 +313,7 @@ public:
     {
         ls_->reset();
         expr_.assemble(runTime_->t, runTime_->dt, *ls_, psi_->mesh());
+        assembled_ = true;
         return *ls_;
     }
 
@@ -320,6 +323,7 @@ public:
         initIfNeeded(psi, rt);
         ls_->reset();
         expr_.assemble(rt.t, rt.dt, *ls_, psi.mesh());
+        assembled_ = true;
         return *ls_;
     }
 
@@ -335,6 +339,34 @@ public:
         relaxOwnedLs();
         return *ls_;
     }
+
+    /** @brief Assemble and relax the owned ls_ unless this PDE has already assembled it.
+     *
+     * Used by computeRAU, computeRAUandHByA and computeRAtU, so the solver loop needs no
+     * explicit assembly when the momentum predictor is off. Relaxation is applied as in
+     * assembleAndRelax(), matching OpenFOAM, where UEqn.relax() runs before the predictor
+     * check. After any assemble or solve the stored system holds the lhs (an rhs is removed
+     * again after the solve), so it is not reassembled.
+     *
+     * @note The flag is per PDE, while the linear system is shared through the RunTime by all
+     * PDEs of the same field; assembling another PDE of that field in between is not detected.
+     */
+    LinearSystem& assembleIfNeeded()
+    {
+        NF_ASSERT(
+            psi_ != nullptr,
+            "PDE::assembleIfNeeded: the PDE has no field and RunTime; construct it with both or "
+            "solve/assemble it via nf::Solver first"
+        );
+        if (!assembled_)
+        {
+            assembleAndRelax();
+        }
+        return *ls_;
+    }
+
+    /** @brief Whether this PDE has assembled its linear system (by assemble or solve). */
+    [[nodiscard]] bool assembled() const { return assembled_; }
 
     /** @brief assemble the linear system with an additional rhs term
      *
@@ -414,6 +446,7 @@ public:
         expr_.read(NeoFOAM::expandSchemeDefaults(rt.fvSchemesDict, expr_, psi.name));
         ls_->reset();
         expr_.assemble(rt.t, rt.dt, *ls_, psi.mesh());
+        assembled_ = true;
 
         applyRelaxation(*ls_, psi, rt);
 
@@ -483,6 +516,7 @@ public:
         expr_.read(NeoFOAM::expandSchemeDefaults(rt.fvSchemesDict, expr_, psi.name));
         ls_->reset();
         expr_.assemble(rt.t, rt.dt, *ls_, psi.mesh());
+        assembled_ = true;
 
         applyRelaxation(*ls_, psi, rt);
 
@@ -534,6 +568,10 @@ public:
         // to ensure correct polymorphic dispatch — storing PostAssemblyBase by value causes
         // object slicing that silently disables virtual overrides.
         expr.assemble(runTime_->t, runTime_->dt, ls, psi_->mesh());
+        if (&ls == ls_)
+        {
+            assembled_ = true;
+        }
 
         // Relaxation MUST precede SetReference: SetReference doubles the ref-cell diagonal,
         // and relaxing afterwards would corrupt the pin.
@@ -802,6 +840,8 @@ private:
     // pointer, not copied: a PDE is typically constructed every time step, and a copy would
     // reallocate the matrix each step, defeating the solver's caches keyed on its storage.
     LinearSystem* ls_;
+    // Set once this PDE has assembled ls_ (assemble or solve); see assembleIfNeeded()
+    bool assembled_ = false;
     bool needReference_ = false;
     // Set by keepFaceFluxCorrection(); applied to ls_ when it is bound (empty: leave ls_ as is)
     std::optional<bool> keepFaceFluxCorrection_ {};

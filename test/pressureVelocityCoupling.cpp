@@ -119,6 +119,53 @@ TEST_CASE("PressureVelocityCoupling")
         REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, ApproxScalar(1e-15)));
     }
 
+    SECTION("rAU assembles an unassembled PDE" + execName)
+    {
+        // momentum predictor off: no assemble/solve before computeRAU
+        REQUIRE_FALSE(nfUEqn.assembled());
+        Foam::volScalarField forAU("rAU", 1.0 / ofUEqn.A());
+
+        auto nfrAU = nf::computeRAU(nfUEqn);
+
+        REQUIRE(nfUEqn.assembled());
+        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, ApproxScalar(1e-15)));
+        REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, ApproxScalar(1e-15)));
+    }
+
+    SECTION("rAU of an unassembled PDE is relaxed" + execName)
+    {
+        // as OpenFOAM's UEqn.relax() before the predictor check: the lazy assembly relaxes too
+        nfUEqn.relax();
+        auto lazyRAU = nf::computeRAU(nfUEqn).internalVector().copyToHost();
+
+        nf::PDE<NeoN::Vec3> explicitUEqn(
+            dsl::imp::ddt(nfU) + dsl::imp::div(nfPhi, nfU) - dsl::imp::laplacian(nfNu, nfU),
+            nfU,
+            rt
+        );
+        explicitUEqn.relax();
+        explicitUEqn.assembleAndRelax();
+        auto relaxedRAU = nf::computeRAU(explicitUEqn).internalVector().copyToHost();
+
+        auto unrelaxedUEqn = nf::PDE<NeoN::Vec3>(
+            dsl::imp::ddt(nfU) + dsl::imp::div(nfPhi, nfU) - dsl::imp::laplacian(nfNu, nfU),
+            nfU,
+            rt
+        );
+        auto unrelaxedRAU = nf::computeRAU(unrelaxedUEqn).internalVector().copyToHost();
+
+        auto lazy = lazyRAU.view();
+        auto relaxed = relaxedRAU.view();
+        auto unrelaxed = unrelaxedRAU.view();
+        bool differsFromUnrelaxed = false;
+        for (NeoN::localIdx c = 0; c < lazy.size(); ++c)
+        {
+            REQUIRE(lazy[c] == Catch::Approx(relaxed[c]).epsilon(1e-14));
+            differsFromUnrelaxed = differsFromUnrelaxed || lazy[c] != Catch::Approx(unrelaxed[c]);
+        }
+        REQUIRE(differsFromUnrelaxed);
+    }
+
     SECTION("rAtU" + execName)
     {
         // SIMPLEC consistent diagonal OF-parity: computeRAtU must reproduce OpenFOAM's

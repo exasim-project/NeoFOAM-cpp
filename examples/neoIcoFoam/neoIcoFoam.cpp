@@ -87,29 +87,26 @@ int main(int argc, char* argv[])
             nf::syncRunTimes(runTime, rt, maxCoNum);
 
             // Momentum predictor, as icoFoam's solve(UEqn == -fvc::grad(p)): the rhs is added
-            // per solve only, so UEqn's stored system (used for rAU and HbyA) excludes grad(p)
+            // per solve only, so UEqn's stored system (used for rAU and HbyA) excludes grad(p).
+            // UEqn is bound to U and rt, so computeRAUandHByA can assemble it when the momentum
+            // predictor is off.
             nf::PDE<NeoN::Vec3> UEqn(
                 dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(nu, U)
-                == -1.0 * dsl::exp::grad(p)
+                    == -1.0 * dsl::exp::grad(p),
+                U,
+                rt
             );
 
             if (piso.momentumPredictor())
             {
                 uSolver.solve(UEqn);
             }
-            else
-            {
-                // NOTE since computing rAU and HbyA requires an assembled system matrix we
-                // explicitly trigger assembly here.
-                // TODO 9 remove this from here, give the Eqn an assembled flag
-                uSolver.assemble(UEqn);
-            }
 
             // --- PISO loop
             while (piso.correct())
             {
                 NeoN::Logging::info("PISO loop");
-                // TODO 9 call assemble in computeRAUandHbyA make sure to trigger assembly only if not yet assembled (flag)
+                // assembles UEqn first if the momentum predictor did not
                 auto [crAU, hByA] = nf::computeRAUandHByA(UEqn);
                 nf::constrainHbyA(U, p, hByA);
 

@@ -31,26 +31,32 @@ void constrainHbyA(
 );
 
 /* @brief Inverse of the assembled momentum matrix diagonal: rAU = 1/diag.
+ *
+ * Assembles (and relaxes) @p expr first unless it is already assembled, see
+ * PDE::assembleIfNeeded().
  */
-nnfvcc::VolumeField<scalar> computeRAU(const PDE<Vec3>& expr);
+nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr);
 
 /* @brief Inverse diagonal (rAU) and off-diagonal source (HbyA) of the assembled momentum matrix.
  *
  * rAU  = 1/diag
  * HbyA = offDiag/diag
+ *
+ * Assembles (and relaxes) @p expr first unless it is already assembled, see
+ * PDE::assembleIfNeeded().
  */
 std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
-computeRAUandHByA(const PDE<Vec3>& expr);
+computeRAUandHByA(PDE<Vec3>& expr);
 
 /* @brief SIMPLEC consistent reciprocal diagonal: rAtU = 1/(1/rAU + sumOffDiag/V).
  *
  * Absorbs off-diagonal neighbour coupling into the diagonal, letting the pressure
  * equation remain consistent with an under-relaxation factor of 1.
- * Requires an assembled momentum system; processor-boundary coupling is folded in
- * via the off-diagonal matrix.
+ * Assembles (and relaxes) @p expr first unless it is already assembled; processor-boundary
+ * coupling is folded in via the off-diagonal matrix.
  */
 nnfvcc::VolumeField<scalar>
-computeRAtU(const PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU);
+computeRAtU(PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU);
 
 /* @brief SIMPLEC flux correction: phiHbyA += interpolate(rAtU - rAU)*snGrad(p)*magSf.
  *
