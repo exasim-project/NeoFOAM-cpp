@@ -106,18 +106,17 @@ int main(int argc, char* argv[])
             // TODO check if == can be used
             nf::PDE<NeoN::Vec3> UEqn(
                 dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
-                + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU())
+                    + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU()),
+                U,
+                rt
             );
 
             UEqn.relax(); // pisoFoam/UEqn.H: UEqn.relax()
 
+            // Without the predictor, computeRAUandHByA assembles and relaxes UEqn itself
             if (piso.momentumPredictor())
             {
                 uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));
-            }
-            else
-            {
-                uSolver.assemble(UEqn);
             }
 
             // --- PISO loop

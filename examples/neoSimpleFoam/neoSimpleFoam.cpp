@@ -207,13 +207,10 @@ int main(int argc, char* argv[])
                 );
             }
 
+            // Without the predictor, computeRAUandHByA assembles and relaxes UEqn itself
             if (simple.momentumPredictor())
             {
                 UEqn.solve(-1.0 * dsl::exp::grad(p));
-            }
-            else
-            {
-                UEqn.assembleAndRelax();
             }
 
             // SIMPLE / SIMPLEC pressure-velocity coupling (single pass, no inner PISO loop)

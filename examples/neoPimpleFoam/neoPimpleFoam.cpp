@@ -167,22 +167,20 @@ int main(int argc, char* argv[])
 
                 nf::PDE<NeoN::Vec3> UEqn(
                     dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
-                    + dsl::exp::viscousStress(nu, turb->nut(), gradU)
+                        + dsl::exp::viscousStress(nu, turb->nut(), gradU),
+                    U,
+                    rt
                 );
 
                 UEqn.setFinalIter(finalIter);
                 UEqn.relax(); // pimpleFoam/UEqn.H: UEqn.relax()
 
+                // Without the predictor, computeRAUandHByA assembles and relaxes UEqn itself, so
+                // it reads the relaxed diagonal either way
                 if (piso.momentumPredictor())
                 {
                     auto statsU = uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));
                     residuals["U"] = reduceU(statsU);
-                }
-                else
-                {
-                    // Relax unconditionally so computeRAUandHByA reads the relaxed diagonal
-                    // regardless of whether the momentum predictor runs.
-                    uSolver.assembleAndRelax(UEqn);
                 }
 
                 std::pair<NeoN::scalar, NeoN::scalar> pRes {};
