@@ -33,6 +33,41 @@ extern Foam::Time* timePtr;    // A single time object
 extern Foam::argList* argsPtr; // Some forks want argList access at createMesh.H
 extern Foam::fvMesh* meshPtr;  // A single mesh object
 
+TEST_CASE("SA-DDES: constructed from RunTime, nuTilda is rotated by rotateOldTimes(rt)")
+{
+    Foam::Time& runTime = *timePtr;
+    auto [execName, exec] = GENERATE(allAvailableExecutor());
+
+    auto rt = nf::createAdapterRunTime(runTime, exec);
+    rt.fvSchemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
+
+    VolScalar nu(
+        exec, "nu", rt.nfMesh, fvcc::createCalculatedBCs<fvcc::VolumeBoundary<Scalar>>(rt.nfMesh)
+    );
+    NeoN::fill(nu.internalVector(), Scalar(1e-5));
+    NeoN::fill(nu.boundaryData().value(), Scalar(1e-5));
+
+    nf::SpalartAllmarasDDES turb(rt, nu);
+    const auto& nuTilda = turb.nuTilda();
+
+    // registered in the solver's database, not in the model-owned one
+    REQUIRE(&nuTilda.db() == &rt.db);
+    REQUIRE(nuTilda.fieldCollectionName == "VectorCollection");
+
+    SECTION("one old time per rotation on " + execName)
+    {
+        nf::rotateOldTimes(rt);
+        REQUIRE(fvcc::oldTimeLevel(nuTilda) == 1);
+
+        // the model-owned rotation is a no-op now, so nuTilda is not rotated twice per step
+        turb.rotateOldTimes();
+        REQUIRE(fvcc::oldTimeLevel(nuTilda) == 1);
+
+        nf::rotateOldTimes(rt);
+        REQUIRE(fvcc::oldTimeLevel(nuTilda) == 2);
+    }
+}
+
 TEST_CASE("SA-DDES: NeoN component chain + (optional) OpenFOAM nut cross-check")
 {
     Foam::Time& runTime = *timePtr;

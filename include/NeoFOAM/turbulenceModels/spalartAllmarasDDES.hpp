@@ -82,11 +82,16 @@ public:
      *
      * Computes wallDist, nearWallDist, and delta internally from the mesh, and reads
      * the initial nuTilda/nut fields from the current time directory.
+     *
+     * @param fieldDb Database whose "VectorCollection" nuTilda is registered in, marked with
+     *                keepOldTimes() so rotateOldTimes(rt) rotates it. nullptr: a model-owned
+     *                database, rotated by rotateOldTimes().
      */
     SpalartAllmarasDDES(
         const NeoN::Executor& exec,
         MeshAdapter& mesh,
-        const nnfvcc::VolumeField<scalar>& nu
+        const nnfvcc::VolumeField<scalar>& nu,
+        NeoN::Database* fieldDb = nullptr
     );
 
     /**
@@ -98,6 +103,7 @@ public:
      * @param wallDist     Cell-centred wall distances (Foam::wallDist::y())
      * @param nearWallDist Boundary-face wall distances (nearWallDist::y()[patchi])
      * @param delta        LES filter width (cube root of cell volume or LESModel::delta())
+     * @param fieldDb      Database to register nuTilda in, see the MeshAdapter constructor
      */
     SpalartAllmarasDDES(
         const NeoN::Executor& exec,
@@ -105,7 +111,8 @@ public:
         const nnfvcc::VolumeField<scalar>& nu,
         const nnfvcc::VolumeField<scalar>& wallDist,
         const nnfvcc::VolumeField<scalar>& nearWallDist,
-        const nnfvcc::VolumeField<scalar>& delta
+        const nnfvcc::VolumeField<scalar>& delta,
+        NeoN::Database* fieldDb = nullptr
     );
 
     /**
@@ -149,6 +156,9 @@ public:
     /// @brief Turbulent viscosity (model-owned; seeded by initialize())
     const nnfvcc::VolumeField<scalar>& nut() const override;
 
+    /** @brief The transported SA variable (registered in the RunTime's collection if given). */
+    const nnfvcc::VolumeField<scalar>& nuTilda() const { return nuTilda_; }
+
     /// @brief Velocity gradient tensor (updated each correct() call, for viscousStress term)
     const nnfvcc::VolumeField<NeoN::Tensor>& gradU() const override;
 
@@ -165,7 +175,14 @@ public:
     void correct(const nnfvcc::VolumeField<Vec3>& U, nnfvcc::SurfaceField<scalar>& phi, RunTime& rt)
         override;
 
-    void rotateOldTimes() override;
+    /**
+     * @brief Rotate nuTilda's old times when it lives in the model-owned database.
+     *
+     * Only needed for a model constructed without a database (tests); with one, as from
+     * RunTime, nuTilda is marked with keepOldTimes() and rotateOldTimes(rt) rotates it, so this
+     * does nothing.
+     */
+    void rotateOldTimes();
 
     void write(MeshAdapter& mesh) const override;
 
@@ -245,12 +262,15 @@ private:
     nnfvcc::VolumeField<scalar> nearWallDist_;
     nnfvcc::VolumeField<scalar> delta_;
 
-    // Model-owned database hosting nuTilda and its old-time buffers. nuTilda carries an implicit
-    // ddt term and is rotated every step, so it MUST be registered: oldTime()/rotateOldTimes()
-    // look the field up through field.db()/fieldCollectionName. Registering it in a model-private
-    // database keeps the "model owns nuTilda" contract without depending on the solver's field
-    // collection. Declared before nuTilda_ so it is alive when nuTilda_ binds to it.
+    // Model-owned database hosting nuTilda and its old-time buffers when no database is passed
+    // (constructors without RunTime). nuTilda carries an implicit ddt term and is rotated every
+    // step, so it MUST be registered: oldTime()/rotateOldTimes() look the field up through
+    // field.db()/fieldCollectionName. Constructed from RunTime, nuTilda is registered in the
+    // solver's collection instead and rotated by rotateOldTimes(rt). Declared before nuTilda_ so
+    // it is alive when nuTilda_ binds to it.
     NeoN::Database turbDb_;
+    // true when nuTilda_ lives in turbDb_ (rotated by rotateOldTimes())
+    bool ownsNuTildaDb_;
 
     // Model-owned transport scalars. nuTilda_ references the registered field living in turbDb_'s
     // VectorCollection; nut_ is a plain value (never rotated, no ddt term). Seeded by initialize().
