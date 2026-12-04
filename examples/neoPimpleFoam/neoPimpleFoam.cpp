@@ -14,6 +14,7 @@ Description
 
 #include "NeoFOAM/NeoFOAM.hpp"
 #include "NeoFOAM/fvOptions/fvOptions.hpp"
+#include "NeoFOAM/auxiliary/prevIter.hpp"
 #include "NeoFOAM/solutionControl/pimpleControl.hpp"
 #include "NeoFOAM/turbulenceModels/turbulenceModel.hpp"
 
@@ -148,9 +149,9 @@ int main(int argc, char* argv[])
                 NeoN::Logging::info("PIMPLE outer corrector");
                 const bool finalIter = pimpleLoop.finalIter();
 
-                // Snapshot p at the TOP of each outer corrector (deep copy of
-                // the internal vector) so we can blend against it after the pressure solve.
-                auto prevP = NeoN::dsl::fieldRelaxationSnapshot(p);
+                // as pimpleControl::loop(): store the previous iteration of the fields with a
+                // field relaxation factor, which nf::relax blends against
+                nf::storePrevIterFields(rt);
 
                 // On the first outer corrector reuse turb->gradU() (already at U^n) to avoid
                 // an extra grad(U) allocation; later correctors update localGradU in place.
@@ -240,12 +241,9 @@ int main(int argc, char* argv[])
                         }
                     }
 
-                    NeoN::dsl::applyFieldRelaxation(
-                        p,
-                        prevP,
-                        nf::lookupFieldRelaxation(rt.fvSolutionDict, p.name, finalIter)
-                            .value_or(1.0)
-                    );
+                    // pimpleFoam/pEqn.H: explicitly relax pressure for the momentum corrector,
+                    // p.relax(); the boundary is re-evaluated instead of relaxed, see nf::relax
+                    nf::relax(p, rt, finalIter);
                     p.correctBoundaryConditions();
 
                     nf::reportContinuityError(phi, rt, cumulativeContErr);

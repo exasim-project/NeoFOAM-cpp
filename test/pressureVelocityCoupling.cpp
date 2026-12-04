@@ -6,6 +6,7 @@
 
 #include "common.hpp"
 #include "constrainHbyA.H"
+#include "NeoFOAM/auxiliary/prevIter.hpp"
 
 namespace fvc = Foam::fvc;
 namespace fvm = Foam::fvm;
@@ -412,6 +413,48 @@ TEST_CASE("PressureVelocityCoupling")
         //    directly; the kernel re-derives them via correctBoundaryConditions); both converge to
         //    the same fixed point — assert internal only here. The boundary is intentionally NOT
         //    asserted at a tight margin.
+        REQUIRE_THAT(nfP, EqualsInternal(ofp, ApproxScalar {1e-10}));
+    }
+
+    SECTION("storePrevIterFields and relax match OpenFOAM on " + execName)
+    {
+        // The library path of the solvers: nf::storePrevIterFields(rt) at the start of the
+        // iteration and nf::relax(p, rt) after the pressure solve, against OpenFOAM's
+        // p.storePrevIter() and p.relax() with fields { p 0.3; pFinal 1; }.
+        NeoFOAM::storePrevIterFields(rt);
+        ofp.storePrevIter();
+
+        // the same "solved" state on both sides
+        {
+            Foam::scalarField& ofInternal = ofp.primitiveFieldRef();
+            auto nfHost = nfP.internalVector().copyToHost();
+            auto nfView = nfHost.view();
+            forAll(ofInternal, celli)
+            {
+                const Foam::scalar delta = 0.05 * static_cast<Foam::scalar>(celli + 1);
+                ofInternal[celli] += delta;
+                nfView[celli] += delta;
+            }
+            nfP.internalVector() = nfHost.copyToExecutor(exec);
+        }
+        nfP.correctBoundaryConditions();
+        auto solved = nfP.internalVector().copyToHost();
+
+        // pFinal is 1: the final iteration leaves p unchanged, bitwise
+        NeoFOAM::relax(nfP, rt, /*finalIter=*/true);
+        auto afterFinal = nfP.internalVector().copyToHost();
+        for (NeoN::localIdx i = 0; i < solved.view().size(); ++i)
+        {
+            REQUIRE(afterFinal.view()[i] == solved.view()[i]);
+        }
+
+        NeoFOAM::relax(nfP, rt);
+        nfP.correctBoundaryConditions();
+        Foam::scalar alpha = 0;
+        REQUIRE(mesh.relaxField("p", alpha));
+        ofp.relax(alpha);
+
+        // internal values only: OpenFOAM relaxes the boundary values as well, see nf::relax
         REQUIRE_THAT(nfP, EqualsInternal(ofp, ApproxScalar {1e-10}));
     }
 
