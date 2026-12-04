@@ -171,9 +171,12 @@ int main(int argc, char* argv[])
             rt.t = runTime.time().value();
             NeoN::Logging::info("Time = {}", rt.t);
 
+            // as simpleFoam's solve(UEqn == -fvc::grad(p)): the rhs is added per solve only, so
+            // UEqn's stored system (used for rAU, rAtU and HbyA) excludes grad(p)
             nf::PDESolver<NeoN::Vec3> UEqn(
                 dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
-                    + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU()),
+                        + dsl::exp::viscousStress(nu, turb->nut(), turb->gradU())
+                    == -1.0 * dsl::exp::grad(p),
                 U,
                 rt
             );
@@ -210,7 +213,7 @@ int main(int argc, char* argv[])
             // Without the predictor, computeRAUandHByA assembles and relaxes UEqn itself
             if (simple.momentumPredictor())
             {
-                UEqn.solve(-1.0 * dsl::exp::grad(p));
+                UEqn.solve();
             }
 
             // SIMPLE / SIMPLEC pressure-velocity coupling (single pass, no inner PISO loop)
@@ -252,9 +255,7 @@ int main(int argc, char* argv[])
                     p.correctBoundaryConditions(pCtx);
 
                     nf::PDESolver<NeoN::scalar> pEqn(
-                        NeoN::dsl::imp::laplacian(rAU, p) - NeoN::dsl::exp::div(phiHbyA),
-                        p,
-                        rt
+                        dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA), p, rt
                     );
 
                     // Required so updateFaceVelocity can subtract the non-orthogonal
