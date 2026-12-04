@@ -13,6 +13,7 @@ Description
 #include "NeoN/NeoN.hpp"
 
 #include "NeoFOAM/NeoFOAM.hpp"
+#include "NeoFOAM/fvOptions/fvOptions.hpp"
 #include "NeoFOAM/solutionControl/pimpleControl.hpp"
 #include "NeoFOAM/turbulenceModels/turbulenceModel.hpp"
 
@@ -95,6 +96,9 @@ int main(int argc, char* argv[])
 
         NeoN::scalar cumulativeContErr = 0.0;
 
+        // as OpenFOAM's createFvOptions.H; only supported option types are applied
+        nf::FvOptions fvOptions(rt);
+
         auto uSolver = nf::Solver(U, rt);
         auto pSolver = nf::Solver(p, rt);
 
@@ -173,7 +177,8 @@ int main(int argc, char* argv[])
                 );
 
                 UEqn.setFinalIter(finalIter);
-                UEqn.relax(); // pimpleFoam/UEqn.H: UEqn.relax()
+                UEqn.relax();              // pimpleFoam/UEqn.H: UEqn.relax()
+                fvOptions.constrain(UEqn); // pimpleFoam/UEqn.H: fvOptions.constrain(UEqn)
 
                 // Without the predictor, computeRAUandHByA binds, assembles and relaxes UEqn, so
                 // it reads the relaxed diagonal either way

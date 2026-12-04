@@ -40,6 +40,7 @@ target_sources(
           "fvcc/operators/viscousStressOperator.cpp"
           "functionObjects/functionObjectIO.cpp"
           "functionObjects/forces.cpp"
-          "functionObjects/forceCoeffs.cpp")
+          "functionObjects/forceCoeffs.cpp"
+          "fvOptions/fvOptions.cpp")
 
 install(TARGETS NeoFOAM)

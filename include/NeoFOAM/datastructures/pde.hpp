@@ -86,14 +86,14 @@ template<
     typename IndexType = NeoN::localIdx>
 class PDE
 {
+public:
+
     using VolumeField = NeoN::finiteVolume::cellCentred::VolumeField<ValueType>;
     // Matrix coefficients use MatrixValueType (scalar by default, giving the segregated
     // vector-solve form for Vec3 fields); the rhs/solution use the field's ValueType.
     // TODO: future work selects MatrixValueType == ValueType (the coupled Vec3 matrix)
     // based on the presence of boundary conditions that require the full block-coupled form.
     using LinearSystem = NeoN::la::LinearSystem<MatrixValueType, ValueType>;
-
-public:
 
     PDE(dsl::Expression<ValueType> expr, VolumeField& psi, RunTime& runTime)
         : psi_(&psi)
@@ -161,7 +161,11 @@ public:
 
     /** @brief Expression-only form of PDE(Equation, VolumeField&, RunTime&); field and RunTime
      *  are injected by the first assemble(psi, rt) or solveWith(...) call via Solver. */
-    PDE(dsl::Equation<ValueType> eqn) : PDE(eqn.lhs()) { setRhs(eqn.rhs()); }
+    PDE(dsl::Equation<ValueType> eqn)
+        : PDE(eqn.lhs())
+    {
+        setRhs(eqn.rhs());
+    }
 
     PDE(const PDE& expr)
         : psi_(expr.psi_)
@@ -300,9 +304,10 @@ public:
 
     /** @brief Register a constraint applied to the assembled system after relaxation.
      *
-     * NeoFOAM's analogue of OpenFOAM's `fvOptions.constrain(eqn)` (e.g. the
-     * velocityDampingConstraint, see NeoFOAM/algorithms/velocityDamping.hpp). simpleFoam's
-     * UEqn.H orders these as
+     * The hook behind NeoFOAM's `FvOptions::constrain(eqn)`, the analogue of OpenFOAM's
+     * `fvOptions.constrain(eqn)` (e.g. the velocityDampingConstraint, see
+     * NeoFOAM/fvOptions/fvOptions.hpp). The constraint receives the system and the equation's
+     * field. simpleFoam's UEqn.H orders these as
      *
      *     UEqn.relax();
      *     fvOptions.constrain(UEqn);
@@ -314,7 +319,7 @@ public:
      * where the constrained diagonal feeds rAU). Unlike setConstraints(), which pins cell
      * values, this may modify the system arbitrarily.
      */
-    void setPostRelaxConstraint(std::function<void(LinearSystem&)> constraint)
+    void setPostRelaxConstraint(std::function<void(LinearSystem&, const VolumeField&)> constraint)
     {
         postRelaxConstraint_ = std::move(constraint);
     }
@@ -693,7 +698,10 @@ public:
                 lookupEqnRelaxation(rt.fvSolutionDict, psi.name, finalIter_).value_or(1.0);
             NeoN::dsl::applyMatrixRelaxation(ls, psi, alpha);
         }
-        if (postRelaxConstraint_) postRelaxConstraint_(ls);
+        if (postRelaxConstraint_)
+        {
+            postRelaxConstraint_(ls, psi);
+        }
     }
 
     // Remove NeoFOAM-specific control keys from a per-field solver dict before it
@@ -883,7 +891,7 @@ private:
     std::optional<NeoN::Vector<ValueType>> ownedConstraintValues_;
     // Post-relaxation constraint on the assembled system (fvOptions.constrain analogue).
     // Empty unless setPostRelaxConstraint() was called. See applyRelaxation().
-    std::function<void(LinearSystem&)> postRelaxConstraint_ {};
+    std::function<void(LinearSystem&, const VolumeField&)> postRelaxConstraint_ {};
 };
 
 
