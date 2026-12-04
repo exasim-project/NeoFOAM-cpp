@@ -31,6 +31,7 @@
 #include "NeoFOAM/auxiliary/readers.hpp"
 #include "NeoFOAM/auxiliary/writers.hpp"
 #include "NeoFOAM/compatibility/fvSolution.hpp"
+#include "NeoFOAM/auxiliary/autoWrite.hpp"
 #include "NeoFOAM/auxiliary/bound.hpp"
 #include "NeoFOAM/fvcc/boundary/volume/omegaWallFunction.hpp"
 
@@ -729,6 +730,9 @@ KOmegaSSTModel::KOmegaSSTModel(RunTime& rt, const nnfvcc::VolumeField<scalar>& n
     nut_ = &NeoFOAM::constructAndRegister(vc, rt, readOFScalarField(rt.mesh, "nut"), false);
     keepOldTimes(*k_);
     keepOldTimes(*omega_);
+    autoWrite(*k_, rt.mesh);
+    autoWrite(*omega_, rt.mesh);
+    autoWrite(*nut_, rt.mesh);
 
     auto& solverDict = rt.fvSolutionDict.subDict("solvers");
     for (const auto* f : {"k", "omega", "kFinal", "omegaFinal"})
@@ -758,13 +762,6 @@ const nnfvcc::VolumeField<scalar>& KOmegaSSTModel::nut() const { return *nut_; }
 const nnfvcc::VolumeField<NeoN::Tensor>& KOmegaSSTModel::gradU() const { return model_.gradU(); }
 
 void KOmegaSSTModel::updateGradU(const nnfvcc::VolumeField<Vec3>& U) { model_.updateGradU(U); }
-
-void KOmegaSSTModel::write(MeshAdapter& mesh) const
-{
-    NeoFOAM::write(*k_, mesh);
-    NeoFOAM::write(*omega_, mesh);
-    NeoFOAM::write(*nut_, mesh);
-}
 
 
 } // namespace NeoFOAM

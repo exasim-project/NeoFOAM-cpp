@@ -165,17 +165,8 @@ int main(int argc, char* argv[])
 
             turb->correct(U, phi, rt);
 
+            // writes the fields registered with autoWrite(): p, U, phi and the turbulence fields
             runTime.write();
-            // TODO 3 can we handle write via our runtime like in OpenFOAM
-            if (runTime.outputTime())
-            {
-                NeoN::Logging::info("Writing p");
-                write(p, mesh);
-                NeoN::Logging::info("Writing U");
-                write(U, mesh);
-                NeoN::Logging::info("Writing turbulence variables");
-                turb->write(mesh);
-            }
 
             runTime.printExecutionTime(Info);
         }
