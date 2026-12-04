@@ -25,10 +25,13 @@ namespace NeoFOAM
  * @code
  *   auto uSolver = nf::Solver(U, rt);   // once before the time loop
  *   // inside the loop:
- *   nf::PDE<NeoN::Vec3> UEqn(dsl::imp::ddt(U) + ...);
- *   uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));   // momentum predictor
- *   uSolver.assemble(UEqn);                           // or explicit assembly only
+ *   nf::PDE<NeoN::Vec3> UEqn(dsl::imp::ddt(U) + ... == -1.0 * dsl::exp::grad(p));
+ *   uSolver.solve(UEqn);                                       // momentum predictor
+ *   auto [rAU, HbyA] = nf::computeRAUandHByA(UEqn, uSolver);  // assembles if not solved
  * @endcode
+ *
+ * The first solve, assemble or bind binds an expression-only PDE to the solver's field and
+ * RunTime; a PDE bound to another field is rejected.
  */
 template<
     typename ValueType,
@@ -56,6 +59,13 @@ public:
     NeoN::la::SolverStats solve(PDEType& pde, dsl::SpatialOperator<ValueType>&& rhs)
     {
         return pde.solveWith(cachedSolver_, field_, rt_, std::move(rhs));
+    }
+
+    /** @brief Bind @p pde to this solver's field and RunTime without assembling it. */
+    PDEType& bind(PDEType& pde)
+    {
+        pde.bind(field_, rt_);
+        return pde;
     }
 
     /** @brief Assemble the linear system of @p pde without solving. */

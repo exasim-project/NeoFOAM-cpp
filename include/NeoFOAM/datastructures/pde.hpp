@@ -366,8 +366,8 @@ public:
     {
         NF_ASSERT(
             psi_ != nullptr,
-            "PDE::assembleIfNeeded: the PDE has no field and RunTime; construct it with both or "
-            "solve/assemble it via nf::Solver first"
+            "PDE::assembleIfNeeded: the PDE has no field and RunTime; construct it with both, "
+            "or pass its nf::Solver, e.g. computeRAUandHByA(UEqn, uSolver)"
         );
         if (!assembled_)
         {
@@ -375,6 +375,13 @@ public:
         }
         return *ls_;
     }
+
+    /** @brief Bind an expression-only PDE to its field and RunTime without assembling.
+     *
+     * Usually done by nf::Solver (solve, assemble or bind). A PDE that is already bound must be
+     * passed the same field and RunTime.
+     */
+    void bind(VolumeField& psi, RunTime& rt) { initIfNeeded(psi, rt); }
 
     /** @brief Whether this PDE has assembled its linear system (by assemble or solve). */
     [[nodiscard]] bool assembled() const { return assembled_; }
@@ -757,10 +764,22 @@ private:
         }
     }
 
-    /** @brief initialize field and runTime on first use (1-arg constructor path) */
+    /** @brief initialize field and runTime on first use (1-arg constructor path)
+     *
+     * A PDE that is already bound must be used with the same field and RunTime: assembling or
+     * solving it for another field would mix that field with this PDE's linear system.
+     */
     void initIfNeeded(VolumeField& psi, RunTime& rt)
     {
-        if (psi_ != nullptr) return;
+        if (psi_ != nullptr)
+        {
+            NF_ASSERT(
+                psi_ == &psi && runTime_ == &rt,
+                "PDE for field '" << psi_->name << "' used with field '" << psi.name
+                                  << "' or another RunTime; use the nf::Solver of its own field"
+            );
+            return;
+        }
 
         psi_ = &psi;
         runTime_ = &rt;

@@ -167,15 +167,13 @@ int main(int argc, char* argv[])
 
                 nf::PDE<NeoN::Vec3> UEqn(
                     dsl::imp::ddt(U) + dsl::imp::div(phi, U) - dsl::imp::laplacian(turb->nuEff(), U)
-                        + dsl::exp::viscousStress(nu, turb->nut(), gradU),
-                    U,
-                    rt
+                    + dsl::exp::viscousStress(nu, turb->nut(), gradU)
                 );
 
                 UEqn.setFinalIter(finalIter);
                 UEqn.relax(); // pimpleFoam/UEqn.H: UEqn.relax()
 
-                // Without the predictor, computeRAUandHByA assembles and relaxes UEqn itself, so
+                // Without the predictor, computeRAUandHByA binds, assembles and relaxes UEqn, so
                 // it reads the relaxed diagonal either way
                 if (piso.momentumPredictor())
                 {
@@ -190,7 +188,7 @@ int main(int argc, char* argv[])
                 while (piso.correct())
                 {
                     NeoN::Logging::info("PISO loop");
-                    auto [crAU, hByA] = nf::computeRAUandHByA(UEqn);
+                    auto [crAU, hByA] = nf::computeRAUandHByA(UEqn, uSolver);
                     nf::constrainHbyA(U, p, hByA);
 
                     nnfvcc::SurfaceField<NeoN::scalar> rAU = surfInterpol.interpolate(crAU);
