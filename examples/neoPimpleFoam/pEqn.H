@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 NeoFOAM authors
+
+// Pressure corrector of neoPimpleFoam, included in its PISO loop as pimpleFoam's pEqn.H
+
+NeoN::Logging::info("PISO loop");
+auto [crAU, hByA] = nf::computeRAUandHByA(UEqn, uSolver);
+nf::constrainHbyA(U, p, hByA);
+
+nnfvcc::SurfaceField<NeoN::scalar> rAU = surfInterpol.interpolate(crAU);
+rAU.name = "rAUf";
+
+auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);
+
+// TODO additionally missing:
+// TODO adjustPhi(phiHbyA, U, p);
+// TODO constrainPressure(p, U, phiHbyA, rAU);
+
+// Non-orthogonal pressure corrector loop
+while (piso.correctNonOrthogonal())
+{
+    // Pressure corrector
+    nf::PDE<NeoN::scalar> pEqn(dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA));
+
+    pEqn.setFinalIter(finalIter);
+
+    // updateFaceVelocity reconstructs phi from this pressure system; keep
+    // the non-orthogonal faceFluxCorrection so the reconstruction can add it
+    // back (without it phi misses the correction on non-orthogonal meshes)
+    pEqn.keepFaceFluxCorrection(true);
+
+    // no-op when pRefCell is -1 (no reference needed, or not on this rank)
+    pEqn.setReference(pRefCell, pRefValue);
+
+    auto statsP = pSolver.solve(pEqn);
+    if (!havePRes)
+    {
+        pRes = {statsP.entries[0].initResNorm, statsP.entries[0].finalResNorm};
+        havePRes = true;
+    }
+    nf::correctBoundaryConditions(p, rt);
+
+    if (piso.finalNonOrthogonalIter())
+    {
+        nf::updateFaceVelocity(phiHbyA, pEqn, phi);
+    }
+}
+
+// pimpleFoam/pEqn.H: explicitly relax pressure for the momentum corrector,
+// p.relax(); the boundary is re-evaluated instead of relaxed, see nf::relax
+nf::relax(p, rt, finalIter);
+nf::correctBoundaryConditions(p, rt);
+
+nf::reportContinuityError(phi, rt, cumulativeContErr);
+
+nf::updateVelocity(hByA, crAU, p, U, rt);
+nf::correctBoundaryConditions(U, rt);
