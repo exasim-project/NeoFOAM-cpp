@@ -26,6 +26,7 @@
 #include "NeoN/mesh/unstructured/unstructuredMesh.hpp"
 
 #include "NeoFOAM/turbulenceModels/spalartAllmarasDDES.hpp"
+#include "NeoFOAM/auxiliary/autoWrite.hpp"
 #include "NeoFOAM/auxiliary/bound.hpp"
 #include "NeoFOAM/auxiliary/oldTimes.hpp"
 #include "NeoFOAM/auxiliary/writers.hpp"
@@ -338,6 +339,10 @@ SpalartAllmarasDDES::SpalartAllmarasDDES(RunTime& rt, const nnfvcc::VolumeField<
     {
         mapSolverSettings(solverDict, f);
     }
+
+    autoWrite(nuTilda_, rt.mesh);
+    autoWrite(nut_, rt.mesh);
+    writeMesh_ = &rt.mesh;
 }
 
 SpalartAllmarasDDES::SpalartAllmarasDDES(
@@ -632,10 +637,13 @@ void SpalartAllmarasDDES::rotateOldTimes()
     }
 }
 
-void SpalartAllmarasDDES::write(MeshAdapter& mesh) const
+SpalartAllmarasDDES::~SpalartAllmarasDDES()
 {
-    NeoFOAM::write(nuTilda_, mesh);
-    NeoFOAM::write(nut_, mesh);
+    if (writeMesh_ != nullptr)
+    {
+        // nuTilda lives in the solver's collection; nut is destroyed with the model
+        stopAutoWrite(nut_, *writeMesh_);
+    }
 }
 
 NeoN::Vector<SymmTensor> SpalartAllmarasDDES::devRhoReff() const

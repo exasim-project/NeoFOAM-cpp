@@ -27,6 +27,7 @@
 
 #include "NeoFOAM/fvcc/boundary/volume/kqRWallFunction.hpp"
 #include "NeoFOAM/turbulenceModels/kEpsilon.hpp"
+#include "NeoFOAM/auxiliary/autoWrite.hpp"
 #include "NeoFOAM/auxiliary/bound.hpp"
 #include "NeoFOAM/auxiliary/oldTimes.hpp"
 #include "NeoFOAM/auxiliary/readers.hpp"
@@ -850,6 +851,9 @@ KEpsilonModel::KEpsilonModel(RunTime& rt, const nnfvcc::VolumeField<scalar>& nu)
     nut_ = &NeoFOAM::constructAndRegister(vc, rt, readOFScalarFieldKEps(rt.mesh, "nut"), false);
     keepOldTimes(*k_);
     keepOldTimes(*epsilon_);
+    autoWrite(*k_, rt.mesh);
+    autoWrite(*epsilon_, rt.mesh);
+    autoWrite(*nut_, rt.mesh);
 
     auto& solverDict = rt.fvSolutionDict.subDict("solvers");
     for (const auto* f : {"k", "epsilon", "kFinal", "epsilonFinal"})
@@ -879,12 +883,5 @@ const nnfvcc::VolumeField<scalar>& KEpsilonModel::nut() const { return *nut_; }
 const nnfvcc::VolumeField<NeoN::Tensor>& KEpsilonModel::gradU() const { return model_.gradU(); }
 
 void KEpsilonModel::updateGradU(const nnfvcc::VolumeField<Vec3>& U) { model_.updateGradU(U); }
-
-void KEpsilonModel::write(MeshAdapter& mesh) const
-{
-    NeoFOAM::write(*k_, mesh);
-    NeoFOAM::write(*epsilon_, mesh);
-    NeoFOAM::write(*nut_, mesh);
-}
 
 } // namespace NeoFOAM

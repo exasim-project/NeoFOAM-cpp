@@ -37,6 +37,8 @@ struct IncompressibleFields
  *
  * U and phi are marked with keepOldTimes(), so rotateOldTimes(rt) at the start of each time
  * step rotates them; p keeps no old times. No old times are allocated here.
+ * p, U and phi are registered with autoWrite(), so `runTime.write()` writes them at write
+ * times.
  */
 IncompressibleFields createIncompressibleFields(
     RunTime& rt,

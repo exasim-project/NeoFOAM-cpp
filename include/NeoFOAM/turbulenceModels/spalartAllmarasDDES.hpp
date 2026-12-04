@@ -73,9 +73,13 @@ public:
      *
      * Maps the nuTilda solver subdict, then computes wallDist/nearWallDist/delta
      * from the OpenFOAM mesh and reads the initial nuTilda/nut from the current
-     * time directory.
+     * time directory. nuTilda and nut are registered with autoWrite(), so `runTime.write()`
+     * writes them.
      */
     SpalartAllmarasDDES(RunTime& rt, const nnfvcc::VolumeField<scalar>& nu);
+
+    /** @brief Removes nut's writer from the mesh, as nut is destroyed with the model. */
+    ~SpalartAllmarasDDES() override;
 
     /**
      * @brief Construct from an explicit MeshAdapter (no RunTime/fvSolution access).
@@ -184,8 +188,6 @@ public:
      */
     void rotateOldTimes();
 
-    void write(MeshAdapter& mesh) const override;
-
     /**
      * @brief Returns the deviatoric stress at all boundary faces as Vector<SymmTensor>.
      *
@@ -276,6 +278,8 @@ private:
     // VectorCollection; nut_ is a plain value (never rotated, no ddt term). Seeded by initialize().
     nnfvcc::VolumeField<scalar>& nuTilda_;
     nnfvcc::VolumeField<scalar> nut_;
+    // mesh whose registry writes nuTilda and nut (constructed from RunTime only)
+    const Foam::fvMesh* writeMesh_ = nullptr;
 
     // Cached face-interpolated nu (computed once in constructor)
     nnfvcc::SurfaceField<scalar> surfNu_;

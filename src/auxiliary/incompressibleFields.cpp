@@ -4,6 +4,7 @@
 #include "NeoN/core/vector/vector.hpp"
 #include "NeoN/finiteVolume/cellCentred/boundary/surfaceBoundaryFactory.hpp"
 
+#include "NeoFOAM/auxiliary/autoWrite.hpp"
 #include "NeoFOAM/auxiliary/incompressibleFields.hpp"
 #include "NeoFOAM/auxiliary/oldTimes.hpp"
 #include "NeoFOAM/auxiliary/readers.hpp"
@@ -29,6 +30,11 @@ IncompressibleFields createIncompressibleFields(
     // ddt(U) needs the old U and ddtFluxCorr the old U and phi; p keeps no old times
     keepOldTimes(U);
     keepOldTimes(phi);
+
+    // written by runTime.write() at write times, like OpenFOAM's AUTO_WRITE p, U and phi
+    autoWrite(p, rt.mesh);
+    autoWrite(U, rt.mesh);
+    autoWrite(phi, rt.mesh, ofPhi.dimensions(), ofPhi.is_oriented());
 
     return {p, phi, U};
 }

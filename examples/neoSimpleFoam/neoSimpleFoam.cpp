@@ -255,7 +255,9 @@ int main(int argc, char* argv[])
                     p.correctBoundaryConditions(pCtx);
 
                     nf::PDESolver<NeoN::scalar> pEqn(
-                        dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA), p, rt
+                        dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA),
+                        p,
+                        rt
                     );
 
                     // Required so updateFaceVelocity can subtract the non-orthogonal
@@ -291,16 +293,8 @@ int main(int argc, char* argv[])
 
             turb->correct(U, phi, rt);
 
+            // writes the fields registered with autoWrite(): p, U, phi and the turbulence fields
             runTime.write();
-            if (runTime.outputTime())
-            {
-                NeoN::Logging::info("Writing p");
-                write(p, mesh);
-                NeoN::Logging::info("Writing U");
-                write(U, mesh);
-                NeoN::Logging::info("Writing turbulence variables");
-                turb->write(mesh);
-            }
 
             runTime.printExecutionTime(Info);
         }
