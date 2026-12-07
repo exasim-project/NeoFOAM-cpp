@@ -181,7 +181,7 @@
         </childnode>
       </node>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/turbulenceModels/kOmegaSST.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/turbulenceModels/kOmegaSST.hpp</label>
         <link refid="kOmegaSST_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -602,6 +602,6 @@
 <codeline lineno="319"><highlight class="normal"></highlight></codeline>
 <codeline lineno="320"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/turbulenceModels/kOmegaSST.hpp"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/turbulenceModels/kOmegaSST.hpp"/>
   </compounddef>
 </doxygen>

@@ -865,30 +865,30 @@
   </compound>
   <compound refid="turbulenceModel_8hpp" kind="file"><name>turbulenceModel.hpp</name>
   </compound>
-  <compound refid="dir_39649bbef5278e7a6f3443cdf5ec954c" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/algorithms</name>
+  <compound refid="dir_39649bbef5278e7a6f3443cdf5ec954c" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/algorithms</name>
   </compound>
-  <compound refid="dir_18a98d0af7d26b7ea0dec5dd7b5db10b" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/auxiliary</name>
+  <compound refid="dir_18a98d0af7d26b7ea0dec5dd7b5db10b" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary</name>
   </compound>
-  <compound refid="dir_1263bcd9e1786dddc045c04dff8b194e" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/boundary</name>
+  <compound refid="dir_1263bcd9e1786dddc045c04dff8b194e" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/boundary</name>
   </compound>
-  <compound refid="dir_046f2a90afd7f947ffaab967d57c9ea9" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/compatibility</name>
+  <compound refid="dir_046f2a90afd7f947ffaab967d57c9ea9" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility</name>
   </compound>
-  <compound refid="dir_913ea3454e9ac50849fbd664c1a521a3" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/datastructures</name>
+  <compound refid="dir_913ea3454e9ac50849fbd664c1a521a3" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures</name>
   </compound>
-  <compound refid="dir_483b3d70dbe8fa9f7bdf46318e2460da" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/functionObjects</name>
+  <compound refid="dir_483b3d70dbe8fa9f7bdf46318e2460da" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/functionObjects</name>
   </compound>
-  <compound refid="dir_e6f964d5318b23a76aa7b38bb76c7731" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc</name>
+  <compound refid="dir_e6f964d5318b23a76aa7b38bb76c7731" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc</name>
   </compound>
-  <compound refid="dir_d44c64559bbebec7f509842c48db8b23" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include</name>
+  <compound refid="dir_d44c64559bbebec7f509842c48db8b23" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include</name>
   </compound>
-  <compound refid="dir_b7d68532c5ef6a2996d1666976371b7d" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM</name>
+  <compound refid="dir_b7d68532c5ef6a2996d1666976371b7d" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM</name>
   </compound>
-  <compound refid="dir_857fbafecd5d0e3fb41121f386135ceb" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/operators</name>
+  <compound refid="dir_857fbafecd5d0e3fb41121f386135ceb" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/operators</name>
   </compound>
-  <compound refid="dir_2fb9ef298986ea958b4720c17b3a873d" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/solutionControl</name>
+  <compound refid="dir_2fb9ef298986ea958b4720c17b3a873d" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/solutionControl</name>
   </compound>
-  <compound refid="dir_1ac21a6372493acf6d98c4c22ae2b593" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/turbulenceModels</name>
+  <compound refid="dir_1ac21a6372493acf6d98c4c22ae2b593" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/turbulenceModels</name>
   </compound>
-  <compound refid="dir_3c48b4eb531782af8263a43a4fbaf610" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/boundary/volume</name>
+  <compound refid="dir_3c48b4eb531782af8263a43a4fbaf610" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/boundary/volume</name>
   </compound>
 </doxygenindex>

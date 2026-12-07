@@ -40,7 +40,7 @@
         </childnode>
       </node>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/operators/viscousStressOperator.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/operators/viscousStressOperator.hpp</label>
         <link refid="viscousStressOperator_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -458,6 +458,6 @@
 <codeline lineno="312"><highlight class="normal"></highlight></codeline>
 <codeline lineno="313"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/operators/viscousStressOperator.hpp"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/operators/viscousStressOperator.hpp"/>
   </compounddef>
 </doxygen>

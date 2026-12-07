@@ -9,7 +9,7 @@
     <includes local="yes">NeoN/finiteVolume/cellCentred/fields/volumeField.hpp</includes>
     <incdepgraph>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/boundary/volume/nutWallFunction.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/boundary/volume/nutWallFunction.hpp</label>
         <link refid="nutWallFunction_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -228,6 +228,6 @@
 <codeline lineno="177"><highlight class="normal"></highlight></codeline>
 <codeline lineno="178"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoN::finiteVolume::cellCentred::volumeBoundary</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/boundary/volume/nutWallFunction.hpp"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/boundary/volume/nutWallFunction.hpp"/>
   </compounddef>
 </doxygen>

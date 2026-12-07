@@ -7,6 +7,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/operators/viscousStressOperator.hpp" line="274" column="1"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/operators/viscousStressOperator.hpp" line="274" column="1"/>
   </compounddef>
 </doxygen>

@@ -11,7 +11,7 @@
     <includes local="yes">NeoN/core/primitives/label.hpp</includes>
     <incdepgraph>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/solutionControl/pimpleControl.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/solutionControl/pimpleControl.hpp</label>
         <link refid="pimpleControl_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -116,6 +116,6 @@
 <codeline lineno="63"><highlight class="normal"></highlight></codeline>
 <codeline lineno="64"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/solutionControl/pimpleControl.hpp"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/solutionControl/pimpleControl.hpp"/>
   </compounddef>
 </doxygen>
