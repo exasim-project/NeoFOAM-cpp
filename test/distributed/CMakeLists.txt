@@ -15,6 +15,7 @@ if(${NEOFOAM_WITH_MPI})
   neofoam_unit_test(distributedBound setup_pressureVelocityCoupling MPI_SIZE 3 SOURCE bound.cpp)
   neofoam_unit_test(distributedPostSolveRefresh setup_pressureVelocityCoupling MPI_SIZE 3 SOURCE
                     postSolveRefresh.cpp)
+  neofoam_unit_test(distributedSetReference setup_postSolve MPI_SIZE 3 SOURCE setReference.cpp)
 else()
   message(WARNING "Test skip building MPI based tests")
 endif()
