@@ -17,6 +17,7 @@ Description
 #include "NeoFOAM/compatibility/fvSolution.hpp"
 #include "NeoFOAM/fvOptions/fvOptions.hpp"
 #include "NeoFOAM/auxiliary/prevIter.hpp"
+#include "NeoFOAM/auxiliary/oldTimes.hpp"
 
 #include "fvCFD.H"
 #include "simpleControl.H"
@@ -92,6 +93,12 @@ int main(int argc, char* argv[])
         {
             rt.t = runTime.time().value();
             NeoN::Logging::info("Time = {}", rt.t);
+
+            // rotates every field marked with keepOldTimes (U, phi and the turbulence model's
+            // transported fields, e.g. k/omega), as OpenFOAM's fields store their old time when
+            // the time index changes: a steady case may still discretise ddt(k) or ddt(omega)
+            // with Euler (a pseudo-time relaxation), which reads the old time
+            nf::rotateOldTimes(rt);
 
             // as simpleControl::loop(): store the previous iteration of the fields with a
             // field relaxation factor, which nf::relax blends against
