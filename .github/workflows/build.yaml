@@ -105,7 +105,7 @@ jobs:
           cmake --version
 
       - name: Install python dependencies
-        run:  pip install foamlib pandas pydantic defusedxml
+        run:  pip install foamlib pandas pydantic defusedxml pyyaml
 
       - name: Build NeoFOAM
         run: |
@@ -125,3 +125,11 @@ jobs:
         run: |
           source /usr/lib/openfoam/openfoam2406/etc/bashrc || true
           ctest --preset develop -E bench --output-on-failure
+
+      - name: Validate the solvers on neofoam_tutorials
+        if: >
+          github.event_name != 'pull_request' ||
+          !contains(github.event.pull_request.labels.*.name, 'skip-validation')
+        run: |
+          source /usr/lib/openfoam/openfoam2406/etc/bashrc || true
+          python3 ci/validation/validate.py --bin build/develop/bin --executor Serial

@@ -65,10 +65,34 @@ NeoFOAM’s GitHub repository uses labels to control the CI behavior.
 **Relevant Labels:**
 
 * ``skip-build`` — Skip all build-and-test jobs on both GitHub and LRZ GitLab.
-* ``skip-validation`` — Skip the neoIcoFoam validation step in build-and-test jobs.
+* ``skip-validation`` — Skip the validation on neofoam_tutorials (:ref:`ci-neofoam-validation`)
+  in the build-and-test jobs on both GitHub and LRZ GitLab.
 * ``benchmark`` — Enable GPU benchmarking jobs after successful build-and-test jobs.
 
 These labels allow developers to customize the CI process according to their needs.
+
+.. _ci-neofoam-validation:
+
+----------
+Validation
+----------
+The solvers are validated on the benchmarks of
+`neofoam_tutorials <https://github.com/exasim-project/neofoam_tutorials>`_ by
+``ci/validation/validate.py``:
+
+* the lid-driven cavity (Re = 100, against Ghia et al. 1982) with ``neoIcoFoam``,
+  ``neoPisoFoam`` and ``neoPimpleFoam`` (with a ``PIMPLE`` dict of one outer corrector);
+* pitzDaily (k-epsilon, against OpenFOAM's ``simpleFoam``) with ``neoSimpleFoam``.
+
+Each case runs on the benchmark's smoke mesh and is computed with the benchmark's own
+``metrics.py``. A run fails when a metric moves by more than a factor of 2 from the
+published snapshot of the same mesh and executor (``doc/_generated/.../results.csv`` of
+neofoam_tutorials), the suite's own rule; an error against a reference fails only when
+it grows. GitHub runs it with the ``Serial`` executor, LRZ GitLab on the GPU, serial and
+on two MPI ranks. The script pins the neofoam_tutorials commit (``TUTORIALS_REV``) and
+runs locally as well::
+
+    python3 ci/validation/validate.py --bin build/develop/bin --executor Serial [--np 2]
 
 .. _ci-neofoam-summary:
 
@@ -87,3 +111,4 @@ The NeoFOAM CI system provides:
 
    * :ref:`ci-neofoam-workflow`
    * :ref:`ci-neofoam-labels`
+   * :ref:`ci-neofoam-validation`

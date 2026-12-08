@@ -53,12 +53,13 @@ echo "MPI launcher: ${MPIEXEC}"
 [ -n "${MPIEXEC}" ] && { "${MPIEXEC}" --version | head -4 || true; }
 g++ --version || clang++ --version
 
-# Benchmark generation (benchmarks/benchmarkSuite/createStudies.py) needs pandas and
-# foamlib; the images only provide python3, pip and venv. Install them into a venv in
-# the job directory on /scratch: $HOME on the runners is small and full.
+# Benchmark generation (benchmarks/benchmarkSuite/createStudies.py) and the validation
+# (ci/validation/validate.py) need pandas, foamlib and PyYAML; the images only provide
+# python3, pip and venv. Install them into a venv in the job directory on /scratch:
+# $HOME on the runners is small and full.
 python3 -m venv .venv-ci
 source .venv-ci/bin/activate
-pip install --no-cache-dir --quiet pandas "foamlib[preprocessing,postprocessing]"
+pip install --no-cache-dir --quiet pandas pyyaml "foamlib[preprocessing,postprocessing]"
 
 # use host buffer since no gpu aware mpi is available
 export NEON_FORCE_HOST_BUFFER=1
@@ -200,17 +201,21 @@ else
 fi
 
 # -----------------------------
-# Step 6: Validate neoIcoFoam
+# Step 6: Validate the solvers on neofoam_tutorials
 # -----------------------------
+# The cavity (neoIcoFoam, neoPisoFoam, neoPimpleFoam) and pitzDaily (neoSimpleFoam)
+# benchmarks of https://github.com/exasim-project/neofoam_tutorials, judged against its
+# published snapshot (ci/validation/validate.py).
 SKIP_VALIDATION=${SKIP_VALIDATION:-false}
 if [[ "$SKIP_VALIDATION" != "true" ]]; then
-    pushd tutorials/neoIcoFoam/cavity >/dev/null
-    python3 cleanRunValidate.py --preset "$PRESET" --mode serial
-    # currently intel is too slow and nvidia hangs
-    if [[ "$GPU_VENDOR" != "intel" ]]; then
-        python3 cleanRunValidate.py --preset "$PRESET" --mode parallel
+    VALIDATE=(python3 ci/validation/validate.py --bin "build/$PRESET/bin" --executor GPU)
+    if [[ "$GPU_VENDOR" == "intel" ]]; then
+        # neoSimpleFoam is not run on Intel PVC (see Step 7); parallel runs are too slow
+        "${VALIDATE[@]}" --only cavity-neoIcoFoam cavity-neoPisoFoam cavity-neoPimpleFoam
+    else
+        "${VALIDATE[@]}"
+        "${VALIDATE[@]}" --np 2
     fi
-    popd >/dev/null
 else
     echo "=== Skipping validation (skip-validation label set) ==="
 fi
