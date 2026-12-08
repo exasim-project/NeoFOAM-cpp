@@ -254,6 +254,8 @@ Neo\+N\+::\+Dictionary \mbox{\hyperlink{namespaceNeoFOAM_a809d8c49b332a3c4eb473b
 \item 
 void \mbox{\hyperlink{namespaceNeoFOAM_afa00770785106f67fddae9d945e9e9d0}{create\+Mapped\+Fv\+Solution\+Dicts}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
 \begin{DoxyCompactList}\small\item\em Map the p, U, p\+Final, and UFinal solver subdicts in rt.\+fv\+Solution\+Dict to Neo\+N/\+Ginkgo format. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespaceNeoFOAM_a102cfe2b03fa4b2c0db0630335fc37bd}{set\+Ref\+Cell}} (const Foam\+::vol\+Scalar\+Field \&field, const Foam\+::dictionary \&dict, Foam\+::label \&ref\+Celli, Foam\+::scalar \&ref\+Value)
+\item 
 std\+::vector$<$ Neo\+N\+::local\+Idx $>$ \mbox{\hyperlink{namespaceNeoFOAM_a62f928cde50543e956837887cd78fc2e}{compute\+Offset}} (const Foam\+::fv\+Mesh \&mesh)
 \item 
 int32\+\_\+t \mbox{\hyperlink{namespaceNeoFOAM_ace35b46c775da4f108a8badb0e6186da}{compute\+NBoundary\+Faces}} (const Foam\+::fv\+Mesh \&mesh)
@@ -321,7 +323,7 @@ using \mbox{\hyperlink{namespaceNeoFOAM_ac6c705c531174e3db7514bee80618ae1}{Neo\+
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00891}{891}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00899}{899}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_ac29fa0e27622dcb0c44a8a2bb7a6d33b}\index{NeoFOAM@{NeoFOAM}!ResidualMap@{ResidualMap}}
 \index{ResidualMap@{ResidualMap}!NeoFOAM@{NeoFOAM}}
@@ -353,7 +355,7 @@ Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$ Value\+Type $>$ 
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00894}{894}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00902}{902}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_a6d8fbf666999e55fa9309fe39923712b}\index{NeoFOAM@{NeoFOAM}!applyVelocityDamping@{applyVelocityDamping}}
 \index{applyVelocityDamping@{applyVelocityDamping}!NeoFOAM@{NeoFOAM}}
@@ -1061,7 +1063,7 @@ Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$ Value\+Type $>$ 
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00913}{913}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00921}{921}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_aa63d77fd599301dc114f8358d866b805}\index{NeoFOAM@{NeoFOAM}!operator==@{operator==}}
 \index{operator==@{operator==}!NeoFOAM@{NeoFOAM}}
@@ -1213,6 +1215,12 @@ rotate\+Old\+Times(collection) on the "{}\+Vector\+Collection"{} of the run time
 \doxysubsubsection{\texorpdfstring{setDeltaT()}{setDeltaT()}}
 {\footnotesize\ttfamily \label{namespaceNeoFOAM_a39bc76acefb5a1dd3074b0feba5864eb} 
 void Neo\+FOAM\+::set\+DeltaT (\begin{DoxyParamCaption}\item[{Foam\+::\+Time \&}]{of\+Run\+Time}{, }\item[{\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&}]{nf\+Run\+Time}{, }\item[{Foam\+::scalar}]{co\+Num}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespaceNeoFOAM_a102cfe2b03fa4b2c0db0630335fc37bd}\index{NeoFOAM@{NeoFOAM}!setRefCell@{setRefCell}}
+\index{setRefCell@{setRefCell}!NeoFOAM@{NeoFOAM}}
+\doxysubsubsection{\texorpdfstring{setRefCell()}{setRefCell()}}
+{\footnotesize\ttfamily \label{namespaceNeoFOAM_a102cfe2b03fa4b2c0db0630335fc37bd} 
+bool Neo\+FOAM\+::set\+Ref\+Cell (\begin{DoxyParamCaption}\item[{const Foam\+::vol\+Scalar\+Field \&}]{field}{, }\item[{const Foam\+::dictionary \&}]{dict}{, }\item[{Foam\+::label \&}]{ref\+Celli}{, }\item[{Foam\+::scalar \&}]{ref\+Value}{}\end{DoxyParamCaption})}
 
 \Hypertarget{namespaceNeoFOAM_aecef654291f22551aa7a3b014e46cb67}\index{NeoFOAM@{NeoFOAM}!Solver@{Solver}}
 \index{Solver@{Solver}!NeoFOAM@{NeoFOAM}}

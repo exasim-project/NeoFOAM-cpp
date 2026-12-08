@@ -56,7 +56,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="891" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="891" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="899" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="899" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="namespaceNeoFOAM_1a4f406b19b242a8f180cb1555e4a8b7ed" prot="public" static="no">
         <type>std::pair&lt; NeoN::scalar, NeoN::scalar &gt;</type>
@@ -2375,6 +2375,36 @@ diag[c] += C * scale * (|U_c| - UMax)      for cells with |U_c| &gt; UMax
         </inbodydescription>
         <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility/fvSolution.hpp" line="151" column="6" declfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility/fvSolution.hpp" declline="151" declcolumn="6"/>
       </memberdef>
+      <memberdef kind="function" id="namespaceNeoFOAM_1a102cfe2b03fa4b2c0db0630335fc37bd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool NeoFOAM::setRefCell</definition>
+        <argsstring>(const Foam::volScalarField &amp;field, const Foam::dictionary &amp;dict, Foam::label &amp;refCelli, Foam::scalar &amp;refValue)</argsstring>
+        <name>setRefCell</name>
+        <qualifiedname>NeoFOAM::setRefCell</qualifiedname>
+        <param>
+          <type>const Foam::volScalarField &amp;</type>
+          <declname>field</declname>
+        </param>
+        <param>
+          <type>const Foam::dictionary &amp;</type>
+          <declname>dict</declname>
+        </param>
+        <param>
+          <type>Foam::label &amp;</type>
+          <declname>refCelli</declname>
+        </param>
+        <param>
+          <type>Foam::scalar &amp;</type>
+          <declname>refValue</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility/setRefCell.hpp" line="27" column="6" declfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility/setRefCell.hpp" declline="27" declcolumn="6"/>
+      </memberdef>
       <memberdef kind="function" id="namespaceNeoFOAM_1a62f928cde50543e956837887cd78fc2e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; NeoN::localIdx &gt;</type>
         <definition>std::vector&lt; NeoN::localIdx &gt; NeoFOAM::computeOffset</definition>
@@ -2597,7 +2627,7 @@ diag[c] += C * scale * (|U_c| - UMax)      for cells with |U_c| &gt; UMax
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="894" column="46" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="894" bodyend="909"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="902" column="46" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="902" bodyend="917"/>
       </memberdef>
       <memberdef kind="function" id="namespaceNeoFOAM_1a999e61dc6e0868f9fe6cd7e4ea91f917" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2624,7 +2654,7 @@ diag[c] += C * scale * (|U_c| - UMax)      for cells with |U_c| &gt; UMax
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="913" column="46" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="913" bodyend="919"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="921" column="46" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="921" bodyend="927"/>
       </memberdef>
       <memberdef kind="function" id="namespaceNeoFOAM_1ae0ba57edf5020731ae0454b2fe1a6716" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>const std::shared_ptr&lt; fvcc::GradOperatorFactory&lt; NeoN::Vec3 &gt; &gt; &amp;</type>

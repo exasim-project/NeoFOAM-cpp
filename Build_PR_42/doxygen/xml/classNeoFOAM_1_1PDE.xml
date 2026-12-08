@@ -29,7 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="86" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="86" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="91" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="91" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" prot="public" static="no">
         <type>NeoN::la::LinearSystem&lt; MatrixValueType, ValueType &gt;</type>
@@ -43,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="91" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="91" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="96" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="96" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -59,7 +59,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="861" column="17" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="861" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="868" column="17" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="868" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1ab3fd2b6fc4372dfaf91903a48de3d0aa" prot="private" static="no" mutable="no">
         <type>dsl::Expression&lt; ValueType &gt;</type>
@@ -73,7 +73,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="862" column="21" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="862" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="869" column="21" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="869" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1a1e0d80f7a6bbf3a85702f47ac1bca99a" prot="private" static="no" mutable="no">
         <type>std::optional&lt; dsl::Expression&lt; ValueType &gt; &gt;</type>
@@ -88,7 +88,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="864" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="864" bodyend="864"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="871" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="871" bodyend="871"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1a1e8ced16779bd311eb56fd00c3708a91" prot="private" static="no" mutable="no">
         <type><ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref> *</type>
@@ -102,7 +102,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="865" column="13" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="865" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="872" column="13" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="872" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1a50d405f6090bfa191dd5e90659889ee5" prot="private" static="no" mutable="no">
         <type><ref refid="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" kindref="member">LinearSystem</ref> *</type>
@@ -116,7 +116,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="869" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="869" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="876" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="876" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1ad4e2591054ce5287005e486aab1eb31f" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -131,7 +131,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="871" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="871" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="878" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="878" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1afb3db464dba81011754135a9f16e36a4" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -146,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="872" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="872" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="879" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="879" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1aa043f0e8ef5d2954efc438d62763faf9" prot="private" static="no" mutable="no">
         <type>std::optional&lt; bool &gt;</type>
@@ -161,22 +161,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="874" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="874" bodyend="874"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="881" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="881" bodyend="881"/>
       </memberdef>
-      <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1a857e22e483ea06666343576507c2692c" prot="private" static="no" mutable="no">
-        <type>NeoN::localIdx</type>
-        <definition>NeoN::localIdx NeoFOAM::PDE&lt; ValueType, MatrixValueType, IndexType &gt;::pRefCell_</definition>
+      <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1a7dd220fc37ad46112d0df6928cc8d44c" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; NeoN::localIdx &gt;</type>
+        <definition>std::optional&lt;NeoN::localIdx&gt; NeoFOAM::PDE&lt; ValueType, MatrixValueType, IndexType &gt;::pRefCell_</definition>
         <argsstring></argsstring>
         <name>pRefCell_</name>
         <qualifiedname>NeoFOAM::PDE::pRefCell_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="875" column="20" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="875" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="882" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="882" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1a5f7f4e82069ad05db62df9769d323f51" prot="private" static="no" mutable="no">
         <type>NeoN::scalar</type>
@@ -191,7 +190,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="876" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="876" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="883" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="883" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1af1ed3721fac34154e8d5ce19693a3c73" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -206,7 +205,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="877" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="877" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="884" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="884" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1a4d085caca0ea327887fc02a344cb0696" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -221,7 +220,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="878" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="878" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="885" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="885" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1acac5e7414503cebb5fab1d9ced27cd22" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; NeoN::finiteVolume::cellCentred::BoundaryContext &gt;</type>
+        <definition>std::optional&lt;NeoN::finiteVolume::cellCentred::BoundaryContext&gt; NeoFOAM::PDE&lt; ValueType, MatrixValueType, IndexType &gt;::boundaryContext_</definition>
+        <argsstring></argsstring>
+        <name>boundaryContext_</name>
+        <qualifiedname>NeoFOAM::PDE::boundaryContext_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="886" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="886" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1a2b4430a49d27441eb5af65d08df95447" prot="private" static="no" mutable="no">
         <type>const NeoN::Vector&lt; NeoN::scalar &gt; *</type>
@@ -236,7 +249,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="879" column="24" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="879" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="887" column="24" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="887" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1a70084ebf35390c49eeca0794a01d296b" prot="private" static="no" mutable="no">
         <type>const NeoN::Vector&lt; ValueType &gt; *</type>
@@ -251,7 +264,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="880" column="24" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="880" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="888" column="24" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="888" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1a47cb7f963d1acd3de137b4d501e38ec5" prot="private" static="no" mutable="no">
         <type>std::optional&lt; NeoN::Vector&lt; NeoN::scalar &gt; &gt;</type>
@@ -265,7 +278,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="882" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="882" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="890" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="890" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1ab5ee45040d3477c521c7f02db29d41ca" prot="private" static="no" mutable="no">
         <type>std::optional&lt; NeoN::Vector&lt; ValueType &gt; &gt;</type>
@@ -279,7 +292,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="883" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="883" bodyend="-1"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="891" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="891" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classNeoFOAM_1_1PDE_1aa2769349d92816f40d043ebca1785967" prot="private" static="no" mutable="no">
         <type>std::function&lt; void(<ref refid="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" kindref="member">LinearSystem</ref> &amp;, const <ref refid="classNeoFOAM_1_1PDE_1a453578ff9f97baa2e50b4f50c84db956" kindref="member">VolumeField</ref> &amp;)&gt;</type>
@@ -294,7 +307,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="886" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="886" bodyend="886"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="894" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="894" bodyend="894"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -322,7 +335,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="93" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="93" bodyend="133"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="98" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="98" bodyend="138"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1aa50cadcb517785b86e8ad4f806a38e95" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -341,7 +354,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="137" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="137" bodyend="142"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="142" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="142" bodyend="147"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a95c330e89bcad120d3cbf45c2a10132f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -369,7 +382,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="151" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="151" bodyend="155"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="156" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="156" bodyend="160"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a54bb9de15f9ffa62b3e45eebec8c9b7c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -388,7 +401,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="159" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="159" bodyend="163"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="164" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="164" bodyend="168"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a68afddbbdb4f8a60bcb1acc7ad045587" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -406,7 +419,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="165" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="165" bodyend="171"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="170" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="170" bodyend="176"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1ab86f7060a9141e2dff3187038d8a7df4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -420,7 +433,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="173" column="5"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="178" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a6a6bea308f54d7402b82bcd2bdac7b8c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classNeoFOAM_1_1PDE_1a453578ff9f97baa2e50b4f50c84db956" kindref="member">VolumeField</ref> &amp;</type>
@@ -434,7 +447,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="175" column="17" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="175" bodyend="175"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="180" column="17" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="180" bodyend="180"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a99011cd48e859c75de42247b19766758" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classNeoFOAM_1_1PDE_1a453578ff9f97baa2e50b4f50c84db956" kindref="member">VolumeField</ref> &amp;</type>
@@ -448,7 +461,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="177" column="23" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="177" bodyend="177"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="182" column="23" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="182" bodyend="182"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1ad7837cb66df5a2d02a51079865fd9b69" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" kindref="member">LinearSystem</ref> &amp;</type>
@@ -462,7 +475,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="180" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="180" bodyend="187"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="185" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="185" bodyend="192"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1abf7d5b6d2580ccb4c3afdb73e06e39e9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" kindref="member">LinearSystem</ref> &amp;</type>
@@ -476,7 +489,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="189" column="25" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="189" bodyend="196"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="194" column="25" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="194" bodyend="201"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a75272037575b36f0174dce803c71ffdf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>NeoN::dsl::Expression&lt; ValueType &gt; &amp;</type>
@@ -490,7 +503,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="198" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="198" bodyend="198"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="203" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="203" bodyend="203"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a4828a307492ac1ef4bdb58fd7f89df53" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const NeoN::Executor &amp;</type>
@@ -504,7 +517,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="200" column="26" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="200" bodyend="200"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="205" column="26" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="205" bodyend="205"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a56b8e0f478755f95fa476022d5947523" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>NeoN::finiteVolume::cellCentred::DdtScheme</type>
@@ -518,7 +531,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="203" column="48" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="203" bodyend="214"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="208" column="48" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="208" bodyend="219"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a752b908a281350f97253fca81c6fc04b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -538,8 +551,7 @@
 <para>Pin the solution in cell <computeroutput>pRefCell</computeroutput> to <computeroutput>pRefValue</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
-<para>As OpenFOAM&apos;s fvMatrix::setReference, a negative <computeroutput>pRefCell</computeroutput> is ignored, so solvers can pass the result of Foam::setRefCell unconditionally: it is -1 when the field needs no reference (a boundary fixes its value) and on every rank that does not own the cell.</para>
-<para>In parallel only rank 0 can hold the reference cell (<ref refid="namespaceNeoN" kindref="compound">NeoN</ref>&apos;s SetReference applies it there only). setRefCell puts a pRefCell entry on the master; a pRefPoint can land on any rank, which is reported as an error when the reference is applied (at solve time, where the <ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref> is known also for an expression-only <ref refid="classNeoFOAM_1_1PDE" kindref="compound">PDE</ref>) instead of silently dropping the reference.</para>
+<para>As OpenFOAM&apos;s fvMatrix::setReference, a negative <computeroutput>pRefCell</computeroutput> pins nothing, so solvers can pass the result of (<ref refid="namespaceNeoFOAM" kindref="compound">NeoFOAM</ref>::)setRefCell unconditionally: it is -1 when the field needs no reference (a boundary fixes its value) and on every rank that does not own the cell. In parallel the rank that owns the cell pins it.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>pRefCell</parametername>
@@ -553,7 +565,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="231" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="231" bodyend="240"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="231" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="231" bodyend="238"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1afc01c037d5a8149ab969c23e96e797ae" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -574,7 +586,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="250" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="250" bodyend="257"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="248" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="248" bodyend="255"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a12a547d6a089a5805df40f91c0a48318" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -593,7 +605,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="260" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="260" bodyend="260"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="258" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="258" bodyend="258"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a306c73b30f8e9e5556424d250823f89f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void NeoFOAM::PDE&lt; ValueType, MatrixValueType, IndexType &gt;::setBoundaryContext</definition>
+        <argsstring>(const NeoN::finiteVolume::cellCentred::BoundaryContext &amp;ctx)</argsstring>
+        <name>setBoundaryContext</name>
+        <qualifiedname>NeoFOAM::PDE::setBoundaryContext</qualifiedname>
+        <param>
+          <type>const NeoN::finiteVolume::cellCentred::BoundaryContext &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+<para>Fields the boundary conditions of the solved field read when its boundary is refreshed after a solve, e.g. phi for inletOutlet. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Without it the refresh is context-free: inletOutlet then takes the cell value on inflow faces too, and a caller that reads the boundary right after the solve (<ref refid="namespaceNeoFOAM_1a6cbdfd4b2fffd39d6929b34f32cb586f" kindref="member">bound()</ref>) sees the wrong value. Mirrors fvMatrix::solve, whose psi.correctBoundaryConditions() finds phi in the object registry. The context holds pointers: its fields must outlive the solve. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="268" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="268" bodyend="271"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a3f3d060625b54e55b1877b210e9b1f23" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -614,7 +646,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="270" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="270" bodyend="270"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="281" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="281" bodyend="281"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1afa2dcd0c96d7c1593df5b41cbb867ab2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -637,7 +669,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="274" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="274" bodyend="278"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="285" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="285" bodyend="289"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a7fb01b4186f1c67e04c5bdd5fc5bee2e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -660,7 +692,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="283" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="283" bodyend="292"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="294" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="294" bodyend="303"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a87f3e231001f4ab8c5dc44bc973b39ea" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -684,7 +716,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="311" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="311" bodyend="314"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="322" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="322" bodyend="325"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a56dc3d06d1616cf7726cee7c009fa756" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" kindref="member">LinearSystem</ref> &amp;</type>
@@ -699,7 +731,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="317" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="317" bodyend="323"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="328" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="328" bodyend="334"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1aed5b3fe4bae15d1c14be3b651f750f9c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" kindref="member">LinearSystem</ref> &amp;</type>
@@ -722,7 +754,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="326" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="326" bodyend="333"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="337" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="337" bodyend="344"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a8fd8c810990be74009144741fe40dced" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" kindref="member">LinearSystem</ref> &amp;</type>
@@ -738,7 +770,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="341" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="341" bodyend="346"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="352" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="352" bodyend="357"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a41dd6401e9e1f1cb0fedeac693c6b1a4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" kindref="member">LinearSystem</ref> &amp;</type>
@@ -757,7 +789,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="359" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="359" bodyend="371"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="370" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="370" bodyend="382"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1aa8e42c4c0c39636af841213ca9c30b40" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -781,7 +813,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="378" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="378" bodyend="378"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="389" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="389" bodyend="389"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1aa2d587547c432c17864efa94e3a6b70b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -796,7 +828,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="381" column="11" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="381" bodyend="381"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="392" column="11" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="392" bodyend="392"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a609089ce3754f0e97385b3824ed0acca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" kindref="member">LinearSystem</ref></type>
@@ -821,7 +853,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="390" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="390" bodyend="399"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="401" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="401" bodyend="410"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1adc6783a51aa3e6a0b2bf822e8d354c95" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>NeoN::la::SolverStats</type>
@@ -835,7 +867,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="401" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="401" bodyend="405"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="412" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="412" bodyend="416"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a1a19c403768745a0a9a3b7637335f2ac" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>NeoN::la::SolverStats</type>
@@ -859,7 +891,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="413" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="413" bodyend="451"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="424" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="424" bodyend="463"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a3c38e63ceabdeecad3f7eea2d76fb4e0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>NeoN::la::SolverStats</type>
@@ -886,7 +918,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="454" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="454" bodyend="515"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="466" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="466" bodyend="527"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1ad0e998954abbcf1d08baf590b1e6c3cb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>NeoN::la::SolverStats</type>
@@ -917,7 +949,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="518" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="518" bodyend="570"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="530" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="530" bodyend="583"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a665045e1ab13f9c86f3b80f70827288e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>NeoN::la::SolverStats</type>
@@ -939,7 +971,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="574" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="574" bodyend="670"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="587" column="27" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="587" bodyend="683"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1adb2db6a18334f46d42794e5b5aef0fdb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -953,7 +985,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="675" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="675" bodyend="675"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="688" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="688" bodyend="688"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a6651b874bb117d327e8c923255c8d0fc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -979,7 +1011,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="680" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="680" bodyend="692"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="693" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="693" bodyend="705"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -999,7 +1031,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="697" column="17" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="697" bodyend="706"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="710" column="17" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="710" bodyend="719"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1021,7 +1053,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="715" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="715" bodyend="729"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="728" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="728" bodyend="742"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1aca1cd8e2aecd11a6aaef5a5a211cee27" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1048,7 +1080,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="732" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="732" bodyend="737"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="745" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="745" bodyend="750"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1aad9888bd05da0456a21b7b5f84043aca" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1063,27 +1095,26 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="740" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="740" bodyend="746"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="753" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="753" bodyend="759"/>
       </memberdef>
-      <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a124f93179fb32cfc8625ccbd0a98ec75" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classNeoFOAM_1_1PDE_1ad9f0f03b8e79586ca2944ecac32d8645" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void NeoFOAM::PDE&lt; ValueType, MatrixValueType, IndexType &gt;::checkReferenceOnRank0</definition>
-        <argsstring>(const RunTime &amp;rt) const</argsstring>
-        <name>checkReferenceOnRank0</name>
-        <qualifiedname>NeoFOAM::PDE::checkReferenceOnRank0</qualifiedname>
+        <definition>void NeoFOAM::PDE&lt; ValueType, MatrixValueType, IndexType &gt;::refreshBoundary</definition>
+        <argsstring>(VolumeField &amp;psi) const</argsstring>
+        <name>refreshBoundary</name>
+        <qualifiedname>NeoFOAM::PDE::refreshBoundary</qualifiedname>
         <param>
-          <type>const <ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref> &amp;</type>
-          <declname>rt</declname>
+          <type><ref refid="classNeoFOAM_1_1PDE_1a453578ff9f97baa2e50b4f50c84db956" kindref="member">VolumeField</ref> &amp;</type>
+          <declname>psi</declname>
         </param>
         <briefdescription>
-<para>Stop with an error when a reference cell was set on an MPI rank other than 0. </para>
+<para>update the boundary and processor values of a solved field, with the boundary context when one was set </para>
         </briefdescription>
         <detaileddescription>
-<para><ref refid="classNeoFOAM_1_1PDE" kindref="compound">PDE</ref> and <ref refid="namespaceNeoN" kindref="compound">NeoN</ref>&apos;s SetReference only apply the reference on rank 0, so a reference cell on another rank (possible with &lt;field&gt;RefPoint) would otherwise be dropped silently. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="753" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="753" bodyend="766"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="763" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="763" bodyend="773"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1a2b9f05560a834a6417d0f7ad652f5d65" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1107,7 +1138,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="773" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="773" bodyend="822"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="780" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="780" bodyend="829"/>
       </memberdef>
       <memberdef kind="function" id="classNeoFOAM_1_1PDE_1abc4536b070846b40ee2b2e5ecec93846" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1129,7 +1160,7 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="838" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="838" bodyend="859"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="845" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="845" bodyend="866"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -1157,14 +1188,14 @@ solve(UEqn == -fvc::grad(p));
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="826" column="24" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="826" bodyend="831"/>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="833" column="24" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="833" bodyend="838"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="82" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="83" bodyend="887"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" line="87" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp" bodystart="88" bodyend="895"/>
     <listofallmembers>
       <member refid="classNeoFOAM_1_1PDE_1aca1cd8e2aecd11a6aaef5a5a211cee27" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>addEquationRhs</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a6651b874bb117d327e8c923255c8d0fc" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>applyRelaxation</name></member>
@@ -1176,7 +1207,7 @@ solve(UEqn == -fvc::grad(p));
       <member refid="classNeoFOAM_1_1PDE_1ad4e2591054ce5287005e486aab1eb31f" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>assembled_</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a41dd6401e9e1f1cb0fedeac693c6b1a4" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>assembleIfNeeded</name></member>
       <member refid="classNeoFOAM_1_1PDE_1aa8e42c4c0c39636af841213ca9c30b40" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>bind</name></member>
-      <member refid="classNeoFOAM_1_1PDE_1a124f93179fb32cfc8625ccbd0a98ec75" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>checkReferenceOnRank0</name></member>
+      <member refid="classNeoFOAM_1_1PDE_1acac5e7414503cebb5fab1d9ced27cd22" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>boundaryContext_</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a51a6e4f9dad45c7935816a93e69f765f" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>componentName</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a2b4430a49d27441eb5af65d08df95447" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>constraintMask_</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a70084ebf35390c49eeca0794a01d296b" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>constraintValues_</name></member>
@@ -1203,9 +1234,10 @@ solve(UEqn == -fvc::grad(p));
       <member refid="classNeoFOAM_1_1PDE_1a54bb9de15f9ffa62b3e45eebec8c9b7c" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>PDE</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a68afddbbdb4f8a60bcb1acc7ad045587" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>PDE</name></member>
       <member refid="classNeoFOAM_1_1PDE_1aa2769349d92816f40d043ebca1785967" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>postRelaxConstraint_</name></member>
-      <member refid="classNeoFOAM_1_1PDE_1a857e22e483ea06666343576507c2692c" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>pRefCell_</name></member>
+      <member refid="classNeoFOAM_1_1PDE_1a7dd220fc37ad46112d0df6928cc8d44c" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>pRefCell_</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a5f7f4e82069ad05db62df9769d323f51" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>pRefValue_</name></member>
       <member refid="classNeoFOAM_1_1PDE_1abf442b6370e6621af94fe3cef719586f" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>psi_</name></member>
+      <member refid="classNeoFOAM_1_1PDE_1ad9f0f03b8e79586ca2944ecac32d8645" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>refreshBoundary</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a3f3d060625b54e55b1877b210e9b1f23" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>relax</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a4d085caca0ea327887fc02a344cb0696" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>relax_</name></member>
       <member refid="classNeoFOAM_1_1PDE_1adb2db6a18334f46d42794e5b5aef0fdb" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>relaxOwnedLs</name></member>
@@ -1213,6 +1245,7 @@ solve(UEqn == -fvc::grad(p));
       <member refid="classNeoFOAM_1_1PDE_1aad9888bd05da0456a21b7b5f84043aca" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>requireNoEquationRhs</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a1e0d80f7a6bbf3a85702f47ac1bca99a" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>rhs_</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a1e8ced16779bd311eb56fd00c3708a91" prot="private" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>runTime_</name></member>
+      <member refid="classNeoFOAM_1_1PDE_1a306c73b30f8e9e5556424d250823f89f" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>setBoundaryContext</name></member>
       <member refid="classNeoFOAM_1_1PDE_1afa2dcd0c96d7c1593df5b41cbb867ab2" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>setConstraints</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a7fb01b4186f1c67e04c5bdd5fc5bee2e" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>setConstraintsOwned</name></member>
       <member refid="classNeoFOAM_1_1PDE_1a12a547d6a089a5805df40f91c0a48318" prot="public" virt="non-virtual"><scope>NeoFOAM::PDE</scope><name>setFinalIter</name></member>

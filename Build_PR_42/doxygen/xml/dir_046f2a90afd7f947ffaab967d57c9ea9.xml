@@ -4,6 +4,7 @@
     <compoundname>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility</compoundname>
     <innerfile refid="fvSchemes_8hpp">fvSchemes.hpp</innerfile>
     <innerfile refid="fvSolution_8hpp">fvSolution.hpp</innerfile>
+    <innerfile refid="setRefCell_8hpp">setRefCell.hpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

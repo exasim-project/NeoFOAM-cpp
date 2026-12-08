@@ -450,10 +450,11 @@
     <member refid="classNeoFOAM_1_1PDE_1ad4e2591054ce5287005e486aab1eb31f" kind="variable"><name>assembled_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1afb3db464dba81011754135a9f16e36a4" kind="variable"><name>needReference_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1aa043f0e8ef5d2954efc438d62763faf9" kind="variable"><name>keepFaceFluxCorrection_</name></member>
-    <member refid="classNeoFOAM_1_1PDE_1a857e22e483ea06666343576507c2692c" kind="variable"><name>pRefCell_</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1a7dd220fc37ad46112d0df6928cc8d44c" kind="variable"><name>pRefCell_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a5f7f4e82069ad05db62df9769d323f51" kind="variable"><name>pRefValue_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1af1ed3721fac34154e8d5ce19693a3c73" kind="variable"><name>finalIter_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a4d085caca0ea327887fc02a344cb0696" kind="variable"><name>relax_</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1acac5e7414503cebb5fab1d9ced27cd22" kind="variable"><name>boundaryContext_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a2b4430a49d27441eb5af65d08df95447" kind="variable"><name>constraintMask_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a70084ebf35390c49eeca0794a01d296b" kind="variable"><name>constraintValues_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a47cb7f963d1acd3de137b4d501e38ec5" kind="variable"><name>ownedConstraintMask_</name></member>
@@ -475,6 +476,7 @@
     <member refid="classNeoFOAM_1_1PDE_1a752b908a281350f97253fca81c6fc04b" kind="function"><name>setReference</name></member>
     <member refid="classNeoFOAM_1_1PDE_1afc01c037d5a8149ab969c23e96e797ae" kind="function"><name>keepFaceFluxCorrection</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a12a547d6a089a5805df40f91c0a48318" kind="function"><name>setFinalIter</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1a306c73b30f8e9e5556424d250823f89f" kind="function"><name>setBoundaryContext</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a3f3d060625b54e55b1877b210e9b1f23" kind="function"><name>relax</name></member>
     <member refid="classNeoFOAM_1_1PDE_1afa2dcd0c96d7c1593df5b41cbb867ab2" kind="function"><name>setConstraints</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a7fb01b4186f1c67e04c5bdd5fc5bee2e" kind="function"><name>setConstraintsOwned</name></member>
@@ -497,7 +499,7 @@
     <member refid="classNeoFOAM_1_1PDE_1abd0454b21bd6b635f9af7594e0cb9086" kind="function"><name>setRhs</name></member>
     <member refid="classNeoFOAM_1_1PDE_1aca1cd8e2aecd11a6aaef5a5a211cee27" kind="function"><name>addEquationRhs</name></member>
     <member refid="classNeoFOAM_1_1PDE_1aad9888bd05da0456a21b7b5f84043aca" kind="function"><name>requireNoEquationRhs</name></member>
-    <member refid="classNeoFOAM_1_1PDE_1a124f93179fb32cfc8625ccbd0a98ec75" kind="function"><name>checkReferenceOnRank0</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1ad9f0f03b8e79586ca2944ecac32d8645" kind="function"><name>refreshBoundary</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a2b9f05560a834a6417d0f7ad652f5d65" kind="function"><name>initIfNeeded</name></member>
     <member refid="classNeoFOAM_1_1PDE_1abc4536b070846b40ee2b2e5ecec93846" kind="function"><name>reportSolverStats</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a51a6e4f9dad45c7935816a93e69f765f" kind="function"><name>componentName</name></member>
@@ -776,6 +778,7 @@
     <member refid="namespaceNeoFOAM_1a10696ee81bee18fb95ff3175e368d99a" kind="function"><name>lookupFieldRelaxation</name></member>
     <member refid="namespaceNeoFOAM_1a809d8c49b332a3c4eb473b770d901e5b" kind="function"><name>mapFvSolution</name></member>
     <member refid="namespaceNeoFOAM_1afa00770785106f67fddae9d945e9e9d0" kind="function"><name>createMappedFvSolutionDicts</name></member>
+    <member refid="namespaceNeoFOAM_1a102cfe2b03fa4b2c0db0630335fc37bd" kind="function"><name>setRefCell</name></member>
     <member refid="namespaceNeoFOAM_1a62f928cde50543e956837887cd78fc2e" kind="function"><name>computeOffset</name></member>
     <member refid="namespaceNeoFOAM_1ace35b46c775da4f108a8badb0e6186da" kind="function"><name>computeNBoundaryFaces</name></member>
     <member refid="namespaceNeoFOAM_1ad6f21cc1cc4f5045a6c3eb1700abcd5a" kind="function"><name>computeProcBoundaryPatches</name></member>
@@ -806,7 +809,7 @@
     <member refid="namespaceNeoFOAM_1_1detail_1ab6d4fad0fbdff64ba988634993e84733" kind="function"><name>insertUniformValue</name></member>
     <member refid="namespaceNeoFOAM_1_1detail_1aaf277cdfa64f90d5470e3b9d751249af" kind="function"><name>copyImpl</name></member>
     <member refid="namespaceNeoFOAM_1_1detail_1a599b28f960f5c2fb5023957ebb933d30" kind="function"><name>applyFixedValueConstraints</name></member>
-    <member refid="namespaceNeoFOAM_1_1detail_1af9be99c1b0711afcd45c4f0b435e3718" kind="function"><name>applySetReference</name></member>
+    <member refid="namespaceNeoFOAM_1_1detail_1a3a305d03e8f8c8794f72fe106c18c4fc" kind="function"><name>applySetReference</name></member>
     <member refid="namespaceNeoFOAM_1_1detail_1a09133effcf933f66d4987ba2f1e3a396" kind="function"><name>assignFixedValues</name></member>
   </compound>
   <compound refid="namespaceNeoN" kind="namespace"><name>NeoN</name>
@@ -890,6 +893,8 @@
   <compound refid="fvSchemes_8hpp" kind="file"><name>fvSchemes.hpp</name>
   </compound>
   <compound refid="fvSolution_8hpp" kind="file"><name>fvSolution.hpp</name>
+  </compound>
+  <compound refid="setRefCell_8hpp" kind="file"><name>setRefCell.hpp</name>
   </compound>
   <compound refid="databaseWrapper_8hpp" kind="file"><name>databaseWrapper.hpp</name>
   </compound>
