@@ -228,7 +228,6 @@ int main(int argc, char* argv[])
                             pRes = {statsP.entries[0].initResNorm, statsP.entries[0].finalResNorm};
                             havePRes = true;
                         }
-                        p.correctBoundaryConditions();
 
                         if (piso.finalNonOrthogonalIter())
                         {
