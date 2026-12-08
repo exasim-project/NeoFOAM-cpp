@@ -431,10 +431,11 @@
     <member refid="classNeoFOAM_1_1PDE_1a1e8ced16779bd311eb56fd00c3708a91" kind="variable"><name>runTime_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a50d405f6090bfa191dd5e90659889ee5" kind="variable"><name>ls_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1afb3db464dba81011754135a9f16e36a4" kind="variable"><name>needReference_</name></member>
-    <member refid="classNeoFOAM_1_1PDE_1a857e22e483ea06666343576507c2692c" kind="variable"><name>pRefCell_</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1a7dd220fc37ad46112d0df6928cc8d44c" kind="variable"><name>pRefCell_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a5f7f4e82069ad05db62df9769d323f51" kind="variable"><name>pRefValue_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1af1ed3721fac34154e8d5ce19693a3c73" kind="variable"><name>finalIter_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a4d085caca0ea327887fc02a344cb0696" kind="variable"><name>relax_</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1acac5e7414503cebb5fab1d9ced27cd22" kind="variable"><name>boundaryContext_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a2b4430a49d27441eb5af65d08df95447" kind="variable"><name>constraintMask_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a70084ebf35390c49eeca0794a01d296b" kind="variable"><name>constraintValues_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a47cb7f963d1acd3de137b4d501e38ec5" kind="variable"><name>ownedConstraintMask_</name></member>
@@ -451,8 +452,9 @@
     <member refid="classNeoFOAM_1_1PDE_1a75272037575b36f0174dce803c71ffdf" kind="function"><name>expression</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a4828a307492ac1ef4bdb58fd7f89df53" kind="function"><name>exec</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a56b8e0f478755f95fa476022d5947523" kind="function"><name>ddtScheme</name></member>
-    <member refid="classNeoFOAM_1_1PDE_1a761c2d04db4af1d188d452bda66ac827" kind="function"><name>setReference</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1a752b908a281350f97253fca81c6fc04b" kind="function"><name>setReference</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a12a547d6a089a5805df40f91c0a48318" kind="function"><name>setFinalIter</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1a306c73b30f8e9e5556424d250823f89f" kind="function"><name>setBoundaryContext</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a3f3d060625b54e55b1877b210e9b1f23" kind="function"><name>relax</name></member>
     <member refid="classNeoFOAM_1_1PDE_1afa2dcd0c96d7c1593df5b41cbb867ab2" kind="function"><name>setConstraints</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a7fb01b4186f1c67e04c5bdd5fc5bee2e" kind="function"><name>setConstraintsOwned</name></member>
@@ -469,6 +471,7 @@
     <member refid="classNeoFOAM_1_1PDE_1adb2db6a18334f46d42794e5b5aef0fdb" kind="function"><name>relaxOwnedLs</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a6651b874bb117d327e8c923255c8d0fc" kind="function"><name>applyRelaxation</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a4e30324f164b229f31bedac3d023484c" kind="function"><name>stripNeoFOAMKeys</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1ad9f0f03b8e79586ca2944ecac32d8645" kind="function"><name>refreshBoundary</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a2b9f05560a834a6417d0f7ad652f5d65" kind="function"><name>initIfNeeded</name></member>
     <member refid="classNeoFOAM_1_1PDE_1abc4536b070846b40ee2b2e5ecec93846" kind="function"><name>reportSolverStats</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a51a6e4f9dad45c7935816a93e69f765f" kind="function"><name>componentName</name></member>
@@ -717,6 +720,7 @@
     <member refid="namespaceNeoFOAM_1a10696ee81bee18fb95ff3175e368d99a" kind="function"><name>lookupFieldRelaxation</name></member>
     <member refid="namespaceNeoFOAM_1a809d8c49b332a3c4eb473b770d901e5b" kind="function"><name>mapFvSolution</name></member>
     <member refid="namespaceNeoFOAM_1afa00770785106f67fddae9d945e9e9d0" kind="function"><name>createMappedFvSolutionDicts</name></member>
+    <member refid="namespaceNeoFOAM_1a102cfe2b03fa4b2c0db0630335fc37bd" kind="function"><name>setRefCell</name></member>
     <member refid="namespaceNeoFOAM_1a62f928cde50543e956837887cd78fc2e" kind="function"><name>computeOffset</name></member>
     <member refid="namespaceNeoFOAM_1ace35b46c775da4f108a8badb0e6186da" kind="function"><name>computeNBoundaryFaces</name></member>
     <member refid="namespaceNeoFOAM_1ad6f21cc1cc4f5045a6c3eb1700abcd5a" kind="function"><name>computeProcBoundaryPatches</name></member>
@@ -745,7 +749,7 @@
     <member refid="namespaceNeoFOAM_1_1detail_1ab6d4fad0fbdff64ba988634993e84733" kind="function"><name>insertUniformValue</name></member>
     <member refid="namespaceNeoFOAM_1_1detail_1aaf277cdfa64f90d5470e3b9d751249af" kind="function"><name>copyImpl</name></member>
     <member refid="namespaceNeoFOAM_1_1detail_1a599b28f960f5c2fb5023957ebb933d30" kind="function"><name>applyFixedValueConstraints</name></member>
-    <member refid="namespaceNeoFOAM_1_1detail_1af9be99c1b0711afcd45c4f0b435e3718" kind="function"><name>applySetReference</name></member>
+    <member refid="namespaceNeoFOAM_1_1detail_1a3a305d03e8f8c8794f72fe106c18c4fc" kind="function"><name>applySetReference</name></member>
     <member refid="namespaceNeoFOAM_1_1detail_1a09133effcf933f66d4987ba2f1e3a396" kind="function"><name>assignFixedValues</name></member>
   </compound>
   <compound refid="namespaceNeoN" kind="namespace"><name>NeoN</name>
@@ -820,6 +824,8 @@
   </compound>
   <compound refid="fvSolution_8hpp" kind="file"><name>fvSolution.hpp</name>
   </compound>
+  <compound refid="setRefCell_8hpp" kind="file"><name>setRefCell.hpp</name>
+  </compound>
   <compound refid="databaseWrapper_8hpp" kind="file"><name>databaseWrapper.hpp</name>
   </compound>
   <compound refid="meshAdapter_8hpp" kind="file"><name>meshAdapter.hpp</name>
@@ -862,30 +868,30 @@
   </compound>
   <compound refid="turbulenceModel_8hpp" kind="file"><name>turbulenceModel.hpp</name>
   </compound>
-  <compound refid="dir_39649bbef5278e7a6f3443cdf5ec954c" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/algorithms</name>
+  <compound refid="dir_39649bbef5278e7a6f3443cdf5ec954c" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/algorithms</name>
   </compound>
-  <compound refid="dir_18a98d0af7d26b7ea0dec5dd7b5db10b" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/auxiliary</name>
+  <compound refid="dir_18a98d0af7d26b7ea0dec5dd7b5db10b" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary</name>
   </compound>
-  <compound refid="dir_1263bcd9e1786dddc045c04dff8b194e" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/boundary</name>
+  <compound refid="dir_1263bcd9e1786dddc045c04dff8b194e" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/boundary</name>
   </compound>
-  <compound refid="dir_046f2a90afd7f947ffaab967d57c9ea9" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/compatibility</name>
+  <compound refid="dir_046f2a90afd7f947ffaab967d57c9ea9" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility</name>
   </compound>
-  <compound refid="dir_913ea3454e9ac50849fbd664c1a521a3" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/datastructures</name>
+  <compound refid="dir_913ea3454e9ac50849fbd664c1a521a3" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures</name>
   </compound>
-  <compound refid="dir_483b3d70dbe8fa9f7bdf46318e2460da" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/functionObjects</name>
+  <compound refid="dir_483b3d70dbe8fa9f7bdf46318e2460da" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/functionObjects</name>
   </compound>
-  <compound refid="dir_e6f964d5318b23a76aa7b38bb76c7731" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc</name>
+  <compound refid="dir_e6f964d5318b23a76aa7b38bb76c7731" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc</name>
   </compound>
-  <compound refid="dir_d44c64559bbebec7f509842c48db8b23" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include</name>
+  <compound refid="dir_d44c64559bbebec7f509842c48db8b23" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include</name>
   </compound>
-  <compound refid="dir_b7d68532c5ef6a2996d1666976371b7d" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM</name>
+  <compound refid="dir_b7d68532c5ef6a2996d1666976371b7d" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM</name>
   </compound>
-  <compound refid="dir_857fbafecd5d0e3fb41121f386135ceb" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/operators</name>
+  <compound refid="dir_857fbafecd5d0e3fb41121f386135ceb" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/operators</name>
   </compound>
-  <compound refid="dir_2fb9ef298986ea958b4720c17b3a873d" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/solutionControl</name>
+  <compound refid="dir_2fb9ef298986ea958b4720c17b3a873d" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/solutionControl</name>
   </compound>
-  <compound refid="dir_1ac21a6372493acf6d98c4c22ae2b593" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/turbulenceModels</name>
+  <compound refid="dir_1ac21a6372493acf6d98c4c22ae2b593" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/turbulenceModels</name>
   </compound>
-  <compound refid="dir_3c48b4eb531782af8263a43a4fbaf610" kind="dir"><name>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/boundary/volume</name>
+  <compound refid="dir_3c48b4eb531782af8263a43a4fbaf610" kind="dir"><name>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/boundary/volume</name>
   </compound>
 </doxygenindex>

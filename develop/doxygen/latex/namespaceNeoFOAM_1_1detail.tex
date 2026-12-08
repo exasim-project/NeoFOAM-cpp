@@ -33,7 +33,7 @@ Neo\+N\+::scalar \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_a2f0eec60b1c730f1f2
 \item 
 void \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_a599b28f960f5c2fb5023957ebb933d30}{apply\+Fixed\+Value\+Constraints}} (\mbox{\hyperlink{namespaceNeoFOAM_1_1detail_af8297b606cbfe29daecce2edc35b638f}{Scalar\+Linear\+System}} \&ls, Neo\+N\+::\+View$<$ const Neo\+N\+::scalar $>$ mask, Neo\+N\+::\+View$<$ const Neo\+N\+::scalar $>$ values, Neo\+N\+::local\+Idx n\+Cells)
 \item 
-void \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_af9be99c1b0711afcd45c4f0b435e3718}{apply\+Set\+Reference}} (\mbox{\hyperlink{namespaceNeoFOAM_1_1detail_af8297b606cbfe29daecce2edc35b638f}{Scalar\+Linear\+System}} \&ls, Neo\+N\+::local\+Idx ref\+Cell, Neo\+N\+::scalar ref\+Value)
+void \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_a3a305d03e8f8c8794f72fe106c18c4fc}{apply\+Set\+Reference}} (\mbox{\hyperlink{namespaceNeoFOAM_1_1detail_af8297b606cbfe29daecce2edc35b638f}{Scalar\+Linear\+System}} \&ls, std\+::optional$<$ Neo\+N\+::local\+Idx $>$ ref\+Cell, Neo\+N\+::scalar ref\+Value)
 \item 
 void \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_a09133effcf933f66d4987ba2f1e3a396}{assign\+Fixed\+Values}} (Neo\+N\+::\+Vector$<$ Neo\+N\+::scalar $>$ \&psi, Neo\+N\+::\+View$<$ const Neo\+N\+::scalar $>$ mask, Neo\+N\+::\+View$<$ const Neo\+N\+::scalar $>$ values, Neo\+N\+::local\+Idx n\+Cells)
 \end{DoxyCompactItemize}
@@ -57,7 +57,7 @@ using \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_af8297b606cbfe29daecce2edc35b6
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00045}{45}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00046}{46}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 
 
@@ -70,11 +70,11 @@ Definition at line \mbox{\hyperlink{pde_8hpp_source_l00045}{45}} of file \mbox{\
 {\footnotesize\ttfamily \label{namespaceNeoFOAM_1_1detail_a599b28f960f5c2fb5023957ebb933d30} 
 void Neo\+FOAM\+::detail\+::apply\+Fixed\+Value\+Constraints (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespaceNeoFOAM_1_1detail_af8297b606cbfe29daecce2edc35b638f}{Scalar\+Linear\+System}} \&}]{ls}{, }\item[{Neo\+N\+::\+View$<$ const Neo\+N\+::scalar $>$}]{mask}{, }\item[{Neo\+N\+::\+View$<$ const Neo\+N\+::scalar $>$}]{values}{, }\item[{Neo\+N\+::local\+Idx}]{n\+Cells}{}\end{DoxyParamCaption})}
 
-\Hypertarget{namespaceNeoFOAM_1_1detail_af9be99c1b0711afcd45c4f0b435e3718}\index{NeoFOAM::detail@{NeoFOAM::detail}!applySetReference@{applySetReference}}
+\Hypertarget{namespaceNeoFOAM_1_1detail_a3a305d03e8f8c8794f72fe106c18c4fc}\index{NeoFOAM::detail@{NeoFOAM::detail}!applySetReference@{applySetReference}}
 \index{applySetReference@{applySetReference}!NeoFOAM::detail@{NeoFOAM::detail}}
 \doxysubsubsection{\texorpdfstring{applySetReference()}{applySetReference()}}
-{\footnotesize\ttfamily \label{namespaceNeoFOAM_1_1detail_af9be99c1b0711afcd45c4f0b435e3718} 
-void Neo\+FOAM\+::detail\+::apply\+Set\+Reference (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespaceNeoFOAM_1_1detail_af8297b606cbfe29daecce2edc35b638f}{Scalar\+Linear\+System}} \&}]{ls}{, }\item[{Neo\+N\+::local\+Idx}]{ref\+Cell}{, }\item[{Neo\+N\+::scalar}]{ref\+Value}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespaceNeoFOAM_1_1detail_a3a305d03e8f8c8794f72fe106c18c4fc} 
+void Neo\+FOAM\+::detail\+::apply\+Set\+Reference (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespaceNeoFOAM_1_1detail_af8297b606cbfe29daecce2edc35b638f}{Scalar\+Linear\+System}} \&}]{ls}{, }\item[{std\+::optional$<$ Neo\+N\+::local\+Idx $>$}]{ref\+Cell}{, }\item[{Neo\+N\+::scalar}]{ref\+Value}{}\end{DoxyParamCaption})}
 
 \Hypertarget{namespaceNeoFOAM_1_1detail_a09133effcf933f66d4987ba2f1e3a396}\index{NeoFOAM::detail@{NeoFOAM::detail}!assignFixedValues@{assignFixedValues}}
 \index{assignFixedValues@{assignFixedValues}!NeoFOAM::detail@{NeoFOAM::detail}}

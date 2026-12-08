@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="dir_18a98d0af7d26b7ea0dec5dd7b5db10b" kind="dir">
-    <compoundname>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/auxiliary</compoundname>
+    <compoundname>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary</compoundname>
     <innerfile refid="bound_8hpp">bound.hpp</innerfile>
     <innerfile refid="comparison_8hpp">comparison.hpp</innerfile>
     <innerfile refid="continuityError_8hpp">continuityError.hpp</innerfile>
@@ -15,6 +15,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/auxiliary/"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/"/>
   </compounddef>
 </doxygen>

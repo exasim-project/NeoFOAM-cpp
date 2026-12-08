@@ -19,7 +19,7 @@
         </childnode>
       </node>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/functionObjects/forceCoeffs.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/functionObjects/forceCoeffs.hpp</label>
         <link refid="forceCoeffs_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -196,6 +196,6 @@
 <codeline lineno="111"><highlight class="normal"></highlight></codeline>
 <codeline lineno="112"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/functionObjects/forceCoeffs.hpp"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/functionObjects/forceCoeffs.hpp"/>
   </compounddef>
 </doxygen>

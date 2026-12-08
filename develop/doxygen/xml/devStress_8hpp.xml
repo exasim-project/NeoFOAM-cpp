@@ -8,10 +8,10 @@
     <includes local="yes">NeoN/dsl/coeff.hpp</includes>
     <includes local="yes">NeoN/finiteVolume/cellCentred/fields/volumeField.hpp</includes>
     <includes local="yes">NeoN/finiteVolume/cellCentred/interpolation/surfaceInterpolation.hpp</includes>
-    <includedby refid="viscousStressOperator_8hpp" local="yes">/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/operators/viscousStressOperator.hpp</includedby>
+    <includedby refid="viscousStressOperator_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/operators/viscousStressOperator.hpp</includedby>
     <incdepgraph>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/operators/devStress.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/operators/devStress.hpp</label>
         <link refid="devStress_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -47,13 +47,13 @@
     </incdepgraph>
     <invincdepgraph>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/operators/devStress.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/operators/devStress.hpp</label>
         <link refid="devStress_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
       </node>
       <node id="2">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/operators/viscousStressOperator.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/operators/viscousStressOperator.hpp</label>
         <link refid="viscousStressOperator_8hpp"/>
       </node>
     </invincdepgraph>
@@ -96,6 +96,6 @@
 <codeline lineno="44"><highlight class="normal"></highlight></codeline>
 <codeline lineno="45"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoN::finiteVolume::cellCentred</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/fvcc/operators/devStress.hpp"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvcc/operators/devStress.hpp"/>
   </compounddef>
 </doxygen>

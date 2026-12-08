@@ -8,10 +8,10 @@
     <includes local="no">vector</includes>
     <includes local="yes">NeoN/core/dictionary.hpp</includes>
     <includes local="yes">NeoN/core/primitives/scalar.hpp</includes>
-    <includedby refid="pde_8hpp" local="yes">/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/datastructures/pde.hpp</includedby>
+    <includedby refid="pde_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp</includedby>
     <incdepgraph>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/compatibility/fvSolution.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility/fvSolution.hpp</label>
         <link refid="fvSolution_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -47,17 +47,17 @@
     </incdepgraph>
     <invincdepgraph>
       <node id="3">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/algorithms/pressureVelocityCoupling.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/algorithms/pressureVelocityCoupling.hpp</label>
         <link refid="pressureVelocityCoupling_8hpp"/>
       </node>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/compatibility/fvSolution.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility/fvSolution.hpp</label>
         <link refid="fvSolution_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
       </node>
       <node id="2">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/datastructures/pde.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/pde.hpp</label>
         <link refid="pde_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
@@ -71,19 +71,19 @@
         </childnode>
       </node>
       <node id="4">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/datastructures/solver.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/datastructures/solver.hpp</label>
         <link refid="solver_8hpp"/>
       </node>
       <node id="5">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/turbulenceModels/kEpsilon.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/turbulenceModels/kEpsilon.hpp</label>
         <link refid="kEpsilon_8hpp"/>
       </node>
       <node id="6">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/turbulenceModels/kOmegaSST.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/turbulenceModels/kOmegaSST.hpp</label>
         <link refid="kOmegaSST_8hpp"/>
       </node>
       <node id="7">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/turbulenceModels/spalartAllmarasDDES.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/turbulenceModels/spalartAllmarasDDES.hpp</label>
         <link refid="spalartAllmarasDDES_8hpp"/>
       </node>
     </invincdepgraph>
@@ -240,6 +240,6 @@
 <codeline lineno="150"><highlight class="normal"></highlight></codeline>
 <codeline lineno="151"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/compatibility/fvSolution.hpp"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility/fvSolution.hpp"/>
   </compounddef>
 </doxygen>

@@ -13,7 +13,7 @@
     <includes refid="runTime_8hpp" local="yes">NeoFOAM/datastructures/runTime.hpp</includes>
     <incdepgraph>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/auxiliary/continuityError.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/continuityError.hpp</label>
         <link refid="continuityError_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -287,6 +287,6 @@
 <codeline lineno="125"><highlight class="normal"></highlight></codeline>
 <codeline lineno="126"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/auxiliary/continuityError.hpp"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/continuityError.hpp"/>
   </compounddef>
 </doxygen>

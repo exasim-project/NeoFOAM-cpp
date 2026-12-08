@@ -13,7 +13,7 @@
     <includes local="yes">volFields.H</includes>
     <includes refid="functionObjectIO_8hpp" local="yes">NeoFOAM/functionObjects/functionObjectIO.hpp</includes>
     <includes refid="meshAdapter_8hpp" local="yes">NeoFOAM/datastructures/meshAdapter.hpp</includes>
-    <includedby refid="forceCoeffs_8hpp" local="yes">/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/functionObjects/forceCoeffs.hpp</includedby>
+    <includedby refid="forceCoeffs_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/functionObjects/forceCoeffs.hpp</includedby>
     <incdepgraph>
       <node id="20">
         <label>NeoFOAM/datastructures/meshAdapter.hpp</label>
@@ -30,7 +30,7 @@
         </childnode>
       </node>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/functionObjects/forces.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/functionObjects/forces.hpp</label>
         <link refid="forces_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -142,11 +142,11 @@
     </incdepgraph>
     <invincdepgraph>
       <node id="2">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/functionObjects/forceCoeffs.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/functionObjects/forceCoeffs.hpp</label>
         <link refid="forceCoeffs_8hpp"/>
       </node>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/functionObjects/forces.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/functionObjects/forces.hpp</label>
         <link refid="forces_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -262,6 +262,6 @@
 <codeline lineno="178"><highlight class="normal"></highlight></codeline>
 <codeline lineno="179"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/functionObjects/forces.hpp"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/functionObjects/forces.hpp"/>
   </compounddef>
 </doxygen>

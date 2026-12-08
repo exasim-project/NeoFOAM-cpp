@@ -11,7 +11,7 @@
     <includes local="yes">Field.H</includes>
     <incdepgraph>
       <node id="1">
-        <label>/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/auxiliary/comparison.hpp</label>
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/comparison.hpp</label>
         <link refid="comparison_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -95,6 +95,6 @@
 <codeline lineno="37"><highlight class="normal"></highlight></codeline>
 <codeline lineno="38"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Foam</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/NeoFOAM-solver/NeoFOAM-solver/include/NeoFOAM/auxiliary/comparison.hpp"/>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/comparison.hpp"/>
   </compounddef>
 </doxygen>
