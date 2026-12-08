@@ -22,7 +22,7 @@
 - Allow auto grabbing version from submodule without initialization and update the documentation [#210](https://github.com/exasim-project/NeoFOAM/pull/210)
 
 ## Fixes
-- Refresh the processor boundary values after every solve of a `PDE`, and include the deferred non-orthogonal correction in the processor-face flux that `updateFaceVelocity` rebuilds [#37](https://github.com/exasim-project/NeoFOAM-solver/pull/37)
+- Refresh the processor boundary values after every solve of a `PDE`, with the fields its boundary conditions need when set by `PDE::setBoundaryContext` (the turbulence models and neoSimpleFoam's pressure pass phi, so `inletOutlet` keeps its inlet value on inflow faces before `bound()` reads it), and include the deferred non-orthogonal correction in the processor-face flux that `updateFaceVelocity` rebuilds [#37](https://github.com/exasim-project/NeoFOAM-solver/pull/37)
 - Read `pRefCell` in parallel as a cell of the undecomposed mesh, as in serial runs; OpenFOAM's `setRefCell` takes it as a cell of the master processor, so use `pRefPoint` instead of `pRefCell` where NeoFOAM and OpenFOAM have to select the same cell [#37](https://github.com/exasim-project/NeoFOAM-solver/pull/37)
 - Fix spurious bad_any_cast errors when reading fixedValue boundaries [#194](https://github.com/exasim-project/NeoFOAM/pull/194)
 - Distributed/restart robustness: preserve OpenFOAM BC types and promote vector BC components on read for restart; default the smoothSolver preconditioner to diagonal (avoids a ParIc FPE on the non-symmetric momentum matrix) [#310](https://github.com/exasim-project/NeoFOAM/pull/310)

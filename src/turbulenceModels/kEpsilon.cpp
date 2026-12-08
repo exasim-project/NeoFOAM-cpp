@@ -355,6 +355,7 @@ void KEpsilon::correct(
 
     fvcc::BoundaryContext ctx;
     ctx.insert("U", U);
+    ctx.insert("phi", phi);
     ctx.insert("k", k);
     ctx.insert("nu", nu_);
     ctx.insert("nearWallDist", nearWallDist_);
@@ -581,6 +582,8 @@ void KEpsilon::correct(
         epsEqn.setConstraints(epsilonWallMask_, epsilonWallValue_);
     }
     epsEqn.relax(); // OpenFOAM kEpsilon.C: epsEqn.ref().relax()
+    // the post-solve refresh needs phi for inletOutlet: bound() reads the boundary next
+    epsEqn.setBoundaryContext(ctx);
     epsEqn.solve();
 
     // Bound ε > 0. A plain clamp pins an undershooting cell at the floor, and ν_t = Cμ k²/ε then
@@ -653,6 +656,7 @@ void KEpsilon::correct(
         rt
     );
     kEqn.relax(); // OpenFOAM kEpsilon.C: kEqn.ref().relax()
+    kEqn.setBoundaryContext(ctx);
     kEqn.solve();
 
     // Bound k >= kMin

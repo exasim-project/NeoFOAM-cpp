@@ -421,6 +421,8 @@ void KOmegaSST::correct(
         omegaEqn.setConstraints(omegaWallMaskTmp_, omegaWallValueTmp_);
     }
     omegaEqn.relax(); // OpenFOAM kOmegaSSTBase.C: omegaEqn.ref().relax()
+    // the post-solve refresh needs phi for inletOutlet: bound() reads the boundary next
+    omegaEqn.setBoundaryContext(ctx);
     omegaEqn.solve();
 
     bound(omega, KOSST_OMEGA_MIN, boundCache_);
@@ -454,6 +456,7 @@ void KOmegaSST::correct(
         rt
     );
     kEqn.relax(); // OpenFOAM kOmegaSSTBase.C: kEqn.ref().relax()
+    kEqn.setBoundaryContext(ctx);
     kEqn.solve();
 
     bound(k, kMin_, boundCache_);

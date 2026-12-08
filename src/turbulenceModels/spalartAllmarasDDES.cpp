@@ -558,12 +558,17 @@ void SpalartAllmarasDDES::correct(
         rt
     );
     nuTildaEqn.relax(); // OpenFOAM SpalartAllmarasBase.C: nuTildaEqn.ref().relax()
+    // the post-solve refresh needs phi for inletOutlet: bound() reads the boundary next
+    fvcc::BoundaryContext ctx;
+    ctx.insert("U", U);
+    ctx.insert("phi", phi);
+    nuTildaEqn.setBoundaryContext(ctx);
     nuTildaEqn.solve();
 
     // Bound nuTilda >= 0. bound() refills cells that undershot to zero or below from the
     // neighbourhood, as OpenFOAM does; a plain clamp pins them at the floor.
     bound(nuTilda, nuTildaMin_, boundCache_);
-    nuTilda.correctBoundaryConditions();
+    nuTilda.correctBoundaryConditions(ctx);
 
     calcNuTildaDiffusionCoeff(nuTilda, surfNu_, surfNuTilda, nuTildaEff_);
     correctNut(nut, surfNut, nuEff_, nuTilda, nu_, surfNu_, U, nearWallDist_);

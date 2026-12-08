@@ -15,6 +15,7 @@
 #include "NeoN/dsl/optimizer.hpp"
 #include "NeoN/dsl/solver.hpp"
 #include "NeoN/dsl/spatialOperator.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/boundaryContext.hpp"
 #include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
 #include "NeoN/finiteVolume/cellCentred/operators/ddtOperator.hpp"
 #include "NeoN/linearAlgebra/linearSystem.hpp"
@@ -206,6 +207,19 @@ public:
     /** @brief When true, selects the <field>Final relaxation factor and solver subdict. */
     void setFinalIter(bool finalIter) { finalIter_ = finalIter; }
 
+    /** @brief Fields the boundary conditions of the solved field read when its boundary is
+     *         refreshed after a solve, e.g. phi for inletOutlet.
+     *
+     * Without it the refresh is context-free: inletOutlet then takes the cell value on inflow
+     * faces too, and a caller that reads the boundary right after the solve (bound()) sees the
+     * wrong value. Mirrors fvMatrix::solve, whose psi.correctBoundaryConditions() finds phi in
+     * the object registry. The context holds pointers: its fields must outlive the solve.
+     */
+    void setBoundaryContext(const NeoN::finiteVolume::cellCentred::BoundaryContext& ctx)
+    {
+        boundaryContext_ = ctx;
+    }
+
     /** @brief Request ``relaxationFactors.equations`` under-relaxation of this matrix.
      *
      * Mirrors ``Foam::fvMatrix::relax()``: OpenFOAM relaxes a matrix only where the
@@ -352,8 +366,7 @@ public:
         auto stats = solver->solve(*ls_, psi_->internalVector());
 
         ls_->rhs() = savedRhs;
-        // update the boundary and processor values
-        psi_->correctBoundaryConditions();
+        refreshBoundary(*psi_);
 
         reportSolverStats(stats, fvSolution);
         return stats;
@@ -403,7 +416,7 @@ public:
         {
             stats = solver.solve(*ls_, psi.internalVector());
         }
-        psi.correctBoundaryConditions();
+        refreshBoundary(psi);
 
         reportSolverStats(stats, fieldSolverDict);
         return stats;
@@ -457,7 +470,7 @@ public:
         }
 
         ls_->rhs() = savedRhs;
-        psi.correctBoundaryConditions();
+        refreshBoundary(psi);
 
         reportSolverStats(stats, fieldSolverDict);
         return stats;
@@ -538,7 +551,7 @@ public:
             [&] { return std::make_shared<NeoN::la::Solver>(psi_->exec(), fieldSolverDict); }
         );
         auto stats = solver->solve(ls, psi_->internalVector());
-        psi_->correctBoundaryConditions();
+        refreshBoundary(*psi_);
 
         reportSolverStats(stats, fieldSolverDict);
 
@@ -579,6 +592,20 @@ public:
     }
 
 private:
+
+    /** @brief update the boundary and processor values of a solved field, with the boundary
+     *         context when one was set */
+    void refreshBoundary(VolumeField& psi) const
+    {
+        if (boundaryContext_)
+        {
+            psi.correctBoundaryConditions(*boundaryContext_);
+        }
+        else
+        {
+            psi.correctBoundaryConditions();
+        }
+    }
 
     /** @brief initialize field and runTime on first use (1-arg constructor path) */
     void initIfNeeded(VolumeField& psi, RunTime& rt)
@@ -669,6 +696,7 @@ private:
     NeoN::scalar pRefValue_ = 0.0;
     bool finalIter_ = false;
     bool relax_ = false;
+    std::optional<NeoN::finiteVolume::cellCentred::BoundaryContext> boundaryContext_;
     const NeoN::Vector<NeoN::scalar>* constraintMask_ = nullptr;
     const NeoN::Vector<ValueType>* constraintValues_ = nullptr;
     // Optional PDE-owned storage backing constraintMask_/constraintValues_ (setConstraintsOwned).

@@ -275,10 +275,10 @@ int main(int argc, char* argv[])
                         pEqn.setReference(pRefCell, pRefValue);
                     }
 
+                    // the post-solve refresh (fvMatrix::solveSegregated's
+                    // psi.correctBoundaryConditions()) needs phi and U for totalPressure
+                    pEqn.setBoundaryContext(pCtx);
                     pEqn.solve();
-                    // Mirrors the psi.correctBoundaryConditions() that closes
-                    // fvMatrix::solveSegregated, so the boundary tracks the new solution.
-                    p.correctBoundaryConditions(pCtx);
 
                     if (simple.finalNonOrthogonalIter())
                     {
