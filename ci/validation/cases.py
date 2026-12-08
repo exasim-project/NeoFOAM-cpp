@@ -23,20 +23,14 @@ from foamlib import FoamFile
 
 #: every linear system solved to round-off: the comparison then sees the discretisation, not
 #: how far two different linear solvers got
+_EXACT = {"tolerance": 1e-10, "relTol": 0, "maxIter": 20000}
+#: explicit names, no regular expressions: not every solver version resolves those
 EXACT_SOLVERS = {
-    '"(p|pFinal)"': {
-        "solver": "PCG",
-        "preconditioner": "diagonal",
-        "tolerance": 1e-10,
-        "relTol": 0,
-        "maxIter": 20000,
-    },
-    '"(U|k|epsilon|omega|nuTilda)(Final)?"': {
-        "solver": "PBiCGStab",
-        "preconditioner": "DILU",
-        "tolerance": 1e-10,
-        "relTol": 0,
-        "maxIter": 20000,
+    **{name: {"solver": "PCG", "preconditioner": "diagonal", **_EXACT} for name in ("p", "pFinal")},
+    **{
+        f"{name}{final}": {"solver": "PBiCGStab", "preconditioner": "DILU", **_EXACT}
+        for name in ("U", "k", "epsilon", "omega", "nuTilda")
+        for final in ("", "Final")
     },
 }
 #: neoPimpleFoam reads its loop controls from PIMPLE; one outer corrector makes it PISO
