@@ -435,6 +435,7 @@
     <member refid="classNeoFOAM_1_1PDE_1a5f7f4e82069ad05db62df9769d323f51" kind="variable"><name>pRefValue_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1af1ed3721fac34154e8d5ce19693a3c73" kind="variable"><name>finalIter_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a4d085caca0ea327887fc02a344cb0696" kind="variable"><name>relax_</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1acac5e7414503cebb5fab1d9ced27cd22" kind="variable"><name>boundaryContext_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a2b4430a49d27441eb5af65d08df95447" kind="variable"><name>constraintMask_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a70084ebf35390c49eeca0794a01d296b" kind="variable"><name>constraintValues_</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a47cb7f963d1acd3de137b4d501e38ec5" kind="variable"><name>ownedConstraintMask_</name></member>
@@ -453,6 +454,7 @@
     <member refid="classNeoFOAM_1_1PDE_1a56b8e0f478755f95fa476022d5947523" kind="function"><name>ddtScheme</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a752b908a281350f97253fca81c6fc04b" kind="function"><name>setReference</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a12a547d6a089a5805df40f91c0a48318" kind="function"><name>setFinalIter</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1a306c73b30f8e9e5556424d250823f89f" kind="function"><name>setBoundaryContext</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a3f3d060625b54e55b1877b210e9b1f23" kind="function"><name>relax</name></member>
     <member refid="classNeoFOAM_1_1PDE_1afa2dcd0c96d7c1593df5b41cbb867ab2" kind="function"><name>setConstraints</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a7fb01b4186f1c67e04c5bdd5fc5bee2e" kind="function"><name>setConstraintsOwned</name></member>
@@ -469,6 +471,7 @@
     <member refid="classNeoFOAM_1_1PDE_1adb2db6a18334f46d42794e5b5aef0fdb" kind="function"><name>relaxOwnedLs</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a6651b874bb117d327e8c923255c8d0fc" kind="function"><name>applyRelaxation</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a4e30324f164b229f31bedac3d023484c" kind="function"><name>stripNeoFOAMKeys</name></member>
+    <member refid="classNeoFOAM_1_1PDE_1ad9f0f03b8e79586ca2944ecac32d8645" kind="function"><name>refreshBoundary</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a2b9f05560a834a6417d0f7ad652f5d65" kind="function"><name>initIfNeeded</name></member>
     <member refid="classNeoFOAM_1_1PDE_1abc4536b070846b40ee2b2e5ecec93846" kind="function"><name>reportSolverStats</name></member>
     <member refid="classNeoFOAM_1_1PDE_1a51a6e4f9dad45c7935816a93e69f765f" kind="function"><name>componentName</name></member>
