@@ -2,404 +2,361 @@
 # SPDX-FileCopyrightText: 2026 NeoFOAM authors
 #
 # SPDX-License-Identifier: Unlicense
-"""Validate the C++ solvers on the benchmarks of neofoam_tutorials.
+"""Validate the C++ solvers in four categories and write a validation report.
 
-https://github.com/exasim-project/neofoam_tutorials holds reproducible benchmarks with
-their reference data and a published snapshot of NeoFOAM's results
-(``doc/_generated/<category>/<name>/results.csv``). This script runs the C++ solvers on
-those benchmark cases and fails when a result moves drastically from that snapshot,
-judged by the suite's own rule (``neofoam_tutorials.suite.changes.compare``: a metric off
-by more than a factor of 2, or NaN, or a missing case). An error against a reference
-(:data:`ERRORS`, e.g. the distance to Ghia's profiles) fails only when it grows: a solver
-that gets closer to the reference passes.
+* ``smoke`` -- every solver starts and runs 5 steps without crashing, its fields finite;
+  60 s per case, 10 min for the category;
+* ``parity`` -- each solver against OpenFOAM's on the same case and numerics, every linear
+  system solved to round-off: the final U and p (and turbulence fields) must agree to
+  :data:`TOLERANCE`; 30 min;
+* ``regression`` -- one challenging case (laminar pitzDaily, separating shear layer) through
+  linearUpwind and central (CDS) convection and Euler (BDF1) and backward (BDF2) time
+  stepping, each against OpenFOAM with the same schemes; 20 min;
+* ``parallel`` -- the decomposed run (``--np`` ranks) against the serial one; 15 min.
 
-Per case:
+The cases (``cases.py``) come from https://github.com/exasim-project/neofoam_tutorials (a
+pinned commit) and this repository's tutorials. A case with a known difference to OpenFOAM
+is reported but does not fail the run. Every run writes ``validation-report.md`` and
+``validation-report.json`` to the work directory (and the Markdown to
+``$GITHUB_STEP_SUMMARY``); the exit code is 1 if a category failed.
 
-1. copy the benchmark's ``case/`` and apply the mesh variant of ``benchmark.yaml``
-   (the cells of the ``blockMeshDict`` blocks) and the solver's overlay (e.g. the
-   ``PIMPLE`` dict neoPimpleFoam needs);
-2. ``blockMesh``, then the solver (serial, or ``decomposePar`` + MPI + ``reconstructPar``)
-   with its log as ``log.solver``;
-3. the benchmark's ``metrics.py``. Where it reads NeoFOAM's postProcess tables, they are
-   computed from the written fields first (:func:`write_tables`);
-4. the last row compared with the snapshot row of the same mesh and executor.
+Needs numpy and foamlib, and OpenFOAM sourced. Example::
 
-Needs numpy, pandas, foamlib and PyYAML, and OpenFOAM sourced. Example::
-
-    python3 ci/validation/validate.py --bin build/develop/bin --executor Serial
+    python3 ci/validation/validate.py --bin build/develop/bin
+    python3 ci/validation/validate.py --bin build/develop/bin --category smoke parity
     python3 ci/validation/validate.py --bin build/develop/bin --executor GPU --np 2
 """
 
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import os
-import re
 import shutil
+import signal
 import subprocess
 import sys
-from dataclasses import dataclass, field
+import time
+from collections.abc import Callable
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from types import ModuleType
-from typing import Any
 
 import numpy as np
-import pandas as pd
-import yaml
 from foamlib import FoamFile
 
-TUTORIALS_URL = "https://github.com/exasim-project/neofoam_tutorials.git"
-#: the neofoam_tutorials commit the validation runs against
-TUTORIALS_REV = "ac17ede5b739c093bb113a21db5194fe1470bb90"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cases as validation_cases  # noqa: E402
+import report  # noqa: E402
+from cases import Case, run_tool, setup, source_dir  # noqa: E402
 
-#: neoPimpleFoam reads its loop controls from PIMPLE and solves the final corrector with
-#: the *Final solvers; one outer corrector makes it the PISO run of the cavity benchmark
-PIMPLE_OVERLAY: dict[str, Any] = {
-    "PIMPLE": {
-        "momentumPredictor": True,
-        "nOuterCorrectors": 1,
-        "nCorrectors": 2,
-        "nNonOrthogonalCorrectors": 0,
-        "pRefCell": 0,
-        "pRefValue": 0,
-    },
-    "finals": ["p", "U"],
-}
+REPO = Path(__file__).resolve().parents[2]
+TUTORIALS_URL = "https://github.com/exasim-project/neofoam_tutorials.git"
+#: the neofoam_tutorials commit the cases come from
+TUTORIALS_REV = "ac17ede5b739c093bb113a21db5194fe1470bb90"
+#: the largest relative difference of a compared field (L-infinity over the cells, relative
+#: to the reference's largest magnitude; p as the deviation from its mean)
+TOLERANCE = 1e-6
 
 
 @dataclass
-class Case:
-    """A C++ solver on a benchmark of neofoam_tutorials."""
+class Result:
+    """The outcome of one case."""
 
-    benchmark: str  # benchmarks/<category>/<name> of neofoam_tutorials
+    category: str
+    case: str
     solver: str
-    #: the snapshot's metric columns the run is judged on; the others are reported only
-    judged: list[str]
-    overlay: dict[str, Any] = field(default_factory=dict)
-
-    @property
-    def name(self) -> str:
-        return f"{Path(self.benchmark).name}-{self.solver}"
+    reference: str
+    status: str  # pass, fail, known deviation, timeout, crash, error, skipped
+    seconds: float = 0.0
+    details: str = ""
+    differences: dict[str, float] = field(default_factory=dict)
 
 
-#: errors against a reference (lower is better): they fail only when they grow
-ERRORS = {"u_L2", "u_Linf", "v_L2", "v_Linf", "profile_err"}
-CAVITY_METRICS = ["u_L2", "u_Linf", "v_L2", "v_Linf", "maxU"]
-PITZDAILY_METRICS = ["x_r_h", "Umin_xh1", "Umin_xh3", "Umin_xh5", "profile_err"]
-CASES = [
-    Case("singlePhase/cavity", "neoIcoFoam", CAVITY_METRICS),
-    Case("singlePhase/cavity", "neoPisoFoam", CAVITY_METRICS),
-    Case("singlePhase/cavity", "neoPimpleFoam", CAVITY_METRICS, PIMPLE_OVERLAY),
-    Case("singlePhase/pitzDaily", "neoSimpleFoam", PITZDAILY_METRICS),
-]
+@dataclass
+class Settings:
+    binaries: Path
+    tutorials: Path
+    work: Path
+    executor: str
+    ranks: int
+    mpiexec: str
 
 
-def log(message: str) -> None:
-    print(f"[validate] {message}", flush=True)
+class Crash(RuntimeError):
+    """A solver died from a signal (segmentation fault, floating point exception)."""
 
 
-def fetch_tutorials(target: Path, rev: str) -> Path:
-    """A checkout of neofoam_tutorials at ``rev`` in ``target``."""
-    if not (target / ".git").is_dir():
-        target.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["git", "init", "-q", str(target)], check=True)
-        subprocess.run(
-            ["git", "-C", str(target), "remote", "add", "origin", TUTORIALS_URL], check=True
+# --------------------------------------------------------------------------------------
+# runs
+# --------------------------------------------------------------------------------------
+def _signal_name(code: int) -> str:
+    number = -code if code < 0 else code - 128
+    try:
+        return signal.Signals(number).name
+    except ValueError:
+        return f"signal {number}"
+
+
+def run_solver(cmd: list[str], cwd: Path, deadline: float) -> None:
+    """Run a solver, its output in ``cwd/log.solver``; raise :class:`Crash` on a signal."""
+    with open(cwd / "log.solver", "w") as out:
+        result = subprocess.run(
+            cmd,
+            cwd=cwd,
+            stdout=out,
+            stderr=subprocess.STDOUT,
+            timeout=max(deadline - time.monotonic(), 1),
+            check=False,
         )
-    head = subprocess.run(
-        ["git", "-C", str(target), "rev-parse", "HEAD"],
-        capture_output=True,
-        text=True,
-        check=False,  # no HEAD yet in a fresh checkout
-    ).stdout.strip()
-    if head != rev:
-        subprocess.run(
-            ["git", "-C", str(target), "fetch", "-q", "--depth", "1", "origin", rev], check=True
-        )
-        subprocess.run(["git", "-C", str(target), "checkout", "-q", "FETCH_HEAD"], check=True)
-    return target
+    if result.returncode == 0:
+        return
+    tail = "\n".join((cwd / "log.solver").read_text(errors="replace").splitlines()[-15:])
+    if result.returncode < 0 or result.returncode > 128:
+        raise Crash(f"{Path(cmd[0]).name} died from {_signal_name(result.returncode)}:\n{tail}")
+    raise RuntimeError(f"{Path(cmd[0]).name} exited with {result.returncode}:\n{tail}")
 
 
-def load_module(path: Path) -> ModuleType:
-    spec = importlib.util.spec_from_file_location(f"{path.parent.name}_{path.stem}", path)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-# --------------------------------------------------------------------------------------
-# case setup
-# --------------------------------------------------------------------------------------
-HEX_CELLS = re.compile(r"(hex\s*\([^)]*\)\s*)\(\s*\d+\s+\d+\s+\d+\s*\)")
-
-
-def set_block_cells(block_mesh_dict: Path, blocks: list[dict[str, Any]]) -> None:
-    """The cells of the ``blockMeshDict``'s hex blocks, in order, from a mesh variant."""
-    text = block_mesh_dict.read_text()
-    matches = list(HEX_CELLS.finditer(text))
-    if len(matches) != len(blocks):
-        raise RuntimeError(
-            f"{block_mesh_dict}: {len(matches)} hex blocks, variant has {len(blocks)}"
-        )
-    for match, block in zip(reversed(matches), reversed(blocks)):
-        cells = " ".join(str(n) for n in block["cells"])
-        text = text[: match.start()] + f"{match.group(1)}({cells})" + text[match.end() :]
-    block_mesh_dict.write_text(text)
-
-
-def apply_overlay(case: Path, overlay: dict[str, Any]) -> None:
-    fv_solution = FoamFile(case / "system" / "fvSolution")
-    if "PIMPLE" in overlay:
-        fv_solution["PIMPLE"] = overlay["PIMPLE"]
-    for name in overlay.get("finals", []):
-        solver = dict(fv_solution["solvers"][name])
-        solver["relTol"] = 0
-        fv_solution["solvers"][f"{name}Final"] = solver
-
-
-def write_decompose_par_dict(case: Path, n: int) -> None:
-    path = case / "system" / "decomposeParDict"
-    path.write_text(
-        "FoamFile { version 2.0; format ascii; class dictionary; object decomposeParDict; }\n"
-        f"numberOfSubdomains {n};\nmethod scotch;\n"
-    )
-
-
-# --------------------------------------------------------------------------------------
-# NeoFOAM postProcess tables from the written fields
-# --------------------------------------------------------------------------------------
-def time_directories(case: Path) -> list[Path]:
+def last_time(case_dir: Path) -> Path:
     times = []
-    for entry in case.iterdir():
+    for entry in case_dir.iterdir():
         try:
             times.append((float(entry.name), entry))
         except ValueError:
             continue
-    return [entry for _, entry in sorted(times)]
+    return max(times)[1]
 
 
-def write_tables(case: Path, tables: list[dict[str, Any]], foam: ModuleType) -> None:
-    """``postProcessing/<name>.csv`` of each table of ``postProcess.yaml``, from the fields.
+def internal_field(time_dir: Path, name: str) -> np.ndarray:
+    values = np.asarray(FoamFile(time_dir / name)["internalField"], dtype=float)
+    return values.reshape(len(values), -1) if values.ndim else values.reshape(1, 1)
 
-    The C++ solvers have no NeoFOAM postProcess, so the tables are computed from the
-    written time directories: the pipelines ``box`` (cells whose centre is inside),
-    ``rows`` (one row per cell: its centre and value), ``mag``, ``change`` (the cell
-    change since the previous write) and ``max``; others raise.
-    """
-    mesh = foam.PolyMesh.read(case)
-    centres, n_cells = mesh.cell_centres, mesh.n_cells
-    out = case / "postProcessing"
-    out.mkdir(exist_ok=True)
-    times = [t for t in time_directories(case) if float(t.name) > 0]
-    for table in tables:
-        source = table["source"]
-        if source.get("type") != "internal":
-            raise NotImplementedError(f"table {table['name']}: source {source}")
-        rows: list[pd.DataFrame] = []
-        previous = foam.read_internal_field(case / "0" / source["field"], n_cells)
-        for time in times:
-            values = foam.read_internal_field(time / source["field"], n_cells)
-            current, cells = values, np.arange(n_cells)
-            frame: pd.DataFrame | None = None
-            for step in table["pipeline"]:
-                kind = step["type"]
-                if kind == "box":
-                    lo, hi = np.asarray(step["min"]), np.asarray(step["max"])
-                    inside = np.all((centres[cells] >= lo) & (centres[cells] <= hi), axis=1)
-                    cells, current = cells[inside], current[inside]
-                elif kind == "mag":
-                    current = np.linalg.norm(current.reshape(len(cells), -1), axis=1)
-                elif kind == "change":
-                    diff = (values - previous)[cells].reshape(len(cells), -1)
-                    current = np.linalg.norm(diff, axis=1)
-                elif kind == "max":
-                    frame = pd.DataFrame(
-                        {"time": [float(time.name)], step["name"]: [current.max()]}
-                    )
-                elif kind == "rows":
-                    data = current.reshape(len(cells), -1)
-                    frame = pd.DataFrame(
-                        {
-                            "time": float(time.name),
-                            "x": centres[cells, 0],
-                            "y": centres[cells, 1],
-                            "z": centres[cells, 2],
-                        }
-                    )
-                    if data.shape[1] == 1:  # a scalar: one column, a vector: <name>_<i>
-                        frame[step["name"]] = data[:, 0]
-                    else:
-                        for i in range(data.shape[1]):
-                            frame[f"{step['name']}_{i}"] = data[:, i]
-                else:
-                    raise NotImplementedError(f"table {table['name']}: pipeline step {kind}")
-            if frame is None:
-                raise NotImplementedError(f"table {table['name']}: no max or rows step")
-            rows.append(frame)
-            previous = values
-        pd.concat(rows, ignore_index=True).to_csv(out / f"{table['name']}.csv", index=False)
+
+def relative_difference(name: str, values: np.ndarray, reference: np.ndarray) -> float:
+    if values.shape != reference.shape:
+        values, reference = np.broadcast_arrays(values, reference)
+    if name.startswith("p"):  # pressure is defined up to a constant
+        values, reference = values - values.mean(), reference - reference.mean()
+    scale = np.linalg.norm(reference, axis=1).max()
+    difference = np.linalg.norm(values - reference, axis=1).max()
+    return float(difference / scale) if scale > 0 else float(difference)
+
+
+def compare(case: Case, ours: Path, theirs: Path) -> dict[str, float]:
+    """The relative difference per field at the two runs' last times."""
+    a, b = last_time(ours), last_time(theirs)
+    if abs(float(a.name) - float(b.name)) > 1e-9 * max(1.0, abs(float(b.name))):
+        raise RuntimeError(f"the runs ended at different times: {a.name} and {b.name}")
+    return {
+        name: relative_difference(name, internal_field(a, name), internal_field(b, name))
+        for name in case.fields
+    }
+
+
+def judge(case: Case, differences: dict[str, float]) -> tuple[str, str]:
+    worst = max(differences.values())
+    if case.known_deviation:
+        if worst <= TOLERANCE:
+            return "pass", f"known deviation no longer reproduces: {case.known_deviation}"
+        if worst > case.deviation_bound:
+            return "fail", (
+                f"max relative difference {worst:.2e} grew beyond the known deviation's bound "
+                f"{case.deviation_bound:g}: {case.known_deviation}"
+            )
+        return "known deviation", case.known_deviation
+    if worst <= TOLERANCE:
+        return "pass", ""
+    return "fail", f"max relative difference {worst:.2e} > {TOLERANCE:g}"
+
+
+def decompose(case_dir: Path, ranks: int) -> None:
+    (case_dir / "system" / "decomposeParDict").write_text(
+        "FoamFile { version 2.0; format ascii; class dictionary; object decomposeParDict; }\n"
+        f"numberOfSubdomains {ranks};\nmethod scotch;\n"
+    )
+    run_tool(["decomposePar", "-force"], case_dir, "log.decomposePar")
 
 
 # --------------------------------------------------------------------------------------
-# run
+# categories
 # --------------------------------------------------------------------------------------
-def run(cmd: list[str], cwd: Path, log_name: str) -> None:
-    with open(cwd / log_name, "w") as out:
-        result = subprocess.run(cmd, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, check=False)
-    if result.returncode != 0:
-        tail = (cwd / log_name).read_text().splitlines()[-40:]
-        raise RuntimeError(f"{' '.join(cmd)} failed ({result.returncode}):\n" + "\n".join(tail))
+def _solver_cmd(case: Case, s: Settings) -> list[str]:
+    return [str(s.binaries / case.solver), "-executor", s.executor]
 
 
-def run_case(case: Path, binary: Path, executor: str, n_procs: int, mpiexec: str) -> None:
-    run(["blockMesh"], case, "log.blockMesh")
-    solver = [str(binary), "-executor", executor]
-    if n_procs > 1:
-        write_decompose_par_dict(case, n_procs)
-        run(["decomposePar"], case, "log.decomposePar")
-        run([mpiexec, "-np", str(n_procs), *solver, "-parallel"], case, "log.solver")
-        run(["reconstructPar"], case, "log.reconstructPar")
-    else:
-        run(solver, case, "log.solver")
+def run_smoke(case: Case, s: Settings, deadline: float) -> Result:
+    run = s.work / "smoke" / case.name
+    setup(case, source_dir(case, s.tutorials, REPO), run, s.executor)
+    run_solver(_solver_cmd(case, s), run, deadline)
+    final = last_time(run)
+    result = Result("smoke", case.name, case.solver, "", "pass", details=f"{case.steps} steps")
+    if float(final.name) <= 0:
+        result.status, result.details = "fail", "no time step written"
+        return result
+    bad = [name for name in case.fields if not np.isfinite(internal_field(final, name)).all()]
+    if bad:
+        result.status, result.details = "fail", f"not finite after {case.steps} steps: {bad}"
+    return result
 
 
-def validate(
-    spec: Case,
-    tutorials: Path,
-    work: Path,
-    binaries: Path,
-    executor: str,
-    mesh: str,
-    n_procs: int,
-    mpiexec: str,
-    foam: ModuleType,
-    compare: Any,
-) -> tuple[pd.DataFrame, list[dict[str, Any]], list[str]]:
-    folder = tutorials / "benchmarks" / spec.benchmark
-    benchmark = yaml.safe_load((folder / "benchmark.yaml").read_text())
-    case = work / f"{spec.name}-{mesh}-{executor}-np{n_procs}"
-    if case.exists():
-        shutil.rmtree(case)
-    shutil.copytree(folder / "case", case)
-    variant = benchmark["dimensions"]["mesh"][mesh]
-    set_block_cells(case / "system" / "blockMeshDict", variant["block_mesh_dict_config"]["blocks"])
-    apply_overlay(case, spec.overlay)
+def run_against_openfoam(category: str) -> Callable[[Case, Settings, float], Result]:
+    def run(case: Case, s: Settings, deadline: float) -> Result:
+        base = s.work / category / case.name
+        ours, theirs = base / "neofoam", base / "openfoam"
+        shutil.rmtree(base, ignore_errors=True)
+        setup(case, source_dir(case, s.tutorials, REPO), ours, s.executor)
+        shutil.copytree(ours, theirs)
+        run_solver(_solver_cmd(case, s), ours, deadline)
+        run_solver([case.openfoam], theirs, deadline)
+        differences = compare(case, ours, theirs)
+        status, details = judge(case, differences)
+        return Result(
+            category, case.name, case.solver, case.openfoam, status, 0, details, differences
+        )
 
-    log(f"{case.name}: running")
-    run_case(case, binaries / spec.solver, executor, n_procs, mpiexec)
-    post_process = case / "system" / "postProcess.yaml"
-    if post_process.is_file():
-        write_tables(case, yaml.safe_load(post_process.read_text())["tables"], foam)
-    history = load_module(folder / "metrics.py").metrics(case)
-    for table in benchmark.get("collect", {}).get("tables", []):
-        path = case / table
-        if path.suffix == ".csv" and path.is_file():
-            extra = pd.read_csv(path).rename(columns={"time": "Time"})
-            history = history.merge(extra, on="Time", how="left", suffixes=("_metrics", ""))
-    result = history.tail(1).assign(case=f"{mesh}_{executor}", mesh=mesh, executor=executor)
+    return run
 
-    snapshot = pd.read_csv(tutorials / "doc" / "_generated" / spec.benchmark / "results.csv")
-    snapshot = snapshot[(snapshot["mesh"] == mesh) & (snapshot["executor"] == executor)]
-    if snapshot.empty:
-        raise RuntimeError(f"{spec.benchmark}: no snapshot row for mesh {mesh}, {executor}")
-    keep = ["case", "mesh", "executor", *spec.judged]
-    changes = compare(result[keep], snapshot[keep], keys=["mesh", "executor"])
-    (case / "results.csv").write_text(result.to_csv(index=False))
-    return result, changes, [c for c in snapshot.columns if c in result.columns and c not in keep]
+
+def run_parallel(case: Case, s: Settings, deadline: float) -> Result:
+    base = s.work / "parallel" / case.name
+    serial, parallel = base / "serial", base / f"np{s.ranks}"
+    shutil.rmtree(base, ignore_errors=True)
+    setup(case, source_dir(case, s.tutorials, REPO), serial, s.executor)
+    shutil.copytree(serial, parallel)
+    run_solver(_solver_cmd(case, s), serial, deadline)
+    decompose(parallel, s.ranks)
+    cmd = [s.mpiexec, "-np", str(s.ranks), *_solver_cmd(case, s), "-parallel"]
+    run_solver(cmd, parallel, deadline)
+    run_tool(["reconstructPar", "-latestTime"], parallel, "log.reconstructPar")
+    differences = compare(case, parallel, serial)
+    status, details = judge(case, differences)
+    return Result("parallel", case.name, case.solver, "serial run", status, 0, details, differences)
+
+
+@dataclass(frozen=True)
+class Category:
+    cases: list[Case]
+    budget: float  # seconds for the whole category
+    case_timeout: float  # seconds for one case
+    run: Callable[[Case, Settings, float], Result]
+    description: str
+
+
+CATEGORIES = {
+    "smoke": Category(
+        validation_cases.SMOKE,
+        600,
+        60,
+        run_smoke,
+        "every solver runs 5 steps without crashing, its fields finite",
+    ),
+    "parity": Category(
+        validation_cases.PARITY,
+        1800,
+        900,
+        run_against_openfoam("parity"),
+        f"against OpenFOAM on the same case and numerics, to {TOLERANCE:g}",
+    ),
+    "regression": Category(
+        validation_cases.REGRESSION,
+        1200,
+        600,
+        run_against_openfoam("regression"),
+        f"linearUpwind/CDS x BDF1/BDF2 against OpenFOAM with the same schemes, to {TOLERANCE:g}",
+    ),
+    "parallel": Category(
+        validation_cases.PARALLEL,
+        900,
+        600,
+        run_parallel,
+        f"the decomposed run against the serial one, to {TOLERANCE:g}",
+    ),
+}
+
+
+def run_case(name: str, category: Category, case: Case, s: Settings, remaining: float) -> Result:
+    start = time.monotonic()
+    timeout = min(category.case_timeout, remaining)
+    reference = case.openfoam if name in ("parity", "regression") else ""
+    result = Result(name, case.name, case.solver, reference, "error")
+    try:
+        result = category.run(case, s, start + timeout)
+    except subprocess.TimeoutExpired:
+        result.status, result.details = "timeout", f"over {timeout:.0f} s"
+    except Crash as error:
+        result.status, result.details = "crash", str(error)
+    except Exception as error:  # noqa: BLE001 -- report every case, then fail
+        result.details = str(error)
+    result.seconds = time.monotonic() - start
+    return result
+
+
+def run_category(name: str, category: Category, s: Settings, only: list[str]) -> list[Result]:
+    results: list[Result] = []
+    spent = 0.0
+    for case in category.cases:
+        if only and case.name not in only:
+            continue
+        if spent >= category.budget:
+            results.append(
+                Result(name, case.name, case.solver, "", "skipped", details="time budget used up")
+            )
+            continue
+        result = run_case(name, category, case, s, category.budget - spent)
+        spent += result.seconds
+        results.append(result)
+        first = result.details.splitlines()[0] if result.details else ""
+        print(f"[{name}] {case.name}: {result.status} ({result.seconds:.0f} s) {first}", flush=True)
+    return results
+
+
+def fetch_tutorials(target: Path, rev: str) -> Path:
+    git = ["git", "-C", str(target)]
+    if not (target / ".git").is_dir():
+        target.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "init", "-q", str(target)], check=True)
+        subprocess.run([*git, "remote", "add", "origin", TUTORIALS_URL], check=True)
+    head = subprocess.run(
+        [*git, "rev-parse", "HEAD"], capture_output=True, text=True, check=False
+    ).stdout.strip()
+    if head != rev:
+        subprocess.run([*git, "fetch", "-q", "--depth", "1", "origin", rev], check=True)
+        subprocess.run([*git, "checkout", "-q", "FETCH_HEAD"], check=True)
+    return target
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--bin", type=Path, required=True, help="the solvers' bin directory")
+    parser.add_argument("--category", nargs="+", choices=list(CATEGORIES), default=list(CATEGORIES))
     parser.add_argument("--executor", default="Serial", choices=["Serial", "CPU", "GPU"])
-    parser.add_argument("--np", type=int, default=1, help="MPI ranks (1: serial)")
-    parser.add_argument("--work", type=Path, default=Path("build/validation"))
-    parser.add_argument(
-        "--tutorials", type=Path, help="a neofoam_tutorials checkout (default: fetch TUTORIALS_REV)"
-    )
-    parser.add_argument(
-        "--all-meshes",
-        action="store_true",
-        help="every mesh variant (default: the benchmark's smoke meshes)",
-    )
-    parser.add_argument(
-        "--only", nargs="*", default=[], help="case names to run, e.g. cavity-neoIcoFoam"
-    )
+    parser.add_argument("--np", type=int, default=2, help="MPI ranks of the parallel category")
+    parser.add_argument("--work", type=Path, default=REPO / "build" / "validation")
+    parser.add_argument("--tutorials", type=Path, help="a neofoam_tutorials checkout")
+    parser.add_argument("--only", nargs="*", default=[], help="run only these case names")
+    parser.add_argument("--skip", nargs="*", default=[], help="leave out these case names")
     args = parser.parse_args()
 
     work = args.work.resolve()
+    work.mkdir(parents=True, exist_ok=True)
     tutorials = args.tutorials or fetch_tutorials(work / "neofoam_tutorials", TUTORIALS_REV)
-    tutorials = tutorials.resolve()
-    sys.path.insert(0, str(tutorials / "src"))
-    from neofoam_tutorials import foam
-    from neofoam_tutorials.suite.changes import FLAGGED, compare
-
     mpiexec = os.environ.get("MPIEXEC") or "mpirun"
-    cases = [c for c in CASES if not args.only or c.name in args.only]
-    failures: list[str] = []
-    summary: list[str] = []
-    for spec in cases:
-        benchmark = yaml.safe_load(
-            (tutorials / "benchmarks" / spec.benchmark / "benchmark.yaml").read_text()
+    s = Settings(args.bin.resolve(), tutorials.resolve(), work, args.executor, args.np, mpiexec)
+    results: list[Result] = []
+    for name in args.category:
+        category = CATEGORIES[name]
+        kept = [case for case in category.cases if case.name not in args.skip]
+        category = Category(
+            kept, category.budget, category.case_timeout, category.run, category.description
         )
-        meshes = (
-            list(benchmark["dimensions"]["mesh"]) if args.all_meshes else benchmark["smoke"]["mesh"]
-        )
-        for mesh in meshes:
-            label = f"{spec.name} {mesh} {args.executor} np{args.np}"
-            try:
-                result, changes, _ = validate(
-                    spec,
-                    tutorials,
-                    work,
-                    args.bin.resolve(),
-                    args.executor,
-                    mesh,
-                    args.np,
-                    mpiexec,
-                    foam,
-                    compare,
-                )
-            except Exception as error:  # noqa: BLE001 -- report every case, then fail
-                failures.append(f"{label}: {error}")
-                summary.append(f"| {label} | error | {str(error).splitlines()[0]} |")
-                continue
-            flagged = [
-                c
-                for c in changes
-                if c["kind"] in FLAGGED
-                and not (c["kind"] == "ratio" and c["column"] in ERRORS and c["new"] < c["old"])
-            ]
-            values = ", ".join(f"{c}={result[c].iloc[0]:.4g}" for c in spec.judged)
-            if flagged:
-                details = "; ".join(
-                    f"{c['column'] or 'case'} {c['kind']} {c['old']} -> {c['new']}" for c in flagged
-                )
-                failures.append(f"{label}: {details}")
-                summary.append(f"| {label} | changed | {details} |")
-            else:
-                summary.append(f"| {label} | ok | {values} |")
-            log(f"{label}: {'changed' if flagged else 'ok'} ({values})")
+        results += run_category(name, category, s, args.only)
 
-    report = [
-        f"## Validation on neofoam_tutorials@{TUTORIALS_REV[:9]}",
-        "",
-        "Judged against the published snapshot: a metric changed by more than a factor of 2,",
-        "or NaN, fails; an error against a reference fails only when it grows.",
-        "",
-        "| case | result | metrics |",
-        "| --- | --- | --- |",
-        *summary,
-    ]
-    print("\n".join(report))
+    meta = report.metadata(REPO, TUTORIALS_REV, args.executor, args.np)
+    categories = {n: (CATEGORIES[n].budget, CATEGORIES[n].description) for n in args.category}
+    markdown, failed = report.write(work, [asdict(r) for r in results], categories, meta)
+    print(markdown)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-            out.write("\n".join(report) + "\n")
-    for failure in failures:
-        print(f"FAILED {failure}", file=sys.stderr)
-    return 1 if failures else 0
+            out.write(markdown + "\n")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

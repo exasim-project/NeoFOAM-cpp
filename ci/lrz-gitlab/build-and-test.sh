@@ -169,94 +169,24 @@ echo "=== Running NeoFOAM tests ==="
 ctest --preset $PRESET -R neofoam --output-on-failure
 
 # -----------------------------
-# Step 4: Smoke-test neoPisoFoam (pitzDaily, 10 timesteps)
+# Step 4: Validate the solvers (ci/validation/validate.py)
 # -----------------------------
-SKIP_PISO_SMOKETEST=${SKIP_PISO_SMOKETEST:-false}
-if [[ "$SKIP_PISO_SMOKETEST" != "true" ]]; then
-    pushd tutorials/neoPisoFoam/pitzDaily >/dev/null
-    blockMesh > log.blockMesh 2>&1
-    foamDictionary -entry endTime -set 1e-04 system/controlDict
-    if ! "../../../build/$PRESET/bin/neoPisoFoam" -executor GPU > log.neoPisoFoam 2>&1; then
-        cat log.neoPisoFoam; exit 1
-    fi
-    popd >/dev/null
-else
-    echo "=== Skipping neoPisoFoam smoke test (SKIP_PISO_SMOKETEST set) ==="
-fi
-
-# -----------------------------
-# Step 5: Smoke-test neoPimpleFoam (pitzDaily, 10 timesteps)
-# -----------------------------
-SKIP_PIMPLE_SMOKETEST=${SKIP_PIMPLE_SMOKETEST:-false}
-if [[ "$SKIP_PIMPLE_SMOKETEST" != "true" ]]; then
-    pushd tutorials/neoPimpleFoam/pitzDaily >/dev/null
-    blockMesh > log.blockMesh 2>&1
-    foamDictionary -entry endTime -set 1e-03 system/controlDict
-    if ! "../../../build/$PRESET/bin/neoPimpleFoam" -executor GPU > log.neoPimpleFoam 2>&1; then
-        cat log.neoPimpleFoam; exit 1
-    fi
-    popd >/dev/null
-else
-    echo "=== Skipping neoPimpleFoam smoke test (SKIP_PIMPLE_SMOKETEST set) ==="
-fi
-
-# -----------------------------
-# Step 6: Validate the solvers on neofoam_tutorials
-# -----------------------------
-# The cavity (neoIcoFoam, neoPisoFoam, neoPimpleFoam) and pitzDaily (neoSimpleFoam)
-# benchmarks of https://github.com/exasim-project/neofoam_tutorials, judged against its
-# published snapshot (ci/validation/validate.py).
+# smoke (every solver 5 steps, incl. the snapped windAroundBuildings and motorBike), parity
+# (against OpenFOAM on the same numerics), regression (linearUpwind/CDS x BDF1/BDF2 against
+# OpenFOAM) and parallel (2 ranks against serial). The report is written to
+# build/validation/validation-report.{md,json}, kept as a job artifact.
 SKIP_VALIDATION=${SKIP_VALIDATION:-false}
 if [[ "$SKIP_VALIDATION" != "true" ]]; then
-    VALIDATE=(python3 ci/validation/validate.py --bin "build/$PRESET/bin" --executor GPU)
+    VALIDATE=(python3 ci/validation/validate.py --bin "build/$PRESET/bin" --executor GPU --np 2)
     if [[ "$GPU_VENDOR" == "intel" ]]; then
-        # neoSimpleFoam is not run on Intel PVC (see Step 7); parallel runs are too slow
-        "${VALIDATE[@]}" --only cavity-neoIcoFoam cavity-neoPisoFoam cavity-neoPimpleFoam
+        # Intel PVC: no neoSimpleFoam, and Ginkgo's DPC++ backend lacks build_mapping for
+        # the distributed solvers, so no parallel category
+        "${VALIDATE[@]}" --category smoke parity regression \
+            --skip pitzDaily-neoSimpleFoam windAroundBuildings-neoSimpleFoam \
+            motorBike-neoSimpleFoam
     else
         "${VALIDATE[@]}"
-        "${VALIDATE[@]}" --np 2
     fi
 else
     echo "=== Skipping validation (skip-validation label set) ==="
-fi
-
-# -----------------------------
-# Step 7: Smoke-test neoSimpleFoam (motorBike, 5 iterations)
-# -----------------------------
-SKIP_SIMPLE_SMOKETEST=${SKIP_SIMPLE_SMOKETEST:-false}
-if [[ "${GPU_VENDOR:-}" == "intel" ]]; then
-    SKIP_SIMPLE_SMOKETEST=true
-fi
-if [[ "$SKIP_SIMPLE_SMOKETEST" != "true" ]]; then
-    pushd tutorials/neoSimpleFoam/motorBike >/dev/null
-    mkdir -p constant/triSurface
-    cp -f "$FOAM_TUTORIALS"/resources/geometry/motorBike.obj.gz constant/triSurface/
-    surfaceFeatureExtract > log.surfaceFeatureExtract 2>&1
-    blockMesh > log.blockMesh 2>&1
-    decomposePar -decomposeParDict system/decomposeParDict.6 > log.decomposePar 2>&1
-    for proc in processor*/; do rm -rf "${proc}0" && cp -r 0.orig "${proc}0"; done
-    "${MPIEXEC}" -np 6 snappyHexMesh -parallel -overwrite \
-        -decomposeParDict system/decomposeParDict.6 > log.snappyHexMesh 2>&1
-    "${MPIEXEC}" -np 6 topoSet -parallel \
-        -decomposeParDict system/decomposeParDict.6 > log.topoSet 2>&1
-    "${MPIEXEC}" -np 6 potentialFoam -parallel -writephi \
-        -decomposeParDict system/decomposeParDict.6 > log.potentialFoam 2>&1
-    foamDictionary -entry endTime -set 5 system/controlDict
-    # Ginkgo DPC++ backend lacks build_mapping for distributed solvers; run serial on Intel PVC
-    if [[ "${GPU_VENDOR:-}" == "intel" ]]; then
-        reconstructPar > log.reconstructPar 2>&1
-        if ! "../../../build/$PRESET/bin/neoSimpleFoam" \
-                -executor GPU > log.neoSimpleFoam 2>&1; then
-            cat log.neoSimpleFoam; exit 1
-        fi
-    else
-        if ! "${MPIEXEC}" -np 6 "../../../build/$PRESET/bin/neoSimpleFoam" -parallel \
-                -executor GPU \
-                -decomposeParDict system/decomposeParDict.6 > log.neoSimpleFoam 2>&1; then
-            cat log.neoSimpleFoam; exit 1
-        fi
-    fi
-    popd >/dev/null
-else
-    echo "=== Skipping neoSimpleFoam smoke test (SKIP_SIMPLE_SMOKETEST set or Intel) ==="
 fi

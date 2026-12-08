@@ -127,6 +127,15 @@
     - .openfoam-env-setup
   script:
     - ./ci/lrz-gitlab/build-and-test.sh
+  # the validation report (ci/validation/validate.py) and the logs of its runs
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - build/validation/validation-report.md
+      - build/validation/validation-report.json
+      - build/validation/*/*/log.*
+      - build/validation/*/*/*/log.*
 
 .benchmark:
   extends:
