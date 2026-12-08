@@ -1,0 +1,30 @@
+\doxysection{boundary\+Context.\+hpp}
+\hypertarget{boundaryContext_8hpp_source}{}\label{boundaryContext_8hpp_source}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/boundaryContext.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/boundaryContext.hpp}}
+\mbox{\hyperlink{boundaryContext_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00001}00001\ \textcolor{comment}{//\ SPDX-\/License-\/Identifier:\ GPL-\/3.0-\/or-\/later}}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2026\ NeoFOAM\ authors}}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00003}00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}NeoN/finiteVolume/cellCentred/boundary/boundaryContext.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{runTime_8hpp}{NeoFOAM/datastructures/runTime.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00010}00010\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM}{NeoFOAM}}}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00011}00011\ \{}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00026}\mbox{\hyperlink{namespaceNeoFOAM_aeb2e3336d036d149114104b0ce81498c}{00026}}\ NeoN::finiteVolume::cellCentred::BoundaryContext\ \mbox{\hyperlink{namespaceNeoFOAM_aeb2e3336d036d149114104b0ce81498c}{boundaryContext}}(\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ rt);}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00032}00032\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ ValueType>}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00033}\mbox{\hyperlink{namespaceNeoFOAM_a4f4f1b4c1d8953189dddc5593f9eff4d}{00033}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a4f4f1b4c1d8953189dddc5593f9eff4d}{correctBoundaryConditions}}(}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00034}00034\ \ \ \ \ NeoN::finiteVolume::cellCentred::VolumeField<ValueType>\&\ field,}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00035}00035\ \ \ \ \ \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ rt}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00036}00036\ )}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00037}00037\ \{}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00038}00038\ \ \ \ \ field.correctBoundaryConditions(\mbox{\hyperlink{namespaceNeoFOAM_aeb2e3336d036d149114104b0ce81498c}{boundaryContext}}(rt));}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00039}00039\ \}}
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{boundaryContext_8hpp_source_l00041}00041\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM}}
+
+\end{DoxyCode}

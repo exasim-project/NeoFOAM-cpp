@@ -1,0 +1,360 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="fvOptions_8hpp" kind="file" language="C++">
+    <compoundname>fvOptions.hpp</compoundname>
+    <includes local="no">string</includes>
+    <includes local="no">vector</includes>
+    <includes local="yes">NeoN/core/primitives/label.hpp</includes>
+    <includes local="yes">NeoN/core/primitives/scalar.hpp</includes>
+    <includes local="yes">NeoN/core/primitives/vec3.hpp</includes>
+    <includes local="yes">NeoN/core/vector/vector.hpp</includes>
+    <includes refid="pde_8hpp" local="yes">NeoFOAM/datastructures/pde.hpp</includes>
+    <includes refid="runTime_8hpp" local="yes">NeoFOAM/datastructures/runTime.hpp</includes>
+    <incdepgraph>
+      <node id="40">
+        <label>NeoFOAM/compatibility/fvSchemes.hpp</label>
+        <link refid="fvSchemes_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>NeoFOAM/compatibility/fvSolution.hpp</label>
+        <link refid="fvSolution_8hpp"/>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="38">
+        <label>NeoFOAM/datastructures/databaseWrapper.hpp</label>
+        <link refid="databaseWrapper_8hpp"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>NeoFOAM/datastructures/meshAdapter.hpp</label>
+        <link refid="meshAdapter_8hpp"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>NeoFOAM/datastructures/pde.hpp</label>
+        <link refid="pde_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>NeoFOAM/datastructures/runTime.hpp</label>
+        <link refid="runTime_8hpp"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp</label>
+        <link refid="fvOptions_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>NeoN/core/database/database.hpp</label>
+      </node>
+      <node id="9">
+        <label>NeoN/core/dictionary.hpp</label>
+      </node>
+      <node id="10">
+        <label>NeoN/core/error.hpp</label>
+      </node>
+      <node id="11">
+        <label>NeoN/core/executor/executor.hpp</label>
+      </node>
+      <node id="12">
+        <label>NeoN/core/logging.hpp</label>
+      </node>
+      <node id="31">
+        <label>NeoN/core/mpi/environment.hpp</label>
+      </node>
+      <node id="4">
+        <label>NeoN/core/primitives/label.hpp</label>
+      </node>
+      <node id="5">
+        <label>NeoN/core/primitives/scalar.hpp</label>
+      </node>
+      <node id="6">
+        <label>NeoN/core/primitives/vec3.hpp</label>
+      </node>
+      <node id="41">
+        <label>NeoN/core/tokenList.hpp</label>
+      </node>
+      <node id="7">
+        <label>NeoN/core/vector/vector.hpp</label>
+      </node>
+      <node id="13">
+        <label>NeoN/core/view.hpp</label>
+      </node>
+      <node id="14">
+        <label>NeoN/dsl/equation.hpp</label>
+      </node>
+      <node id="15">
+        <label>NeoN/dsl/expression.hpp</label>
+      </node>
+      <node id="16">
+        <label>NeoN/dsl/optimizer.hpp</label>
+      </node>
+      <node id="17">
+        <label>NeoN/dsl/solver.hpp</label>
+      </node>
+      <node id="18">
+        <label>NeoN/dsl/spatialOperator.hpp</label>
+      </node>
+      <node id="42">
+        <label>NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp</label>
+      </node>
+      <node id="19">
+        <label>NeoN/finiteVolume/cellCentred/fields/volumeField.hpp</label>
+      </node>
+      <node id="20">
+        <label>NeoN/finiteVolume/cellCentred/operators/ddtOperator.hpp</label>
+      </node>
+      <node id="32">
+        <label>NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp</label>
+      </node>
+      <node id="21">
+        <label>NeoN/linearAlgebra/linearSystem.hpp</label>
+      </node>
+      <node id="22">
+        <label>NeoN/linearAlgebra/meshIterationStrategies.hpp</label>
+      </node>
+      <node id="23">
+        <label>NeoN/linearAlgebra/solver.hpp</label>
+      </node>
+      <node id="24">
+        <label>NeoN/linearAlgebra/utilities.hpp</label>
+      </node>
+      <node id="33">
+        <label>NeoN/mesh/unstructured/unstructuredMesh.hpp</label>
+      </node>
+      <node id="25">
+        <label>algorithm</label>
+      </node>
+      <node id="26">
+        <label>cmath</label>
+      </node>
+      <node id="27">
+        <label>functional</label>
+      </node>
+      <node id="34">
+        <label>fvMesh.H</label>
+      </node>
+      <node id="35">
+        <label>map</label>
+      </node>
+      <node id="37">
+        <label>memory</label>
+      </node>
+      <node id="28">
+        <label>optional</label>
+      </node>
+      <node id="39">
+        <label>regIOobject.H</label>
+      </node>
+      <node id="44">
+        <label>stdexcept</label>
+      </node>
+      <node id="2">
+        <label>string</label>
+      </node>
+      <node id="3">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classNeoFOAM_1_1FvOptions" prot="public">NeoFOAM::FvOptions</innerclass>
+    <innerclass refid="structNeoFOAM_1_1FvOptions_1_1VelocityDamping" prot="private">NeoFOAM::FvOptions::VelocityDamping</innerclass>
+    <innernamespace refid="namespaceFoam">Foam</innernamespace>
+    <innernamespace refid="namespaceFoam_1_1fv">Foam::fv</innernamespace>
+    <innernamespace refid="namespaceNeoFOAM">NeoFOAM</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>GPL-3.0-or-later</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-FileCopyrightText:<sp/>2026<sp/>NeoFOAM<sp/>authors</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/primitives/label.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/primitives/scalar.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/primitives/vec3.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/vector/vector.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="pde_8hpp" kindref="compound">NeoFOAM/datastructures/pde.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="runTime_8hpp" kindref="compound">NeoFOAM/datastructures/runTime.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="namespaceFoam" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceFoam_1_1fv" kindref="compound">Foam::fv</ref></highlight></codeline>
+<codeline lineno="17"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">options;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">cellSetOption;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM" kindref="compound">NeoFOAM</ref></highlight></codeline>
+<codeline lineno="23"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44" refid="classNeoFOAM_1_1FvOptions" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classNeoFOAM_1_1FvOptions_1ad31ceb375911bbca406944bb3536513e" kindref="member">FvOptions</ref></highlight></codeline>
+<codeline lineno="45"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48" refid="classNeoFOAM_1_1FvOptions_1ad31ceb375911bbca406944bb3536513e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1FvOptions_1ad31ceb375911bbca406944bb3536513e" kindref="member">FvOptions</ref>(<ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref>&amp;<sp/>rt);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59" refid="classNeoFOAM_1_1FvOptions_1a04b16cc450fe615fc78a3c716b6f3c55" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1FvOptions_1a04b16cc450fe615fc78a3c716b6f3c55" kindref="member">constrain</ref>(<ref refid="classNeoFOAM_1_1PDE" kindref="compound">PDE&lt;NeoN::Vec3&gt;</ref>&amp;<sp/>eqn);</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62" refid="classNeoFOAM_1_1FvOptions_1a0b45f7d27810ed3d6896b43c7c914f8b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>[[nodiscard]]<sp/>std::size_t<sp/><ref refid="classNeoFOAM_1_1FvOptions_1a0b45f7d27810ed3d6896b43c7c914f8b" kindref="member">size</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>velocityDampings_.size();<sp/>}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">VelocityDamping</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Foam::fv::cellSetOption*<sp/>option;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NeoN::scalar<sp/>UMax;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NeoN::scalar<sp/>C;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>the<sp/>option&apos;s<sp/>selected<sp/>cells,<sp/>on<sp/>the<sp/>executor</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::localIdx&gt;<sp/>cells;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>number<sp/>of<sp/>selected<sp/>cells<sp/>on<sp/>all<sp/>ranks,<sp/>for<sp/>the<sp/>report</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NeoN::label<sp/>nTotCells;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1FvOptions_1a04b16cc450fe615fc78a3c716b6f3c55" kindref="member">constrain</ref>(<ref refid="classNeoFOAM_1_1PDE_1abf708d65866738575e0ef03359f77266" kindref="member">PDE&lt;NeoN::Vec3&gt;::LinearSystem</ref>&amp;<sp/>ls,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1PDE_1a453578ff9f97baa2e50b4f50c84db956" kindref="member">PDE&lt;NeoN::Vec3&gt;::VolumeField</ref>&amp;<sp/>psi);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;VelocityDamping&gt;<sp/>velocityDampings_;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp"/>
+  </compounddef>
+</doxygen>

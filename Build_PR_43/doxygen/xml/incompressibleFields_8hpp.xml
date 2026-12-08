@@ -1,0 +1,221 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="incompressibleFields_8hpp" kind="file" language="C++">
+    <compoundname>incompressibleFields.hpp</compoundname>
+    <includes local="no">string</includes>
+    <includes local="yes">NeoN/core/primitives/scalar.hpp</includes>
+    <includes local="yes">NeoN/core/primitives/vec3.hpp</includes>
+    <includes local="yes">NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp</includes>
+    <includes local="yes">NeoN/finiteVolume/cellCentred/fields/volumeField.hpp</includes>
+    <includes refid="runTime_8hpp" local="yes">NeoFOAM/datastructures/runTime.hpp</includes>
+    <includes local="yes">volFields.H</includes>
+    <includes local="yes">surfaceFields.H</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp</label>
+        <link refid="incompressibleFields_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>NeoFOAM/compatibility/fvSchemes.hpp</label>
+        <link refid="fvSchemes_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>NeoFOAM/datastructures/databaseWrapper.hpp</label>
+        <link refid="databaseWrapper_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>NeoFOAM/datastructures/meshAdapter.hpp</label>
+        <link refid="meshAdapter_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>NeoFOAM/datastructures/runTime.hpp</label>
+        <link refid="runTime_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>NeoN/core/database/database.hpp</label>
+      </node>
+      <node id="9">
+        <label>NeoN/core/dictionary.hpp</label>
+      </node>
+      <node id="10">
+        <label>NeoN/core/executor/executor.hpp</label>
+      </node>
+      <node id="11">
+        <label>NeoN/core/mpi/environment.hpp</label>
+      </node>
+      <node id="3">
+        <label>NeoN/core/primitives/scalar.hpp</label>
+      </node>
+      <node id="4">
+        <label>NeoN/core/primitives/vec3.hpp</label>
+      </node>
+      <node id="23">
+        <label>NeoN/core/tokenList.hpp</label>
+      </node>
+      <node id="24">
+        <label>NeoN/dsl/expression.hpp</label>
+      </node>
+      <node id="5">
+        <label>NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp</label>
+      </node>
+      <node id="6">
+        <label>NeoN/finiteVolume/cellCentred/fields/volumeField.hpp</label>
+      </node>
+      <node id="12">
+        <label>NeoN/finiteVolume/cellCentred/operators/ddtOperator.hpp</label>
+      </node>
+      <node id="13">
+        <label>NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp</label>
+      </node>
+      <node id="14">
+        <label>NeoN/mesh/unstructured/unstructuredMesh.hpp</label>
+      </node>
+      <node id="18">
+        <label>functional</label>
+      </node>
+      <node id="15">
+        <label>fvMesh.H</label>
+      </node>
+      <node id="16">
+        <label>map</label>
+      </node>
+      <node id="19">
+        <label>memory</label>
+      </node>
+      <node id="21">
+        <label>regIOobject.H</label>
+      </node>
+      <node id="2">
+        <label>string</label>
+      </node>
+      <node id="26">
+        <label>surfaceFields.H</label>
+      </node>
+      <node id="25">
+        <label>volFields.H</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structNeoFOAM_1_1IncompressibleFields" prot="public">NeoFOAM::IncompressibleFields</innerclass>
+    <innernamespace refid="namespaceNeoFOAM">NeoFOAM</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>GPL-3.0-or-later</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-FileCopyrightText:<sp/>2026<sp/>NeoFOAM<sp/>authors</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/primitives/scalar.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/primitives/vec3.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/finiteVolume/cellCentred/fields/volumeField.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="runTime_8hpp" kindref="compound">NeoFOAM/datastructures/runTime.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;volFields.H&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;surfaceFields.H&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM" kindref="compound">NeoFOAM</ref></highlight></codeline>
+<codeline lineno="18"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="structNeoFOAM_1_1IncompressibleFields" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structNeoFOAM_1_1IncompressibleFields" kindref="compound">IncompressibleFields</ref></highlight></codeline>
+<codeline lineno="28"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="29" refid="structNeoFOAM_1_1IncompressibleFields_1a17ec8b040727fdc88110fe98d63889cf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::finiteVolume::cellCentred::VolumeField&lt;NeoN::scalar&gt;&amp;<sp/><ref refid="structNeoFOAM_1_1IncompressibleFields_1a17ec8b040727fdc88110fe98d63889cf" kindref="member">p</ref>;</highlight></codeline>
+<codeline lineno="30" refid="structNeoFOAM_1_1IncompressibleFields_1a33e5ea799ae76285d6cdad03d0300ffc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::finiteVolume::cellCentred::SurfaceField&lt;NeoN::scalar&gt;&amp;<sp/><ref refid="structNeoFOAM_1_1IncompressibleFields_1a33e5ea799ae76285d6cdad03d0300ffc" kindref="member">phi</ref>;</highlight></codeline>
+<codeline lineno="31" refid="structNeoFOAM_1_1IncompressibleFields_1a8e6e79ef3e4d53f79531e41a2a645363" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::finiteVolume::cellCentred::VolumeField&lt;NeoN::Vec3&gt;&amp;<sp/><ref refid="structNeoFOAM_1_1IncompressibleFields_1a8e6e79ef3e4d53f79531e41a2a645363" kindref="member">U</ref>;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="namespaceNeoFOAM_1a7650e3bef60dd5ed75b5c7812218fa46" refkind="member"><highlight class="normal"><ref refid="structNeoFOAM_1_1IncompressibleFields" kindref="compound">IncompressibleFields</ref><sp/><ref refid="namespaceNeoFOAM_1a7650e3bef60dd5ed75b5c7812218fa46" kindref="member">createIncompressibleFields</ref>(</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref>&amp;<sp/>rt,</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::volScalarField&amp;<sp/>ofP,</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::volVectorField&amp;<sp/>ofU,</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::surfaceScalarField&amp;<sp/>ofPhi</highlight></codeline>
+<codeline lineno="48"><highlight class="normal">);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal">NeoN::finiteVolume::cellCentred::SurfaceField&lt;NeoN::scalar&gt;</highlight></codeline>
+<codeline lineno="55" refid="namespaceNeoFOAM_1ad2523cd69c0d41744a174c7feb96e702" refkind="member"><highlight class="normal"><ref refid="namespaceNeoFOAM_1ad2523cd69c0d41744a174c7feb96e702" kindref="member">createUniformSurfaceField</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref>&amp;<sp/>rt,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/>NeoN::scalar<sp/>value);</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp"/>
+  </compounddef>
+</doxygen>
