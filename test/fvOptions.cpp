@@ -130,9 +130,9 @@ TEST_CASE("FvOptions")
         nf::PDE<NeoN::Vec3> refEqn(dsl::imp::laplacian(nfNu, nfW), nfW, rt);
         const auto refDiag = hostDiag(refEqn.assembleAndRelax());
 
-        nf::PDE<NeoN::Vec3> WEqn(dsl::imp::laplacian(nfNu, nfW), nfW, rt);
-        fvOptions.constrain(WEqn);
-        const auto diag = hostDiag(WEqn.assembleAndRelax());
+        nf::PDE<NeoN::Vec3> wEqn(dsl::imp::laplacian(nfNu, nfW), nfW, rt);
+        fvOptions.constrain(wEqn);
+        const auto diag = hostDiag(wEqn.assembleAndRelax());
 
         REQUIRE(diag == refDiag);
     }

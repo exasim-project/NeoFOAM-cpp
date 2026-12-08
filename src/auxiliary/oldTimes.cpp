@@ -59,7 +59,9 @@ void rotateOldTimes(NeoN::finiteVolume::cellCentred::VectorCollection& collectio
 
 void rotateOldTimes(RunTime& rt)
 {
-    rotateOldTimes(NeoN::finiteVolume::cellCentred::VectorCollection::instance(rt.db, "VectorCollection"));
+    rotateOldTimes(
+        NeoN::finiteVolume::cellCentred::VectorCollection::instance(rt.db, "VectorCollection")
+    );
 }
 
 } // namespace NeoFOAM

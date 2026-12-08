@@ -82,8 +82,8 @@ computeRAUandHByA(PDE<Vec3>& expr, Solver<Vec3>& solver)
     return computeRAUandHByA(solver.bind(expr));
 }
 
-std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
-computeRAUandHByA(PDE<Vec3>& expr)
+std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>> computeRAUandHByA(PDE<Vec3>& expr
+)
 {
     const auto& ls = expr.assembleIfNeeded();
     const auto& u = expr.getField();

@@ -42,7 +42,10 @@ TEST_CASE("SA-DDES: constructed from RunTime, nuTilda is rotated by rotateOldTim
     rt.fvSchemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
 
     VolScalar nu(
-        exec, "nu", rt.nfMesh, fvcc::createCalculatedBCs<fvcc::VolumeBoundary<Scalar>>(rt.nfMesh)
+        exec,
+        "nu",
+        rt.nfMesh,
+        fvcc::createCalculatedBCs<fvcc::VolumeBoundary<Scalar>>(rt.nfMesh)
     );
     NeoN::fill(nu.internalVector(), Scalar(1e-5));
     NeoN::fill(nu.boundaryData().value(), Scalar(1e-5));

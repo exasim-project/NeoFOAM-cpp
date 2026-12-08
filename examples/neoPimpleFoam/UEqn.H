@@ -14,7 +14,8 @@ if (pimpleLoop.firstIter())
 else
 {
     nf::gradScheme(rt, "grad(U)").gradTensor(U, localGradU, dsl::Coeff {});
-    // Refill the processor tail with neighbour-cell gradients (see localGradU in neoPimpleFoam.cpp).
+    // Refill the processor tail with neighbour-cell gradients (see localGradU in
+    // neoPimpleFoam.cpp).
     localGradU.correctBoundaryConditions();
     gradUPtr = &localGradU;
 }

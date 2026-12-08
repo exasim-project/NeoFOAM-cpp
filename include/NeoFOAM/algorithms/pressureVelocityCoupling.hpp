@@ -51,8 +51,8 @@ nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr, Solver<Vec3>& solver);
  * Assembles (and relaxes) @p expr first unless it is already assembled, see
  * PDE::assembleIfNeeded().
  */
-std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
-computeRAUandHByA(PDE<Vec3>& expr);
+std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>> computeRAUandHByA(PDE<Vec3>& expr
+);
 
 /* @brief computeRAUandHByA for a PDE that may be expression-only: @p solver binds it to its
  * field and RunTime first, so it can be assembled when it has not been solved (momentum

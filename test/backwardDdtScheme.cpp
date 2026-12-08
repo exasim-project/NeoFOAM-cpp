@@ -176,7 +176,7 @@ TEST_CASE("ddtScheme resolves the fvSchemes entry of a field", "[ddt]")
     runTime.setTime(0.0, 0);
     auto rt = nf::createAdapterRunTime(runTime, exec);
 
-    auto ofT =nf::randomScalarField(mesh, "T");
+    auto ofT = nf::randomScalarField(mesh, "T");
     auto& nfT = NeoFOAM::constructAndRegister(fieldCol, rt, ofT, false);
 
     auto setDdtSchemes = [&rt](std::initializer_list<std::pair<std::string, std::string>> entries)
