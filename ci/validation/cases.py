@@ -295,24 +295,17 @@ REGRESSION = [
     for conv, scheme in _SCHEMES.items()
     for time, ddt in _TIME.items()
 ]
-#: the decomposed run against the serial one. OpenFOAM's icoFoam on 2 ranks matches its
-#: serial run to 3e-12 on the cavity; NeoFOAM's distributed runs do not yet (draft PR #37)
-_PARALLEL_DEVIATION = "the decomposed run differs from the serial one (draft PR #37)"
+#: the decomposed run against the serial one. The laminar runs match it to round-off (1e-11,
+#: since #37); with k-epsilon the decomposed run still differs: the same SIMPLE case with
+#: turbulence switched off matches to 2e-9, so the difference is k-epsilon on processor faces
 PARALLEL = [
-    *(
-        c.variant(c.name, steps=50, known_deviation=_PARALLEL_DEVIATION, deviation_bound=2e-3)
-        for c in _CAVITY_SOLVERS
-    ),
-    PITZ_DAILY_LAMINAR.variant(
-        "pitzDailyLaminar-neoPimpleFoam",
-        steps=20,
-        known_deviation=_PARALLEL_DEVIATION,
-        deviation_bound=5e-4,
-    ),
+    *(c.variant(c.name, steps=50) for c in _CAVITY_SOLVERS),
+    PITZ_DAILY_LAMINAR.variant("pitzDailyLaminar-neoPimpleFoam", steps=20),
     PITZ_DAILY.variant(
         "pitzDaily-neoSimpleFoam",
         steps=20,
-        known_deviation=_PARALLEL_DEVIATION,
-        deviation_bound=0.5,
+        known_deviation="with k-epsilon the decomposed run differs from the serial one "
+        "(7.8e-3 after 20 iterations; laminar runs match to 1e-11)",
+        deviation_bound=0.05,
     ),
 ]
