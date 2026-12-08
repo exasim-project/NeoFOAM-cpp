@@ -294,7 +294,7 @@ Developers interact only with GitHub — all LRZ GitLab pipelines are triggered 
 <p><strong>Relevant Labels:</strong></p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">skip-build</span></code> — Skip all build-and-test jobs on both GitHub and LRZ GitLab.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">skip-validation</span></code> — Skip the validation on neofoam_tutorials (<a class="reference internal" href="#ci-neofoam-validation"><span class="std std-ref">Validation</span></a>)
+<li><p><code class="docutils literal notranslate"><span class="pre">skip-validation</span></code> — Skip the validation (<a class="reference internal" href="#ci-neofoam-validation"><span class="std std-ref">Validation</span></a>)
 in the build-and-test jobs on both GitHub and LRZ GitLab.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">benchmark</span></code> — Enable GPU benchmarking jobs after successful build-and-test jobs.</p></li>
 </ul>
@@ -302,22 +302,64 @@ in the build-and-test jobs on both GitHub and LRZ GitLab.</p></li>
 </section>
 <section id="validation">
 <span id="ci-neofoam-validation"></span><h2>Validation<a class="headerlink" href="#validation" title="Link to this heading">¶</a></h2>
-<p>The solvers are validated on the benchmarks of
-<a class="reference external" href="https://github.com/exasim-project/neofoam_tutorials">neofoam_tutorials</a> by
-<code class="docutils literal notranslate"><span class="pre">ci/validation/validate.py</span></code>:</p>
-<ul class="simple">
-<li><p>the lid-driven cavity (Re = 100, against Ghia et al. 1982) with <code class="docutils literal notranslate"><span class="pre">neoIcoFoam</span></code>,
-<code class="docutils literal notranslate"><span class="pre">neoPisoFoam</span></code> and <code class="docutils literal notranslate"><span class="pre">neoPimpleFoam</span></code> (with a <code class="docutils literal notranslate"><span class="pre">PIMPLE</span></code> dict of one outer corrector);</p></li>
-<li><p>pitzDaily (k-epsilon, against OpenFOAM’s <code class="docutils literal notranslate"><span class="pre">simpleFoam</span></code>) with <code class="docutils literal notranslate"><span class="pre">neoSimpleFoam</span></code>.</p></li>
-</ul>
-<p>Each case runs on the benchmark’s smoke mesh and is computed with the benchmark’s own
-<code class="docutils literal notranslate"><span class="pre">metrics.py</span></code>. A run fails when a metric moves by more than a factor of 2 from the
-published snapshot of the same mesh and executor (<code class="docutils literal notranslate"><span class="pre">doc/_generated/.../results.csv</span></code> of
-neofoam_tutorials), the suite’s own rule; an error against a reference fails only when
-it grows. GitHub runs it with the <code class="docutils literal notranslate"><span class="pre">Serial</span></code> executor, LRZ GitLab on the GPU, serial and
-on two MPI ranks. The script pins the neofoam_tutorials commit (<code class="docutils literal notranslate"><span class="pre">TUTORIALS_REV</span></code>) and
-runs locally as well:</p>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">python3</span><span class="w"> </span><span class="n">ci</span><span class="o">/</span><span class="n">validation</span><span class="o">/</span><span class="n">validate</span><span class="p">.</span><span class="n">py</span><span class="w"> </span><span class="o">--</span><span class="n">bin</span><span class="w"> </span><span class="n">build</span><span class="o">/</span><span class="n">develop</span><span class="o">/</span><span class="n">bin</span><span class="w"> </span><span class="o">--</span><span class="n">executor</span><span class="w"> </span><span class="n">Serial</span><span class="w"> </span><span class="p">[</span><span class="o">--</span><span class="n">np</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span>
+<p><code class="docutils literal notranslate"><span class="pre">ci/validation/validate.py</span></code> runs the solvers in four categories (the cases are in
+<code class="docutils literal notranslate"><span class="pre">ci/validation/cases.py</span></code>: the cavity and pitzDaily of
+<a class="reference external" href="https://github.com/exasim-project/neofoam_tutorials">neofoam_tutorials</a> at a pinned
+commit, and this repository’s tutorials):</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 56.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>What it checks</p></th>
+<th class="head"><p>Time limit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">smoke</span></code></p></td>
+<td><p>every solver starts and runs 5 steps without crashing (a signal such as SIGSEGV
+or SIGFPE is reported as a crash) and its fields stay finite: the cavity with
+<code class="docutils literal notranslate"><span class="pre">neoIcoFoam</span></code>, <code class="docutils literal notranslate"><span class="pre">neoPisoFoam</span></code> and <code class="docutils literal notranslate"><span class="pre">neoPimpleFoam</span></code>, pitzDaily with
+<code class="docutils literal notranslate"><span class="pre">neoSimpleFoam</span></code> (k-ε), <code class="docutils literal notranslate"><span class="pre">neoPimpleFoam</span></code> (laminar) and <code class="docutils literal notranslate"><span class="pre">neoPisoFoam</span></code>
+(Spalart-Allmaras DDES), and the snapped windAroundBuildings (k-ε) and motorBike
+(k-ω SST) with <code class="docutils literal notranslate"><span class="pre">neoSimpleFoam</span></code></p></td>
+<td><p>1 min per case, 10 min in total</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parity</span></code></p></td>
+<td><p>each solver against OpenFOAM’s (<code class="docutils literal notranslate"><span class="pre">icoFoam</span></code>, <code class="docutils literal notranslate"><span class="pre">pisoFoam</span></code>, <code class="docutils literal notranslate"><span class="pre">pimpleFoam</span></code>,
+<code class="docutils literal notranslate"><span class="pre">simpleFoam</span></code>) on the same case, time step and schemes, every linear system
+solved to round-off; the final U and p (and turbulence fields) must agree to 1e-6
+(largest cell difference relative to the largest magnitude)</p></td>
+<td><p>30 min</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">regression</span></code></p></td>
+<td><p>the laminar pitzDaily (a separating shear layer) with linearUpwind and central
+(CDS) convection and Euler (BDF1) and backward (BDF2) time stepping, each against
+<code class="docutils literal notranslate"><span class="pre">pimpleFoam</span></code> with the same schemes, to 1e-6</p></td>
+<td><p>20 min</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parallel</span></code></p></td>
+<td><p>the decomposed run (2 ranks) against the serial one, to 1e-6</p></td>
+<td><p>15 min</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A case with a known difference (<code class="docutils literal notranslate"><span class="pre">known_deviation</span></code> in <code class="docutils literal notranslate"><span class="pre">cases.py</span></code>) is reported but does
+not fail the run while the difference stays within its bound; it fails when the
+difference grows beyond it, and the report says so when it no longer reproduces. Every
+run writes a validation report, <code class="docutils literal notranslate"><span class="pre">build/validation/validation-report.md</span></code> and
+<code class="docutils literal notranslate"><span class="pre">validation-report.json</span></code> (per category the outcome and the time against its limit, per
+case the largest difference per field), and fails when a category failed. GitHub runs all
+categories with the <code class="docutils literal notranslate"><span class="pre">Serial</span></code> executor, appends the report to the job summary and
+uploads it with the run logs as the <code class="docutils literal notranslate"><span class="pre">validation-report-&lt;compiler&gt;</span></code> artifact; LRZ GitLab
+runs them on the GPU and keeps the report as a job artifact. Locally:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">python3</span><span class="w"> </span><span class="n">ci</span><span class="o">/</span><span class="n">validation</span><span class="o">/</span><span class="n">validate</span><span class="p">.</span><span class="n">py</span><span class="w"> </span><span class="o">--</span><span class="n">bin</span><span class="w"> </span><span class="n">build</span><span class="o">/</span><span class="n">develop</span><span class="o">/</span><span class="n">bin</span><span class="w"> </span><span class="p">[</span><span class="o">--</span><span class="n">category</span><span class="w"> </span><span class="n">smoke</span><span class="w"> </span><span class="n">parity</span><span class="p">]</span><span class="w"> </span>\
+<span class="w">    </span><span class="p">[</span><span class="o">--</span><span class="n">executor</span><span class="w"> </span><span class="n">GPU</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="o">--</span><span class="n">np</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="o">--</span><span class="n">only</span><span class="w"> </span><span class="o">&lt;</span><span class="k">case</span><span class="o">&gt;</span><span class="w"> </span><span class="p">...]</span>
 </pre></div>
 </div>
 </section>

@@ -65,7 +65,7 @@ NeoFOAM’s GitHub repository uses labels to control the CI behavior.
 **Relevant Labels:**
 
 * ``skip-build`` — Skip all build-and-test jobs on both GitHub and LRZ GitLab.
-* ``skip-validation`` — Skip the validation on neofoam_tutorials (:ref:`ci-neofoam-validation`)
+* ``skip-validation`` — Skip the validation (:ref:`ci-neofoam-validation`)
   in the build-and-test jobs on both GitHub and LRZ GitLab.
 * ``benchmark`` — Enable GPU benchmarking jobs after successful build-and-test jobs.
 
@@ -76,23 +76,53 @@ These labels allow developers to customize the CI process according to their nee
 ----------
 Validation
 ----------
-The solvers are validated on the benchmarks of
-`neofoam_tutorials <https://github.com/exasim-project/neofoam_tutorials>`_ by
-``ci/validation/validate.py``:
+``ci/validation/validate.py`` runs the solvers in four categories (the cases are in
+``ci/validation/cases.py``: the cavity and pitzDaily of
+`neofoam_tutorials <https://github.com/exasim-project/neofoam_tutorials>`_ at a pinned
+commit, and this repository's tutorials):
 
-* the lid-driven cavity (Re = 100, against Ghia et al. 1982) with ``neoIcoFoam``,
-  ``neoPisoFoam`` and ``neoPimpleFoam`` (with a ``PIMPLE`` dict of one outer corrector);
-* pitzDaily (k-epsilon, against OpenFOAM's ``simpleFoam``) with ``neoSimpleFoam``.
+.. list-table::
+   :header-rows: 1
+   :widths: 14 56 30
 
-Each case runs on the benchmark's smoke mesh and is computed with the benchmark's own
-``metrics.py``. A run fails when a metric moves by more than a factor of 2 from the
-published snapshot of the same mesh and executor (``doc/_generated/.../results.csv`` of
-neofoam_tutorials), the suite's own rule; an error against a reference fails only when
-it grows. GitHub runs it with the ``Serial`` executor, LRZ GitLab on the GPU, serial and
-on two MPI ranks. The script pins the neofoam_tutorials commit (``TUTORIALS_REV``) and
-runs locally as well::
+   * - Category
+     - What it checks
+     - Time limit
+   * - ``smoke``
+     - every solver starts and runs 5 steps without crashing (a signal such as SIGSEGV
+       or SIGFPE is reported as a crash) and its fields stay finite: the cavity with
+       ``neoIcoFoam``, ``neoPisoFoam`` and ``neoPimpleFoam``, pitzDaily with
+       ``neoSimpleFoam`` (k-ε), ``neoPimpleFoam`` (laminar) and ``neoPisoFoam``
+       (Spalart-Allmaras DDES), and the snapped windAroundBuildings (k-ε) and motorBike
+       (k-ω SST) with ``neoSimpleFoam``
+     - 1 min per case, 10 min in total
+   * - ``parity``
+     - each solver against OpenFOAM's (``icoFoam``, ``pisoFoam``, ``pimpleFoam``,
+       ``simpleFoam``) on the same case, time step and schemes, every linear system
+       solved to round-off; the final U and p (and turbulence fields) must agree to 1e-6
+       (largest cell difference relative to the largest magnitude)
+     - 30 min
+   * - ``regression``
+     - the laminar pitzDaily (a separating shear layer) with linearUpwind and central
+       (CDS) convection and Euler (BDF1) and backward (BDF2) time stepping, each against
+       ``pimpleFoam`` with the same schemes, to 1e-6
+     - 20 min
+   * - ``parallel``
+     - the decomposed run (2 ranks) against the serial one, to 1e-6
+     - 15 min
 
-    python3 ci/validation/validate.py --bin build/develop/bin --executor Serial [--np 2]
+A case with a known difference (``known_deviation`` in ``cases.py``) is reported but does
+not fail the run while the difference stays within its bound; it fails when the
+difference grows beyond it, and the report says so when it no longer reproduces. Every
+run writes a validation report, ``build/validation/validation-report.md`` and
+``validation-report.json`` (per category the outcome and the time against its limit, per
+case the largest difference per field), and fails when a category failed. GitHub runs all
+categories with the ``Serial`` executor, appends the report to the job summary and
+uploads it with the run logs as the ``validation-report-<compiler>`` artifact; LRZ GitLab
+runs them on the GPU and keeps the report as a job artifact. Locally::
+
+    python3 ci/validation/validate.py --bin build/develop/bin [--category smoke parity] \
+        [--executor GPU] [--np 2] [--only <case> ...]
 
 .. _ci-neofoam-summary:
 
