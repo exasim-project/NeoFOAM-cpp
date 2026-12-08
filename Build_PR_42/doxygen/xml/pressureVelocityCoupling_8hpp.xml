@@ -395,8 +395,8 @@
 <codeline lineno="51"><highlight class="comment"><sp/>*<sp/>Assembles<sp/>(and<sp/>relaxes)<sp/>@p<sp/>expr<sp/>first<sp/>unless<sp/>it<sp/>is<sp/>already<sp/>assembled,<sp/>see</highlight></codeline>
 <codeline lineno="52"><highlight class="comment"><sp/>*<sp/>PDE::assembleIfNeeded().</highlight></codeline>
 <codeline lineno="53"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="54"><highlight class="normal">std::tuple&lt;nnfvcc::VolumeField&lt;scalar&gt;,<sp/>nnfvcc::VolumeField&lt;Vec3&gt;&gt;</highlight></codeline>
-<codeline lineno="55" refid="namespaceNeoFOAM_1aa381da68fd4489342918190157e336b0" refkind="member"><highlight class="normal"><ref refid="namespaceNeoFOAM_1aa381da68fd4489342918190157e336b0" kindref="member">computeRAUandHByA</ref>(<ref refid="classNeoFOAM_1_1PDE" kindref="compound">PDE&lt;Vec3&gt;</ref>&amp;<sp/>expr);</highlight></codeline>
+<codeline lineno="54" refid="namespaceNeoFOAM_1aa381da68fd4489342918190157e336b0" refkind="member"><highlight class="normal">std::tuple&lt;nnfvcc::VolumeField&lt;scalar&gt;,<sp/>nnfvcc::VolumeField&lt;Vec3&gt;&gt;<sp/><ref refid="namespaceNeoFOAM_1aa381da68fd4489342918190157e336b0" kindref="member">computeRAUandHByA</ref>(<ref refid="classNeoFOAM_1_1PDE" kindref="compound">PDE&lt;Vec3&gt;</ref>&amp;<sp/>expr</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">);</highlight></codeline>
 <codeline lineno="56"><highlight class="normal"></highlight></codeline>
 <codeline lineno="57"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>computeRAUandHByA<sp/>for<sp/>a<sp/>PDE<sp/>that<sp/>may<sp/>be<sp/>expression-only:<sp/>@p<sp/>solver<sp/>binds<sp/>it<sp/>to<sp/>its</highlight></codeline>
 <codeline lineno="58"><highlight class="comment"><sp/>*<sp/>field<sp/>and<sp/>RunTime<sp/>first,<sp/>so<sp/>it<sp/>can<sp/>be<sp/>assembled<sp/>when<sp/>it<sp/>has<sp/>not<sp/>been<sp/>solved<sp/>(momentum</highlight></codeline>
