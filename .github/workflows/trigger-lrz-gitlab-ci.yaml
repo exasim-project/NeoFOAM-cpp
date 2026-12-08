@@ -30,7 +30,7 @@ jobs:
       skip-validation: ${{ steps.skip-labels.outputs.skip-validation }}
 
     if: >
-      github.repository == 'exasim-project/NeoFOAM-solver' &&
+      github.repository == 'exasim-project/NeoFOAM-cpp' &&
       (github.event_name != 'pull_request' ||
       !contains(github.event.pull_request.labels.*.name, 'skip-build'))
 
