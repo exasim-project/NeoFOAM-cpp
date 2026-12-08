@@ -242,6 +242,20 @@ neofoam_generate_controldict(
   PROFILING)
 
 neofoam_generate_controldict(
+  setup_postSolve
+  APPLICATION
+  laplacianFoam
+  END_TIME
+  1
+  DELTA_T
+  1
+  WRITE_CONTROL
+  timeStep
+  WRITE_INTERVAL
+  1
+  PROFILING)
+
+neofoam_generate_controldict(
   setup_pimple
   APPLICATION
   neoPimpleFoam
@@ -327,6 +341,7 @@ neofoam_unit_test(bound setup_compatibility)
 neofoam_unit_test(slipBoundary setup_compatibility)
 neofoam_unit_test(momentum setup_pressureVelocityCoupling)
 neofoam_unit_test(snGrad setup_snGrad)
+neofoam_unit_test(postSolveContext setup_postSolve)
 neofoam_unit_test(residual setup_pressureVelocityCoupling)
 neofoam_unit_test(continuityError setup_pressureVelocityCoupling)
 neofoam_unit_test(forceCoeffs setup_pressureVelocityCoupling SOURCE test_forceCoeffs.cpp)

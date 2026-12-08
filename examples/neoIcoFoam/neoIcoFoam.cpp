@@ -152,7 +152,6 @@ int main(int argc, char* argv[])
                     }
 
                     pSolver.solve(pEqn);
-                    p.correctBoundaryConditions();
 
                     if (piso.finalNonOrthogonalIter())
                     {

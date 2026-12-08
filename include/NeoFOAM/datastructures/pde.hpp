@@ -15,6 +15,7 @@
 #include "NeoN/dsl/optimizer.hpp"
 #include "NeoN/dsl/solver.hpp"
 #include "NeoN/dsl/spatialOperator.hpp"
+#include "NeoN/finiteVolume/cellCentred/boundary/boundaryContext.hpp"
 #include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
 #include "NeoN/finiteVolume/cellCentred/operators/ddtOperator.hpp"
 #include "NeoN/linearAlgebra/linearSystem.hpp"
@@ -49,7 +50,11 @@ void applyFixedValueConstraints(
     NeoN::View<const NeoN::scalar> values,
     NeoN::localIdx nCells
 );
-void applySetReference(ScalarLinearSystem& ls, NeoN::localIdx refCell, NeoN::scalar refValue);
+void applySetReference(
+    ScalarLinearSystem& ls,
+    std::optional<NeoN::localIdx> refCell,
+    NeoN::scalar refValue
+);
 
 /* @brief Write the constrained values into the solution field itself.
  *
@@ -188,30 +193,32 @@ public:
         return NeoN::finiteVolume::cellCentred::DdtScheme::None;
     }
 
-    void setReference(NeoN::localIdx pRefCell, NeoN::scalar pRefValue)
+    /** @brief Pin pRefCell to pRefValue. pRefCell is a local cell index; ranks that do not own
+     *         the reference cell pass a negative index. */
+    void setReference(NeoN::label pRefCell, NeoN::scalar pRefValue)
     {
-        // Accept the call in serial (MPI not initialised — mpiRank is the
-        // sentinel -1, which would compare unequal to 0 if cast to NeoN::sizeType)
-        // and on rank 0 in parallel. SetReference::operator() further guards
-        // the matrix mutation against non-rank-0 in initialised MPI.
-        // When runTime_ is null (1-arg constructor path), default to accepting
-        // on all ranks — SetReference::operator() guards non-rank-0 internally.
-        bool accept = true;
-        if (runTime_ != nullptr)
-        {
-            const auto& mpiEnv = runTime_->mpiEnvironment;
-            accept = !mpiEnv.isInitialized() || mpiEnv.rank() == 0;
-        }
-        if (accept)
-        {
-            needReference_ = true;
-            pRefCell_ = pRefCell;
-            pRefValue_ = pRefValue;
-        }
+        needReference_ = true;
+        pRefCell_ = pRefCell >= 0
+                      ? std::optional<NeoN::localIdx>(static_cast<NeoN::localIdx>(pRefCell))
+                      : std::nullopt;
+        pRefValue_ = pRefValue;
     }
 
     /** @brief When true, selects the <field>Final relaxation factor and solver subdict. */
     void setFinalIter(bool finalIter) { finalIter_ = finalIter; }
+
+    /** @brief Fields the boundary conditions of the solved field read when its boundary is
+     *         refreshed after a solve, e.g. phi for inletOutlet.
+     *
+     * Without it the refresh is context-free: inletOutlet then takes the cell value on inflow
+     * faces too, and a caller that reads the boundary right after the solve (bound()) sees the
+     * wrong value. Mirrors fvMatrix::solve, whose psi.correctBoundaryConditions() finds phi in
+     * the object registry. The context holds pointers: its fields must outlive the solve.
+     */
+    void setBoundaryContext(const NeoN::finiteVolume::cellCentred::BoundaryContext& ctx)
+    {
+        boundaryContext_ = ctx;
+    }
 
     /** @brief Request ``relaxationFactors.equations`` under-relaxation of this matrix.
      *
@@ -359,6 +366,7 @@ public:
         auto stats = solver->solve(*ls_, psi_->internalVector());
 
         ls_->rhs() = savedRhs;
+        refreshBoundary(*psi_);
 
         reportSolverStats(stats, fvSolution);
         return stats;
@@ -408,6 +416,7 @@ public:
         {
             stats = solver.solve(*ls_, psi.internalVector());
         }
+        refreshBoundary(psi);
 
         reportSolverStats(stats, fieldSolverDict);
         return stats;
@@ -461,6 +470,7 @@ public:
         }
 
         ls_->rhs() = savedRhs;
+        refreshBoundary(psi);
 
         reportSolverStats(stats, fieldSolverDict);
         return stats;
@@ -541,6 +551,7 @@ public:
             [&] { return std::make_shared<NeoN::la::Solver>(psi_->exec(), fieldSolverDict); }
         );
         auto stats = solver->solve(ls, psi_->internalVector());
+        refreshBoundary(*psi_);
 
         reportSolverStats(stats, fieldSolverDict);
 
@@ -581,6 +592,20 @@ public:
     }
 
 private:
+
+    /** @brief update the boundary and processor values of a solved field, with the boundary
+     *         context when one was set */
+    void refreshBoundary(VolumeField& psi) const
+    {
+        if (boundaryContext_)
+        {
+            psi.correctBoundaryConditions(*boundaryContext_);
+        }
+        else
+        {
+            psi.correctBoundaryConditions();
+        }
+    }
 
     /** @brief initialize field and runTime on first use (1-arg constructor path) */
     void initIfNeeded(VolumeField& psi, RunTime& rt)
@@ -667,10 +692,11 @@ private:
     // reallocate the matrix each step, defeating the solver's caches keyed on its storage.
     LinearSystem* ls_;
     bool needReference_ = false;
-    NeoN::localIdx pRefCell_ = 0;
+    std::optional<NeoN::localIdx> pRefCell_;
     NeoN::scalar pRefValue_ = 0.0;
     bool finalIter_ = false;
     bool relax_ = false;
+    std::optional<NeoN::finiteVolume::cellCentred::BoundaryContext> boundaryContext_;
     const NeoN::Vector<NeoN::scalar>* constraintMask_ = nullptr;
     const NeoN::Vector<ValueType>* constraintValues_ = nullptr;
     // Optional PDE-owned storage backing constraintMask_/constraintValues_ (setConstraintsOwned).
