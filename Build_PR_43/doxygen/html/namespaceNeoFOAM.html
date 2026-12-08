@@ -276,6 +276,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a809d8c49b332a3c4eb473b770d901e5b" id="r_a809d8c49b332a3c4eb473b770d901e5b"><td class="memItemLeft" align="right" valign="top">NeoN::Dictionary&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a809d8c49b332a3c4eb473b770d901e5b">mapFvSolution</a> (const NeoN::Dictionary &amp;solverDict)</td></tr>
 <tr class="memitem:afa00770785106f67fddae9d945e9e9d0" id="r_afa00770785106f67fddae9d945e9e9d0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa00770785106f67fddae9d945e9e9d0">createMappedFvSolutionDicts</a> (<a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> &amp;rt)</td></tr>
 <tr class="memdesc:afa00770785106f67fddae9d945e9e9d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map the p, U, pFinal, and UFinal solver subdicts in rt.fvSolutionDict to NeoN/Ginkgo format.  <br /></td></tr>
+<tr class="memitem:a102cfe2b03fa4b2c0db0630335fc37bd" id="r_a102cfe2b03fa4b2c0db0630335fc37bd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a102cfe2b03fa4b2c0db0630335fc37bd">setRefCell</a> (const Foam::volScalarField &amp;field, const Foam::dictionary &amp;dict, Foam::label &amp;refCelli, Foam::scalar &amp;refValue)</td></tr>
 <tr class="memitem:a62f928cde50543e956837887cd78fc2e" id="r_a62f928cde50543e956837887cd78fc2e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; NeoN::localIdx &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62f928cde50543e956837887cd78fc2e">computeOffset</a> (const Foam::fvMesh &amp;mesh)</td></tr>
 <tr class="memitem:ace35b46c775da4f108a8badb0e6186da" id="r_ace35b46c775da4f108a8badb0e6186da"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace35b46c775da4f108a8badb0e6186da">computeNBoundaryFaces</a> (const Foam::fvMesh &amp;mesh)</td></tr>
 <tr class="memitem:ad6f21cc1cc4f5045a6c3eb1700abcd5a" id="r_ad6f21cc1cc4f5045a6c3eb1700abcd5a"><td class="memItemLeft" align="right" valign="top">NeoN::localIdx&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6f21cc1cc4f5045a6c3eb1700abcd5a">computeProcBoundaryPatches</a> (const Foam::fvMesh &amp;mesh)</td></tr>
@@ -347,7 +348,7 @@ template&lt;typename ValueType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00891">891</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00899">899</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -425,7 +426,7 @@ template&lt;typename ValueType, typename IndexType = NeoN::localIdx&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00894">894</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00902">902</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -2070,7 +2071,7 @@ template&lt;typename ValueType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00913">913</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00921">921</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -2424,6 +2425,37 @@ template&lt;typename FoamType&gt; </div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">Foam::scalar</td>          <td class="paramname"><span class="paramname"><em>coNum</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a102cfe2b03fa4b2c0db0630335fc37bd" name="a102cfe2b03fa4b2c0db0630335fc37bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a102cfe2b03fa4b2c0db0630335fc37bd">&#9670;&#160;</a></span>setRefCell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NeoFOAM::setRefCell </td>
+          <td>(</td>
+          <td class="paramtype">const Foam::volScalarField &amp;</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Foam::dictionary &amp;</td>          <td class="paramname"><span class="paramname"><em>dict</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Foam::label &amp;</td>          <td class="paramname"><span class="paramname"><em>refCelli</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Foam::scalar &amp;</td>          <td class="paramname"><span class="paramname"><em>refValue</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

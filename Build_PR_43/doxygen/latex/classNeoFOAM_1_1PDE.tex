@@ -46,6 +46,8 @@ void \mbox{\hyperlink{classNeoFOAM_1_1PDE_afc01c037d5a8149ab969c23e96e797ae}{kee
 \begin{DoxyCompactList}\small\item\em Keep the non-\/orthogonal face flux correction of the assembled system. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classNeoFOAM_1_1PDE_a12a547d6a089a5805df40f91c0a48318}{set\+Final\+Iter}} (bool final\+Iter)
 \begin{DoxyCompactList}\small\item\em When true, selects the $<$field$>$Final relaxation factor and solver subdict. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE_a306c73b30f8e9e5556424d250823f89f}{set\+Boundary\+Context}} (const Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Boundary\+Context \&ctx)
+\begin{DoxyCompactList}\small\item\em Fields the boundary conditions of the solved field read when its boundary is refreshed after a solve, e.\+g. phi for inlet\+Outlet. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classNeoFOAM_1_1PDE_a3f3d060625b54e55b1877b210e9b1f23}{relax}} (bool on=true)
 \begin{DoxyCompactList}\small\item\em Request {\ttfamily relaxation\+Factors.\+equations} under-\/relaxation of this matrix. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classNeoFOAM_1_1PDE_afa2dcd0c96d7c1593df5b41cbb867ab2}{set\+Constraints}} (const Neo\+N\+::\+Vector$<$ Neo\+N\+::scalar $>$ \&mask, const Neo\+N\+::\+Vector$<$ Value\+Type $>$ \&values)
@@ -94,7 +96,7 @@ static void \mbox{\hyperlink{classNeoFOAM_1_1PDE_a4e30324f164b229f31bedac3d02348
 class Neo\+FOAM\+::\+PDE$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type $>$}
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00082}{82}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00087}{87}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 
 
@@ -110,7 +112,7 @@ using \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type,
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00091}{91}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00096}{96}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a453578ff9f97baa2e50b4f50c84db956}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!VolumeField@{VolumeField}}
 \index{VolumeField@{VolumeField}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -121,7 +123,7 @@ using \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type,
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00086}{86}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00091}{91}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 
 
@@ -137,7 +139,7 @@ template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00093}{93}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00098}{98}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_aa50cadcb517785b86e8ad4f806a38e95}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!PDE@{PDE}}
 \index{PDE@{PDE}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -152,7 +154,7 @@ Construct from expression only; field and \doxylink{structNeoFOAM_1_1RunTime}{Ru
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00137}{137}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00142}{142}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a95c330e89bcad120d3cbf45c2a10132f}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!PDE@{PDE}}
 \index{PDE@{PDE}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -167,7 +169,7 @@ Construct from an equation {\ttfamily lhs == rhs}, as Open\+FOAM\textquotesingle
 
 The lhs becomes the stored expression\+: \doxylink{classNeoFOAM_1_1PDE_a56dc3d06d1616cf7726cee7c009fa756}{assemble()} and the owned linear system hold the lhs only, so compute\+RAUand\+HByA reads the diagonal and H operator without the rhs (e.\+g. the pressure gradient of a momentum equation). The rhs is added to the system for each solve and removed again afterwards. It must be explicit. 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00151}{151}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00156}{156}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a54bb9de15f9ffa62b3e45eebec8c9b7c}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!PDE@{PDE}}
 \index{PDE@{PDE}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -182,7 +184,7 @@ Expression-\/only form of PDE(\+Equation, Volume\+Field\&, Run\+Time\&); field a
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00159}{159}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00164}{164}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a68afddbbdb4f8a60bcb1acc7ad045587}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!PDE@{PDE}}
 \index{PDE@{PDE}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -193,7 +195,7 @@ template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00165}{165}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00170}{170}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_ab86f7060a9141e2dff3187038d8a7df4}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!````~PDE@{\texorpdfstring{$\sim$}{\string~}PDE}}
 \index{````~PDE@{\texorpdfstring{$\sim$}{\string~}PDE}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -216,7 +218,7 @@ void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, 
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00680}{680}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00693}{693}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a56dc3d06d1616cf7726cee7c009fa756}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!assemble@{assemble}}
 \index{assemble@{assemble}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -231,7 +233,7 @@ assemble the linear system owned by the solver based on the current expression
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00317}{317}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00328}{328}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a609089ce3754f0e97385b3824ed0acca}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!assemble@{assemble}}
 \index{assemble@{assemble}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -251,7 +253,7 @@ the following assembly logic is applied
 \item the new linear system with rhs is returned 
 \end{DoxyEnumerate}
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00390}{390}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00401}{401}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_aed5b3fe4bae15d1c14be3b651f750f9c}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!assemble@{assemble}}
 \index{assemble@{assemble}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -266,7 +268,7 @@ assemble using injected field and run\+Time (for lazy-\/init \doxylink{classNeoF
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00326}{326}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00337}{337}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a8fd8c810990be74009144741fe40dced}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!assembleAndRelax@{assembleAndRelax}}
 \index{assembleAndRelax@{assembleAndRelax}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -281,7 +283,7 @@ Assemble and relax the owned ls\+\_\+ without solving.
 
 Ensures compute\+RAUand\+HByA reads the relaxed diagonal even when the momentum predictor is disabled. Without \doxylink{classNeoFOAM_1_1PDE_a3f3d060625b54e55b1877b210e9b1f23}{relax()} (or with no relaxation factor configured), this is a plain \doxylink{classNeoFOAM_1_1PDE_a56dc3d06d1616cf7726cee7c009fa756}{assemble()}. 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00341}{341}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00352}{352}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_aa2d587547c432c17864efa94e3a6b70b}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!assembled@{assembled}}
 \index{assembled@{assembled}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -296,7 +298,7 @@ Whether this \doxylink{classNeoFOAM_1_1PDE}{PDE} has assembled its linear system
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00381}{381}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00392}{392}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a41dd6401e9e1f1cb0fedeac693c6b1a4}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!assembleIfNeeded@{assembleIfNeeded}}
 \index{assembleIfNeeded@{assembleIfNeeded}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -316,7 +318,7 @@ The flag is per \doxylink{classNeoFOAM_1_1PDE}{PDE}, while the linear system is 
 \end{DoxyNote}
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00359}{359}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00370}{370}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_aa8e42c4c0c39636af841213ca9c30b40}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!bind@{bind}}
 \index{bind@{bind}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -331,7 +333,7 @@ Bind an expression-\/only \doxylink{classNeoFOAM_1_1PDE}{PDE} to its field and \
 
 Usually done by nf\+::\+Solver (solve, assemble or bind). A \doxylink{classNeoFOAM_1_1PDE}{PDE} that is already bound must be passed the same field and \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time}. 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00378}{378}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00389}{389}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a56b8e0f478755f95fa476022d5947523}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!ddtScheme@{ddtScheme}}
 \index{ddtScheme@{ddtScheme}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -342,7 +344,7 @@ Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Ddt\+Scheme \mbox{\hyperlink{clas
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00203}{203}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00208}{208}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a4828a307492ac1ef4bdb58fd7f89df53}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!exec@{exec}}
 \index{exec@{exec}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -353,7 +355,7 @@ const Neo\+N\+::\+Executor \& \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+:
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00200}{200}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00205}{205}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a75272037575b36f0174dce803c71ffdf}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!expression@{expression}}
 \index{expression@{expression}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -364,7 +366,7 @@ Neo\+N\+::dsl\+::\+Expression$<$ Value\+Type $>$ \& \mbox{\hyperlink{classNeoFOA
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00198}{198}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00203}{203}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a6a6bea308f54d7402b82bcd2bdac7b8c}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!getField@{getField}}
 \index{getField@{getField}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -375,7 +377,7 @@ template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00175}{175}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00180}{180}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a99011cd48e859c75de42247b19766758}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!getField@{getField}}
 \index{getField@{getField}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -386,7 +388,7 @@ const \mbox{\hyperlink{classNeoFOAM_1_1PDE_a453578ff9f97baa2e50b4f50c84db956}{Vo
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00177}{177}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00182}{182}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_afc01c037d5a8149ab969c23e96e797ae}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!keepFaceFluxCorrection@{keepFaceFluxCorrection}}
 \index{keepFaceFluxCorrection@{keepFaceFluxCorrection}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -401,7 +403,7 @@ Keep the non-\/orthogonal face flux correction of the assembled system.
 
 Required when the flux is reconstructed from this system (update\+Face\+Velocity), as Open\+FOAM\textquotesingle{}s fv\+Matrix\+::flux() adds face\+Flux\+Correction\+Ptr\+\_\+. Can be called before the first solve of an expression-\/only \doxylink{classNeoFOAM_1_1PDE}{PDE}\+: the flag is applied to the linear system once it is bound. The linear system is cached in the \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time} per field, so the flag also stays set for later PDEs of the same field. 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00250}{250}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00248}{248}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_ad7837cb66df5a2d02a51079865fd9b69}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!linearSystem@{linearSystem}}
 \index{linearSystem@{linearSystem}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -412,7 +414,7 @@ template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00180}{180}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00185}{185}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_abf7d5b6d2580ccb4c3afdb73e06e39e9}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!linearSystem@{linearSystem}}
 \index{linearSystem@{linearSystem}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -423,7 +425,7 @@ const \mbox{\hyperlink{classNeoFOAM_1_1PDE_abf708d65866738575e0ef03359f77266}{Li
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00189}{189}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00194}{194}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a3f3d060625b54e55b1877b210e9b1f23}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!relax@{relax}}
 \index{relax@{relax}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -438,7 +440,7 @@ Request {\ttfamily relaxation\+Factors.\+equations} under-\/relaxation of this m
 
 Mirrors {\ttfamily Foam\+::fv\+Matrix\+::relax()}\+: Open\+FOAM relaxes a matrix only where the solver explicitly asks for it — the momentum and turbulence transport equations — and never the pressure equation, whose Poisson operator would become a Helmholtz one. Relaxation is therefore opt-\/in and OFF by default; the flag is read after assembly, so call it any time before \doxylink{classNeoFOAM_1_1PDE_adc6783a51aa3e6a0b2bf822e8d354c95}{solve()}/assemble\+And\+Relax(). 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00270}{270}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00281}{281}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_adb2db6a18334f46d42794e5b5aef0fdb}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!relaxOwnedLs@{relaxOwnedLs}}
 \index{relaxOwnedLs@{relaxOwnedLs}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -449,7 +451,22 @@ void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, 
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00675}{675}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00688}{688}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1PDE_a306c73b30f8e9e5556424d250823f89f}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!setBoundaryContext@{setBoundaryContext}}
+\index{setBoundaryContext@{setBoundaryContext}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
+\doxysubsubsection{\texorpdfstring{setBoundaryContext()}{setBoundaryContext()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1PDE_a306c73b30f8e9e5556424d250823f89f} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx$>$ \\
+void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type $>$\+::set\+Boundary\+Context (\begin{DoxyParamCaption}\item[{const Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Boundary\+Context \&}]{ctx}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Fields the boundary conditions of the solved field read when its boundary is refreshed after a solve, e.\+g. phi for inlet\+Outlet. 
+
+Without it the refresh is context-\/free\+: inlet\+Outlet then takes the cell value on inflow faces too, and a caller that reads the boundary right after the solve (\doxylink{namespaceNeoFOAM_a6cbdfd4b2fffd39d6929b34f32cb586f}{bound()}) sees the wrong value. Mirrors fv\+Matrix\+::solve, whose psi.\+correct\+Boundary\+Conditions() finds phi in the object registry. The context holds pointers\+: its fields must outlive the solve. 
+
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00268}{268}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_afa2dcd0c96d7c1593df5b41cbb867ab2}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!setConstraints@{setConstraints}}
 \index{setConstraints@{setConstraints}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -464,7 +481,7 @@ Hard-\/pin a set of cells to prescribed values after assembly (omega wall functi
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00274}{274}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00285}{285}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a7fb01b4186f1c67e04c5bdd5fc5bee2e}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!setConstraintsOwned@{setConstraintsOwned}}
 \index{setConstraintsOwned@{setConstraintsOwned}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -479,7 +496,7 @@ As set\+Constraints, but the \doxylink{classNeoFOAM_1_1PDE}{PDE} keeps its own c
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00283}{283}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00294}{294}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a12a547d6a089a5805df40f91c0a48318}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!setFinalIter@{setFinalIter}}
 \index{setFinalIter@{setFinalIter}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -494,7 +511,7 @@ When true, selects the $<$field$>$Final relaxation factor and solver subdict.
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00260}{260}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00258}{258}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a87f3e231001f4ab8c5dc44bc973b39ea}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!setPostRelaxConstraint@{setPostRelaxConstraint}}
 \index{setPostRelaxConstraint@{setPostRelaxConstraint}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -515,7 +532,7 @@ solve(UEqn == -fvc::grad(p));
 
 so the callback runs AFTER relaxation (also when no relaxation is requested) and BEFORE the rhs term is added, the reference cell is set and the system is solved. It operates on the owned linear system, hence it is also seen by compute\+RAUand\+HByA (as it is in Open\+FOAM, where the constrained diagonal feeds r\+AU). Unlike \doxylink{classNeoFOAM_1_1PDE_afa2dcd0c96d7c1593df5b41cbb867ab2}{set\+Constraints()}, which pins cell values, this may modify the system arbitrarily. 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00311}{311}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00322}{322}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a752b908a281350f97253fca81c6fc04b}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!setReference@{setReference}}
 \index{setReference@{setReference}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -528,9 +545,7 @@ void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, 
 
 Pin the solution in cell {\ttfamily p\+Ref\+Cell} to {\ttfamily p\+Ref\+Value}. 
 
-As Open\+FOAM\textquotesingle{}s fv\+Matrix\+::set\+Reference, a negative {\ttfamily p\+Ref\+Cell} is ignored, so solvers can pass the result of Foam\+::set\+Ref\+Cell unconditionally\+: it is -\/1 when the field needs no reference (a boundary fixes its value) and on every rank that does not own the cell.
-
-In parallel only rank 0 can hold the reference cell (\doxylink{namespaceNeoN}{NeoN}\textquotesingle{}s Set\+Reference applies it there only). set\+Ref\+Cell puts a p\+Ref\+Cell entry on the master; a p\+Ref\+Point can land on any rank, which is reported as an error when the reference is applied (at solve time, where the \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time} is known also for an expression-\/only \doxylink{classNeoFOAM_1_1PDE}{PDE}) instead of silently dropping the reference.
+As Open\+FOAM\textquotesingle{}s fv\+Matrix\+::set\+Reference, a negative {\ttfamily p\+Ref\+Cell} pins nothing, so solvers can pass the result of (\doxylink{namespaceNeoFOAM}{Neo\+FOAM}\+:\+:)set\+Ref\+Cell unconditionally\+: it is -\/1 when the field needs no reference (a boundary fixes its value) and on every rank that does not own the cell. In parallel the rank that owns the cell pins it.
 
 
 \begin{DoxyParams}{Parameters}
@@ -550,7 +565,7 @@ Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00401}{401}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00412}{412}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a1a19c403768745a0a9a3b7637335f2ac}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!solve@{solve}}
 \index{solve@{solve}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -569,7 +584,7 @@ This function will create two versions of the linear system corresponding to the
 \item a temporary linear system with rhs assembled and solved 
 \end{DoxyEnumerate}
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00413}{413}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00424}{424}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a665045e1ab13f9c86f3b80f70827288e}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!solveImpl@{solveImpl}}
 \index{solveImpl@{solveImpl}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -580,7 +595,7 @@ Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00574}{574}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00587}{587}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a3c38e63ceabdeecad3f7eea2d76fb4e0}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!solveWith@{solveWith}}
 \index{solveWith@{solveWith}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -595,7 +610,7 @@ solve using a pre-\/created, cached Neo\+N\+::la\+::\+Solver
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00454}{454}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00466}{466}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_ad0e998954abbcf1d08baf590b1e6c3cb}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!solveWith@{solveWith}}
 \index{solveWith@{solveWith}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -610,7 +625,7 @@ solve with additional rhs using a pre-\/created, cached Neo\+N\+::la\+::\+Solver
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00518}{518}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00530}{530}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1PDE_a4e30324f164b229f31bedac3d023484c}\index{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}!stripNeoFOAMKeys@{stripNeoFOAMKeys}}
 \index{stripNeoFOAMKeys@{stripNeoFOAMKeys}!NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::PDE$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -621,7 +636,7 @@ void \mbox{\hyperlink{classNeoFOAM_1_1PDE}{Neo\+FOAM\+::\+PDE}}$<$ Value\+Type, 
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00697}{697}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00710}{710}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 
 
