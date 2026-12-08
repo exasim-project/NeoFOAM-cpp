@@ -24,7 +24,7 @@ concurrency:
 jobs:
   build-neofoam-macos:
     name: Build and test ${{ github.event.repository.name }} on macOS
-    runs-on: macos-14
+    runs-on: macos-15
     if: >
       github.event_name != 'pull_request' ||
       !contains(github.event.pull_request.labels.*.name, 'skip-build')
