@@ -9,6 +9,8 @@
 
 #define CATCH_CONFIG_RUNNER
 
+#include <cmath>
+
 #include "common.hpp"
 
 #include "NeoFOAM/fvOptions/fvOptions.hpp"
@@ -114,10 +116,15 @@ TEST_CASE("FvOptions")
         fvOptions.constrain(UEqn);
         const auto diag = hostDiag(UEqn.assembleAndRelax());
 
+        // the two assemblies may round differently on GPUs (atomic accumulation), so an
+        // undamped cell's boost is zero only up to the round-off of the diagonal
         for (Foam::label celli = 0; celli < mesh.nCells(); ++celli)
         {
             const auto i = static_cast<std::size_t>(celli);
-            REQUIRE(diag[i] - refDiag[i] == Catch::Approx(ofBoost[celli]).epsilon(1e-12));
+            REQUIRE(
+                diag[i] - refDiag[i]
+                == Catch::Approx(ofBoost[celli]).epsilon(1e-12).margin(1e-12 * std::abs(refDiag[i]))
+            );
         }
     }
 
@@ -134,6 +141,10 @@ TEST_CASE("FvOptions")
         fvOptions.constrain(wEqn);
         const auto diag = hostDiag(wEqn.assembleAndRelax());
 
-        REQUIRE(diag == refDiag);
+        REQUIRE(diag.size() == refDiag.size());
+        for (std::size_t i = 0; i < diag.size(); ++i)
+        {
+            REQUIRE(diag[i] == Catch::Approx(refDiag[i]).epsilon(1e-12));
+        }
     }
 }
