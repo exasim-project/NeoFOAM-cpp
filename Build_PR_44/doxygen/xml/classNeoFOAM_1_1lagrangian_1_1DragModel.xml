@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1lagrangian_1_1DragModel" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::DragModel</compoundname>
+    <includes refid="DragModel_8hpp" local="no">DragModel.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1DragModel_1a89965043ce1991ab7aacc91ee2008570" prot="public" static="no" mutable="no">
+        <type><ref refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727b" kindref="member">DragType</ref></type>
+        <definition>DragType NeoFOAM::lagrangian::DragModel::type</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>NeoFOAM::lagrangian::DragModel::type</qualifiedname>
+        <initializer>= <ref refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727ba34248a9bfcbd589d9b5fccb6a0ac6963" kindref="member">DragType::sphere</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/DragModel.hpp" line="43" column="14" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/DragModel.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1DragModel_1a25b688328ce4d44e8e9f735a070c9f76" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEON_INLINE_FUNCTION NeoN::scalar</type>
+        <definition>NEON_INLINE_FUNCTION NeoN::scalar NeoFOAM::lagrangian::DragModel::cdRe</definition>
+        <argsstring>(NeoN::scalar re) const</argsstring>
+        <name>cdRe</name>
+        <qualifiedname>NeoFOAM::lagrangian::DragModel::cdRe</qualifiedname>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>re</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/DragModel.hpp" line="47" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/DragModel.hpp" bodystart="47" bodyend="58"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/DragModel.hpp" line="39" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/DragModel.hpp" bodystart="40" bodyend="59"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1DragModel_1a25b688328ce4d44e8e9f735a070c9f76" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::DragModel</scope><name>cdRe</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1DragModel_1a89965043ce1991ab7aacc91ee2008570" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::DragModel</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

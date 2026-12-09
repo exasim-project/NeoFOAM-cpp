@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1lagrangian_1_1DragForce" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::DragForce</compoundname>
+    <includes refid="DragForce_8hpp" local="no">DragForce.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1DragForce_1a3b90d660ecf86f684666dffb52073a33" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEON_INLINE_FUNCTION NeoN::Vec3</type>
+        <definition>NEON_INLINE_FUNCTION NeoN::Vec3 NeoFOAM::lagrangian::DragForce::compute</definition>
+        <argsstring>(const NeoN::Vec3 &amp;up, NeoN::scalar d, NeoN::scalar, const ForceContext &amp;ctx) const</argsstring>
+        <name>compute</name>
+        <qualifiedname>NeoFOAM::lagrangian::DragForce::compute</qualifiedname>
+        <param>
+          <type>const NeoN::Vec3 &amp;</type>
+          <declname>up</declname>
+        </param>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>d</declname>
+        </param>
+        <param>
+          <type>NeoN::scalar</type>
+        </param>
+        <param>
+          <type>const <ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/DragForce.hpp" line="42" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/DragForce.hpp" bodystart="42" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1DragForce_1a4ab64c5f2632c97004ede07cd29d6149" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEON_INLINE_FUNCTION NeoN::scalar</type>
+        <definition>NEON_INLINE_FUNCTION NeoN::scalar NeoFOAM::lagrangian::DragForce::sp</definition>
+        <argsstring>(NeoN::scalar d, NeoN::scalar, const ForceContext &amp;ctx) const</argsstring>
+        <name>sp</name>
+        <qualifiedname>NeoFOAM::lagrangian::DragForce::sp</qualifiedname>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>d</declname>
+        </param>
+        <param>
+          <type>NeoN::scalar</type>
+        </param>
+        <param>
+          <type>const <ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/DragForce.hpp" line="57" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/DragForce.hpp" bodystart="57" bodyend="60"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/DragForce.hpp" line="33" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/DragForce.hpp" bodystart="34" bodyend="61"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1DragForce_1a3b90d660ecf86f684666dffb52073a33" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::DragForce</scope><name>compute</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1DragForce_1a4ab64c5f2632c97004ede07cd29d6149" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::DragForce</scope><name>sp</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

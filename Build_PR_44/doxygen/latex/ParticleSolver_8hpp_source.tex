@@ -1,0 +1,119 @@
+\doxysection{Particle\+Solver.\+hpp}
+\hypertarget{ParticleSolver_8hpp_source}{}\label{ParticleSolver_8hpp_source}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp}}
+\mbox{\hyperlink{ParticleSolver_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00001}00001\ \textcolor{comment}{//\ SPDX-\/License-\/Identifier:\ GPL-\/3.0-\/or-\/later}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2026\ NeoFOAM\ authors}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{CarrierField_8hpp}{CarrierField.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{CarrierProperties_8hpp}{CarrierProperties.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{IntegrationScheme_8hpp}{IntegrationScheme.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{LocateMethod_8hpp}{LocateMethod.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ParticleCloud_8hpp}{ParticleCloud.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{TrackingMesh_8hpp}{TrackingMesh.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{DragModel_8hpp}{drag/DragModel.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ForceModel_8hpp}{force/ForceModel.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{meshAdapter_8hpp}{NeoFOAM/datastructures/meshAdapter.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00014}00014\ \textcolor{preprocessor}{\#include\ "{}volFields.H"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <optional>}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00017}00017\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00018}00018\ \{}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00019}00019\ \textcolor{comment}{/*\ @brief\ Orchestrates\ the\ Lagrangian\ particle\ tracking\ chain.}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00020}00020\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00021}00021\ \textcolor{comment}{\ *\ The\ solver\ knows\ the\ ORDER\ of\ operations\ (the\ 10\ questions),}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00022}00022\ \textcolor{comment}{\ *\ but\ delegates\ the\ PHYSICS\ to\ the\ injected\ models:}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00023}00023\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00024}00024\ \textcolor{comment}{\ *\ \ \ \ \ Q1\ \ locate\ cell\ \ \ \ \ \ \ \ \ \ \ \ \ \ —\ locateAndInterpolate():\ findCell\ or\ walk\ (LocateMethod)}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00025}00025\ \textcolor{comment}{\ *\ \ \ \ \ Q2\ \ interpolate\ u\_f\ \ \ \ \ \ \ \ \ \ —\ locateAndInterpolate():\ U[cell]\ or\ CarrierField\ interpolate()}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00026}00026\ \textcolor{comment}{\ *\ \ \ \ \ Q3\ \ slip\ =\ u\_f\ -\/\ u\_p\ \ \ \ \ \ \ \ \ —\ evolve()}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00027}00027\ \textcolor{comment}{\ *\ \ \ \ \ Q4\ \ Re\ =\ f(slip)\ \ \ \ \ \ \ \ \ \ \ \ \ —\ evolve()}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00028}00028\ \textcolor{comment}{\ *\ \ \ \ \ Q5\ \ cdRe\ =\ drag.cdRe(re)\ \ \ \ \ —\ DragModel}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00029}00029\ \textcolor{comment}{\ *\ \ \ \ \ Q6\ \ F\ =\ sum(forces)\ \ \ \ \ \ \ \ \ \ —\ ForceModels}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00030}00030\ \textcolor{comment}{\ *\ \ \ \ \ Q7\ \ a\ =\ F\ /\ m\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ —\ evolve()}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00031}00031\ \textcolor{comment}{\ *\ \ \ \ \ Q8\ \ integrate\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ —\ EulerIntegrator\ /\ RK2Integrator}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00032}00032\ \textcolor{comment}{\ *\ \ \ \ \ Q9\ \ track\ through\ mesh\ \ \ \ \ \ \ —\ (deferred:\ the\ next\ locate\ finds\ the\ new\ cell)}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00033}00033\ \textcolor{comment}{\ *\ \ \ \ \ Q10\ exit\ check\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ —\ locateAndInterpolate()}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00034}00034\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00035}00035\ \textcolor{comment}{\ *\ Every\ model\ is\ chosen\ in\ the\ case:\ drag\ law,\ forces,\ integration\ scheme\ and\ the}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00036}00036\ \textcolor{comment}{\ *\ locate\ method.\ evolve()\ and\ the\ walk\ locate\ run\ one\ kernel\ each\ (one\ particle\ per}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00037}00037\ \textcolor{comment}{\ *\ thread)\ on\ the\ cloud's\ executor:\ Serial,\ CPU\ or\ GPU.\ The\ models\ are\ small\ value}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00038}00038\ \textcolor{comment}{\ *\ types\ (no\ virtual\ functions),\ copied\ into\ the\ kernel.}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00039}00039\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00040}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver}{00040}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_aa711e505ae9d44613a7727193141afb3}{ParticleSolver}}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00041}00041\ \{}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00042}00042\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00044}00044\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Construct\ from\ models\ and\ carrier\ properties.}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00045}00045\ \textcolor{comment}{\ \ \ \ \ *}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00046}00046\ \textcolor{comment}{\ \ \ \ \ *\ @param\ drag\ \ \ \ \ \ \ \ \ \ \ drag\ coefficient\ model}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00047}00047\ \textcolor{comment}{\ \ \ \ \ *\ @param\ forces\ \ \ \ \ \ \ \ \ forces\ acting\ on\ the\ particles\ (drag,\ gravity,\ ...)}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00048}00048\ \textcolor{comment}{\ \ \ \ \ *\ @param\ scheme\ \ \ \ \ \ \ \ \ time\ integration\ scheme\ (Euler\ or\ RK2)}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00049}00049\ \textcolor{comment}{\ \ \ \ \ *\ @param\ carrier\ \ \ \ \ \ \ \ fluid\ properties\ (rho,\ mu)}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00050}00050\ \textcolor{comment}{\ \ \ \ \ *\ @param\ locate\ \ \ \ \ \ \ \ \ locate\ method\ (findCell\ or\ walk)}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00051}00051\ \textcolor{comment}{\ \ \ \ \ *\ @param\ interpolation\ \ carrier\ interpolation\ for\ walk\ (cell\ or\ cellPoint);}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00052}00052\ \textcolor{comment}{\ \ \ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ findCell\ always\ uses\ the\ cell\ value}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00053}00053\ \textcolor{comment}{\ \ \ \ \ *\ @param\ exec\ \ \ \ \ \ \ \ \ \ \ executor\ of\ the\ cloud}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00054}00054\ \textcolor{comment}{\ \ \ \ \ *\ @param\ mesh\ \ \ \ \ \ \ \ \ \ \ mesh\ adapter:\ OpenFOAM\ and\ NeoN\ mesh\ (kept\ by\ reference)}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00055}00055\ \textcolor{comment}{\ \ \ \ \ *\ @param\ U\ \ \ \ \ \ \ \ \ \ \ \ \ \ frozen\ carrier\ velocity\ (kept\ by\ reference)}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00056}00056\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00058}00058\ \ \ \ \ \textcolor{comment}{//\ Constructor\ for\ ParticleSolver\ class}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00059}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_aa711e505ae9d44613a7727193141afb3}{00059}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_aa711e505ae9d44613a7727193141afb3}{ParticleSolver}}(}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel}{DragModel}}\&\ drag,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00061}00061\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels}{ForceModels}}\&\ forces,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762ef}{IntegrationScheme}}\ scheme,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierProperties}{CarrierProperties}}\&\ carrier,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00064}00064\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbe}{LocateMethod}}\ locate,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00065}00065\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}}\ interpolation,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Executor\&\ exec,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{MeshAdapter}}\&\ mesh,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ Foam::volVectorField\&\ U}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00069}00069\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00072}00072\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Q1,\ Q2,\ Q10:\ locate\ every\ particle\ and\ sample\ the\ carrier\ velocity\ there.}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00073}00073\ \textcolor{comment}{\ \ \ \ \ *}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00074}00074\ \textcolor{comment}{\ \ \ \ \ *\ The\ carrier\ velocity\ is\ an\ argument,\ not\ a\ member:\ the\ same\ solver\ can\ be\ used}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00075}00075\ \textcolor{comment}{\ \ \ \ \ *\ with\ a\ frozen\ field\ (uncoupled\ program)\ or\ with\ the\ air\ of\ the\ current\ time\ step}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00076}00076\ \textcolor{comment}{\ \ \ \ \ *\ (coupled\ program),\ without\ being\ rebuilt.}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00077}00077\ \textcolor{comment}{\ \ \ \ \ *}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00078}00078\ \textcolor{comment}{\ \ \ \ \ *\ @param\ cloud\ \ \ \ particle\ cloud\ (x,\ cell\ and\ active\ are\ updated)}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00079}00079\ \textcolor{comment}{\ \ \ \ \ *\ @param\ uf\ \ \ \ \ \ \ [out]\ carrier\ velocity\ at\ each\ particle\ position\ [m/s]}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00080}00080\ \textcolor{comment}{\ \ \ \ \ *\ @param\ uCells\ \ \ carrier\ velocity\ in\ every\ mesh\ cell\ [m/s]\ (used\ by\ findCell)}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00081}00081\ \textcolor{comment}{\ \ \ \ \ *\ @return\ number\ of\ particles\ deactivated\ in\ this\ call}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00082}00082\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00083}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a5fb6d9b0b7bb3116612d4a30ed23b34f}{00083}}\ \ \ \ \ NeoN::label\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a5fb6d9b0b7bb3116612d4a30ed23b34f}{locateAndInterpolate}}(}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00084}00084\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{ParticleCloud}}\&\ cloud,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00085}00085\ \ \ \ \ \ \ \ \ NeoN::Vector<NeoN::Vec3>\&\ uf,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00086}00086\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Vector<NeoN::Vec3>\&\ uCells}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00087}00087\ \ \ \ \ )\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00089}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a503516aad5abead17e972fc2ea54bc0a}{00089}}\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a503516aad5abead17e972fc2ea54bc0a}{evolve}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{ParticleCloud}}\&\ cloud,\ \textcolor{keyword}{const}\ NeoN::Vector<NeoN::Vec3>\&\ uf,\ NeoN::scalar\ dt)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00091}00091\ \ \ \ \ \textcolor{comment}{/*\ @brief\ findCell\ path:\ OpenFOAM\ mesh.findCell\ on\ the\ host,\ cell\ value\ of\ uCells.\ */}}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00092}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a314d5f7d066191d01328df26f1e6981a}{00092}}\ \ \ \ \ NeoN::label\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a314d5f7d066191d01328df26f1e6981a}{locateFindCell}}(}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00093}00093\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{ParticleCloud}}\&\ cloud,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00094}00094\ \ \ \ \ \ \ \ \ NeoN::Vector<NeoN::Vec3>\&\ uf,}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00095}00095\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Vector<NeoN::Vec3>\&\ uCells}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00096}00096\ \ \ \ \ )\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00097}00097\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00098}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_ad084bb4b2d7669102ccf02fd0ecadc16}{00098}}\ \ \ \ \ NeoN::label\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_ad084bb4b2d7669102ccf02fd0ecadc16}{locateWalk}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{ParticleCloud}}\&\ cloud,\ NeoN::Vector<NeoN::Vec3>\&\ uf)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00100}00100\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00102}00102\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel}{DragModel}}\ drag\_;}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00103}00103\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels}{ForceModels}}\ forces\_;}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00104}00104\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762ef}{IntegrationScheme}}\ scheme\_;}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00105}00105\ \ \ \ \ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierProperties}{CarrierProperties}}\ carrier\_;}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00106}00106\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbe}{LocateMethod}}\ locate\_;}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00107}00107\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{MeshAdapter}}\&\ mesh\_;}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00108}00108\ \ \ \ \ \textcolor{keyword}{const}\ Foam::volVectorField\&\ U\_;}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00109}00109\ \ \ \ \ std::optional<NeoN::TrackingMesh>\ trackingMesh\_;\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00110}00110\ \ \ \ \ std::optional<CarrierField>\ carrierField\_;\ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00111}00111\ \};}
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00112}00112\ }
+\DoxyCodeLine{\Hypertarget{ParticleSolver_8hpp_source_l00113}00113\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+
+\end{DoxyCode}

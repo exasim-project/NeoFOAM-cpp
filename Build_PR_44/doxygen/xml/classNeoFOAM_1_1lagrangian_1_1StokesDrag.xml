@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1lagrangian_1_1StokesDrag" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::StokesDrag</compoundname>
+    <includes refid="StokesDrag_8hpp" local="no">StokesDrag.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1StokesDrag_1ab4e35acb2c0e2f55b569d6ea827b5a9a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEON_INLINE_FUNCTION NeoN::scalar</type>
+        <definition>NEON_INLINE_FUNCTION NeoN::scalar NeoFOAM::lagrangian::StokesDrag::cdRe</definition>
+        <argsstring>(NeoN::scalar) const</argsstring>
+        <name>cdRe</name>
+        <qualifiedname>NeoFOAM::lagrangian::StokesDrag::cdRe</qualifiedname>
+        <param>
+          <type>NeoN::scalar</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/StokesDrag.hpp" line="27" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/StokesDrag.hpp" bodystart="27" bodyend="27"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/StokesDrag.hpp" line="22" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/StokesDrag.hpp" bodystart="23" bodyend="28"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1StokesDrag_1ab4e35acb2c0e2f55b569d6ea827b5a9a" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::StokesDrag</scope><name>cdRe</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

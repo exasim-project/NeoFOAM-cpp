@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1lagrangian_1_1ParticleCloud" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::ParticleCloud</compoundname>
+    <includes refid="ParticleCloud_8hpp" local="no">ParticleCloud.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1aa9823009a338773945af2d069f663e7d" prot="public" static="no" mutable="no">
+        <type>NeoN::Vector&lt; NeoN::Vec3 &gt;</type>
+        <definition>NeoN::Vector&lt;NeoN::Vec3&gt; NeoFOAM::lagrangian::ParticleCloud::x</definition>
+        <argsstring></argsstring>
+        <name>x</name>
+        <qualifiedname>NeoFOAM::lagrangian::ParticleCloud::x</qualifiedname>
+        <briefdescription>
+<para>position [m] </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" line="47" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a9cb24aafcdca27ee8f9c73c8e353c604" prot="public" static="no" mutable="no">
+        <type>NeoN::Vector&lt; NeoN::Vec3 &gt;</type>
+        <definition>NeoN::Vector&lt;NeoN::Vec3&gt; NeoFOAM::lagrangian::ParticleCloud::U</definition>
+        <argsstring></argsstring>
+        <name>U</name>
+        <qualifiedname>NeoFOAM::lagrangian::ParticleCloud::U</qualifiedname>
+        <briefdescription>
+<para>velocity [m/s] </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" line="48" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1adb369d66b289eee9eb0da334bd1d0afa" prot="public" static="no" mutable="no">
+        <type>NeoN::Vector&lt; NeoN::scalar &gt;</type>
+        <definition>NeoN::Vector&lt;NeoN::scalar&gt; NeoFOAM::lagrangian::ParticleCloud::d</definition>
+        <argsstring></argsstring>
+        <name>d</name>
+        <qualifiedname>NeoFOAM::lagrangian::ParticleCloud::d</qualifiedname>
+        <briefdescription>
+<para>diameter [m] </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" line="49" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a3fc0ac016714e6e97b6d0213e5e7d631" prot="public" static="no" mutable="no">
+        <type>NeoN::Vector&lt; NeoN::scalar &gt;</type>
+        <definition>NeoN::Vector&lt;NeoN::scalar&gt; NeoFOAM::lagrangian::ParticleCloud::rho</definition>
+        <argsstring></argsstring>
+        <name>rho</name>
+        <qualifiedname>NeoFOAM::lagrangian::ParticleCloud::rho</qualifiedname>
+        <briefdescription>
+<para>density [kg/m^3] </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" line="50" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1adcf894ae1993ca2aefd8e5793739db91" prot="public" static="no" mutable="no">
+        <type>NeoN::Vector&lt; NeoN::label &gt;</type>
+        <definition>NeoN::Vector&lt;NeoN::label&gt; NeoFOAM::lagrangian::ParticleCloud::cell</definition>
+        <argsstring></argsstring>
+        <name>cell</name>
+        <qualifiedname>NeoFOAM::lagrangian::ParticleCloud::cell</qualifiedname>
+        <briefdescription>
+<para>cell of the carrier mesh the particle is in </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" line="51" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a7ff910b410692bea8d8f4d20f47f2850" prot="public" static="no" mutable="no">
+        <type>NeoN::Vector&lt; NeoN::label &gt;</type>
+        <definition>NeoN::Vector&lt;NeoN::label&gt; NeoFOAM::lagrangian::ParticleCloud::active</definition>
+        <argsstring></argsstring>
+        <name>active</name>
+        <qualifiedname>NeoFOAM::lagrangian::ParticleCloud::active</qualifiedname>
+        <briefdescription>
+<para>1 = moving, 0 = left the domain (escaped) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" line="52" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afe3a1666b7abcc97827f1f79381a0a56" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>NeoFOAM::lagrangian::ParticleCloud::ParticleCloud</definition>
+        <argsstring>(const NeoN::Executor &amp;exec, const std::vector&lt; NeoN::Vec3 &gt; &amp;x0, const std::vector&lt; NeoN::Vec3 &gt; &amp;u0, const std::vector&lt; NeoN::scalar &gt; &amp;d0, const std::vector&lt; NeoN::scalar &gt; &amp;rho0, const std::vector&lt; NeoN::label &gt; &amp;cell0)</argsstring>
+        <name>ParticleCloud</name>
+        <qualifiedname>NeoFOAM::lagrangian::ParticleCloud::ParticleCloud</qualifiedname>
+        <param>
+          <type>const NeoN::Executor &amp;</type>
+          <declname>exec</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; NeoN::Vec3 &gt; &amp;</type>
+          <declname>x0</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; NeoN::Vec3 &gt; &amp;</type>
+          <declname>u0</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; NeoN::scalar &gt; &amp;</type>
+          <declname>d0</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; NeoN::scalar &gt; &amp;</type>
+          <declname>rho0</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; NeoN::label &gt; &amp;</type>
+          <declname>cell0</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" line="18" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" bodystart="18" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a8b615b41145159892f040531f72bbc73" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NeoN::localIdx</type>
+        <definition>NeoN::localIdx NeoFOAM::lagrangian::ParticleCloud::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>NeoFOAM::lagrangian::ParticleCloud::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" line="41" column="20" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" bodystart="41" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const NeoN::Executor &amp;</type>
+        <definition>const NeoN::Executor &amp; NeoFOAM::lagrangian::ParticleCloud::exec</definition>
+        <argsstring>() const</argsstring>
+        <name>exec</name>
+        <qualifiedname>NeoFOAM::lagrangian::ParticleCloud::exec</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" line="45" column="26" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" bodystart="45" bodyend="45"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" line="13" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp" bodystart="14" bodyend="53"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a7ff910b410692bea8d8f4d20f47f2850" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ParticleCloud</scope><name>active</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1adcf894ae1993ca2aefd8e5793739db91" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ParticleCloud</scope><name>cell</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1adb369d66b289eee9eb0da334bd1d0afa" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ParticleCloud</scope><name>d</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ParticleCloud</scope><name>exec</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afe3a1666b7abcc97827f1f79381a0a56" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ParticleCloud</scope><name>ParticleCloud</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a3fc0ac016714e6e97b6d0213e5e7d631" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ParticleCloud</scope><name>rho</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a8b615b41145159892f040531f72bbc73" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ParticleCloud</scope><name>size</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a9cb24aafcdca27ee8f9c73c8e353c604" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ParticleCloud</scope><name>U</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1aa9823009a338773945af2d069f663e7d" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ParticleCloud</scope><name>x</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

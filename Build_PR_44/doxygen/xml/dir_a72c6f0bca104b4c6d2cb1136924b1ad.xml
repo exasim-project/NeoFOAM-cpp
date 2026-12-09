@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_a72c6f0bca104b4c6d2cb1136924b1ad" kind="dir">
+    <compoundname>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag</compoundname>
+    <innerfile refid="DragModel_8hpp">DragModel.hpp</innerfile>
+    <innerfile refid="SchillerNaumann_8hpp">SchillerNaumann.hpp</innerfile>
+    <innerfile refid="SphereDrag_8hpp">SphereDrag.hpp</innerfile>
+    <innerfile refid="StokesDrag_8hpp">StokesDrag.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/"/>
+  </compounddef>
+</doxygen>

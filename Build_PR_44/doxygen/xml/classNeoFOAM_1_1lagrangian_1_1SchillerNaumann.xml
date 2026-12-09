@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1lagrangian_1_1SchillerNaumann" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::SchillerNaumann</compoundname>
+    <includes refid="SchillerNaumann_8hpp" local="no">SchillerNaumann.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1SchillerNaumann_1ac1fc3995ff4f598ba36d51db66db3b09" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEON_INLINE_FUNCTION NeoN::scalar</type>
+        <definition>NEON_INLINE_FUNCTION NeoN::scalar NeoFOAM::lagrangian::SchillerNaumann::cdRe</definition>
+        <argsstring>(NeoN::scalar re) const</argsstring>
+        <name>cdRe</name>
+        <qualifiedname>NeoFOAM::lagrangian::SchillerNaumann::cdRe</qualifiedname>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>re</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/SchillerNaumann.hpp" line="29" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/SchillerNaumann.hpp" bodystart="29" bodyend="36"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/SchillerNaumann.hpp" line="24" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/SchillerNaumann.hpp" bodystart="25" bodyend="37"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1SchillerNaumann_1ac1fc3995ff4f598ba36d51db66db3b09" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::SchillerNaumann</scope><name>cdRe</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

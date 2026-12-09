@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1lagrangian_1_1RK2Integrator" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::RK2Integrator</compoundname>
+    <includes refid="RK2Integrator_8hpp" local="no">RK2Integrator.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1RK2Integrator_1a0ec619342d351047e88f71f7c142bad1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename AccelFunc</type>
+          </param>
+        </templateparamlist>
+        <type>NEON_INLINE_FUNCTION void</type>
+        <definition>NEON_INLINE_FUNCTION void NeoFOAM::lagrangian::RK2Integrator::step</definition>
+        <argsstring>(NeoN::Vec3 &amp;u, NeoN::Vec3 &amp;x, const AccelFunc &amp;accel, NeoN::scalar dt) const</argsstring>
+        <name>step</name>
+        <qualifiedname>NeoFOAM::lagrangian::RK2Integrator::step</qualifiedname>
+        <param>
+          <type>NeoN::Vec3 &amp;</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>NeoN::Vec3 &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>const AccelFunc &amp;</type>
+          <declname>accel</declname>
+        </param>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>dt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/integrator/RK2Integrator.hpp" line="26" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/integrator/RK2Integrator.hpp" bodystart="26" bodyend="42"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/integrator/RK2Integrator.hpp" line="13" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/integrator/RK2Integrator.hpp" bodystart="14" bodyend="43"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1RK2Integrator_1a0ec619342d351047e88f71f7c142bad1" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::RK2Integrator</scope><name>step</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

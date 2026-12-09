@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structNeoFOAM_1_1lagrangian_1_1CarrierField" kind="struct" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::CarrierField</compoundname>
+    <includes refid="CarrierField_8hpp" local="no">CarrierField.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a29d6b3acfa807af6e80025f6aedbc74c" prot="public" static="no" mutable="no">
+        <type><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" kindref="member">Interpolation</ref></type>
+        <definition>Interpolation NeoFOAM::lagrangian::CarrierField::mode</definition>
+        <argsstring></argsstring>
+        <name>mode</name>
+        <qualifiedname>NeoFOAM::lagrangian::CarrierField::mode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierField.hpp" line="34" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierField.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a9b515abf29a2e1ebcdffea01ddbfa2fb" prot="public" static="no" mutable="no">
+        <type>NeoN::Vector&lt; NeoN::Vec3 &gt;</type>
+        <definition>NeoN::Vector&lt;NeoN::Vec3&gt; NeoFOAM::lagrangian::CarrierField::U</definition>
+        <argsstring></argsstring>
+        <name>U</name>
+        <qualifiedname>NeoFOAM::lagrangian::CarrierField::U</qualifiedname>
+        <briefdescription>
+<para>cell values </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierField.hpp" line="35" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierField.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structNeoFOAM_1_1lagrangian_1_1CarrierField_1aaeb98de9b5c3f6eb82cbe59319a1e123" prot="public" static="no" mutable="no">
+        <type>NeoN::Vector&lt; NeoN::Vec3 &gt;</type>
+        <definition>NeoN::Vector&lt;NeoN::Vec3&gt; NeoFOAM::lagrangian::CarrierField::Upoint</definition>
+        <argsstring></argsstring>
+        <name>Upoint</name>
+        <qualifiedname>NeoFOAM::lagrangian::CarrierField::Upoint</qualifiedname>
+        <briefdescription>
+<para>point values (cellPoint only), OpenFOAM volPointInterpolation </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierField.hpp" line="37" column="9" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierField.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierField.hpp" line="32" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierField.hpp" bodystart="33" bodyend="38"/>
+    <listofallmembers>
+      <member refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a29d6b3acfa807af6e80025f6aedbc74c" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::CarrierField</scope><name>mode</name></member>
+      <member refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a9b515abf29a2e1ebcdffea01ddbfa2fb" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::CarrierField</scope><name>U</name></member>
+      <member refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1aaeb98de9b5c3f6eb82cbe59319a1e123" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::CarrierField</scope><name>Upoint</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

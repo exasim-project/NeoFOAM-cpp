@@ -1,0 +1,31 @@
+\doxysection{Force\+Context.\+hpp}
+\hypertarget{ForceContext_8hpp_source}{}\label{ForceContext_8hpp_source}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/lagrangian/force/ForceContext.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/lagrangian/force/ForceContext.hpp}}
+\mbox{\hyperlink{ForceContext_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00001}00001\ \textcolor{comment}{//\ SPDX-\/License-\/Identifier:\ GPL-\/3.0-\/or-\/later}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2026\ NeoFOAM\ authors}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/NeoN.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00008}00008\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00009}00009\ \{}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00011}00011\ \textcolor{comment}{/*\ @brief\ Context\ passed\ to\ force\ models.}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00012}00012\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00013}00013\ \textcolor{comment}{\ *\ Contains\ everything\ a\ force\ model\ needs\ to\ know\ about\ the\ fluid}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00014}00014\ \textcolor{comment}{\ *\ at\ the\ particle's\ current\ position,\ plus\ Cd\ *\ Re}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00015}00015\ \textcolor{comment}{\ *\ (which\ is\ computed\ once\ per\ particle\ per\ step\ by\ the\ solver).}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00016}00016\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00017}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{00017}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00018}00018\ \{}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00019}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a4dddf56673c9376feeb236b1155aee0c}{00019}}\ \ \ \ \ NeoN::Vec3\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a4dddf56673c9376feeb236b1155aee0c}{uf}};\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00020}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a10586018cf4479b99835e9550d558f7f}{00020}}\ \ \ \ \ NeoN::scalar\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a10586018cf4479b99835e9550d558f7f}{cdRe}};\ }
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00021}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a3b71e907beac6355143df1e291bc05b0}{00021}}\ \ \ \ \ NeoN::scalar\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a3b71e907beac6355143df1e291bc05b0}{rhoF}};\ }
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00022}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a4373b1eb324d0f2c38f59148b2912005}{00022}}\ \ \ \ \ NeoN::scalar\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a4373b1eb324d0f2c38f59148b2912005}{muF}};\ \ }
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00023}00023\ \};}
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{ForceContext_8hpp_source_l00025}00025\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+
+\end{DoxyCode}

@@ -1,0 +1,71 @@
+\doxysection{Neo\+FOAM\+::lagrangian\+::Particle\+Solver Class Reference}
+\hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleSolver}{}\label{classNeoFOAM_1_1lagrangian_1_1ParticleSolver}\index{NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}}
+
+
+{\ttfamily \#include $<$Particle\+Solver.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_aa711e505ae9d44613a7727193141afb3}{Particle\+Solver}} (const \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel}{Drag\+Model}} \&drag, const \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels}{Force\+Models}} \&forces, \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762ef}{Integration\+Scheme}} scheme, const \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierProperties}{Carrier\+Properties}} \&carrier, \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbe}{Locate\+Method}} locate, \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}} interpolation, const Neo\+N\+::\+Executor \&exec, const \mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&mesh, const Foam\+::vol\+Vector\+Field \&U)
+\item 
+Neo\+N\+::label \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a5fb6d9b0b7bb3116612d4a30ed23b34f}{locate\+And\+Interpolate}} (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{Particle\+Cloud}} \&cloud, Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&uf, const Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&u\+Cells) const
+\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a503516aad5abead17e972fc2ea54bc0a}{evolve}} (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{Particle\+Cloud}} \&cloud, const Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&uf, Neo\+N\+::scalar dt) const
+\item 
+Neo\+N\+::label \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a314d5f7d066191d01328df26f1e6981a}{locate\+Find\+Cell}} (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{Particle\+Cloud}} \&cloud, Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&uf, const Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&u\+Cells) const
+\item 
+Neo\+N\+::label \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_ad084bb4b2d7669102ccf02fd0ecadc16}{locate\+Walk}} (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{Particle\+Cloud}} \&cloud, Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&uf) const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{ParticleSolver_8hpp_source_l00040}{40}} of file \mbox{\hyperlink{ParticleSolver_8hpp_source}{Particle\+Solver.\+hpp}}.
+
+
+
+\label{doc-constructors}
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_aa711e505ae9d44613a7727193141afb3}\index{NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}!ParticleSolver@{ParticleSolver}}
+\index{ParticleSolver@{ParticleSolver}!NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}}
+\doxysubsubsection{\texorpdfstring{ParticleSolver()}{ParticleSolver()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_aa711e505ae9d44613a7727193141afb3} 
+Neo\+FOAM\+::lagrangian\+::\+Particle\+Solver\+::\+Particle\+Solver (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel}{Drag\+Model}} \&}]{drag}{, }\item[{const \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels}{Force\+Models}} \&}]{forces}{, }\item[{\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762ef}{Integration\+Scheme}}}]{scheme}{, }\item[{const \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierProperties}{Carrier\+Properties}} \&}]{carrier}{, }\item[{\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbe}{Locate\+Method}}}]{locate}{, }\item[{\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}}}]{interpolation}{, }\item[{const Neo\+N\+::\+Executor \&}]{exec}{, }\item[{const \mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&}]{mesh}{, }\item[{const Foam\+::vol\+Vector\+Field \&}]{U}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a503516aad5abead17e972fc2ea54bc0a}\index{NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}!evolve@{evolve}}
+\index{evolve@{evolve}!NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}}
+\doxysubsubsection{\texorpdfstring{evolve()}{evolve()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a503516aad5abead17e972fc2ea54bc0a} 
+void Neo\+FOAM\+::lagrangian\+::\+Particle\+Solver\+::evolve (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{Particle\+Cloud}} \&}]{cloud}{, }\item[{const Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&}]{uf}{, }\item[{Neo\+N\+::scalar}]{dt}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a5fb6d9b0b7bb3116612d4a30ed23b34f}\index{NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}!locateAndInterpolate@{locateAndInterpolate}}
+\index{locateAndInterpolate@{locateAndInterpolate}!NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}}
+\doxysubsubsection{\texorpdfstring{locateAndInterpolate()}{locateAndInterpolate()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a5fb6d9b0b7bb3116612d4a30ed23b34f} 
+Neo\+N\+::label Neo\+FOAM\+::lagrangian\+::\+Particle\+Solver\+::locate\+And\+Interpolate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{Particle\+Cloud}} \&}]{cloud}{, }\item[{Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&}]{uf}{, }\item[{const Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&}]{u\+Cells}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a314d5f7d066191d01328df26f1e6981a}\index{NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}!locateFindCell@{locateFindCell}}
+\index{locateFindCell@{locateFindCell}!NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}}
+\doxysubsubsection{\texorpdfstring{locateFindCell()}{locateFindCell()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_a314d5f7d066191d01328df26f1e6981a} 
+Neo\+N\+::label Neo\+FOAM\+::lagrangian\+::\+Particle\+Solver\+::locate\+Find\+Cell (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{Particle\+Cloud}} \&}]{cloud}{, }\item[{Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&}]{uf}{, }\item[{const Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&}]{u\+Cells}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_ad084bb4b2d7669102ccf02fd0ecadc16}\index{NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}!locateWalk@{locateWalk}}
+\index{locateWalk@{locateWalk}!NeoFOAM::lagrangian::ParticleSolver@{NeoFOAM::lagrangian::ParticleSolver}}
+\doxysubsubsection{\texorpdfstring{locateWalk()}{locateWalk()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleSolver_ad084bb4b2d7669102ccf02fd0ecadc16} 
+Neo\+N\+::label Neo\+FOAM\+::lagrangian\+::\+Particle\+Solver\+::locate\+Walk (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{Particle\+Cloud}} \&}]{cloud}{, }\item[{Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \&}]{uf}{}\end{DoxyParamCaption}) const}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/lagrangian/\mbox{\hyperlink{ParticleSolver_8hpp}{Particle\+Solver.\+hpp}}\end{DoxyCompactItemize}

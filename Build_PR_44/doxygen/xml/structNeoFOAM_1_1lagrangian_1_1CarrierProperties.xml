@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structNeoFOAM_1_1lagrangian_1_1CarrierProperties" kind="struct" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::CarrierProperties</compoundname>
+    <includes refid="CarrierProperties_8hpp" local="no">CarrierProperties.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structNeoFOAM_1_1lagrangian_1_1CarrierProperties_1a84843e510828f3639d8022b2ff88e7f1" prot="public" static="no" mutable="no">
+        <type>NeoN::scalar</type>
+        <definition>NeoN::scalar NeoFOAM::lagrangian::CarrierProperties::rho</definition>
+        <argsstring></argsstring>
+        <name>rho</name>
+        <qualifiedname>NeoFOAM::lagrangian::CarrierProperties::rho</qualifiedname>
+        <briefdescription>
+<para>carrier density [kg/m^3] </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierProperties.hpp" line="15" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierProperties.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structNeoFOAM_1_1lagrangian_1_1CarrierProperties_1af8d76911b7377a2294391f1b4005dc5c" prot="public" static="no" mutable="no">
+        <type>NeoN::scalar</type>
+        <definition>NeoN::scalar NeoFOAM::lagrangian::CarrierProperties::mu</definition>
+        <argsstring></argsstring>
+        <name>mu</name>
+        <qualifiedname>NeoFOAM::lagrangian::CarrierProperties::mu</qualifiedname>
+        <briefdescription>
+<para>carrier dynamic viscosity [Pa s] </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierProperties.hpp" line="16" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierProperties.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierProperties.hpp" line="13" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierProperties.hpp" bodystart="14" bodyend="17"/>
+    <listofallmembers>
+      <member refid="structNeoFOAM_1_1lagrangian_1_1CarrierProperties_1af8d76911b7377a2294391f1b4005dc5c" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::CarrierProperties</scope><name>mu</name></member>
+      <member refid="structNeoFOAM_1_1lagrangian_1_1CarrierProperties_1a84843e510828f3639d8022b2ff88e7f1" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::CarrierProperties</scope><name>rho</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

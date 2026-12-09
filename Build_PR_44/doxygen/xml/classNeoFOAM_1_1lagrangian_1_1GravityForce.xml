@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1lagrangian_1_1GravityForce" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::GravityForce</compoundname>
+    <includes refid="GravityForce_8hpp" local="no">GravityForce.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ad2f50ba7218bdedd5ed99e17b3ff9098" prot="public" static="no" mutable="no">
+        <type>NeoN::Vec3</type>
+        <definition>NeoN::Vec3 NeoFOAM::lagrangian::GravityForce::g</definition>
+        <argsstring></argsstring>
+        <name>g</name>
+        <qualifiedname>NeoFOAM::lagrangian::GravityForce::g</qualifiedname>
+        <initializer>= {0.0, 0.0, 0.0}</initializer>
+        <briefdescription>
+<para>gravity vector [m/s^2], from constant/g </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp" line="33" column="16" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp" bodystart="33" bodyend="33"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1GravityForce_1a5b9e1847237200c4bdc3237f62546df2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEON_INLINE_FUNCTION NeoN::Vec3</type>
+        <definition>NEON_INLINE_FUNCTION NeoN::Vec3 NeoFOAM::lagrangian::GravityForce::compute</definition>
+        <argsstring>(const NeoN::Vec3 &amp;, NeoN::scalar d, NeoN::scalar rhoP, const ForceContext &amp;ctx) const</argsstring>
+        <name>compute</name>
+        <qualifiedname>NeoFOAM::lagrangian::GravityForce::compute</qualifiedname>
+        <param>
+          <type>const NeoN::Vec3 &amp;</type>
+        </param>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>d</declname>
+        </param>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>rhoP</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp" line="38" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp" bodystart="38" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ae6f655ed3ef97d7db5569a884644fc77" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEON_INLINE_FUNCTION NeoN::scalar</type>
+        <definition>NEON_INLINE_FUNCTION NeoN::scalar NeoFOAM::lagrangian::GravityForce::sp</definition>
+        <argsstring>(NeoN::scalar, NeoN::scalar, const ForceContext &amp;) const</argsstring>
+        <name>sp</name>
+        <qualifiedname>NeoFOAM::lagrangian::GravityForce::sp</qualifiedname>
+        <param>
+          <type>NeoN::scalar</type>
+        </param>
+        <param>
+          <type>NeoN::scalar</type>
+        </param>
+        <param>
+          <type>const <ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp" line="52" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp" bodystart="52" bodyend="52"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp" line="29" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp" bodystart="30" bodyend="53"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1a5b9e1847237200c4bdc3237f62546df2" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::GravityForce</scope><name>compute</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ad2f50ba7218bdedd5ed99e17b3ff9098" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::GravityForce</scope><name>g</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ae6f655ed3ef97d7db5569a884644fc77" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::GravityForce</scope><name>sp</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

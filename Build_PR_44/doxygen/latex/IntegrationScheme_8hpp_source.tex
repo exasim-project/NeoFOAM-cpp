@@ -1,0 +1,44 @@
+\doxysection{Integration\+Scheme.\+hpp}
+\hypertarget{IntegrationScheme_8hpp_source}{}\label{IntegrationScheme_8hpp_source}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/lagrangian/IntegrationScheme.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/lagrangian/IntegrationScheme.hpp}}
+\mbox{\hyperlink{IntegrationScheme_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00001}00001\ \textcolor{comment}{//\ SPDX-\/License-\/Identifier:\ GPL-\/3.0-\/or-\/later}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2026\ NeoFOAM\ authors}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/NeoN.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00010}00010\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00011}00011\ \{}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00013}00013\ \textcolor{comment}{//\ Wrapper\ method\ for\ integration\ scheme,\ either\ Euler\ or\ RK2\ (Heun's\ method)}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00015}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762ef}{00015}}\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762ef}{IntegrationScheme}}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00016}00016\ \{}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00017}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762efa0a7532036415f2491bf5f952220827b8}{00017}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762efa0a7532036415f2491bf5f952220827b8}{Euler}},\ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00018}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762efaf31285b27408ceebfd949e82c843a05a}{00018}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762efaf31285b27408ceebfd949e82c843a05a}{analytical}},\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00020}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762efa993199f8fe9c7a359c71015d682dcccf}{00020}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762efa993199f8fe9c7a359c71015d682dcccf}{RK2}}\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00021}00021\ \};}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00023}00023\ \textcolor{comment}{/*\ @brief\ Map\ a\ config\ string\ to\ an\ IntegrationScheme\ enum\ value.\ */}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00024}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_acf1a45a424394281f96c9ac5695dbf84}{00024}}\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762ef}{IntegrationScheme}}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_acf1a45a424394281f96c9ac5695dbf84}{integrationSchemeFromName}}(\textcolor{keyword}{const}\ std::string\&\ name)}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00025}00025\ \{}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00026}00026\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}Euler"{}})\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762efa0a7532036415f2491bf5f952220827b8}{IntegrationScheme::Euler}};}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00027}00027\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}analytical"{}})}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762efaf31285b27408ceebfd949e82c843a05a}{IntegrationScheme::analytical}};\ \textcolor{comment}{//\ \ exact\ for\ linear\ drag\ (placeholder)\ exponential}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00029}00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ decay}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00030}00030\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}RK2"{}})\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762efa993199f8fe9c7a359c71015d682dcccf}{IntegrationScheme::RK2}};}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00032}00032\ \ \ \ \ NF\_ERROR\_EXIT(}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00033}00033\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Unknown\ particle\ integration\ scheme\ '"{}}\ +\ name\ +\ \textcolor{stringliteral}{"{}'\ (valid:\ Euler\ analytical\ RK2)"{}}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00034}00034\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00036}00036\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a326af6eab297fa1f6734e3dec22762efa0a7532036415f2491bf5f952220827b8}{IntegrationScheme::Euler}};\ \textcolor{comment}{//\ unreachable,\ silences\ compiler\ warning}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00037}00037\ \}}
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{IntegrationScheme_8hpp_source_l00039}00039\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+
+\end{DoxyCode}

@@ -1,0 +1,171 @@
+\doxysection{Neo\+FOAM\+::lagrangian\+::Particle\+Cloud Class Reference}
+\hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{}\label{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}\index{NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}}
+
+
+{\ttfamily \#include $<$Particle\+Cloud.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afe3a1666b7abcc97827f1f79381a0a56}{Particle\+Cloud}} (const Neo\+N\+::\+Executor \&\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}}, const std\+::vector$<$ Neo\+N\+::\+Vec3 $>$ \&x0, const std\+::vector$<$ Neo\+N\+::\+Vec3 $>$ \&u0, const std\+::vector$<$ Neo\+N\+::scalar $>$ \&d0, const std\+::vector$<$ Neo\+N\+::scalar $>$ \&rho0, const std\+::vector$<$ Neo\+N\+::label $>$ \&cell0)
+\item 
+Neo\+N\+::local\+Idx \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a8b615b41145159892f040531f72bbc73}{size}} () const
+\item 
+const Neo\+N\+::\+Executor \& \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{x}}
+\begin{DoxyCompactList}\small\item\em position \mbox{[}m\mbox{]} \end{DoxyCompactList}\item 
+Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Vec3 $>$ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a9cb24aafcdca27ee8f9c73c8e353c604}{U}}
+\begin{DoxyCompactList}\small\item\em velocity \mbox{[}m/s\mbox{]} \end{DoxyCompactList}\item 
+Neo\+N\+::\+Vector$<$ Neo\+N\+::scalar $>$ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adb369d66b289eee9eb0da334bd1d0afa}{d}}
+\begin{DoxyCompactList}\small\item\em diameter \mbox{[}m\mbox{]} \end{DoxyCompactList}\item 
+Neo\+N\+::\+Vector$<$ Neo\+N\+::scalar $>$ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a3fc0ac016714e6e97b6d0213e5e7d631}{rho}}
+\begin{DoxyCompactList}\small\item\em density \mbox{[}kg/m\texorpdfstring{$^\wedge$}{\string^}3\mbox{]} \end{DoxyCompactList}\item 
+Neo\+N\+::\+Vector$<$ Neo\+N\+::label $>$ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adcf894ae1993ca2aefd8e5793739db91}{cell}}
+\begin{DoxyCompactList}\small\item\em cell of the carrier mesh the particle is in \end{DoxyCompactList}\item 
+Neo\+N\+::\+Vector$<$ Neo\+N\+::label $>$ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a7ff910b410692bea8d8f4d20f47f2850}{active}}
+\begin{DoxyCompactList}\small\item\em 1 = moving, 0 = left the domain (escaped) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{ParticleCloud_8hpp_source_l00013}{13}} of file \mbox{\hyperlink{ParticleCloud_8hpp_source}{Particle\+Cloud.\+hpp}}.
+
+
+
+\label{doc-constructors}
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afe3a1666b7abcc97827f1f79381a0a56}\index{NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}!ParticleCloud@{ParticleCloud}}
+\index{ParticleCloud@{ParticleCloud}!NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}}
+\doxysubsubsection{\texorpdfstring{ParticleCloud()}{ParticleCloud()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afe3a1666b7abcc97827f1f79381a0a56} 
+Neo\+FOAM\+::lagrangian\+::\+Particle\+Cloud\+::\+Particle\+Cloud (\begin{DoxyParamCaption}\item[{const Neo\+N\+::\+Executor \&}]{exec}{, }\item[{const std\+::vector$<$ Neo\+N\+::\+Vec3 $>$ \&}]{x0}{, }\item[{const std\+::vector$<$ Neo\+N\+::\+Vec3 $>$ \&}]{u0}{, }\item[{const std\+::vector$<$ Neo\+N\+::scalar $>$ \&}]{d0}{, }\item[{const std\+::vector$<$ Neo\+N\+::scalar $>$ \&}]{rho0}{, }\item[{const std\+::vector$<$ Neo\+N\+::label $>$ \&}]{cell0}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{ParticleCloud_8hpp_source_l00018}{18}} of file \mbox{\hyperlink{ParticleCloud_8hpp_source}{Particle\+Cloud.\+hpp}}.
+
+
+
+\label{doc-func-members}
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}\index{NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}!exec@{exec}}
+\index{exec@{exec}!NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}}
+\doxysubsubsection{\texorpdfstring{exec()}{exec()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669} 
+const Neo\+N\+::\+Executor \& Neo\+FOAM\+::lagrangian\+::\+Particle\+Cloud\+::exec (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{ParticleCloud_8hpp_source_l00045}{45}} of file \mbox{\hyperlink{ParticleCloud_8hpp_source}{Particle\+Cloud.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a8b615b41145159892f040531f72bbc73}\index{NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}!size@{size}}
+\index{size@{size}!NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a8b615b41145159892f040531f72bbc73} 
+Neo\+N\+::local\+Idx Neo\+FOAM\+::lagrangian\+::\+Particle\+Cloud\+::size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{ParticleCloud_8hpp_source_l00041}{41}} of file \mbox{\hyperlink{ParticleCloud_8hpp_source}{Particle\+Cloud.\+hpp}}.
+
+
+
+\label{doc-variable-members}
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a7ff910b410692bea8d8f4d20f47f2850}\index{NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}!active@{active}}
+\index{active@{active}!NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}}
+\doxysubsubsection{\texorpdfstring{active}{active}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a7ff910b410692bea8d8f4d20f47f2850} 
+Neo\+N\+::\+Vector$<$Neo\+N\+::label$>$ Neo\+FOAM\+::lagrangian\+::\+Particle\+Cloud\+::active}
+
+
+
+1 = moving, 0 = left the domain (escaped) 
+
+
+
+Definition at line \mbox{\hyperlink{ParticleCloud_8hpp_source_l00052}{52}} of file \mbox{\hyperlink{ParticleCloud_8hpp_source}{Particle\+Cloud.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adcf894ae1993ca2aefd8e5793739db91}\index{NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}!cell@{cell}}
+\index{cell@{cell}!NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}}
+\doxysubsubsection{\texorpdfstring{cell}{cell}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adcf894ae1993ca2aefd8e5793739db91} 
+Neo\+N\+::\+Vector$<$Neo\+N\+::label$>$ Neo\+FOAM\+::lagrangian\+::\+Particle\+Cloud\+::cell}
+
+
+
+cell of the carrier mesh the particle is in 
+
+
+
+Definition at line \mbox{\hyperlink{ParticleCloud_8hpp_source_l00051}{51}} of file \mbox{\hyperlink{ParticleCloud_8hpp_source}{Particle\+Cloud.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adb369d66b289eee9eb0da334bd1d0afa}\index{NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}!d@{d}}
+\index{d@{d}!NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}}
+\doxysubsubsection{\texorpdfstring{d}{d}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adb369d66b289eee9eb0da334bd1d0afa} 
+Neo\+N\+::\+Vector$<$Neo\+N\+::scalar$>$ Neo\+FOAM\+::lagrangian\+::\+Particle\+Cloud\+::d}
+
+
+
+diameter \mbox{[}m\mbox{]} 
+
+
+
+Definition at line \mbox{\hyperlink{ParticleCloud_8hpp_source_l00049}{49}} of file \mbox{\hyperlink{ParticleCloud_8hpp_source}{Particle\+Cloud.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a3fc0ac016714e6e97b6d0213e5e7d631}\index{NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}!rho@{rho}}
+\index{rho@{rho}!NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}}
+\doxysubsubsection{\texorpdfstring{rho}{rho}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a3fc0ac016714e6e97b6d0213e5e7d631} 
+Neo\+N\+::\+Vector$<$Neo\+N\+::scalar$>$ Neo\+FOAM\+::lagrangian\+::\+Particle\+Cloud\+::rho}
+
+
+
+density \mbox{[}kg/m\texorpdfstring{$^\wedge$}{\string^}3\mbox{]} 
+
+
+
+Definition at line \mbox{\hyperlink{ParticleCloud_8hpp_source_l00050}{50}} of file \mbox{\hyperlink{ParticleCloud_8hpp_source}{Particle\+Cloud.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a9cb24aafcdca27ee8f9c73c8e353c604}\index{NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}!U@{U}}
+\index{U@{U}!NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}}
+\doxysubsubsection{\texorpdfstring{U}{U}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a9cb24aafcdca27ee8f9c73c8e353c604} 
+Neo\+N\+::\+Vector$<$Neo\+N\+::\+Vec3$>$ Neo\+FOAM\+::lagrangian\+::\+Particle\+Cloud\+::U}
+
+
+
+velocity \mbox{[}m/s\mbox{]} 
+
+
+
+Definition at line \mbox{\hyperlink{ParticleCloud_8hpp_source_l00048}{48}} of file \mbox{\hyperlink{ParticleCloud_8hpp_source}{Particle\+Cloud.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}\index{NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}!x@{x}}
+\index{x@{x}!NeoFOAM::lagrangian::ParticleCloud@{NeoFOAM::lagrangian::ParticleCloud}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d} 
+Neo\+N\+::\+Vector$<$Neo\+N\+::\+Vec3$>$ Neo\+FOAM\+::lagrangian\+::\+Particle\+Cloud\+::x}
+
+
+
+position \mbox{[}m\mbox{]} 
+
+
+
+Definition at line \mbox{\hyperlink{ParticleCloud_8hpp_source_l00047}{47}} of file \mbox{\hyperlink{ParticleCloud_8hpp_source}{Particle\+Cloud.\+hpp}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/lagrangian/\mbox{\hyperlink{ParticleCloud_8hpp}{Particle\+Cloud.\+hpp}}\end{DoxyCompactItemize}

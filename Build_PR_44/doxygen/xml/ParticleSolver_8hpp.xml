@@ -1,0 +1,330 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="ParticleSolver_8hpp" kind="file" language="C++">
+    <compoundname>ParticleSolver.hpp</compoundname>
+    <includes refid="CarrierField_8hpp" local="yes">CarrierField.hpp</includes>
+    <includes refid="CarrierProperties_8hpp" local="yes">CarrierProperties.hpp</includes>
+    <includes refid="IntegrationScheme_8hpp" local="yes">IntegrationScheme.hpp</includes>
+    <includes refid="LocateMethod_8hpp" local="yes">LocateMethod.hpp</includes>
+    <includes refid="ParticleCloud_8hpp" local="yes">ParticleCloud.hpp</includes>
+    <includes refid="TrackingMesh_8hpp" local="yes">TrackingMesh.hpp</includes>
+    <includes refid="DragModel_8hpp" local="yes">drag/DragModel.hpp</includes>
+    <includes refid="ForceModel_8hpp" local="yes">force/ForceModel.hpp</includes>
+    <includes refid="meshAdapter_8hpp" local="yes">NeoFOAM/datastructures/meshAdapter.hpp</includes>
+    <includes local="yes">volFields.H</includes>
+    <includes local="no">optional</includes>
+    <incdepgraph>
+      <node id="13">
+        <label>NeoFOAM/datastructures/meshAdapter.hpp</label>
+        <link refid="meshAdapter_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>CarrierField.hpp</label>
+        <link refid="CarrierField_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>CarrierProperties.hpp</label>
+        <link refid="CarrierProperties_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>IntegrationScheme.hpp</label>
+        <link refid="IntegrationScheme_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>LocateMethod.hpp</label>
+        <link refid="LocateMethod_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>ParticleCloud.hpp</label>
+        <link refid="ParticleCloud_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp</label>
+        <link refid="ParticleSolver_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>TrackingMesh.hpp</label>
+        <link refid="TrackingMesh_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>drag/DragModel.hpp</label>
+        <link refid="DragModel_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>SchillerNaumann.hpp</label>
+        <link refid="SchillerNaumann_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>SphereDrag.hpp</label>
+        <link refid="SphereDrag_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>StokesDrag.hpp</label>
+        <link refid="StokesDrag_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>DragForce.hpp</label>
+        <link refid="DragForce_8hpp"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>ForceContext.hpp</label>
+        <link refid="ForceContext_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>force/ForceModel.hpp</label>
+        <link refid="ForceModel_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>GravityForce.hpp</label>
+        <link refid="GravityForce_8hpp"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>NeoN/NeoN.hpp</label>
+      </node>
+      <node id="16">
+        <label>NeoN/core/executor/executor.hpp</label>
+      </node>
+      <node id="6">
+        <label>NeoN/mesh/unstructured/pointInterpolation.hpp</label>
+      </node>
+      <node id="19">
+        <label>NeoN/mesh/unstructured/trackingMesh.hpp</label>
+      </node>
+      <node id="17">
+        <label>NeoN/mesh/unstructured/unstructuredMesh.hpp</label>
+      </node>
+      <node id="14">
+        <label>functional</label>
+      </node>
+      <node id="18">
+        <label>fvMesh.H</label>
+      </node>
+      <node id="15">
+        <label>memory</label>
+      </node>
+      <node id="28">
+        <label>optional</label>
+      </node>
+      <node id="5">
+        <label>string</label>
+      </node>
+      <node id="11">
+        <label>vector</label>
+      </node>
+      <node id="4">
+        <label>volFields.H</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver" prot="public">NeoFOAM::lagrangian::ParticleSolver</innerclass>
+    <innernamespace refid="namespaceNeoFOAM">NeoFOAM</innernamespace>
+    <innernamespace refid="namespaceNeoFOAM_1_1lagrangian">NeoFOAM::lagrangian</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>GPL-3.0-or-later</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-FileCopyrightText:<sp/>2026<sp/>NeoFOAM<sp/>authors</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="CarrierField_8hpp" kindref="compound">CarrierField.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="CarrierProperties_8hpp" kindref="compound">CarrierProperties.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="IntegrationScheme_8hpp" kindref="compound">IntegrationScheme.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="LocateMethod_8hpp" kindref="compound">LocateMethod.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ParticleCloud_8hpp" kindref="compound">ParticleCloud.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="TrackingMesh_8hpp" kindref="compound">TrackingMesh.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="DragModel_8hpp" kindref="compound">drag/DragModel.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ForceModel_8hpp" kindref="compound">force/ForceModel.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="meshAdapter_8hpp" kindref="compound">NeoFOAM/datastructures/meshAdapter.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;volFields.H&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;optional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
+<codeline lineno="18"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>Orchestrates<sp/>the<sp/>Lagrangian<sp/>particle<sp/>tracking<sp/>chain.</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>The<sp/>solver<sp/>knows<sp/>the<sp/>ORDER<sp/>of<sp/>operations<sp/>(the<sp/>10<sp/>questions),</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>but<sp/>delegates<sp/>the<sp/>PHYSICS<sp/>to<sp/>the<sp/>injected<sp/>models:</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>Q1<sp/><sp/>locate<sp/>cell<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/>locateAndInterpolate():<sp/>findCell<sp/>or<sp/>walk<sp/>(LocateMethod)</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>Q2<sp/><sp/>interpolate<sp/>u_f<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/>locateAndInterpolate():<sp/>U[cell]<sp/>or<sp/>CarrierField<sp/>interpolate()</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>Q3<sp/><sp/>slip<sp/>=<sp/>u_f<sp/>-<sp/>u_p<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/>evolve()</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>Q4<sp/><sp/>Re<sp/>=<sp/>f(slip)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/>evolve()</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>Q5<sp/><sp/>cdRe<sp/>=<sp/>drag.cdRe(re)<sp/><sp/><sp/><sp/><sp/>—<sp/>DragModel</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>Q6<sp/><sp/>F<sp/>=<sp/>sum(forces)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/>ForceModels</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>Q7<sp/><sp/>a<sp/>=<sp/>F<sp/>/<sp/>m<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/>evolve()</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>Q8<sp/><sp/>integrate<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/>EulerIntegrator<sp/>/<sp/>RK2Integrator</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>Q9<sp/><sp/>track<sp/>through<sp/>mesh<sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/>(deferred:<sp/>the<sp/>next<sp/>locate<sp/>finds<sp/>the<sp/>new<sp/>cell)</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>Q10<sp/>exit<sp/>check<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/>locateAndInterpolate()</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>Every<sp/>model<sp/>is<sp/>chosen<sp/>in<sp/>the<sp/>case:<sp/>drag<sp/>law,<sp/>forces,<sp/>integration<sp/>scheme<sp/>and<sp/>the</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>locate<sp/>method.<sp/>evolve()<sp/>and<sp/>the<sp/>walk<sp/>locate<sp/>run<sp/>one<sp/>kernel<sp/>each<sp/>(one<sp/>particle<sp/>per</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/>thread)<sp/>on<sp/>the<sp/>cloud&apos;s<sp/>executor:<sp/>Serial,<sp/>CPU<sp/>or<sp/>GPU.<sp/>The<sp/>models<sp/>are<sp/>small<sp/>value</highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*<sp/>types<sp/>(no<sp/>virtual<sp/>functions),<sp/>copied<sp/>into<sp/>the<sp/>kernel.</highlight></codeline>
+<codeline lineno="39"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1aa711e505ae9d44613a7727193141afb3" kindref="member">ParticleSolver</ref></highlight></codeline>
+<codeline lineno="41"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Construct<sp/>from<sp/>models<sp/>and<sp/>carrier<sp/>properties.</highlight></codeline>
+<codeline lineno="45"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*</highlight></codeline>
+<codeline lineno="46"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>drag<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>drag<sp/>coefficient<sp/>model</highlight></codeline>
+<codeline lineno="47"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>forces<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>forces<sp/>acting<sp/>on<sp/>the<sp/>particles<sp/>(drag,<sp/>gravity,<sp/>...)</highlight></codeline>
+<codeline lineno="48"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>scheme<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>time<sp/>integration<sp/>scheme<sp/>(Euler<sp/>or<sp/>RK2)</highlight></codeline>
+<codeline lineno="49"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>carrier<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fluid<sp/>properties<sp/>(rho,<sp/>mu)</highlight></codeline>
+<codeline lineno="50"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>locate<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>locate<sp/>method<sp/>(findCell<sp/>or<sp/>walk)</highlight></codeline>
+<codeline lineno="51"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>interpolation<sp/><sp/>carrier<sp/>interpolation<sp/>for<sp/>walk<sp/>(cell<sp/>or<sp/>cellPoint);</highlight></codeline>
+<codeline lineno="52"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>findCell<sp/>always<sp/>uses<sp/>the<sp/>cell<sp/>value</highlight></codeline>
+<codeline lineno="53"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>exec<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>executor<sp/>of<sp/>the<sp/>cloud</highlight></codeline>
+<codeline lineno="54"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>mesh<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>mesh<sp/>adapter:<sp/>OpenFOAM<sp/>and<sp/>NeoN<sp/>mesh<sp/>(kept<sp/>by<sp/>reference)</highlight></codeline>
+<codeline lineno="55"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>U<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>frozen<sp/>carrier<sp/>velocity<sp/>(kept<sp/>by<sp/>reference)</highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Constructor<sp/>for<sp/>ParticleSolver<sp/>class</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59" refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1aa711e505ae9d44613a7727193141afb3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1aa711e505ae9d44613a7727193141afb3" kindref="member">ParticleSolver</ref>(</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1DragModel" kindref="compound">DragModel</ref>&amp;<sp/>drag,</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels" kindref="compound">ForceModels</ref>&amp;<sp/>forces,</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a326af6eab297fa1f6734e3dec22762ef" kindref="member">IntegrationScheme</ref><sp/>scheme,</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierProperties" kindref="compound">CarrierProperties</ref>&amp;<sp/>carrier,</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a163f4197051d4c273b34d9943deb5dbe" kindref="member">LocateMethod</ref><sp/>locate,</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" kindref="member">Interpolation</ref><sp/>interpolation,</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Executor&amp;<sp/>exec,</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1MeshAdapter" kindref="compound">MeshAdapter</ref>&amp;<sp/>mesh,</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::volVectorField&amp;<sp/>U</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Q1,<sp/>Q2,<sp/>Q10:<sp/>locate<sp/>every<sp/>particle<sp/>and<sp/>sample<sp/>the<sp/>carrier<sp/>velocity<sp/>there.</highlight></codeline>
+<codeline lineno="73"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*</highlight></codeline>
+<codeline lineno="74"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>The<sp/>carrier<sp/>velocity<sp/>is<sp/>an<sp/>argument,<sp/>not<sp/>a<sp/>member:<sp/>the<sp/>same<sp/>solver<sp/>can<sp/>be<sp/>used</highlight></codeline>
+<codeline lineno="75"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>with<sp/>a<sp/>frozen<sp/>field<sp/>(uncoupled<sp/>program)<sp/>or<sp/>with<sp/>the<sp/>air<sp/>of<sp/>the<sp/>current<sp/>time<sp/>step</highlight></codeline>
+<codeline lineno="76"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>(coupled<sp/>program),<sp/>without<sp/>being<sp/>rebuilt.</highlight></codeline>
+<codeline lineno="77"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*</highlight></codeline>
+<codeline lineno="78"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>cloud<sp/><sp/><sp/><sp/>particle<sp/>cloud<sp/>(x,<sp/>cell<sp/>and<sp/>active<sp/>are<sp/>updated)</highlight></codeline>
+<codeline lineno="79"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>uf<sp/><sp/><sp/><sp/><sp/><sp/><sp/>[out]<sp/>carrier<sp/>velocity<sp/>at<sp/>each<sp/>particle<sp/>position<sp/>[m/s]</highlight></codeline>
+<codeline lineno="80"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>uCells<sp/><sp/><sp/>carrier<sp/>velocity<sp/>in<sp/>every<sp/>mesh<sp/>cell<sp/>[m/s]<sp/>(used<sp/>by<sp/>findCell)</highlight></codeline>
+<codeline lineno="81"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@return<sp/>number<sp/>of<sp/>particles<sp/>deactivated<sp/>in<sp/>this<sp/>call</highlight></codeline>
+<codeline lineno="82"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83" refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1a5fb6d9b0b7bb3116612d4a30ed23b34f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::label<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1a5fb6d9b0b7bb3116612d4a30ed23b34f" kindref="member">locateAndInterpolate</ref>(</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud" kindref="compound">ParticleCloud</ref>&amp;<sp/>cloud,</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;&amp;<sp/>uf,</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;&amp;<sp/>uCells</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89" refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1a503516aad5abead17e972fc2ea54bc0a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1a503516aad5abead17e972fc2ea54bc0a" kindref="member">evolve</ref>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud" kindref="compound">ParticleCloud</ref>&amp;<sp/>cloud,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;&amp;<sp/>uf,<sp/>NeoN::scalar<sp/>dt)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>findCell<sp/>path:<sp/>OpenFOAM<sp/>mesh.findCell<sp/>on<sp/>the<sp/>host,<sp/>cell<sp/>value<sp/>of<sp/>uCells.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="92" refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1a314d5f7d066191d01328df26f1e6981a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::label<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1a314d5f7d066191d01328df26f1e6981a" kindref="member">locateFindCell</ref>(</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud" kindref="compound">ParticleCloud</ref>&amp;<sp/>cloud,</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;&amp;<sp/>uf,</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;&amp;<sp/>uCells</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98" refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1ad084bb4b2d7669102ccf02fd0ecadc16" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::label<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleSolver_1ad084bb4b2d7669102ccf02fd0ecadc16" kindref="member">locateWalk</ref>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud" kindref="compound">ParticleCloud</ref>&amp;<sp/>cloud,<sp/>NeoN::Vector&lt;NeoN::Vec3&gt;&amp;<sp/>uf)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1DragModel" kindref="compound">DragModel</ref><sp/>drag_;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels" kindref="compound">ForceModels</ref><sp/>forces_;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a326af6eab297fa1f6734e3dec22762ef" kindref="member">IntegrationScheme</ref><sp/>scheme_;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierProperties" kindref="compound">CarrierProperties</ref><sp/>carrier_;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a163f4197051d4c273b34d9943deb5dbe" kindref="member">LocateMethod</ref><sp/>locate_;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1MeshAdapter" kindref="compound">MeshAdapter</ref>&amp;<sp/>mesh_;</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::volVectorField&amp;<sp/>U_;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;NeoN::TrackingMesh&gt;<sp/>trackingMesh_;<sp/></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;CarrierField&gt;<sp/>carrierField_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="111"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp"/>
+  </compounddef>
+</doxygen>

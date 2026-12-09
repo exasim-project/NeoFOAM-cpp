@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1lagrangian_1_1SphereDrag" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::SphereDrag</compoundname>
+    <includes refid="SphereDrag_8hpp" local="no">SphereDrag.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1SphereDrag_1ac8bae9cc6e0150757fbc6c2181511370" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEON_INLINE_FUNCTION NeoN::scalar</type>
+        <definition>NEON_INLINE_FUNCTION NeoN::scalar NeoFOAM::lagrangian::SphereDrag::cdRe</definition>
+        <argsstring>(NeoN::scalar re) const</argsstring>
+        <name>cdRe</name>
+        <qualifiedname>NeoFOAM::lagrangian::SphereDrag::cdRe</qualifiedname>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>re</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/SphereDrag.hpp" line="26" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/SphereDrag.hpp" bodystart="26" bodyend="33"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/SphereDrag.hpp" line="21" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/SphereDrag.hpp" bodystart="22" bodyend="34"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1SphereDrag_1ac8bae9cc6e0150757fbc6c2181511370" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::SphereDrag</scope><name>cdRe</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

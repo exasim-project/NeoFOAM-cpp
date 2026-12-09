@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="DragModel_8hpp" kind="file" language="C++">
+    <compoundname>DragModel.hpp</compoundname>
+    <includes local="yes">NeoN/NeoN.hpp</includes>
+    <includes refid="SchillerNaumann_8hpp" local="yes">SchillerNaumann.hpp</includes>
+    <includes refid="SphereDrag_8hpp" local="yes">SphereDrag.hpp</includes>
+    <includes refid="StokesDrag_8hpp" local="yes">StokesDrag.hpp</includes>
+    <includedby refid="ParticleSolver_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/DragModel.hpp</label>
+        <link refid="DragModel_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>SchillerNaumann.hpp</label>
+        <link refid="SchillerNaumann_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>SphereDrag.hpp</label>
+        <link refid="SphereDrag_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>StokesDrag.hpp</label>
+        <link refid="StokesDrag_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NeoN/NeoN.hpp</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp</label>
+        <link refid="ParticleSolver_8hpp"/>
+      </node>
+      <node id="1">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/DragModel.hpp</label>
+        <link refid="DragModel_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classNeoFOAM_1_1lagrangian_1_1DragModel" prot="public">NeoFOAM::lagrangian::DragModel</innerclass>
+    <innernamespace refid="namespaceNeoFOAM">NeoFOAM</innernamespace>
+    <innernamespace refid="namespaceNeoFOAM_1_1lagrangian">NeoFOAM::lagrangian</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>GPL-3.0-or-later</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-FileCopyrightText:<sp/>2026<sp/>NeoFOAM<sp/>authors</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/NeoN.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="SchillerNaumann_8hpp" kindref="compound">SchillerNaumann.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="SphereDrag_8hpp" kindref="compound">SphereDrag.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="StokesDrag_8hpp" kindref="compound">StokesDrag.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
+<codeline lineno="13"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>Which<sp/>drag<sp/>correlation<sp/>to<sp/>use.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727b" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727b" kindref="member">DragType</ref></highlight></codeline>
+<codeline lineno="17"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="18" refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727ba34248a9bfcbd589d9b5fccb6a0ac6963" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727ba34248a9bfcbd589d9b5fccb6a0ac6963" kindref="member">sphere</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="19" refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727baea4cb7647c5507ecbe18b5ea3eb2c4eb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1SchillerNaumann" kindref="compound">SchillerNaumann</ref>,<sp/></highlight></codeline>
+<codeline lineno="20" refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727ba494c75f34b48754c9a28701cfce41fe3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727ba494c75f34b48754c9a28701cfce41fe3" kindref="member">Stokes</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="21"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>The<sp/>drag<sp/>correlation<sp/>of<sp/>the<sp/>cloud.</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>A<sp/>drag<sp/>model<sp/>answers<sp/>ONE<sp/>question:</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>what<sp/>is<sp/>the<sp/>drag<sp/>coefficient<sp/>of<sp/>this<sp/>particle<sp/>at<sp/>this<sp/>Reynolds<sp/>number?</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/>It<sp/>returns<sp/>Cd<sp/>*<sp/>Re<sp/>instead<sp/>of<sp/>Cd<sp/>(as<sp/>OpenFOAM&apos;s<sp/>SphereDragForce::CdRe):</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>Cd<sp/>=<sp/>24/Re<sp/>is<sp/>infinite<sp/>for<sp/>a<sp/>particle<sp/>at<sp/>rest<sp/>(Re<sp/>=<sp/>0),<sp/>but<sp/>Cd<sp/>*<sp/>Re<sp/>=<sp/>24</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>stays<sp/>finite,<sp/>so<sp/>a<sp/>particle<sp/>can<sp/>start<sp/>from<sp/>rest<sp/>without<sp/>giving<sp/>NaN.</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>GPU:<sp/>a<sp/>virtual<sp/>base<sp/>class<sp/>cannot<sp/>be<sp/>called<sp/>inside<sp/>a<sp/>GPU<sp/>kernel,<sp/>so<sp/>the</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>model<sp/>is<sp/>chosen<sp/>with<sp/>an<sp/>enum<sp/>and<sp/>a<sp/>switch.<sp/>DragModel<sp/>is<sp/>a<sp/>small<sp/>value</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/>type,<sp/>copied<sp/>into<sp/>the<sp/>kernel.</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>To<sp/>add<sp/>a<sp/>correlation:<sp/>write<sp/>a<sp/>class<sp/>with<sp/>a<sp/>NEON_INLINE_FUNCTION<sp/>cdRe(re),</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/>add<sp/>a<sp/>DragType<sp/>entry<sp/>and<sp/>a<sp/>case<sp/>below.</highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="classNeoFOAM_1_1lagrangian_1_1DragModel" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classNeoFOAM_1_1lagrangian_1_1DragModel" kindref="compound">DragModel</ref></highlight></codeline>
+<codeline lineno="40"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="classNeoFOAM_1_1lagrangian_1_1DragModel_1a89965043ce1991ab7aacc91ee2008570" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727b" kindref="member">DragType</ref><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1DragModel_1a89965043ce1991ab7aacc91ee2008570" kindref="member">type</ref><sp/>=<sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727ba34248a9bfcbd589d9b5fccb6a0ac6963" kindref="member">DragType::sphere</ref>;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Cd<sp/>*<sp/>Re<sp/>for<sp/>particle<sp/>Reynolds<sp/>number<sp/>Re<sp/>&gt;=<sp/>0.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION</highlight></codeline>
+<codeline lineno="47" refid="classNeoFOAM_1_1lagrangian_1_1DragModel_1a25b688328ce4d44e8e9f735a070c9f76" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::scalar<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1DragModel_1a25b688328ce4d44e8e9f735a070c9f76" kindref="member">cdRe</ref>(NeoN::scalar<sp/>re)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="48"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(<ref refid="classNeoFOAM_1_1lagrangian_1_1DragModel_1a89965043ce1991ab7aacc91ee2008570" kindref="member">type</ref>)</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727baea4cb7647c5507ecbe18b5ea3eb2c4eb" kindref="member">DragType::SchillerNaumann</ref>:</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1SchillerNaumann" kindref="compound">SchillerNaumann</ref><sp/>{}.<ref refid="classNeoFOAM_1_1lagrangian_1_1SchillerNaumann_1ac1fc3995ff4f598ba36d51db66db3b09" kindref="member">cdRe</ref>(re);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1aa16535b7b7eb08f1b0c5911ce91b727ba494c75f34b48754c9a28701cfce41fe3" kindref="member">DragType::Stokes</ref>:</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1StokesDrag" kindref="compound">StokesDrag</ref><sp/>{}.<ref refid="classNeoFOAM_1_1lagrangian_1_1StokesDrag_1ab4e35acb2c0e2f55b569d6ea827b5a9a" kindref="member">cdRe</ref>(re);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1SphereDrag" kindref="compound">SphereDrag</ref><sp/>{}.<ref refid="classNeoFOAM_1_1lagrangian_1_1SphereDrag_1ac8bae9cc6e0150757fbc6c2181511370" kindref="member">cdRe</ref>(re);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/drag/DragModel.hpp"/>
+  </compounddef>
+</doxygen>

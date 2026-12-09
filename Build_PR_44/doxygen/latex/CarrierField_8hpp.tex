@@ -1,0 +1,38 @@
+\doxysection{/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/lagrangian/\+Carrier\+Field.hpp File Reference}
+\hypertarget{CarrierField_8hpp}{}\label{CarrierField_8hpp}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/lagrangian/CarrierField.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/lagrangian/CarrierField.hpp}}
+{\ttfamily \#include "{}Neo\+N/\+Neo\+N.\+hpp"{}}\newline
+{\ttfamily \#include "{}vol\+Fields.\+H"{}}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}Neo\+N/mesh/unstructured/point\+Interpolation.\+hpp"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField}{Neo\+FOAM\+::lagrangian\+::\+Carrier\+Field}}
+\item 
+struct \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{Neo\+FOAM\+::lagrangian\+::\+Carrier\+Field\+View}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceNeoFOAM}{Neo\+FOAM}}
+\item 
+namespace \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{Neo\+FOAM\+::lagrangian}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Neo\+FOAM\+::lagrangian\+::\+Interpolation}} \{ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c}{Neo\+FOAM\+::lagrangian\+::cell}}
+, \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a}{Neo\+FOAM\+::lagrangian\+::cell\+Point}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}} \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_ac3b1784391db0617ddc91638d1239365}{Neo\+FOAM\+::lagrangian\+::interpolation\+From\+Name}} (const std\+::string \&name)
+\item 
+\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{Carrier\+Field\+View}} \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_ab4cec64d9678a4848af23203555b31a4}{Neo\+FOAM\+::lagrangian\+::view}} (const \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField}{Carrier\+Field}} \&f)
+\item 
+\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField}{Carrier\+Field}} \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_abbfa284a9f681eb90122f5c69bb79cb4}{Neo\+FOAM\+::lagrangian\+::build\+Carrier\+Field}} (const Neo\+N\+::\+Executor \&exec, const Foam\+::vol\+Vector\+Field \&U, \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}} mode)
+\item 
+NEON\+\_\+\+INLINE\+\_\+\+FUNCTION Neo\+N\+::\+Vec3 \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a27d7bd2aadcedf808d0fb47d50b9ed7c}{Neo\+FOAM\+::lagrangian\+::interpolate}} (const \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{Carrier\+Field\+View}} \&f, const Neo\+N\+::\+Tracking\+Mesh\+View \&m, const Neo\+N\+::label c, const Neo\+N\+::\+Vec3 \&x)
+\end{DoxyCompactItemize}

@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1lagrangian_1_1ForceModels" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::lagrangian::ForceModels</compoundname>
+    <includes refid="ForceModel_8hpp" local="no">ForceModel.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool NeoFOAM::lagrangian::ForceModels::useDrag</definition>
+        <argsstring></argsstring>
+        <name>useDrag</name>
+        <qualifiedname>NeoFOAM::lagrangian::ForceModels::useDrag</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>subModels/particleForces has a drag model </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" line="41" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool NeoFOAM::lagrangian::ForceModels::useGravity</definition>
+        <argsstring></argsstring>
+        <name>useGravity</name>
+        <qualifiedname>NeoFOAM::lagrangian::ForceModels::useGravity</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>subModels/particleForces has gravity </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" line="42" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a9d038d600a41267b5f9fc55bab18704b" prot="public" static="no" mutable="no">
+        <type><ref refid="classNeoFOAM_1_1lagrangian_1_1DragForce" kindref="compound">DragForce</ref></type>
+        <definition>DragForce NeoFOAM::lagrangian::ForceModels::drag</definition>
+        <argsstring></argsstring>
+        <name>drag</name>
+        <qualifiedname>NeoFOAM::lagrangian::ForceModels::drag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" line="44" column="15" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1lagrangian_1_1ForceModels_1abc81e1568769fe2100a72a0c0ad82d41" prot="public" static="no" mutable="no">
+        <type><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce" kindref="compound">GravityForce</ref></type>
+        <definition>GravityForce NeoFOAM::lagrangian::ForceModels::gravity</definition>
+        <argsstring></argsstring>
+        <name>gravity</name>
+        <qualifiedname>NeoFOAM::lagrangian::ForceModels::gravity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" line="45" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a4549c3ec727ba188b74f990ccecd629e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEON_INLINE_FUNCTION NeoN::Vec3</type>
+        <definition>NEON_INLINE_FUNCTION NeoN::Vec3 NeoFOAM::lagrangian::ForceModels::compute</definition>
+        <argsstring>(const NeoN::Vec3 &amp;up, NeoN::scalar d, NeoN::scalar rhoP, const ForceContext &amp;ctx) const</argsstring>
+        <name>compute</name>
+        <qualifiedname>NeoFOAM::lagrangian::ForceModels::compute</qualifiedname>
+        <param>
+          <type>const NeoN::Vec3 &amp;</type>
+          <declname>up</declname>
+        </param>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>d</declname>
+        </param>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>rhoP</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" line="57" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" bodystart="57" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a565019e9a36d8b3c16d525650c113c58" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEON_INLINE_FUNCTION NeoN::scalar</type>
+        <definition>NEON_INLINE_FUNCTION NeoN::scalar NeoFOAM::lagrangian::ForceModels::sp</definition>
+        <argsstring>(NeoN::scalar d, NeoN::scalar rhoP, const ForceContext &amp;ctx) const</argsstring>
+        <name>sp</name>
+        <qualifiedname>NeoFOAM::lagrangian::ForceModels::sp</qualifiedname>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>d</declname>
+        </param>
+        <param>
+          <type>NeoN::scalar</type>
+          <declname>rhoP</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" line="77" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" bodystart="77" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a55c4e2229a8a522ea1cdb6956f06fca3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int NeoFOAM::lagrangian::ForceModels::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>NeoFOAM::lagrangian::ForceModels::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" line="92" column="9" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" bodystart="92" bodyend="92"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>NeoFOAM::lagrangian::DragForce</label>
+        <link refid="classNeoFOAM_1_1lagrangian_1_1DragForce"/>
+      </node>
+      <node id="1">
+        <label>NeoFOAM::lagrangian::ForceModels</label>
+        <link refid="classNeoFOAM_1_1lagrangian_1_1ForceModels"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>drag</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>gravity</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>NeoFOAM::lagrangian::GravityForce</label>
+        <link refid="classNeoFOAM_1_1lagrangian_1_1GravityForce"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" line="37" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp" bodystart="38" bodyend="93"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a4549c3ec727ba188b74f990ccecd629e" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ForceModels</scope><name>compute</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a9d038d600a41267b5f9fc55bab18704b" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ForceModels</scope><name>drag</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1abc81e1568769fe2100a72a0c0ad82d41" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ForceModels</scope><name>gravity</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a55c4e2229a8a522ea1cdb6956f06fca3" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ForceModels</scope><name>size</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a565019e9a36d8b3c16d525650c113c58" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ForceModels</scope><name>sp</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ForceModels</scope><name>useDrag</name></member>
+      <member refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" prot="public" virt="non-virtual"><scope>NeoFOAM::lagrangian::ForceModels</scope><name>useGravity</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="ForceContext_8hpp" kind="file" language="C++">
+    <compoundname>ForceContext.hpp</compoundname>
+    <includes local="yes">NeoN/NeoN.hpp</includes>
+    <includedby refid="DragForce_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/DragForce.hpp</includedby>
+    <includedby refid="ForceModel_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp</includedby>
+    <includedby refid="GravityForce_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceContext.hpp</label>
+        <link refid="ForceContext_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NeoN/NeoN.hpp</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="4">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp</label>
+        <link refid="ParticleSolver_8hpp"/>
+      </node>
+      <node id="2">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/DragForce.hpp</label>
+        <link refid="DragForce_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceContext.hpp</label>
+        <link refid="ForceContext_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp</label>
+        <link refid="ForceModel_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp</label>
+        <link refid="GravityForce_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" prot="public">NeoFOAM::lagrangian::ForceContext</innerclass>
+    <innernamespace refid="namespaceNeoFOAM">NeoFOAM</innernamespace>
+    <innernamespace refid="namespaceNeoFOAM_1_1lagrangian">NeoFOAM::lagrangian</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>GPL-3.0-or-later</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-FileCopyrightText:<sp/>2026<sp/>NeoFOAM<sp/>authors</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/NeoN.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
+<codeline lineno="9"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>Context<sp/>passed<sp/>to<sp/>force<sp/>models.</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/>Contains<sp/>everything<sp/>a<sp/>force<sp/>model<sp/>needs<sp/>to<sp/>know<sp/>about<sp/>the<sp/>fluid</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>at<sp/>the<sp/>particle&apos;s<sp/>current<sp/>position,<sp/>plus<sp/>Cd<sp/>*<sp/>Re</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>(which<sp/>is<sp/>computed<sp/>once<sp/>per<sp/>particle<sp/>per<sp/>step<sp/>by<sp/>the<sp/>solver).</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref></highlight></codeline>
+<codeline lineno="18"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="19" refid="structNeoFOAM_1_1lagrangian_1_1ForceContext_1a4dddf56673c9376feeb236b1155aee0c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vec3<sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext_1a4dddf56673c9376feeb236b1155aee0c" kindref="member">uf</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="20" refid="structNeoFOAM_1_1lagrangian_1_1ForceContext_1a10586018cf4479b99835e9550d558f7f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::scalar<sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext_1a10586018cf4479b99835e9550d558f7f" kindref="member">cdRe</ref>;<sp/></highlight></codeline>
+<codeline lineno="21" refid="structNeoFOAM_1_1lagrangian_1_1ForceContext_1a3b71e907beac6355143df1e291bc05b0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::scalar<sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext_1a3b71e907beac6355143df1e291bc05b0" kindref="member">rhoF</ref>;<sp/></highlight></codeline>
+<codeline lineno="22" refid="structNeoFOAM_1_1lagrangian_1_1ForceContext_1a4373b1eb324d0f2c38f59148b2912005" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::scalar<sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext_1a4373b1eb324d0f2c38f59148b2912005" kindref="member">muF</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="23"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceContext.hpp"/>
+  </compounddef>
+</doxygen>

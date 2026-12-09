@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="ParticleCloud_8hpp" kind="file" language="C++">
+    <compoundname>ParticleCloud.hpp</compoundname>
+    <includes local="yes">NeoN/NeoN.hpp</includes>
+    <includes local="no">vector</includes>
+    <includedby refid="ParticleOutput_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleOutput.hpp</includedby>
+    <includedby refid="ParticleSolver_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp</label>
+        <link refid="ParticleCloud_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NeoN/NeoN.hpp</label>
+      </node>
+      <node id="3">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp</label>
+        <link refid="ParticleCloud_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleOutput.hpp</label>
+        <link refid="ParticleOutput_8hpp"/>
+      </node>
+      <node id="3">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp</label>
+        <link refid="ParticleSolver_8hpp"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud" prot="public">NeoFOAM::lagrangian::ParticleCloud</innerclass>
+    <innernamespace refid="namespaceNeoFOAM">NeoFOAM</innernamespace>
+    <innernamespace refid="namespaceNeoFOAM_1_1lagrangian">NeoFOAM::lagrangian</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>GPL-3.0-or-later</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-FileCopyrightText:<sp/>2026<sp/>NeoFOAM<sp/>authors</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/NeoN.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
+<codeline lineno="9"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Class<sp/>for<sp/>ParticleCloud<sp/>(SOA)<sp/>layout,<sp/>which<sp/>represents<sp/>a<sp/>collection<sp/>of<sp/>particles<sp/>in<sp/>a<sp/>Lagrangian</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">//<sp/>framework</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13" refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afe3a1666b7abcc97827f1f79381a0a56" kindref="member">ParticleCloud</ref></highlight></codeline>
+<codeline lineno="14"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Constructor<sp/>for<sp/>ParticleCloud<sp/>class,<sp/>initializes<sp/>the<sp/>particle<sp/>cloud<sp/>with<sp/>given<sp/>properties</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afe3a1666b7abcc97827f1f79381a0a56" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afe3a1666b7abcc97827f1f79381a0a56" kindref="member">ParticleCloud</ref>(</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Executor&amp;<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" kindref="member">exec</ref>,</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;NeoN::Vec3&gt;&amp;<sp/>x0,</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;NeoN::Vec3&gt;&amp;<sp/>u0,</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;NeoN::scalar&gt;&amp;<sp/>d0,</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;NeoN::scalar&gt;&amp;<sp/>rho0,</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;NeoN::label&gt;&amp;<sp/>cell0</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>)</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1aa9823009a338773945af2d069f663e7d" kindref="member">x</ref>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" kindref="member">exec</ref>,<sp/>x0)</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>,<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a9cb24aafcdca27ee8f9c73c8e353c604" kindref="member">U</ref>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" kindref="member">exec</ref>,<sp/>u0)</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>,<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1adb369d66b289eee9eb0da334bd1d0afa" kindref="member">d</ref>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" kindref="member">exec</ref>,<sp/>d0)</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>,<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a3fc0ac016714e6e97b6d0213e5e7d631" kindref="member">rho</ref>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" kindref="member">exec</ref>,<sp/>rho0)</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>,<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1adcf894ae1993ca2aefd8e5793739db91" kindref="member">cell</ref>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" kindref="member">exec</ref>,<sp/>cell0)</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>,<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a7ff910b410692bea8d8f4d20f47f2850" kindref="member">active</ref>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" kindref="member">exec</ref>,<sp/>static_cast&lt;<ref refid="namespaceNeoN" kindref="compound">NeoN</ref>::localIdx&gt;(x0.<ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a8b615b41145159892f040531f72bbc73" kindref="member">size</ref>()),<sp/><ref refid="namespaceNeoN" kindref="compound">NeoN</ref>::label(1))</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>n<sp/>=<sp/>x0.size();</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(u0.size()<sp/>!=<sp/>n<sp/>||<sp/>d0.size()<sp/>!=<sp/>n<sp/>||<sp/>rho0.size()<sp/>!=<sp/>n<sp/>||<sp/>cell0.size()<sp/>!=<sp/>n)</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NF_ERROR_EXIT(</highlight><highlight class="stringliteral">&quot;ParticleCloud:<sp/>x0,<sp/>u0,<sp/>d0,<sp/>rho0<sp/>and<sp/>cell0<sp/>must<sp/>have<sp/>the<sp/>same<sp/>size&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Returns<sp/>the<sp/>number<sp/>of<sp/>particles<sp/>in<sp/>the<sp/>cloud<sp/>by<sp/>returning<sp/>the<sp/>size<sp/>of<sp/>the<sp/>position<sp/>vector<sp/>x.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41" refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a8b615b41145159892f040531f72bbc73" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::localIdx<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a8b615b41145159892f040531f72bbc73" kindref="member">size</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1aa9823009a338773945af2d069f663e7d" kindref="member">x</ref>.size();<sp/>}</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Returns<sp/>the<sp/>executor<sp/>associated<sp/>with<sp/>the<sp/>particle<sp/>cloud,<sp/>which<sp/>is<sp/>the<sp/>same<sp/>as<sp/>the<sp/>executor<sp/>of</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>the<sp/>position<sp/>vector<sp/>x.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45" refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Executor&amp;<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1afed01ad2da1f87a76c7fd6083583f669" kindref="member">exec</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1aa9823009a338773945af2d069f663e7d" kindref="member">x</ref>.exec();<sp/>}</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1aa9823009a338773945af2d069f663e7d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1aa9823009a338773945af2d069f663e7d" kindref="member">x</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="48" refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a9cb24aafcdca27ee8f9c73c8e353c604" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a9cb24aafcdca27ee8f9c73c8e353c604" kindref="member">U</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="49" refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1adb369d66b289eee9eb0da334bd1d0afa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::scalar&gt;<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1adb369d66b289eee9eb0da334bd1d0afa" kindref="member">d</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="50" refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a3fc0ac016714e6e97b6d0213e5e7d631" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::scalar&gt;<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a3fc0ac016714e6e97b6d0213e5e7d631" kindref="member">rho</ref>;<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="51" refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1adcf894ae1993ca2aefd8e5793739db91" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::label&gt;<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1adcf894ae1993ca2aefd8e5793739db91" kindref="member">cell</ref>;<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="52" refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a7ff910b410692bea8d8f4d20f47f2850" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::label&gt;<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ParticleCloud_1a7ff910b410692bea8d8f4d20f47f2850" kindref="member">active</ref>;<sp/></highlight></codeline>
+<codeline lineno="53"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleCloud.hpp"/>
+  </compounddef>
+</doxygen>

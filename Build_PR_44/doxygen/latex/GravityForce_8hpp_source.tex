@@ -1,0 +1,61 @@
+\doxysection{Gravity\+Force.\+hpp}
+\hypertarget{GravityForce_8hpp_source}{}\label{GravityForce_8hpp_source}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp}}
+\mbox{\hyperlink{GravityForce_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00001}00001\ \textcolor{comment}{//\ SPDX-\/License-\/Identifier:\ GPL-\/3.0-\/or-\/later}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2026\ NeoFOAM\ authors}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ForceContext_8hpp}{ForceContext.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00008}00008\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00009}00009\ \{}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00011}00011\ \textcolor{comment}{/*\ @brief\ Gravity\ +\ buoyancy\ force\ on\ a\ rigid\ sphere.}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00012}00012\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00013}00013\ \textcolor{comment}{\ *\ \ \ \ \ F\_G\ =\ (rho\_p\ -\/\ rho\_f)\ *\ V\_p\ *\ g}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00014}00014\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00015}00015\ \textcolor{comment}{\ *\ where:}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00016}00016\ \textcolor{comment}{\ *\ \ \ \ \ V\_p\ \ \ =\ pi\ *\ d\string^3\ /\ 6\ \ \ \ \ \ \ (volume\ of\ the\ sphere)}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00017}00017\ \textcolor{comment}{\ *\ \ \ \ \ g\ \ \ \ \ =\ gravity\ vector\ \ \ \ \ (from\ constant/g,\ e.g.\ (0,\ 0,\ -\/9.81)\ m/s\string^2)}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00018}00018\ \textcolor{comment}{\ *\ \ \ \ \ rho\_p\ =\ particle\ density}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00019}00019\ \textcolor{comment}{\ *\ \ \ \ \ rho\_f\ =\ fluid\ density\ \ \ \ \ \ (buoyancy\ correction)}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00020}00020\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00021}00021\ \textcolor{comment}{\ *\ If\ rho\_p\ >\ rho\_f,\ the\ net\ force\ points\ in\ the\ direction\ of\ g}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00022}00022\ \textcolor{comment}{\ *\ (the\ particle\ sinks\ /\ falls).}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00023}00023\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00024}00024\ \textcolor{comment}{\ *\ If\ rho\_p\ <\ rho\_f,\ the\ net\ force\ points\ opposite\ to\ g}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00025}00025\ \textcolor{comment}{\ *\ (the\ particle\ rises,\ e.g.\ a\ bubble).}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00026}00026\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00027}00027\ \textcolor{comment}{\ *\ Callable\ on\ the\ GPU\ (NEON\_INLINE\_FUNCTION).}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00028}00028\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00029}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce}{00029}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce}{GravityForce}}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00030}00030\ \{}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00031}00031\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00033}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce_ad2f50ba7218bdedd5ed99e17b3ff9098}{00033}}\ \ \ \ \ NeoN::Vec3\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce_ad2f50ba7218bdedd5ed99e17b3ff9098}{g}}\ =\ \{0.0,\ 0.0,\ 0.0\};\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00035}00035\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Compute\ gravity\ +\ buoyancy\ force\ on\ one\ particle.\ */}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00036}00036\ \ \ \ \ NEON\_INLINE\_FUNCTION}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00037}00037\ \ \ \ \ NeoN::Vec3}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00038}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce_a5b9e1847237200c4bdc3237f62546df2}{00038}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce_a5b9e1847237200c4bdc3237f62546df2}{compute}}(\textcolor{keyword}{const}\ NeoN::Vec3\&,\ NeoN::scalar\ d,\ NeoN::scalar\ rhoP,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}\&\ ctx)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00039}00039\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Volume\ of\ the\ sphere}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00041}00041\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::scalar\ vol\ =\ M\_PI\ *\ d\ *\ d\ *\ d\ /\ 6.0;}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Net\ density\ difference\ (particle\ minus\ fluid)}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00044}00044\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::scalar\ drho\ =\ rhoP\ -\/\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a3b71e907beac6355143df1e291bc05b0}{rhoF}};}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ F\ =\ (rho\_p\ -\/\ rho\_f)\ *\ V\ *\ g}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce_ad2f50ba7218bdedd5ed99e17b3ff9098}{g}}\ *\ (drho\ *\ vol);}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00048}00048\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00050}00050\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Gravity\ does\ not\ depend\ on\ the\ slip:\ fully\ explicit,\ Sp\ =\ 0.\ */}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00051}00051\ \ \ \ \ NEON\_INLINE\_FUNCTION}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00052}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce_ae6f655ed3ef97d7db5569a884644fc77}{00052}}\ \ \ \ \ NeoN::scalar\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce_ae6f655ed3ef97d7db5569a884644fc77}{sp}}(NeoN::scalar,\ NeoN::scalar,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}\&)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ 0.0;\ \}}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00053}00053\ \};}
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{GravityForce_8hpp_source_l00055}00055\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+
+\end{DoxyCode}
