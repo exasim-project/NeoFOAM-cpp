@@ -226,6 +226,80 @@ TEST_CASE("PressureVelocityCoupling")
         REQUIRE_THAT(nfrAtU, EqualsInternal(rAtURef, ApproxScalar(1e-12)));
     }
 
+    SECTION("consistentRAtU as simpleFoam's SIMPLEC" + execName)
+    {
+        // grad(p) set to the limited entry, so the HbyA correction is checked to use the
+        // configured gradient as fvc::grad(p) does, not a plain Gauss one
+        auto& gradSchemes = rt.fvSchemesDict.subDict("gradSchemes");
+        gradSchemes.insert("grad(p)", gradSchemes.get<NeoN::TokenList>("limited"));
+
+        // simpleFoam/pEqn.H with `consistent yes`; the corrections are compared, as HbyA itself
+        // is covered by the HbyA section
+        Foam::volScalarField forAU("rAU", 1.0 / ofUEqn.A());
+        Foam::volScalarField ofrAtU("rAtU", 1.0 / (1.0 / forAU - ofUEqn.H1()));
+        Foam::surfaceScalarField ofDPhi(
+            "dPhi",
+            fvc::interpolate(ofrAtU - forAU) * fvc::snGrad(ofp) * mesh.magSf()
+        );
+        Foam::volVectorField ofGradP("gradP", fvc::grad(ofp, "limited"));
+        Foam::volVectorField ofDHbyA("dHbyA", -(forAU - ofrAtU) * ofGradP);
+        // the limiter is active, so a Gauss gradient would not pass
+        REQUIRE(Foam::max(Foam::mag(ofGradP - fvc::grad(ofp, "grad(T)"))).value() > 1e-3);
+
+        nfUEqn.assemble();
+        auto [nfrAU, nfHbyA] = nf::computeRAUandHByA(nfUEqn);
+        auto nfPhiHbyA = nf::flux(nfHbyA);
+        const auto phi0 = nfPhiHbyA.internalVector().copyToHost();
+        const auto hByA0 = nfHbyA.internalVector().copyToHost();
+
+        // plain SIMPLE: rAU, nothing corrected
+        auto nfrAUSame = nf::consistentRAtU(false, nfUEqn, nfrAU, nfPhiHbyA, nfHbyA, nfP, rt);
+        REQUIRE_THAT(nfrAUSame, EqualsInternal(forAU, ApproxScalar(1e-15)));
+        {
+            const auto phiSame = nfPhiHbyA.internalVector().copyToHost();
+            const auto hByASame = nfHbyA.internalVector().copyToHost();
+            for (NeoN::localIdx i = 0; i < phiSame.size(); ++i)
+            {
+                REQUIRE(phiSame.view()[i] == phi0.view()[i]);
+            }
+            for (NeoN::localIdx i = 0; i < hByASame.size(); ++i)
+            {
+                REQUIRE(hByASame.view()[i] == hByA0.view()[i]);
+            }
+        }
+
+        auto nfrAtU = nf::consistentRAtU(true, nfUEqn, nfrAU, nfPhiHbyA, nfHbyA, nfP, rt);
+        REQUIRE_THAT(nfrAtU, EqualsInternal(ofrAtU, ApproxScalar(1e-12)));
+
+        // internal faces and cells only: rAtU's boundary values differ legitimately, see rAtU
+        const auto phi1Host = nfPhiHbyA.internalVector().copyToHost();
+        const auto hByA1Host = nfHbyA.internalVector().copyToHost();
+        const auto [phiA, phiB, hA, hB] =
+            std::tuple(phi0.view(), phi1Host.view(), hByA0.view(), hByA1Host.view());
+        const auto& dPhi = ofDPhi.primitiveField();
+        const auto& dHbyA = ofDHbyA.primitiveField();
+        const NeoN::scalar dPhiScale = Foam::gMax(Foam::mag(dPhi));
+        const NeoN::scalar dHbyAScale = Foam::gMax(Foam::mag(dHbyA));
+        REQUIRE(dPhiScale > 0.0);
+        REQUIRE(dHbyAScale > 0.0);
+        for (Foam::label facei = 0; facei < dPhi.size(); ++facei)
+        {
+            REQUIRE(
+                phiB[facei] - phiA[facei] == Catch::Approx(dPhi[facei]).margin(1e-12 * dPhiScale)
+            );
+        }
+        for (Foam::label celli = 0; celli < dHbyA.size(); ++celli)
+        {
+            for (int d = 0; d < 3; ++d)
+            {
+                REQUIRE(
+                    hB[celli][d] - hA[celli][d]
+                    == Catch::Approx(dHbyA[celli][d]).margin(1e-12 * dHbyAScale)
+                );
+            }
+        }
+    }
+
     SECTION("relaxedRAU" + execName)
     {
         // OF-parity for the matrix-under-relaxed momentum system.

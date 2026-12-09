@@ -99,27 +99,50 @@ computeRAtU(PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU);
 
 /* @brief SIMPLEC flux correction: phiHbyA += interpolate(rAtU - rAU)*snGrad(p)*magSf.
  *
- * The face-normal gradient scheme is resolved from the snGradSchemes subdict of fvSchemes,
- * as fvc::snGrad(p) does. Applied to internal and non-processor boundary faces.
+ * As fvc::interpolate and fvc::snGrad in simpleFoam/pEqn.H: rAtU - rAU is interpolated with the
+ * interpolationSchemes default (OpenFOAM's expression name has no entry of its own) and the
+ * face-normal gradient scheme is the snGradSchemes entry for p, else default. Applied to
+ * internal and non-processor boundary faces.
  */
 void addConsistentFluxCorrection(
     nnfvcc::SurfaceField<scalar>& phiHbyA,
     const nnfvcc::VolumeField<scalar>& rAU,
     const nnfvcc::VolumeField<scalar>& rAtU,
     const nnfvcc::VolumeField<scalar>& p,
-    const NeoN::Dictionary& fvSchemes
+    RunTime& runTime
 );
 
 /* @brief SIMPLEC HbyA correction: hByA -= (rAU - rAtU)*grad(p).
  *
- * At convergence, combined with U = HbyA - rAtU*grad(p), this recovers
+ * grad(p) uses the gradSchemes entry for p (RunTime::gradScheme), as fvc::grad(p) and
+ * updateVelocity. At convergence, combined with U = HbyA - rAtU*grad(p), this recovers
  * U = HbyA0 - rAU*grad(p), matching the plain-SIMPLE velocity corrector.
  */
 void subtractConsistentHbyA(
     nnfvcc::VolumeField<Vec3>& hByA,
     const nnfvcc::VolumeField<scalar>& rAU,
     const nnfvcc::VolumeField<scalar>& rAtU,
-    const nnfvcc::VolumeField<scalar>& p
+    const nnfvcc::VolumeField<scalar>& p,
+    RunTime& runTime
+);
+
+/* @brief The pressure equation's reciprocal diagonal: SIMPLEC's rAtU when @p consistent, else rAU.
+ *
+ * The `if (simple.consistent())` block of simpleFoam/pEqn.H, called after adjustPhi. SIMPLEC
+ * (`consistent yes` in the SIMPLE dict) replaces rAU = 1/A by rAtU = 1/(1/rAU - H1), which
+ * includes the neighbour coefficients, so the pressure needs little or no under-relaxation.
+ * To keep the converged solution that of SIMPLE, phiHbyA and hByA are corrected with
+ * addConsistentFluxCorrection and subtractConsistentHbyA. Without @p consistent this returns
+ * rAU and leaves phiHbyA and hByA unchanged.
+ */
+nnfvcc::VolumeField<scalar> consistentRAtU(
+    bool consistent,
+    PDESolver<Vec3>& UEqn,
+    const nnfvcc::VolumeField<scalar>& rAU,
+    nnfvcc::SurfaceField<scalar>& phiHbyA,
+    nnfvcc::VolumeField<Vec3>& hByA,
+    const nnfvcc::VolumeField<scalar>& p,
+    RunTime& runTime
 );
 
 /* @brief Updates the face flux: phi = phiHbyA - pEqn.flux().

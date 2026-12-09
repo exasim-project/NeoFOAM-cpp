@@ -18,7 +18,6 @@
 #include "NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp"
 #include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
 #include "NeoN/finiteVolume/cellCentred/interpolation/surfaceInterpolation.hpp"
-#include "NeoN/finiteVolume/cellCentred/operators/gaussGreenGrad.hpp"
 #include "NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp"
 #include "NeoN/linearAlgebra/matrix.hpp"
 
@@ -408,7 +407,7 @@ void addConsistentFluxCorrection(
     const nnfvcc::VolumeField<scalar>& rAU,
     const nnfvcc::VolumeField<scalar>& rAtU,
     const nnfvcc::VolumeField<scalar>& p,
-    const NeoN::Dictionary& fvSchemes
+    RunTime& runTime
 )
 {
     const auto exec = phiHbyA.exec();
@@ -424,11 +423,15 @@ void addConsistentFluxCorrection(
     }
     drAU.correctBoundaryConditions();
 
-    auto linear =
-        nnfvcc::SurfaceInterpolation<scalar>(exec, mesh, NeoN::TokenList({std::string("linear")}));
-    auto drAUf = linear.interpolate(drAU);
+    // fvc::interpolate(rAtU() - rAU): the interpolationSchemes default, as no entry names
+    // OpenFOAM's expression
+    auto drAUf = interpolate(runTime, drAU);
 
-    auto sng = nnfvcc::FaceNormalGradient<scalar>(exec, mesh, readSnGradScheme(fvSchemes, p.name));
+    auto sng = nnfvcc::FaceNormalGradient<scalar>(
+        exec,
+        mesh,
+        readSnGradScheme(runTime.fvSchemesDict, p.name)
+    );
     auto snGradP = sng.faceNormalGrad(p);
 
     const auto nInternalFaces = mesh.nInternalFaces();
@@ -471,10 +474,12 @@ void subtractConsistentHbyA(
     nnfvcc::VolumeField<Vec3>& hByA,
     const nnfvcc::VolumeField<scalar>& rAU,
     const nnfvcc::VolumeField<scalar>& rAtU,
-    const nnfvcc::VolumeField<scalar>& p
+    const nnfvcc::VolumeField<scalar>& p,
+    RunTime& runTime
 )
 {
-    auto gradP = nnfvcc::GaussGreenGrad(p.exec(), p.mesh()).grad(p);
+    // fvc::grad(p): the configured gradSchemes entry, as updateVelocity
+    auto gradP = gradScheme(runTime, "grad(" + p.name + ")").grad(p, NeoN::dsl::Coeff {});
     const auto [iHbyA, iRAU, iRAtU, iGradP] = views(
         hByA.internalVector(),
         rAU.internalVector(),
@@ -485,6 +490,27 @@ void subtractConsistentHbyA(
         return iHbyA[celli] - (iRAU[celli] - iRAtU[celli]) * iGradP[celli];
     });
     hByA.correctBoundaryConditions();
+}
+
+
+nnfvcc::VolumeField<scalar> consistentRAtU(
+    bool consistent,
+    PDESolver<Vec3>& UEqn,
+    const nnfvcc::VolumeField<scalar>& rAU,
+    nnfvcc::SurfaceField<scalar>& phiHbyA,
+    nnfvcc::VolumeField<Vec3>& hByA,
+    const nnfvcc::VolumeField<scalar>& p,
+    RunTime& runTime
+)
+{
+    if (!consistent)
+    {
+        return rAU;
+    }
+    auto rAtU = computeRAtU(UEqn, rAU);
+    addConsistentFluxCorrection(phiHbyA, rAU, rAtU, p, runTime);
+    subtractConsistentHbyA(hByA, rAU, rAtU, p, runTime);
+    return rAtU;
 }
 
 

@@ -8,33 +8,23 @@
     auto [crAU, hByA] = nf::computeRAUandHByA(UEqn, uSolver);
     nf::constrainHbyA(U, p, hByA);
 
-    // SIMPLEC: rAtU absorbs off-diagonal coupling; for plain SIMPLE crAtU == crAU.
-    // TODO 6: what is this, can this be handled as part of the NeoFOAM library instead
-    // of the solver
-    const bool consistent = simple.consistent();
-    fvcc::VolumeField<NeoN::scalar> crAtU = consistent ? nf::computeRAtU(UEqn, crAU) : crAU;
+    auto phiHbyA = nf::flux(hByA);
+    // balance the boundary fluxes when p needs a reference, as OpenFOAM's adjustPhi
+    nf::adjustPhi(phiHbyA, U, p);
+
+    // SIMPLEC with `consistent yes`: rAtU = 1/(1/rAU - H1), with phiHbyA and hByA corrected
+    // to keep the SIMPLE solution; rAU otherwise
+    auto crAtU = nf::consistentRAtU(simple.consistent(), UEqn, crAU, phiHbyA, hByA, p, rt);
 
     // interpolationSchemes interpolate(rAtU) with SIMPLEC, else interpolate(rAU), else default,
     // as fvc::interpolate
     auto rAU = nf::interpolate(rt, crAtU);
     rAU.name = "rAUf";
 
-    auto phiHbyA = nf::flux(hByA);
-    // balance the boundary fluxes when p needs a reference, as OpenFOAM's adjustPhi
-    nf::adjustPhi(phiHbyA, U, p);
-
-    // No constrainPressure(p, U, phiHbyA, rAU): it sets the gradient of fixedFluxPressure
-    // patches of p to (phiHbyA - Sf & U)/(magSf*rAUf), which is zero in this solver because
+    // No constrainPressure(p, U, phiHbyA, rAtU): it sets the gradient of fixedFluxPressure
+    // patches of p to (phiHbyA - Sf & U)/(magSf*rAtUf), which is zero in this solver because
     // phiHbyA equals Sf & U on fixed-velocity patches (no MRF or body forces). NeoFOAM has no
     // constrainPressure yet, so a fixedFluxPressure patch keeps a zero gradient.
-
-    // TODO 6: what is this, can this be handled as part of the NeoFOAM library instead
-    // of the solver
-    if (consistent)
-    {
-        nf::addConsistentFluxCorrection(phiHbyA, crAU, crAtU, p, rt.fvSchemesDict);
-        nf::subtractConsistentHbyA(hByA, crAU, crAtU, p);
-    }
 
     while (simple.correctNonOrthogonal())
     {
