@@ -59,12 +59,6 @@ int main(int argc, char* argv[])
 
         turb->validate(U);
 
-        // TODO 0: surface interpolation also instantiated in turbulence model -> doubled?!
-        auto surfInterpol = fvcc::SurfaceInterpolation<NeoN::scalar>(
-            rt.exec,
-            rt.nfMesh,
-            NeoN::TokenList({std::string("linear")})
-        );
         NeoN::scalar cumulativeContErr = 0.0;
 
         // as OpenFOAM's createFvOptions.H; only supported option types are applied

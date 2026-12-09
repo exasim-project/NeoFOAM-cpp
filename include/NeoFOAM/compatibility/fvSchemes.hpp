@@ -47,6 +47,20 @@ std::unique_ptr<fvcc::GradOperatorFactory<NeoN::Vec3>> makeGradOperator(
 );
 
 /**
+ * @brief The interpolationSchemes scheme for @p interpolateEntry, as OpenFOAM's
+ * fvSchemes::interpolationScheme.
+ *
+ * Looks up @p interpolateEntry (e.g. "interpolate(rAU)") in the interpolationSchemes
+ * sub-dict, falling back to the "default" entry, and finally to "linear" when the case
+ * defines neither. The tokens are ready for NeoN's SurfaceInterpolation.
+ *
+ * @param fvSchemes         Mapped fvSchemes dictionary (see mapFvSchemes).
+ * @param interpolateEntry  The interpolationSchemes key, e.g. "interpolate(rAU)".
+ */
+NeoN::TokenList
+interpolationSchemeTokens(const NeoN::Dictionary& fvSchemes, const std::string& interpolateEntry);
+
+/**
  * @brief Fill a missing "ddt(<fieldName>)" entry in ddtSchemes from its "default" entry.
  *
  * NeoN's DdtOperator only looks up the field-specific key. A "default none" entry is not

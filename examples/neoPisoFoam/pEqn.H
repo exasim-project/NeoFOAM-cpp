@@ -7,7 +7,8 @@ NeoN::Logging::info("PISO loop");
 auto [crAU, hByA] = nf::computeRAUandHByA(UEqn, uSolver);
 nf::constrainHbyA(U, p, hByA);
 
-nnfvcc::SurfaceField<NeoN::scalar> rAU = surfInterpol.interpolate(crAU);
+// interpolationSchemes interpolate(rAU), else default, as fvc::interpolate(rAU)
+auto rAU = nf::interpolate(rt, crAU);
 rAU.name = "rAUf";
 
 auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);

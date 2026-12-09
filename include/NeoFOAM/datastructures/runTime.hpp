@@ -9,7 +9,9 @@
 #include "NeoN/core/executor/executor.hpp"
 #include "NeoN/core/mpi/environment.hpp"
 #include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp"
 #include "NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"
+#include "NeoN/finiteVolume/cellCentred/interpolation/surfaceInterpolation.hpp"
 #include "NeoN/finiteVolume/cellCentred/operators/ddtOperator.hpp"
 #include "NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp"
 #include "NeoN/mesh/unstructured/unstructuredMesh.hpp"
@@ -45,6 +47,10 @@ struct RunTime
     std::unique_ptr<DatabaseWrapper> dbWrapper; ///< Registers db in Foam::Time objectRegistry
     /// Gradient operators built from gradSchemes, keyed by entry ("grad(p)"), see gradScheme()
     std::map<std::string, std::shared_ptr<fvcc::GradOperatorFactory<NeoN::Vec3>>> gradOps;
+    /// Scalar interpolations built from interpolationSchemes, keyed by entry
+    /// ("interpolate(rAU)"), see interpolationScheme()
+    std::map<std::string, std::shared_ptr<fvcc::SurfaceInterpolation<NeoN::scalar>>>
+        interpolationOps;
 };
 
 
@@ -70,6 +76,40 @@ inline const fvcc::GradOperatorFactory<NeoN::Vec3>&
 gradScheme(RunTime& runTime, const std::string& gradEntry)
 {
     return *gradSchemePtr(runTime, gradEntry);
+}
+
+
+/**@brief Returns the interpolationSchemes-configured scalar interpolation for
+ * @p interpolateEntry, see interpolationSchemeTokens().
+ *
+ * Built on first use and cached, as gradScheme(): lazy because solvers overwrite
+ * fvSchemesDict with mapFvSchemes() after the RunTime is created.
+ */
+inline const fvcc::SurfaceInterpolation<NeoN::scalar>&
+interpolationScheme(RunTime& runTime, const std::string& interpolateEntry)
+{
+    auto& op = runTime.interpolationOps[interpolateEntry];
+    if (!op)
+    {
+        op = std::make_shared<fvcc::SurfaceInterpolation<NeoN::scalar>>(
+            runTime.exec,
+            runTime.nfMesh,
+            interpolationSchemeTokens(runTime.fvSchemesDict, interpolateEntry)
+        );
+    }
+    return *op;
+}
+
+/**@brief Interpolate @p field to the faces, as OpenFOAM's fvc::interpolate(field).
+ *
+ * The scheme is the interpolationSchemes entry "interpolate(<field.name>)", else "default".
+ * Schemes that need a face flux (upwind, linearUpwind, ...) are not supported here, as in
+ * OpenFOAM's fvc::interpolate without a flux.
+ */
+inline fvcc::SurfaceField<NeoN::scalar>
+interpolate(RunTime& runTime, const fvcc::VolumeField<NeoN::scalar>& field)
+{
+    return interpolationScheme(runTime, "interpolate(" + field.name + ")").interpolate(field);
 }
 
 

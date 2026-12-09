@@ -416,6 +416,40 @@ TEST_CASE("fvSolution relaxation lookup")
 // Two rewrites need covering, both of which silently degrade the convection term when missing:
 // linearUpwind's reconstruction gradient arrives as a *key* into gradSchemes, and limitedLinear's
 // limiter gradient is not in its spec at all (OpenFOAM looks it up as grad(<field>)).
+TEST_CASE("fvSchemes interpolationSchemes")
+{
+    using NeoN::TokenList;
+
+    auto firstWord = [](const TokenList& tl)
+    {
+        TokenList copy(tl);
+        return std::any_cast<std::string>(copy.tokens().front());
+    };
+
+    SECTION("without interpolationSchemes the scheme is linear")
+    {
+        REQUIRE(firstWord(NeoFOAM::interpolationSchemeTokens({}, "interpolate(rAU)")) == "linear");
+    }
+
+    NeoN::Dictionary interpolationSchemes;
+    interpolationSchemes.insert("default", std::string("defaultScheme"));
+    NeoN::Dictionary schemes;
+
+    SECTION("the field's entry takes precedence over default")
+    {
+        interpolationSchemes.insert("interpolate(rAU)", TokenList({std::string("rAUScheme")}));
+        schemes.insert("interpolationSchemes", interpolationSchemes);
+        REQUIRE(
+            firstWord(NeoFOAM::interpolationSchemeTokens(schemes, "interpolate(rAU)"))
+            == "rAUScheme"
+        );
+        REQUIRE(
+            firstWord(NeoFOAM::interpolationSchemeTokens(schemes, "interpolate(rAtU)"))
+            == "defaultScheme"
+        );
+    }
+}
+
 TEST_CASE("fvSchemes")
 {
     using NeoN::TokenList;

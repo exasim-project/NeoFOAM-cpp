@@ -120,6 +120,21 @@ TEST_CASE("PressureVelocityCoupling")
         REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, ApproxScalar(1e-15)));
     }
 
+    SECTION("interpolate rAU as fvc::interpolate" + execName)
+    {
+        Foam::volScalarField forAU("rAU", 1.0 / ofUEqn.A());
+        Foam::surfaceScalarField ofrAUf("rAUf", fvc::interpolate(forAU));
+
+        nfUEqn.assemble();
+        auto nfrAU = nf::computeRAU(nfUEqn);
+        // the setup's interpolationSchemes only has a default (linear) for interpolate(rAU)
+        auto nfrAUf = nf::interpolate(rt, nfrAU);
+
+        REQUIRE(rt.interpolationOps.contains("interpolate(rAU)"));
+        REQUIRE_THAT(nfrAUf, EqualsInternal(ofrAUf, ApproxScalar(1e-15)));
+        REQUIRE_THAT(nfrAUf.boundaryData(), EqualsBoundary(ofrAUf, ApproxScalar(1e-15)));
+    }
+
     SECTION("rAU assembles an unassembled PDE" + execName)
     {
         // momentum predictor off: no assemble/solve before computeRAU

@@ -89,13 +89,6 @@ int main(int argc, char* argv[])
         // viscous-stress term sees correct proc-boundary gradients in parallel runs.
         localGradU.correctBoundaryConditions();
 
-        // Hoist the surface interpolation once to avoid re-constructing it per inner corrector.
-        auto surfInterpol = fvcc::SurfaceInterpolation<NeoN::scalar>(
-            rt.exec,
-            rt.nfMesh,
-            NeoN::TokenList({std::string("linear")})
-        );
-
         NeoN::scalar cumulativeContErr = 0.0;
 
         // as OpenFOAM's createFvOptions.H; only supported option types are applied

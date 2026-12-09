@@ -14,7 +14,9 @@
     const bool consistent = simple.consistent();
     fvcc::VolumeField<NeoN::scalar> crAtU = consistent ? nf::computeRAtU(UEqn, crAU) : crAU;
 
-    fvcc::SurfaceField<NeoN::scalar> rAU = surfInterpol.interpolate(crAtU);
+    // interpolationSchemes interpolate(rAtU) with SIMPLEC, else interpolate(rAU), else default,
+    // as fvc::interpolate
+    auto rAU = nf::interpolate(rt, crAtU);
     rAU.name = "rAUf";
 
     auto phiHbyA = nf::flux(hByA);

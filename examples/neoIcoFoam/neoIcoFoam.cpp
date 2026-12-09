@@ -108,12 +108,8 @@ int main(int argc, char* argv[])
                 auto [crAU, hByA] = nf::computeRAUandHByA(UEqn, uSolver);
                 nf::constrainHbyA(U, p, hByA);
 
-                nn::SurfaceField<NeoN::scalar> rAU = nn::SurfaceInterpolation<NeoN::scalar>(
-                                                         rt.exec,
-                                                         rt.nfMesh,
-                                                         NeoN::TokenList({std::string("linear")})
-                )
-                                                         .interpolate(crAU);
+                // interpolationSchemes interpolate(rAU), else default, as fvc::interpolate(rAU)
+                auto rAU = nf::interpolate(rt, crAU);
                 // TODO 7: can we set the name at construction?
                 rAU.name = "rAUf";
 

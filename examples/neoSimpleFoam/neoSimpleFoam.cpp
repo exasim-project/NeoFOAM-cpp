@@ -64,11 +64,6 @@ int main(int argc, char* argv[])
 
         turb->validate(U);
 
-        auto surfInterpol = fvcc::SurfaceInterpolation<NeoN::scalar>(
-            rt.exec,
-            rt.nfMesh,
-            NeoN::TokenList({std::string("linear")})
-        );
         NeoN::scalar cumulativeContErr = 0.0;
 
         // solve UEqn and pEqn, which are built from their expressions alone and bound here
