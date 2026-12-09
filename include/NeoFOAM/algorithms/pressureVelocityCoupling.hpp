@@ -31,6 +31,32 @@ void constrainHbyA(
     nnfvcc::VolumeField<Vec3>& HbyA
 );
 
+/* @brief Does @p p need a reference level, as OpenFOAM's GeometricField::needReference()?
+ *
+ * True when no patch on any rank fixes its value, i.e. the pressure equation is pure Neumann
+ * and determined only up to a constant.
+ */
+bool needReference(const nnfvcc::VolumeField<scalar>& p);
+
+/* @brief Balance the boundary fluxes of @p phi, as OpenFOAM's adjustPhi(phi, U, p).
+ *
+ * Only acts when @p p needs a reference (see needReference): a pure Neumann pressure
+ * equation is only solvable when the boundary fluxes balance. Sums the inflow, the outflow
+ * through patches where U fixes its value, and the outflow through the other ("adjustable")
+ * patches -- inletOutlet ones included -- and scales the adjustable outflow so that outflow
+ * equals inflow. Processor and empty patches are skipped, as OpenFOAM skips coupled patches
+ * and empty patches have no faces there. Errors when an imbalance remains and there is no
+ * adjustable outflow to absorb it.
+ *
+ * @return As OpenFOAM: true when p needs a reference and the boundary carries no flux at all
+ * (a closed domain), else false.
+ */
+bool adjustPhi(
+    nnfvcc::SurfaceField<scalar>& phi,
+    const nnfvcc::VolumeField<Vec3>& U,
+    const nnfvcc::VolumeField<scalar>& p
+);
+
 /* @brief Inverse of the assembled momentum matrix diagonal: rAU = 1/diag.
  *
  * Assembles (and relaxes) @p expr first unless it is already assembled, see

@@ -13,9 +13,13 @@ rAU.name = "rAUf";
 
 auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);
 
-// TODO additionally missing:
-// TODO adjustPhi(phiHbyA, U, p);
-// TODO constrainPressure(p, U, phiHbyA, rAU);
+// balance the boundary fluxes when p needs a reference, as OpenFOAM's adjustPhi
+nf::adjustPhi(phiHbyA, U, p);
+
+// No constrainPressure(p, U, phiHbyA, rAU): it sets the gradient of fixedFluxPressure
+// patches of p to (phiHbyA - Sf & U)/(magSf*rAUf), which is zero in this solver because
+// phiHbyA equals Sf & U on fixed-velocity patches (no MRF or body forces). NeoFOAM has no
+// constrainPressure yet, so a fixedFluxPressure patch keeps a zero gradient.
 
 // Non-orthogonal pressure corrector loop
 while (piso.correctNonOrthogonal())

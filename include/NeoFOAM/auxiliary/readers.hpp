@@ -433,10 +433,12 @@ auto readVolBoundaryConditions(const NeoN::UnstructuredMesh& nfMesh, const FoamT
             {"fixedFluxPressure",
              [&](auto& dict)
              {
-                 // Faithful wall fixedFluxPressure: the per-face refGrad is set externally by
-                 // NeoFOAM::constrainPressure so the projection cancels the buoyancy/capillary
-                 // wall face flux. The FixedFluxPressure BC ignores the dict (refGrad is
-                 // zero-initialised -> zeroGradient until the first constrainPressure).
+                 // NeoN's FixedFluxPressure takes its per-face gradient (refGrad) from outside,
+                 // as OpenFOAM's constrainPressure sets it. NeoFOAM has no constrainPressure yet,
+                 // so the zero-initialised refGrad is kept and the patch is zeroGradient. That
+                 // matches OpenFOAM for the incompressible solvers here, where the gradient
+                 // (phiHbyA - Sf & U)/(magSf*rAUf) is zero; MRF or body forces would need it.
+                 // The BC ignores the dict.
                  dict.insert("type", std::string("fixedFluxPressure"));
              }},
             {"totalPressure",

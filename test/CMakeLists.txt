@@ -208,6 +208,15 @@ neofoam_generate_controldict(
   PROFILING)
 
 neofoam_generate_controldict(
+  setup_adjustPhi
+  APPLICATION
+  simpleFoam
+  END_TIME
+  3
+  DELTA_T
+  1)
+
+neofoam_generate_controldict(
   setup_fvOptions
   APPLICATION
   simpleFoam
@@ -343,6 +352,7 @@ neofoam_unit_test(setReference setup_ddtCorr)
 neofoam_unit_test(setConstraints setup_ddtCorr)
 neofoam_unit_test(velocityDamping setup_pressureVelocityCoupling)
 neofoam_unit_test(fvOptions setup_fvOptions)
+neofoam_unit_test(adjustPhi setup_adjustPhi)
 neofoam_unit_test(pimpleControl setup_pimple)
 neofoam_unit_test(pimpleParity setup_pimple)
 neofoam_unit_test(pressureVelocityCoupling setup_pressureVelocityCoupling)

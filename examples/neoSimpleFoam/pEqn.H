@@ -20,6 +20,13 @@
     rAU.name = "rAUf";
 
     auto phiHbyA = nf::flux(hByA);
+    // balance the boundary fluxes when p needs a reference, as OpenFOAM's adjustPhi
+    nf::adjustPhi(phiHbyA, U, p);
+
+    // No constrainPressure(p, U, phiHbyA, rAU): it sets the gradient of fixedFluxPressure
+    // patches of p to (phiHbyA - Sf & U)/(magSf*rAUf), which is zero in this solver because
+    // phiHbyA equals Sf & U on fixed-velocity patches (no MRF or body forces). NeoFOAM has no
+    // constrainPressure yet, so a fixedFluxPressure patch keeps a zero gradient.
 
     // TODO 6: what is this, can this be handled as part of the NeoFOAM library instead
     // of the solver
