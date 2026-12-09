@@ -18,6 +18,7 @@
 - Added forceCoeffs functionObject and required infrastructure e.g. IO helpers [#265](https://github.com/exasim-project/NeoFOAM/pull/265)
 
 ## Development
+- neoSimpleFoam no longer maps the k, omega and epsilon solver settings itself: the turbulence models map those of their own fields when they are constructed, as in neoPisoFoam and neoPimpleFoam [#42](https://github.com/exasim-project/NeoFOAM-cpp/pull/42)
 - Move the momentum predictor and pressure corrector of neoSimpleFoam, neoPisoFoam and neoPimpleFoam into `UEqn.H` and `pEqn.H`, included in the solver loops as in simpleFoam, pisoFoam and pimpleFoam [#42](https://github.com/exasim-project/NeoFOAM-cpp/pull/42)
 - Add `storePrevIterFields(rt)` and `relax(field, rt, finalIter)`, the counterparts of OpenFOAM's `solutionControl::storePrevIterFields()` and `GeometricField::relax()`: the previous iteration of every field with a field relaxation factor is kept in its document of the field collection, so neoSimpleFoam and neoPimpleFoam no longer snapshot and blend p by hand. Unlike OpenFOAM, only the internal values are relaxed and the boundary is re-evaluated by the caller; the difference on e.g. totalPressure patches is documented at `relax` [#42](https://github.com/exasim-project/NeoFOAM-cpp/pull/42)
 - neoSimpleFoam builds its momentum and pressure equations from their expressions alone and solves them with an `nf::Solver` for U and p, like the other solvers, instead of `PDESolver`s bound to their field and RunTime at construction [#42](https://github.com/exasim-project/NeoFOAM-cpp/pull/42)

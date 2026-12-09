@@ -53,16 +53,6 @@ int main(int argc, char* argv[])
 #include "createFields.H"
 
         nf::createMappedFvSolutionDicts(rt);
-        auto& solverDict = rt.fvSolutionDict.subDict("solvers");
-        // TODO 2 move this out of the solver to a corresponding NeoFOAM library part
-        // this should be also available for other solver that provide turbulence
-        for (const auto& field : {"k", "omega", "epsilon"})
-        {
-            if (solverDict.contains(field))
-            {
-                solverDict.subDict(field) = nf::mapFvSolution(solverDict.subDict(field));
-            }
-        }
         rt.fvSchemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
 
         // p, phi and U are references to the fields registered in the VectorCollection

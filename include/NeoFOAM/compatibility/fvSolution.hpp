@@ -147,6 +147,8 @@ NeoN::Dictionary mapFvSolution(const NeoN::Dictionary& solverDict);
  * format.
  *
  * pFinal and UFinal are skipped when absent (not all cases define Final subdicts).
+ * The turbulence models map the settings of their own fields (e.g. k, epsilon, omega,
+ * nuTilda and their Final entries) when they are constructed, so solvers do not map them.
  */
 void createMappedFvSolutionDicts(RunTime& rt);
 
