@@ -152,6 +152,8 @@ Typedefs</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a386425b9e39dc89773b9248909cf4139" id="r_a386425b9e39dc89773b9248909cf4139"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a386425b9e39dc89773b9248909cf4139">constrainHbyA</a> (const nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#ae261b7f2859c508a432e8a334ad179d2">Vec3</a> &gt; &amp;U, const nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#acc912e7a5a44b028589fda3fd76ba7ea">scalar</a> &gt; &amp;p, nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#ae261b7f2859c508a432e8a334ad179d2">Vec3</a> &gt; &amp;HbyA)</td></tr>
+<tr class="memitem:a245578fafa0f06ca663bb1e75f0db407" id="r_a245578fafa0f06ca663bb1e75f0db407"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a245578fafa0f06ca663bb1e75f0db407">needReference</a> (const nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#acc912e7a5a44b028589fda3fd76ba7ea">scalar</a> &gt; &amp;p)</td></tr>
+<tr class="memitem:ab75ee8639dc3b7cfd171dc49bd1c780f" id="r_ab75ee8639dc3b7cfd171dc49bd1c780f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab75ee8639dc3b7cfd171dc49bd1c780f">adjustPhi</a> (nnfvcc::SurfaceField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#acc912e7a5a44b028589fda3fd76ba7ea">scalar</a> &gt; &amp;phi, const nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#ae261b7f2859c508a432e8a334ad179d2">Vec3</a> &gt; &amp;U, const nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#acc912e7a5a44b028589fda3fd76ba7ea">scalar</a> &gt; &amp;p)</td></tr>
 <tr class="memitem:ab21ef46472112a7f67a72de1b05d53a9" id="r_ab21ef46472112a7f67a72de1b05d53a9"><td class="memItemLeft" align="right" valign="top">nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#acc912e7a5a44b028589fda3fd76ba7ea">scalar</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab21ef46472112a7f67a72de1b05d53a9">computeRAU</a> (<a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a>&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#ae261b7f2859c508a432e8a334ad179d2">Vec3</a> &gt; &amp;expr)</td></tr>
 <tr class="memitem:ab3cd6eac414c2db2897239c1bd810f92" id="r_ab3cd6eac414c2db2897239c1bd810f92"><td class="memItemLeft" align="right" valign="top">nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#acc912e7a5a44b028589fda3fd76ba7ea">scalar</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3cd6eac414c2db2897239c1bd810f92">computeRAU</a> (<a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a>&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#ae261b7f2859c508a432e8a334ad179d2">Vec3</a> &gt; &amp;expr, <a class="el" href="classNeoFOAM_1_1Solver.html">Solver</a>&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#ae261b7f2859c508a432e8a334ad179d2">Vec3</a> &gt; &amp;solver)</td></tr>
 <tr class="memitem:aa381da68fd4489342918190157e336b0" id="r_aa381da68fd4489342918190157e336b0"><td class="memItemLeft" align="right" valign="top">std::tuple&lt; nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#acc912e7a5a44b028589fda3fd76ba7ea">scalar</a> &gt;, nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#ae261b7f2859c508a432e8a334ad179d2">Vec3</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa381da68fd4489342918190157e336b0">computeRAUandHByA</a> (<a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a>&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#ae261b7f2859c508a432e8a334ad179d2">Vec3</a> &gt; &amp;expr)</td></tr>
@@ -258,6 +260,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a152eff2c6ed8799eab60394fc259108d" id="r_a152eff2c6ed8799eab60394fc259108d"><td class="memItemLeft" align="right" valign="top">NeoN::Dictionary&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a152eff2c6ed8799eab60394fc259108d">mapFvSchemes</a> (const NeoN::Dictionary &amp;schemesDict)</td></tr>
 <tr class="memitem:ae4b24e9169459dcfb34d1931df618ad3" id="r_ae4b24e9169459dcfb34d1931df618ad3"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; fvcc::GradOperatorFactory&lt; NeoN::Vec3 &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4b24e9169459dcfb34d1931df618ad3">makeGradOperator</a> (const NeoN::Executor &amp;exc, const NeoN::UnstructuredMesh &amp;mesh, const NeoN::Dictionary &amp;fvSchemes, const std::string &amp;gradEntry)</td></tr>
 <tr class="memdesc:ae4b24e9169459dcfb34d1931df618ad3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a runtime-selected gradient operator for a field from gradSchemes.  <br /></td></tr>
+<tr class="memitem:a5e52bddd0499ec777b8ca6d7ecc89e5a" id="r_a5e52bddd0499ec777b8ca6d7ecc89e5a"><td class="memItemLeft" align="right" valign="top">NeoN::TokenList&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e52bddd0499ec777b8ca6d7ecc89e5a">interpolationSchemeTokens</a> (const NeoN::Dictionary &amp;fvSchemes, const std::string &amp;interpolateEntry)</td></tr>
+<tr class="memdesc:a5e52bddd0499ec777b8ca6d7ecc89e5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The interpolationSchemes scheme for <code class="param">interpolateEntry</code>, as OpenFOAM's fvSchemes::interpolationScheme.  <br /></td></tr>
 <tr class="memitem:a734ce9ebe73f827ece52c7c78c8def3a" id="r_a734ce9ebe73f827ece52c7c78c8def3a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a734ce9ebe73f827ece52c7c78c8def3a">expandDdtDefault</a> (NeoN::Dictionary &amp;schemesDict, const std::string &amp;fieldName)</td></tr>
 <tr class="memdesc:a734ce9ebe73f827ece52c7c78c8def3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a missing "ddt(&lt;fieldName&gt;)" entry in ddtSchemes from its "default" entry.  <br /></td></tr>
 <tr class="memitem:a3b70b9ee03711e99853bb30615bbccf7" id="r_a3b70b9ee03711e99853bb30615bbccf7"><td class="memTemplParams" colspan="2">template&lt;typename ValueType&gt; </td></tr>
@@ -295,6 +299,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ae0ba57edf5020731ae0454b2fe1a6716"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the gradSchemes-configured gradient operator for <code class="param">gradEntry</code>.  <br /></td></tr>
 <tr class="memitem:a902f23467793b2ff33c8cf9c537411de" id="r_a902f23467793b2ff33c8cf9c537411de"><td class="memItemLeft" align="right" valign="top">const fvcc::GradOperatorFactory&lt; NeoN::Vec3 &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a902f23467793b2ff33c8cf9c537411de">gradScheme</a> (<a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> &amp;runTime, const std::string &amp;gradEntry)</td></tr>
 <tr class="memdesc:a902f23467793b2ff33c8cf9c537411de"><td class="mdescLeft">&#160;</td><td class="mdescRight">As gradSchemePtr, for call sites that do not need to share ownership.  <br /></td></tr>
+<tr class="memitem:ac69eebc14a502473a95776e31cced06f" id="r_ac69eebc14a502473a95776e31cced06f"><td class="memItemLeft" align="right" valign="top">const fvcc::SurfaceInterpolation&lt; NeoN::scalar &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac69eebc14a502473a95776e31cced06f">interpolationScheme</a> (<a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> &amp;runTime, const std::string &amp;interpolateEntry)</td></tr>
+<tr class="memdesc:ac69eebc14a502473a95776e31cced06f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the interpolationSchemes-configured scalar interpolation for <code class="param">interpolateEntry</code>, see <a class="el" href="#a5e52bddd0499ec777b8ca6d7ecc89e5a" title="The interpolationSchemes scheme for interpolateEntry, as OpenFOAM&#39;s fvSchemes::interpolationScheme.">interpolationSchemeTokens()</a>.  <br /></td></tr>
+<tr class="memitem:a40bb2e8f30a7e2c06304ac4243fd1746" id="r_a40bb2e8f30a7e2c06304ac4243fd1746"><td class="memItemLeft" align="right" valign="top">fvcc::SurfaceField&lt; NeoN::scalar &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40bb2e8f30a7e2c06304ac4243fd1746">interpolate</a> (<a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> &amp;runTime, const fvcc::VolumeField&lt; NeoN::scalar &gt; &amp;field)</td></tr>
+<tr class="memdesc:a40bb2e8f30a7e2c06304ac4243fd1746"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate <code class="param">field</code> to the faces, as OpenFOAM's fvc::interpolate(field).  <br /></td></tr>
 <tr class="memitem:a7489c91d7e9e33fe64aa6fad99dc34ba" id="r_a7489c91d7e9e33fe64aa6fad99dc34ba"><td class="memTemplParams" colspan="2">template&lt;typename ValueType&gt; </td></tr>
 <tr class="memitem:a7489c91d7e9e33fe64aa6fad99dc34ba template"><td class="memItemLeft" align="right" valign="top">fvcc::DdtScheme&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7489c91d7e9e33fe64aa6fad99dc34ba">ddtScheme</a> (const <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> &amp;runTime, fvcc::VolumeField&lt; ValueType &gt; &amp;field)</td></tr>
 <tr class="memdesc:a7489c91d7e9e33fe64aa6fad99dc34ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the ddt scheme configured in fvSchemes for <code class="param">field</code>.  <br /></td></tr>
@@ -399,6 +407,32 @@ template&lt;typename ValueType&gt; </div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const NeoN::Dictionary &amp;</td>          <td class="paramname"><span class="paramname"><em>fvSchemes</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab75ee8639dc3b7cfd171dc49bd1c780f" name="ab75ee8639dc3b7cfd171dc49bd1c780f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab75ee8639dc3b7cfd171dc49bd1c780f">&#9670;&#160;</a></span>adjustPhi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NeoFOAM::adjustPhi </td>
+          <td>(</td>
+          <td class="paramtype">nnfvcc::SurfaceField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#acc912e7a5a44b028589fda3fd76ba7ea">scalar</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>phi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#ae261b7f2859c508a432e8a334ad179d2">Vec3</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>U</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#acc912e7a5a44b028589fda3fd76ba7ea">scalar</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -953,7 +987,7 @@ template&lt;typename... Types&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Tuple containing the fields </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="readers_8hpp_source.html#l00880">880</a> of file <a class="el" href="readers_8hpp_source.html">readers.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="readers_8hpp_source.html#l00882">882</a> of file <a class="el" href="readers_8hpp_source.html">readers.hpp</a>.</p>
 
 </div>
 </div>
@@ -1016,7 +1050,7 @@ template&lt;typename FoamFieldType&gt; </div>
 
 <p>construct an NF field from a given OF field and register </p>
 
-<p class="definition">Definition at line <a class="el" href="readers_8hpp_source.html#l00887">887</a> of file <a class="el" href="readers_8hpp_source.html">readers.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="readers_8hpp_source.html#l00889">889</a> of file <a class="el" href="readers_8hpp_source.html">readers.hpp</a>.</p>
 
 </div>
 </div>
@@ -1046,7 +1080,7 @@ template&lt;class FoamFieldType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="readers_8hpp_source.html#l00703">703</a> of file <a class="el" href="readers_8hpp_source.html">readers.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="readers_8hpp_source.html#l00705">705</a> of file <a class="el" href="readers_8hpp_source.html">readers.hpp</a>.</p>
 
 </div>
 </div>
@@ -1381,7 +1415,7 @@ template&lt;typename ValueType&gt; </div>
 </div><div class="memdoc">
 
 <p>Map the p, U, pFinal, and UFinal solver subdicts in rt.fvSolutionDict to NeoN/Ginkgo format. </p>
-<p>pFinal and UFinal are skipped when absent (not all cases define Final subdicts). </p>
+<p>pFinal and UFinal are skipped when absent (not all cases define Final subdicts). The turbulence models map the settings of their own fields (e.g. k, epsilon, omega, nuTilda and their Final entries) when they are constructed, so solvers do not map them. </p>
 
 </div>
 </div>
@@ -1499,7 +1533,7 @@ template&lt;typename ValueType&gt; </div>
 <p>Returns the ddt scheme configured in fvSchemes for <code class="param">field</code>. </p>
 <p>Resolves "ddt(&lt;field&gt;)" with the "default" fallback and parses it with <a class="el" href="namespaceNeoN.html">NeoN</a>'s DdtOperator, so it matches the scheme a <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a> containing ddt(field) would use. Reads fvSchemesDict on each call, so call it after <a class="el" href="#a152eff2c6ed8799eab60394fc259108d">mapFvSchemes()</a> and outside the time loop. </p>
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00083">83</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00123">123</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -1589,7 +1623,7 @@ template&lt;typename ValueType&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A copy of schemesDict with all missing specific keys pre-populated from "default". </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fvSchemes_8hpp_source.html#l00074">74</a> of file <a class="el" href="fvSchemes_8hpp_source.html">fvSchemes.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fvSchemes_8hpp_source.html#l00088">88</a> of file <a class="el" href="fvSchemes_8hpp_source.html">fvSchemes.hpp</a>.</p>
 
 </div>
 </div>
@@ -1687,7 +1721,7 @@ template&lt;typename FoamType&gt; </div>
 
 <p>As gradSchemePtr, for call sites that do not need to share ownership. </p>
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00070">70</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00076">76</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -1721,7 +1755,7 @@ template&lt;typename FoamType&gt; </div>
 <p>Returns the gradSchemes-configured gradient operator for <code class="param">gradEntry</code>. </p>
 <p>Built on first use and cached, so call sites need not hoist the operator out of the time loop themselves. Lazy on purpose: solvers overwrite fvSchemesDict with <a class="el" href="#a152eff2c6ed8799eab60394fc259108d">mapFvSchemes()</a> after the <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> is created. </p>
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00058">58</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00064">64</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -1768,6 +1802,105 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="convert_8hpp_source.html#l00077">77</a> of file <a class="el" href="convert_8hpp_source.html">convert.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a40bb2e8f30a7e2c06304ac4243fd1746" name="a40bb2e8f30a7e2c06304ac4243fd1746"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40bb2e8f30a7e2c06304ac4243fd1746">&#9670;&#160;</a></span>interpolate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">fvcc::SurfaceField&lt; NeoN::scalar &gt; NeoFOAM::interpolate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>runTime</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const fvcc::VolumeField&lt; NeoN::scalar &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>field</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Interpolate <code class="param">field</code> to the faces, as OpenFOAM's fvc::interpolate(field). </p>
+<p>The scheme is the interpolationSchemes entry "interpolate(&lt;field.name&gt;)", else "default". Schemes that need a face flux (upwind, linearUpwind, ...) are not supported here, as in OpenFOAM's fvc::interpolate without a flux. </p>
+
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00110">110</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac69eebc14a502473a95776e31cced06f" name="ac69eebc14a502473a95776e31cced06f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac69eebc14a502473a95776e31cced06f">&#9670;&#160;</a></span>interpolationScheme()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const fvcc::SurfaceInterpolation&lt; NeoN::scalar &gt; &amp; NeoFOAM::interpolationScheme </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>runTime</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>interpolateEntry</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the interpolationSchemes-configured scalar interpolation for <code class="param">interpolateEntry</code>, see <a class="el" href="#a5e52bddd0499ec777b8ca6d7ecc89e5a" title="The interpolationSchemes scheme for interpolateEntry, as OpenFOAM&#39;s fvSchemes::interpolationScheme.">interpolationSchemeTokens()</a>. </p>
+<p>Built on first use and cached, as <a class="el" href="#a902f23467793b2ff33c8cf9c537411de" title="As gradSchemePtr, for call sites that do not need to share ownership.">gradScheme()</a>: lazy because solvers overwrite fvSchemesDict with <a class="el" href="#a152eff2c6ed8799eab60394fc259108d">mapFvSchemes()</a> after the <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> is created. </p>
+
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00089">89</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a5e52bddd0499ec777b8ca6d7ecc89e5a" name="a5e52bddd0499ec777b8ca6d7ecc89e5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e52bddd0499ec777b8ca6d7ecc89e5a">&#9670;&#160;</a></span>interpolationSchemeTokens()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">NeoN::TokenList NeoFOAM::interpolationSchemeTokens </td>
+          <td>(</td>
+          <td class="paramtype">const NeoN::Dictionary &amp;</td>          <td class="paramname"><span class="paramname"><em>fvSchemes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>interpolateEntry</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The interpolationSchemes scheme for <code class="param">interpolateEntry</code>, as OpenFOAM's fvSchemes::interpolationScheme. </p>
+<p>Looks up <code class="param">interpolateEntry</code> (e.g. "interpolate(rAU)") in the interpolationSchemes sub-dict, falling back to the "default" entry, and finally to "linear" when the case defines neither. The tokens are ready for <a class="el" href="namespaceNeoN.html">NeoN</a>'s SurfaceInterpolation.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fvSchemes</td><td>Mapped fvSchemes dictionary (see mapFvSchemes). </td></tr>
+    <tr><td class="paramname">interpolateEntry</td><td>The interpolationSchemes key, e.g. "interpolate(rAU)". </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -2050,6 +2183,23 @@ template&lt;typename FieldType&gt; </div>
 
 </div>
 </div>
+<a id="a245578fafa0f06ca663bb1e75f0db407" name="a245578fafa0f06ca663bb1e75f0db407"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a245578fafa0f06ca663bb1e75f0db407">&#9670;&#160;</a></span>needReference()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NeoFOAM::needReference </td>
+          <td>(</td>
+          <td class="paramtype">const nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#acc912e7a5a44b028589fda3fd76ba7ea">scalar</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a999e61dc6e0868f9fe6cd7e4ea91f917" name="a999e61dc6e0868f9fe6cd7e4ea91f917"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a999e61dc6e0868f9fe6cd7e4ea91f917">&#9670;&#160;</a></span>operator&amp;()</h2>
 
@@ -2208,7 +2358,7 @@ template&lt;typename RegisteredType, typename InitializerType&gt; </div>
 
 <p>convenience function to avoid recreating objects by storing them in the runtime db </p>
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00095">95</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00135">135</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -2233,7 +2383,7 @@ template&lt;typename FoamType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="readers_8hpp_source.html#l00613">613</a> of file <a class="el" href="readers_8hpp_source.html">readers.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="readers_8hpp_source.html#l00615">615</a> of file <a class="el" href="readers_8hpp_source.html">readers.hpp</a>.</p>
 
 </div>
 </div>

@@ -5,7 +5,9 @@
 {\ttfamily \#include "{}Neo\+N/core/executor/executor.\+hpp"{}}\newline
 {\ttfamily \#include "{}Neo\+N/core/mpi/environment.\+hpp"{}}\newline
 {\ttfamily \#include "{}Neo\+N/core/primitives/vec3.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/fields/surface\+Field.\+hpp"{}}\newline
 {\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/fields/volume\+Field.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/interpolation/surface\+Interpolation.\+hpp"{}}\newline
 {\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/operators/ddt\+Operator.\+hpp"{}}\newline
 {\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/operators/grad\+Operator.\+hpp"{}}\newline
 {\ttfamily \#include "{}Neo\+N/mesh/unstructured/unstructured\+Mesh.\+hpp"{}}\newline
@@ -31,6 +33,10 @@ const std\+::shared\+\_\+ptr$<$ fvcc\+::\+Grad\+Operator\+Factory$<$ Neo\+N\+::\
 \begin{DoxyCompactList}\small\item\em Returns the grad\+Schemes-\/configured gradient operator for {\ttfamily grad\+Entry}. \end{DoxyCompactList}\item 
 const fvcc\+::\+Grad\+Operator\+Factory$<$ Neo\+N\+::\+Vec3 $>$ \& \mbox{\hyperlink{namespaceNeoFOAM_a902f23467793b2ff33c8cf9c537411de}{Neo\+FOAM\+::grad\+Scheme}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time, const std\+::string \&grad\+Entry)
 \begin{DoxyCompactList}\small\item\em As grad\+Scheme\+Ptr, for call sites that do not need to share ownership. \end{DoxyCompactList}\item 
+const fvcc\+::\+Surface\+Interpolation$<$ Neo\+N\+::scalar $>$ \& \mbox{\hyperlink{namespaceNeoFOAM_ac69eebc14a502473a95776e31cced06f}{Neo\+FOAM\+::interpolation\+Scheme}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time, const std\+::string \&interpolate\+Entry)
+\begin{DoxyCompactList}\small\item\em Returns the interpolation\+Schemes-\/configured scalar interpolation for {\ttfamily interpolate\+Entry}, see \doxylink{namespaceNeoFOAM_a5e52bddd0499ec777b8ca6d7ecc89e5a}{interpolation\+Scheme\+Tokens()}. \end{DoxyCompactList}\item 
+fvcc\+::\+Surface\+Field$<$ Neo\+N\+::scalar $>$ \mbox{\hyperlink{namespaceNeoFOAM_a40bb2e8f30a7e2c06304ac4243fd1746}{Neo\+FOAM\+::interpolate}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time, const fvcc\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \&field)
+\begin{DoxyCompactList}\small\item\em Interpolate {\ttfamily field} to the faces, as Open\+FOAM\textquotesingle{}s fvc\+::interpolate(field). \end{DoxyCompactList}\item 
 {\footnotesize template$<$typename Value\+Type$>$ }\\fvcc\+::\+Ddt\+Scheme \mbox{\hyperlink{namespaceNeoFOAM_a7489c91d7e9e33fe64aa6fad99dc34ba}{Neo\+FOAM\+::ddt\+Scheme}} (const \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time, fvcc\+::\+Volume\+Field$<$ Value\+Type $>$ \&field)
 \begin{DoxyCompactList}\small\item\em Returns the ddt scheme configured in fv\+Schemes for {\ttfamily field}. \end{DoxyCompactList}\item 
 {\footnotesize template$<$typename Registered\+Type, typename Initializer\+Type$>$ }\\Registered\+Type \& \mbox{\hyperlink{namespaceNeoFOAM_ae3448b9356abfd01a14f812c7acffc7c}{Neo\+FOAM\+::read\+Or\+Create}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time, std\+::string name, Initializer\+Type init)

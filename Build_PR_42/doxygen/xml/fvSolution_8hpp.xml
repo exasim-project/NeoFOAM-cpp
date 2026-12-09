@@ -246,9 +246,9 @@
 <codeline lineno="142"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="143" refid="namespaceNeoFOAM_1a809d8c49b332a3c4eb473b770d901e5b" refkind="member"><highlight class="normal">NeoN::Dictionary<sp/><ref refid="namespaceNeoFOAM_1a809d8c49b332a3c4eb473b770d901e5b" kindref="member">mapFvSolution</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Dictionary&amp;<sp/>solverDict);</highlight></codeline>
 <codeline lineno="144"><highlight class="normal"></highlight></codeline>
-<codeline lineno="151" refid="namespaceNeoFOAM_1afa00770785106f67fddae9d945e9e9d0" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1afa00770785106f67fddae9d945e9e9d0" kindref="member">createMappedFvSolutionDicts</ref>(<ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref>&amp;<sp/>rt);</highlight></codeline>
-<codeline lineno="152"><highlight class="normal"></highlight></codeline>
-<codeline lineno="153"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="153" refid="namespaceNeoFOAM_1afa00770785106f67fddae9d945e9e9d0" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1afa00770785106f67fddae9d945e9e9d0" kindref="member">createMappedFvSolutionDicts</ref>(<ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref>&amp;<sp/>rt);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/compatibility/fvSolution.hpp"/>
   </compounddef>

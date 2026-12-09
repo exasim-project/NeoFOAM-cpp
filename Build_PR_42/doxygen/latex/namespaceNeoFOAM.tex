@@ -92,6 +92,10 @@ using \mbox{\hyperlink{namespaceNeoFOAM_ac29fa0e27622dcb0c44a8a2bb7a6d33b}{Resid
 \item 
 void \mbox{\hyperlink{namespaceNeoFOAM_a386425b9e39dc89773b9248909cf4139}{constrain\+HbyA}} (const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&U, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&p, nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&HbyA)
 \item 
+bool \mbox{\hyperlink{namespaceNeoFOAM_a245578fafa0f06ca663bb1e75f0db407}{need\+Reference}} (const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&p)
+\item 
+bool \mbox{\hyperlink{namespaceNeoFOAM_ab75ee8639dc3b7cfd171dc49bd1c780f}{adjust\+Phi}} (nnfvcc\+::\+Surface\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&phi, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&U, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&p)
+\item 
 nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \mbox{\hyperlink{namespaceNeoFOAM_ab21ef46472112a7f67a72de1b05d53a9}{compute\+RAU}} (\mbox{\hyperlink{classNeoFOAM_1_1PDE}{PDE}}$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&expr)
 \item 
 nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \mbox{\hyperlink{namespaceNeoFOAM_ab3cd6eac414c2db2897239c1bd810f92}{compute\+RAU}} (\mbox{\hyperlink{classNeoFOAM_1_1PDE}{PDE}}$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&expr, \mbox{\hyperlink{classNeoFOAM_1_1Solver}{Solver}}$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&solver)
@@ -226,6 +230,8 @@ Neo\+N\+::\+Dictionary \mbox{\hyperlink{namespaceNeoFOAM_a152eff2c6ed8799eab6039
 \item 
 std\+::unique\+\_\+ptr$<$ fvcc\+::\+Grad\+Operator\+Factory$<$ Neo\+N\+::\+Vec3 $>$ $>$ \mbox{\hyperlink{namespaceNeoFOAM_ae4b24e9169459dcfb34d1931df618ad3}{make\+Grad\+Operator}} (const Neo\+N\+::\+Executor \&exc, const Neo\+N\+::\+Unstructured\+Mesh \&mesh, const Neo\+N\+::\+Dictionary \&fv\+Schemes, const std\+::string \&grad\+Entry)
 \begin{DoxyCompactList}\small\item\em Build a runtime-\/selected gradient operator for a field from grad\+Schemes. \end{DoxyCompactList}\item 
+Neo\+N\+::\+Token\+List \mbox{\hyperlink{namespaceNeoFOAM_a5e52bddd0499ec777b8ca6d7ecc89e5a}{interpolation\+Scheme\+Tokens}} (const Neo\+N\+::\+Dictionary \&fv\+Schemes, const std\+::string \&interpolate\+Entry)
+\begin{DoxyCompactList}\small\item\em The interpolation\+Schemes scheme for {\ttfamily interpolate\+Entry}, as Open\+FOAM\textquotesingle{}s fv\+Schemes\+::interpolation\+Scheme. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{namespaceNeoFOAM_a734ce9ebe73f827ece52c7c78c8def3a}{expand\+Ddt\+Default}} (Neo\+N\+::\+Dictionary \&schemes\+Dict, const std\+::string \&field\+Name)
 \begin{DoxyCompactList}\small\item\em Fill a missing "{}ddt($<$field\+Name$>$)"{} entry in ddt\+Schemes from its "{}default"{} entry. \end{DoxyCompactList}\item 
 {\footnotesize template$<$typename Value\+Type$>$ }\\Neo\+N\+::\+Dictionary \mbox{\hyperlink{namespaceNeoFOAM_a3b70b9ee03711e99853bb30615bbccf7}{expand\+Scheme\+Defaults}} (const Neo\+N\+::\+Dictionary \&schemes\+Dict, const Neo\+N\+::dsl\+::\+Expression$<$ Value\+Type $>$ \&expr, const std\+::string \&field\+Name)
@@ -280,6 +286,10 @@ const std\+::shared\+\_\+ptr$<$ fvcc\+::\+Grad\+Operator\+Factory$<$ Neo\+N\+::\
 \begin{DoxyCompactList}\small\item\em Returns the grad\+Schemes-\/configured gradient operator for {\ttfamily grad\+Entry}. \end{DoxyCompactList}\item 
 const fvcc\+::\+Grad\+Operator\+Factory$<$ Neo\+N\+::\+Vec3 $>$ \& \mbox{\hyperlink{namespaceNeoFOAM_a902f23467793b2ff33c8cf9c537411de}{grad\+Scheme}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time, const std\+::string \&grad\+Entry)
 \begin{DoxyCompactList}\small\item\em As grad\+Scheme\+Ptr, for call sites that do not need to share ownership. \end{DoxyCompactList}\item 
+const fvcc\+::\+Surface\+Interpolation$<$ Neo\+N\+::scalar $>$ \& \mbox{\hyperlink{namespaceNeoFOAM_ac69eebc14a502473a95776e31cced06f}{interpolation\+Scheme}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time, const std\+::string \&interpolate\+Entry)
+\begin{DoxyCompactList}\small\item\em Returns the interpolation\+Schemes-\/configured scalar interpolation for {\ttfamily interpolate\+Entry}, see \doxylink{namespaceNeoFOAM_a5e52bddd0499ec777b8ca6d7ecc89e5a}{interpolation\+Scheme\+Tokens()}. \end{DoxyCompactList}\item 
+fvcc\+::\+Surface\+Field$<$ Neo\+N\+::scalar $>$ \mbox{\hyperlink{namespaceNeoFOAM_a40bb2e8f30a7e2c06304ac4243fd1746}{interpolate}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time, const fvcc\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \&field)
+\begin{DoxyCompactList}\small\item\em Interpolate {\ttfamily field} to the faces, as Open\+FOAM\textquotesingle{}s fvc\+::interpolate(field). \end{DoxyCompactList}\item 
 {\footnotesize template$<$typename Value\+Type$>$ }\\fvcc\+::\+Ddt\+Scheme \mbox{\hyperlink{namespaceNeoFOAM_a7489c91d7e9e33fe64aa6fad99dc34ba}{ddt\+Scheme}} (const \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time, fvcc\+::\+Volume\+Field$<$ Value\+Type $>$ \&field)
 \begin{DoxyCompactList}\small\item\em Returns the ddt scheme configured in fv\+Schemes for {\ttfamily field}. \end{DoxyCompactList}\item 
 {\footnotesize template$<$typename Registered\+Type, typename Initializer\+Type$>$ }\\Registered\+Type \& \mbox{\hyperlink{namespaceNeoFOAM_ae3448b9356abfd01a14f812c7acffc7c}{read\+Or\+Create}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&run\+Time, std\+::string name, Initializer\+Type init)
@@ -345,6 +355,12 @@ Definition at line \mbox{\hyperlink{pimpleControl_8hpp_source_l00020}{20}} of fi
 \doxysubsubsection{\texorpdfstring{addConsistentFluxCorrection()}{addConsistentFluxCorrection()}}
 {\footnotesize\ttfamily \label{namespaceNeoFOAM_a8cb1800d5b6a017b3c9003bce3ea6a4b} 
 void Neo\+FOAM\+::add\+Consistent\+Flux\+Correction (\begin{DoxyParamCaption}\item[{nnfvcc\+::\+Surface\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{phi\+HbyA}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{r\+AU}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{r\+AtU}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{p}{, }\item[{const Neo\+N\+::\+Dictionary \&}]{fv\+Schemes}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespaceNeoFOAM_ab75ee8639dc3b7cfd171dc49bd1c780f}\index{NeoFOAM@{NeoFOAM}!adjustPhi@{adjustPhi}}
+\index{adjustPhi@{adjustPhi}!NeoFOAM@{NeoFOAM}}
+\doxysubsubsection{\texorpdfstring{adjustPhi()}{adjustPhi()}}
+{\footnotesize\ttfamily \label{namespaceNeoFOAM_ab75ee8639dc3b7cfd171dc49bd1c780f} 
+bool Neo\+FOAM\+::adjust\+Phi (\begin{DoxyParamCaption}\item[{nnfvcc\+::\+Surface\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{phi}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&}]{U}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{p}{}\end{DoxyParamCaption})}
 
 \Hypertarget{namespaceNeoFOAM_a1a20de9aeea93a39b256d91014ce9039}\index{NeoFOAM@{NeoFOAM}!applyOperator@{applyOperator}}
 \index{applyOperator@{applyOperator}!NeoFOAM@{NeoFOAM}}
@@ -608,7 +624,7 @@ Tuple containing the fields
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{readers_8hpp_source_l00880}{880}} of file \mbox{\hyperlink{readers_8hpp_source}{readers.\+hpp}}.
+Definition at line \mbox{\hyperlink{readers_8hpp_source_l00882}{882}} of file \mbox{\hyperlink{readers_8hpp_source}{readers.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_a386425b9e39dc89773b9248909cf4139}\index{NeoFOAM@{NeoFOAM}!constrainHbyA@{constrainHbyA}}
 \index{constrainHbyA@{constrainHbyA}!NeoFOAM@{NeoFOAM}}
@@ -629,7 +645,7 @@ construct an NF field from a given OF field and register
 
 
 
-Definition at line \mbox{\hyperlink{readers_8hpp_source_l00887}{887}} of file \mbox{\hyperlink{readers_8hpp_source}{readers.\+hpp}}.
+Definition at line \mbox{\hyperlink{readers_8hpp_source_l00889}{889}} of file \mbox{\hyperlink{readers_8hpp_source}{readers.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_ab7276ff683225b6140acfa56618926b5}\index{NeoFOAM@{NeoFOAM}!constructFrom@{constructFrom}}
 \index{constructFrom@{constructFrom}!NeoFOAM@{NeoFOAM}}
@@ -640,7 +656,7 @@ auto Neo\+FOAM\+::construct\+From (\begin{DoxyParamCaption}\item[{const Neo\+N\+
 
 
 
-Definition at line \mbox{\hyperlink{readers_8hpp_source_l00703}{703}} of file \mbox{\hyperlink{readers_8hpp_source}{readers.\+hpp}}.
+Definition at line \mbox{\hyperlink{readers_8hpp_source_l00705}{705}} of file \mbox{\hyperlink{readers_8hpp_source}{readers.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_a75a914fbbb00d2f6a71272c9a1b85b43}\index{NeoFOAM@{NeoFOAM}!convert@{convert}}
 \index{convert@{convert}!NeoFOAM@{NeoFOAM}}
@@ -761,7 +777,7 @@ void Neo\+FOAM\+::create\+Mapped\+Fv\+Solution\+Dicts (\begin{DoxyParamCaption}\
 
 Map the p, U, p\+Final, and UFinal solver subdicts in rt.\+fv\+Solution\+Dict to Neo\+N/\+Ginkgo format. 
 
-p\+Final and UFinal are skipped when absent (not all cases define Final subdicts). \Hypertarget{namespaceNeoFOAM_a70f3fbdfd753d2672cd8c017f759e7f8}\index{NeoFOAM@{NeoFOAM}!createMesh@{createMesh}}
+p\+Final and UFinal are skipped when absent (not all cases define Final subdicts). The turbulence models map the settings of their own fields (e.\+g. k, epsilon, omega, nu\+Tilda and their Final entries) when they are constructed, so solvers do not map them. \Hypertarget{namespaceNeoFOAM_a70f3fbdfd753d2672cd8c017f759e7f8}\index{NeoFOAM@{NeoFOAM}!createMesh@{createMesh}}
 \index{createMesh@{createMesh}!NeoFOAM@{NeoFOAM}}
 \doxysubsubsection{\texorpdfstring{createMesh()}{createMesh()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily \label{namespaceNeoFOAM_a70f3fbdfd753d2672cd8c017f759e7f8} 
@@ -806,7 +822,7 @@ Returns the ddt scheme configured in fv\+Schemes for {\ttfamily field}.
 
 Resolves "{}ddt($<$field$>$)"{} with the "{}default"{} fallback and parses it with \doxylink{namespaceNeoN}{NeoN}\textquotesingle{}s Ddt\+Operator, so it matches the scheme a \doxylink{classNeoFOAM_1_1PDE}{PDE} containing ddt(field) would use. Reads fv\+Schemes\+Dict on each call, so call it after \doxylink{namespaceNeoFOAM_a152eff2c6ed8799eab60394fc259108d}{map\+Fv\+Schemes()} and outside the time loop. 
 
-Definition at line \mbox{\hyperlink{runTime_8hpp_source_l00083}{83}} of file \mbox{\hyperlink{runTime_8hpp_source}{run\+Time.\+hpp}}.
+Definition at line \mbox{\hyperlink{runTime_8hpp_source_l00123}{123}} of file \mbox{\hyperlink{runTime_8hpp_source}{run\+Time.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_a210b4b23048f0213451b13ac4b7a1873}\index{NeoFOAM@{NeoFOAM}!dictKey@{dictKey}}
 \index{dictKey@{dictKey}!NeoFOAM@{NeoFOAM}}
@@ -860,7 +876,7 @@ A copy of schemes\+Dict with all missing specific keys pre-\/populated from "{}d
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{fvSchemes_8hpp_source_l00074}{74}} of file \mbox{\hyperlink{fvSchemes_8hpp_source}{fv\+Schemes.\+hpp}}.
+Definition at line \mbox{\hyperlink{fvSchemes_8hpp_source_l00088}{88}} of file \mbox{\hyperlink{fvSchemes_8hpp_source}{fv\+Schemes.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_a01c08e9d79fe780ebcdbc7f82a70b1e1}\index{NeoFOAM@{NeoFOAM}!flatBCField@{flatBCField}}
 \index{flatBCField@{flatBCField}!NeoFOAM@{NeoFOAM}}
@@ -898,7 +914,7 @@ As grad\+Scheme\+Ptr, for call sites that do not need to share ownership.
 
 
 
-Definition at line \mbox{\hyperlink{runTime_8hpp_source_l00070}{70}} of file \mbox{\hyperlink{runTime_8hpp_source}{run\+Time.\+hpp}}.
+Definition at line \mbox{\hyperlink{runTime_8hpp_source_l00076}{76}} of file \mbox{\hyperlink{runTime_8hpp_source}{run\+Time.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_ae0ba57edf5020731ae0454b2fe1a6716}\index{NeoFOAM@{NeoFOAM}!gradSchemePtr@{gradSchemePtr}}
 \index{gradSchemePtr@{gradSchemePtr}!NeoFOAM@{NeoFOAM}}
@@ -912,7 +928,7 @@ Returns the grad\+Schemes-\/configured gradient operator for {\ttfamily grad\+En
 
 Built on first use and cached, so call sites need not hoist the operator out of the time loop themselves. Lazy on purpose\+: solvers overwrite fv\+Schemes\+Dict with \doxylink{namespaceNeoFOAM_a152eff2c6ed8799eab60394fc259108d}{map\+Fv\+Schemes()} after the \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time} is created. 
 
-Definition at line \mbox{\hyperlink{runTime_8hpp_source_l00058}{58}} of file \mbox{\hyperlink{runTime_8hpp_source}{run\+Time.\+hpp}}.
+Definition at line \mbox{\hyperlink{runTime_8hpp_source_l00064}{64}} of file \mbox{\hyperlink{runTime_8hpp_source}{run\+Time.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_a2b038624585d8850cda16add325c3791}\index{NeoFOAM@{NeoFOAM}!hasSolverSettings@{hasSolverSettings}}
 \index{hasSolverSettings@{hasSolverSettings}!NeoFOAM@{NeoFOAM}}
@@ -931,6 +947,53 @@ bool Neo\+FOAM\+::insert (\begin{DoxyParamCaption}\item[{Neo\+N\+::\+Dictionary 
 
 Definition at line \mbox{\hyperlink{convert_8hpp_source_l00077}{77}} of file \mbox{\hyperlink{convert_8hpp_source}{convert.\+hpp}}.
 
+\Hypertarget{namespaceNeoFOAM_a40bb2e8f30a7e2c06304ac4243fd1746}\index{NeoFOAM@{NeoFOAM}!interpolate@{interpolate}}
+\index{interpolate@{interpolate}!NeoFOAM@{NeoFOAM}}
+\doxysubsubsection{\texorpdfstring{interpolate()}{interpolate()}}
+{\footnotesize\ttfamily \label{namespaceNeoFOAM_a40bb2e8f30a7e2c06304ac4243fd1746} 
+fvcc\+::\+Surface\+Field$<$ Neo\+N\+::scalar $>$ Neo\+FOAM\+::interpolate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&}]{run\+Time}{, }\item[{const fvcc\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \&}]{field}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Interpolate {\ttfamily field} to the faces, as Open\+FOAM\textquotesingle{}s fvc\+::interpolate(field). 
+
+The scheme is the interpolation\+Schemes entry "{}interpolate($<$field.\+name$>$)"{}, else "{}default"{}. Schemes that need a face flux (upwind, linear\+Upwind, ...) are not supported here, as in Open\+FOAM\textquotesingle{}s fvc\+::interpolate without a flux. 
+
+Definition at line \mbox{\hyperlink{runTime_8hpp_source_l00110}{110}} of file \mbox{\hyperlink{runTime_8hpp_source}{run\+Time.\+hpp}}.
+
+\Hypertarget{namespaceNeoFOAM_ac69eebc14a502473a95776e31cced06f}\index{NeoFOAM@{NeoFOAM}!interpolationScheme@{interpolationScheme}}
+\index{interpolationScheme@{interpolationScheme}!NeoFOAM@{NeoFOAM}}
+\doxysubsubsection{\texorpdfstring{interpolationScheme()}{interpolationScheme()}}
+{\footnotesize\ttfamily \label{namespaceNeoFOAM_ac69eebc14a502473a95776e31cced06f} 
+const fvcc\+::\+Surface\+Interpolation$<$ Neo\+N\+::scalar $>$ \& Neo\+FOAM\+::interpolation\+Scheme (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&}]{run\+Time}{, }\item[{const std\+::string \&}]{interpolate\+Entry}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the interpolation\+Schemes-\/configured scalar interpolation for {\ttfamily interpolate\+Entry}, see \doxylink{namespaceNeoFOAM_a5e52bddd0499ec777b8ca6d7ecc89e5a}{interpolation\+Scheme\+Tokens()}. 
+
+Built on first use and cached, as \doxylink{namespaceNeoFOAM_a902f23467793b2ff33c8cf9c537411de}{grad\+Scheme()}\+: lazy because solvers overwrite fv\+Schemes\+Dict with \doxylink{namespaceNeoFOAM_a152eff2c6ed8799eab60394fc259108d}{map\+Fv\+Schemes()} after the \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time} is created. 
+
+Definition at line \mbox{\hyperlink{runTime_8hpp_source_l00089}{89}} of file \mbox{\hyperlink{runTime_8hpp_source}{run\+Time.\+hpp}}.
+
+\Hypertarget{namespaceNeoFOAM_a5e52bddd0499ec777b8ca6d7ecc89e5a}\index{NeoFOAM@{NeoFOAM}!interpolationSchemeTokens@{interpolationSchemeTokens}}
+\index{interpolationSchemeTokens@{interpolationSchemeTokens}!NeoFOAM@{NeoFOAM}}
+\doxysubsubsection{\texorpdfstring{interpolationSchemeTokens()}{interpolationSchemeTokens()}}
+{\footnotesize\ttfamily \label{namespaceNeoFOAM_a5e52bddd0499ec777b8ca6d7ecc89e5a} 
+Neo\+N\+::\+Token\+List Neo\+FOAM\+::interpolation\+Scheme\+Tokens (\begin{DoxyParamCaption}\item[{const Neo\+N\+::\+Dictionary \&}]{fv\+Schemes}{, }\item[{const std\+::string \&}]{interpolate\+Entry}{}\end{DoxyParamCaption})}
+
+
+
+The interpolation\+Schemes scheme for {\ttfamily interpolate\+Entry}, as Open\+FOAM\textquotesingle{}s fv\+Schemes\+::interpolation\+Scheme. 
+
+Looks up {\ttfamily interpolate\+Entry} (e.\+g. "{}interpolate(r\+AU)"{}) in the interpolation\+Schemes sub-\/dict, falling back to the "{}default"{} entry, and finally to "{}linear"{} when the case defines neither. The tokens are ready for \doxylink{namespaceNeoN}{NeoN}\textquotesingle{}s Surface\+Interpolation.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fv\+Schemes} & Mapped fv\+Schemes dictionary (see map\+Fv\+Schemes). \\
+\hline
+{\em interpolate\+Entry} & The interpolation\+Schemes key, e.\+g. "{}interpolate(r\+AU)"{}. \\
+\hline
+\end{DoxyParams}
 \Hypertarget{namespaceNeoFOAM_a0201b64c22cb3fc9e4e6bc530023f426}\index{NeoFOAM@{NeoFOAM}!keepOldTimes@{keepOldTimes}}
 \index{keepOldTimes@{keepOldTimes}!NeoFOAM@{NeoFOAM}}
 \doxysubsubsection{\texorpdfstring{keepOldTimes()}{keepOldTimes()}}
@@ -1054,6 +1117,12 @@ void Neo\+FOAM\+::map\+Solver\+Settings (\begin{DoxyParamCaption}\item[{Neo\+N\+
 {\footnotesize\ttfamily \label{namespaceNeoFOAM_affc53205d5ed24f1f120968fc0d21c95} 
 std\+::optional$<$ std\+::string $>$ Neo\+FOAM\+::match\+Key (\begin{DoxyParamCaption}\item[{const Neo\+N\+::\+Dictionary \&}]{dict}{, }\item[{const std\+::string \&}]{name}{}\end{DoxyParamCaption})}
 
+\Hypertarget{namespaceNeoFOAM_a245578fafa0f06ca663bb1e75f0db407}\index{NeoFOAM@{NeoFOAM}!needReference@{needReference}}
+\index{needReference@{needReference}!NeoFOAM@{NeoFOAM}}
+\doxysubsubsection{\texorpdfstring{needReference()}{needReference()}}
+{\footnotesize\ttfamily \label{namespaceNeoFOAM_a245578fafa0f06ca663bb1e75f0db407} 
+bool Neo\+FOAM\+::need\+Reference (\begin{DoxyParamCaption}\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{p}{}\end{DoxyParamCaption})}
+
 \Hypertarget{namespaceNeoFOAM_a999e61dc6e0868f9fe6cd7e4ea91f917}\index{NeoFOAM@{NeoFOAM}!operator\&@{operator\&}}
 \index{operator\&@{operator\&}!NeoFOAM@{NeoFOAM}}
 \doxysubsubsection{\texorpdfstring{operator\&()}{operator\&()}}
@@ -1118,7 +1187,7 @@ convenience function to avoid recreating objects by storing them in the runtime 
 
 
 
-Definition at line \mbox{\hyperlink{runTime_8hpp_source_l00095}{95}} of file \mbox{\hyperlink{runTime_8hpp_source}{run\+Time.\+hpp}}.
+Definition at line \mbox{\hyperlink{runTime_8hpp_source_l00135}{135}} of file \mbox{\hyperlink{runTime_8hpp_source}{run\+Time.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_adb365cf8e725db6dbfc0a758c392e2b1}\index{NeoFOAM@{NeoFOAM}!readSurfaceBoundaryConditions@{readSurfaceBoundaryConditions}}
 \index{readSurfaceBoundaryConditions@{readSurfaceBoundaryConditions}!NeoFOAM@{NeoFOAM}}
@@ -1129,7 +1198,7 @@ auto Neo\+FOAM\+::read\+Surface\+Boundary\+Conditions (\begin{DoxyParamCaption}\
 
 
 
-Definition at line \mbox{\hyperlink{readers_8hpp_source_l00613}{613}} of file \mbox{\hyperlink{readers_8hpp_source}{readers.\+hpp}}.
+Definition at line \mbox{\hyperlink{readers_8hpp_source_l00615}{615}} of file \mbox{\hyperlink{readers_8hpp_source}{readers.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_a6cb4d89d1e44667e5a66f5119bad9206}\index{NeoFOAM@{NeoFOAM}!readVolBoundaryConditions@{readVolBoundaryConditions}}
 \index{readVolBoundaryConditions@{readVolBoundaryConditions}!NeoFOAM@{NeoFOAM}}

@@ -104,10 +104,11 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a35b205143c8185e6c5d5ca0ffc8ce787" id="r_a35b205143c8185e6c5d5ca0ffc8ce787"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classNeoFOAM_1_1DatabaseWrapper.html">DatabaseWrapper</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35b205143c8185e6c5d5ca0ffc8ce787">dbWrapper</a></td></tr>
 <tr class="memitem:a766363cff8caaa4305df4e17062d8d40" id="r_a766363cff8caaa4305df4e17062d8d40"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, std::shared_ptr&lt; fvcc::GradOperatorFactory&lt; NeoN::Vec3 &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a766363cff8caaa4305df4e17062d8d40">gradOps</a></td></tr>
 <tr class="memdesc:a766363cff8caaa4305df4e17062d8d40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gradient operators built from gradSchemes, keyed by entry ("grad(p)"), see <a class="el" href="namespaceNeoFOAM.html#a902f23467793b2ff33c8cf9c537411de" title="As gradSchemePtr, for call sites that do not need to share ownership.">gradScheme()</a>.  <br /></td></tr>
+<tr class="memitem:ac0c1d8d247b841aec3dd4382fb5e55a8" id="r_ac0c1d8d247b841aec3dd4382fb5e55a8"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, std::shared_ptr&lt; fvcc::SurfaceInterpolation&lt; NeoN::scalar &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0c1d8d247b841aec3dd4382fb5e55a8">interpolationOps</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00029">29</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00031">31</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="ace26fff0db0131deb4933452b23da4a3" name="ace26fff0db0131deb4933452b23da4a3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ace26fff0db0131deb4933452b23da4a3">&#9670;&#160;</a></span>adjustTimeStep</h2>
@@ -121,7 +122,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00038">38</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00040">40</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -137,7 +138,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00041">41</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00043">43</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -153,7 +154,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00031">31</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00033">33</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -170,7 +171,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Registers db in Foam::Time objectRegistry </p>
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00045">45</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00047">47</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -186,7 +187,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00037">37</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00039">39</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -202,7 +203,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00035">35</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00037">37</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -218,7 +219,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00043">43</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00045">45</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -234,7 +235,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00042">42</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00044">44</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -252,7 +253,24 @@ Public Attributes</h2></td></tr>
 
 <p>Gradient operators built from gradSchemes, keyed by entry ("grad(p)"), see <a class="el" href="namespaceNeoFOAM.html#a902f23467793b2ff33c8cf9c537411de" title="As gradSchemePtr, for call sites that do not need to share ownership.">gradScheme()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00047">47</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00049">49</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac0c1d8d247b841aec3dd4382fb5e55a8" name="ac0c1d8d247b841aec3dd4382fb5e55a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0c1d8d247b841aec3dd4382fb5e55a8">&#9670;&#160;</a></span>interpolationOps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, std::shared_ptr&lt;fvcc::SurfaceInterpolation&lt;NeoN::scalar&gt; &gt; &gt; NeoFOAM::RunTime::interpolationOps</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Scalar interpolations built from interpolationSchemes, keyed by entry ("interpolate(rAU)"), see <a class="el" href="namespaceNeoFOAM.html#ac69eebc14a502473a95776e31cced06f" title="Returns the interpolationSchemes-configured scalar interpolation for interpolateEntry,...">interpolationScheme()</a> </p>
+
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00053">53</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -268,7 +286,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00039">39</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00041">41</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -284,7 +302,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00040">40</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00042">42</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -300,7 +318,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00033">33</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00035">35</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -316,7 +334,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00032">32</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00034">34</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -332,7 +350,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00044">44</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00046">46</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -348,7 +366,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00034">34</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00036">36</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
@@ -364,7 +382,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00036">36</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="runTime_8hpp_source.html#l00038">38</a> of file <a class="el" href="runTime_8hpp_source.html">runTime.hpp</a>.</p>
 
 </div>
 </div>
