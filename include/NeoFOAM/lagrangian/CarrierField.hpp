@@ -2,11 +2,19 @@
 // SPDX-FileCopyrightText: 2026 NeoFOAM authors
 
 #pragma once
-#include "NeoN/NeoN.hpp"
-#include "volFields.H"
-#include <string>
+
+#include "NeoN/core/executor/executor.hpp"
+#include "NeoN/core/primitives/label.hpp"
+#include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/core/vector/vector.hpp"
+#include "NeoN/core/view.hpp"
+#include "NeoN/core/parallelAlgorithms.hpp" // NEON_INLINE_FUNCTION
 #include "NeoN/mesh/unstructured/pointInterpolation.hpp"
 
+#include <string>
+
+// OpenFOAM after NeoN: its macros (e.g. NotImplemented) must not reach NeoN/Ginkgo headers
+#include "volFields.H"
 
 namespace NeoFOAM::lagrangian
 {

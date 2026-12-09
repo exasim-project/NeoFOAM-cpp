@@ -2,7 +2,11 @@
 // SPDX-FileCopyrightText: 2026 NeoFOAM authors
 
 #pragma once
-#include "NeoN/NeoN.hpp"
+#include "NeoN/core/executor/executor.hpp"
+#include "NeoN/core/primitives/label.hpp"
+#include "NeoN/core/primitives/scalar.hpp"
+#include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/core/vector/vector.hpp"
 #include <vector>
 
 namespace NeoFOAM::lagrangian

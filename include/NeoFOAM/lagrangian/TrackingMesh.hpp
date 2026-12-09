@@ -2,10 +2,11 @@
 // SPDX-FileCopyrightText: 2026 NeoFOAM authors
 
 #pragma once
-#include "NeoN/NeoN.hpp"
-#include "NeoFOAM/datastructures/meshAdapter.hpp"
+
+#include "NeoN/core/executor/executor.hpp"
 #include "NeoN/mesh/unstructured/trackingMesh.hpp"
 
+#include "NeoFOAM/datastructures/meshAdapter.hpp" // includes OpenFOAM, so after NeoN
 
 namespace NeoFOAM::lagrangian
 {

@@ -3,7 +3,8 @@
 
 #pragma once
 
-#include "NeoN/NeoN.hpp"
+#include "NeoN/core/parallelAlgorithms.hpp" // NEON_INLINE_FUNCTION
+#include "NeoN/core/primitives/scalar.hpp"
 
 #include "SchillerNaumann.hpp"
 #include "SphereDrag.hpp"
