@@ -6,12 +6,13 @@ Currently the following test cases are provided within the NeoFOAM:
 .. code-block:: bash
 
     - scalar advection
-    - cavity
     - cylinder 2D
     - heat transfer 2D
     - heat transfer 3D
 
-They can be found under `tutorials` directory.
+They can be found under `tutorials` directory. The lid-driven cavity is run from
+`neofoam_tutorials <https://github.com/exasim-project/neofoam_tutorials>`_ by the
+validation (see :ref:`ci-neofoam-validation`).
 
 
 Scalar advection
