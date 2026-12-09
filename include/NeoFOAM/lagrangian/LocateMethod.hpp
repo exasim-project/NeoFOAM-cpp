@@ -3,13 +3,12 @@
 
 #pragma once
 
-#include "NeoN/NeoN.hpp"
+#include "NeoN/core/error.hpp" // NF_ERROR_EXIT
 
 #include <string>
 
 namespace NeoFOAM::lagrangian
 {
-
 
 // Wrapper method for locate method, either findCell or walk (fincell is OpenFOAM's method, walk is
 // NeoFOAM's method)

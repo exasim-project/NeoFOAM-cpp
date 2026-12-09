@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "NeoN/core/parallelAlgorithms.hpp" // NEON_INLINE_FUNCTION
 #include "ForceContext.hpp"
 
 namespace NeoFOAM::lagrangian

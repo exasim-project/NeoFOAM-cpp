@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "NeoN/NeoN.hpp"
+#include "NeoN/core/error.hpp" // NF_ERROR_EXIT
 
 #include <string>
 
