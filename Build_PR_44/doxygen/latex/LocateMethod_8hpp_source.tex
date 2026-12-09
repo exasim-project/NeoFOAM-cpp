@@ -7,33 +7,32 @@
 \DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00003}00003\ }
 \DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
 \DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00005}00005\ }
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/NeoN.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/error.hpp"{}}\ \textcolor{comment}{//\ NF\_ERROR\_EXIT}}
 \DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00007}00007\ }
 \DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <string>}}
 \DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00009}00009\ }
 \DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00010}00010\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
 \DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00011}00011\ \{}
 \DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00012}00012\ }
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00013}00013\ }
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00014}00014\ \textcolor{comment}{//\ Wrapper\ method\ for\ locate\ method,\ either\ findCell\ or\ walk\ (fincell\ is\ OpenFOAM's\ method,\ walk\ is}}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00015}00015\ \textcolor{comment}{//\ NeoFOAM's\ method)}}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00016}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbe}{00016}}\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbe}{LocateMethod}}}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00017}00017\ \{}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00018}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbeab2c5a85dff92983a40bf78ccad4cf152}{00018}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbeab2c5a85dff92983a40bf78ccad4cf152}{findCell}},\ }
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00019}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbea46f9631576015f35f527af2bc67351a6}{00019}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbea46f9631576015f35f527af2bc67351a6}{walk}}\ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00020}00020\ \};}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00021}00021\ }
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00022}00022\ \textcolor{comment}{/*\ @brief\ Map\ a\ config\ string\ to\ a\ LocateMethod\ enum\ value.\ */}}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00023}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a3f5c8ae51035cf46bfe7169320ddab3b}{00023}}\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbe}{LocateMethod}}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a3f5c8ae51035cf46bfe7169320ddab3b}{locateMethodFromName}}(\textcolor{keyword}{const}\ std::string\&\ name)}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00024}00024\ \{}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}findCell"{}})\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbeab2c5a85dff92983a40bf78ccad4cf152}{LocateMethod::findCell}};}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00026}00026\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}walk"{}})\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbea46f9631576015f35f527af2bc67351a6}{LocateMethod::walk}};}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00027}00027\ }
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00028}00028\ \ \ \ \ NF\_ERROR\_EXIT(\textcolor{stringliteral}{"{}Unknown\ particle\ locate\ method\ '"{}}\ +\ name\ +\ \textcolor{stringliteral}{"{}'\ (valid:\ findCell\ walk)"{}});}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00029}00029\ }
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00030}00030\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbeab2c5a85dff92983a40bf78ccad4cf152}{LocateMethod::findCell}};\ \textcolor{comment}{//\ unreachable,\ silences\ compiler\ warning}}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00031}00031\ \}}
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00032}00032\ }
-\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00033}00033\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00013}00013\ \textcolor{comment}{//\ Wrapper\ method\ for\ locate\ method,\ either\ findCell\ or\ walk\ (fincell\ is\ OpenFOAM's\ method,\ walk\ is}}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00014}00014\ \textcolor{comment}{//\ NeoFOAM's\ method)}}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00015}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbe}{00015}}\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbe}{LocateMethod}}}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00016}00016\ \{}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00017}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbeab2c5a85dff92983a40bf78ccad4cf152}{00017}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbeab2c5a85dff92983a40bf78ccad4cf152}{findCell}},\ }
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00018}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbea46f9631576015f35f527af2bc67351a6}{00018}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbea46f9631576015f35f527af2bc67351a6}{walk}}\ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00019}00019\ \};}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00021}00021\ \textcolor{comment}{/*\ @brief\ Map\ a\ config\ string\ to\ a\ LocateMethod\ enum\ value.\ */}}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00022}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a3f5c8ae51035cf46bfe7169320ddab3b}{00022}}\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbe}{LocateMethod}}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a3f5c8ae51035cf46bfe7169320ddab3b}{locateMethodFromName}}(\textcolor{keyword}{const}\ std::string\&\ name)}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00023}00023\ \{}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00024}00024\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}findCell"{}})\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbeab2c5a85dff92983a40bf78ccad4cf152}{LocateMethod::findCell}};}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}walk"{}})\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbea46f9631576015f35f527af2bc67351a6}{LocateMethod::walk}};}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00027}00027\ \ \ \ \ NF\_ERROR\_EXIT(\textcolor{stringliteral}{"{}Unknown\ particle\ locate\ method\ '"{}}\ +\ name\ +\ \textcolor{stringliteral}{"{}'\ (valid:\ findCell\ walk)"{}});}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00029}00029\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a163f4197051d4c273b34d9943deb5dbeab2c5a85dff92983a40bf78ccad4cf152}{LocateMethod::findCell}};\ \textcolor{comment}{//\ unreachable,\ silences\ compiler\ warning}}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00030}00030\ \}}
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{LocateMethod_8hpp_source_l00032}00032\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
 
 \end{DoxyCode}

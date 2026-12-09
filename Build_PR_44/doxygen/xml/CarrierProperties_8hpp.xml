@@ -2,7 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="CarrierProperties_8hpp" kind="file" language="C++">
     <compoundname>CarrierProperties.hpp</compoundname>
-    <includes local="yes">NeoN/NeoN.hpp</includes>
+    <includes local="yes">NeoN/core/primitives/scalar.hpp</includes>
     <includedby refid="ParticleSolver_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp</includedby>
     <incdepgraph>
       <node id="1">
@@ -12,7 +12,7 @@
         </childnode>
       </node>
       <node id="2">
-        <label>NeoN/NeoN.hpp</label>
+        <label>NeoN/core/primitives/scalar.hpp</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
@@ -40,7 +40,7 @@
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="5"><highlight class="normal"></highlight></codeline>
-<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/NeoN.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/primitives/scalar.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="7"><highlight class="normal"></highlight></codeline>
 <codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
 <codeline lineno="9"><highlight class="normal">{</highlight></codeline>

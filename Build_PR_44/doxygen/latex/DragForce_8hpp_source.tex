@@ -7,63 +7,64 @@
 \DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00003}00003\ }
 \DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
 \DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00005}00005\ }
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ForceContext_8hpp}{ForceContext.hpp}}"{}}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00007}00007\ }
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00008}00008\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00009}00009\ \{}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00010}00010\ }
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00011}00011\ \textcolor{comment}{/*\ @brief\ Aerodynamic\ drag\ force\ on\ a\ rigid\ sphere.}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00012}00012\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00013}00013\ \textcolor{comment}{\ *\ \ \ \ \ F\_D\ =\ 0.5\ *\ Cd\ *\ rho\_f\ *\ A\_p\ *\ |slip|\ *\ slip}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00014}00014\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00015}00015\ \textcolor{comment}{\ *\ where:}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00016}00016\ \textcolor{comment}{\ *\ \ \ \ \ slip\ \ =\ uf\ -\/\ up\ \ \ \ \ \ \ \ \ \ \ (relative\ velocity)}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00017}00017\ \textcolor{comment}{\ *\ \ \ \ \ A\_p\ \ \ =\ pi\ *\ d\string^2\ /\ 4\ \ \ \ \ \ (projected\ area\ of\ the\ sphere)}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00018}00018\ \textcolor{comment}{\ *\ \ \ \ \ Cd\ \ \ \ =\ drag\ coefficient}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00019}00019\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00020}00020\ \textcolor{comment}{\ *\ With\ Re\ =\ rho\_f\ *\ |slip|\ *\ d\ /\ mu\_f\ this\ is\ the\ same\ as}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00021}00021\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00022}00022\ \textcolor{comment}{\ *\ \ \ \ \ F\_D\ =\ (pi\ /\ 8)\ *\ mu\_f\ *\ d\ *\ (Cd\ *\ Re)\ *\ slip}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00023}00023\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00024}00024\ \textcolor{comment}{\ *\ which\ is\ what\ is\ computed:\ Cd\ *\ Re\ (from\ the\ DragModel,\ passed\ in\ ctx)\ is}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00025}00025\ \textcolor{comment}{\ *\ finite\ at\ Re\ =\ 0,\ Cd\ alone\ is\ not.}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00026}00026\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00027}00027\ \textcolor{comment}{\ *\ The\ drag\ force\ always\ points\ in\ the\ direction\ of\ the\ slip\ vector:}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00028}00028\ \textcolor{comment}{\ *\ it\ accelerates\ the\ particle\ toward\ the\ fluid\ velocity.}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00029}00029\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00030}00030\ \textcolor{comment}{\ *\ Callable\ on\ the\ GPU\ (NEON\_INLINE\_FUNCTION).}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00031}00031\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00032}00032\ }
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00033}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce}{00033}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce}{DragForce}}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00034}00034\ \{}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00035}00035\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00036}00036\ }
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00037}00037\ \ \ \ \ \textcolor{comment}{//\ Method\ to\ compute\ the\ drag\ force\ on\ a\ particle\ given\ its\ velocity,\ diameter,\ and\ the\ force}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00038}00038\ \ \ \ \ \textcolor{comment}{//\ context\ (which\ includes\ fluid\ properties\ and\ drag\ coefficient).\ The\ force\ is\ calculated\ based}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00039}00039\ \ \ \ \ \textcolor{comment}{//\ on\ the\ slip\ velocity\ between\ the\ fluid\ and\ the\ particle.}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00040}00040\ \ \ \ \ NEON\_INLINE\_FUNCTION}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00041}00041\ \ \ \ \ NeoN::Vec3}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00042}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce_a3b90d660ecf86f684666dffb52073a33}{00042}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce_a3b90d660ecf86f684666dffb52073a33}{compute}}(\textcolor{keyword}{const}\ NeoN::Vec3\&\ up,\ NeoN::scalar\ d,\ NeoN::scalar,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}\&\ ctx)\textcolor{keyword}{\ const}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00043}00043\ \textcolor{keyword}{\ \ \ \ }\{}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00044}00044\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Slip\ velocity:\ fluid\ minus\ particle\ -\/\ relative\ velocity\ of\ the\ particle\ with\ respect\ to}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ fluid}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Vec3\ slip\ =\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a4dddf56673c9376feeb236b1155aee0c}{uf}}\ -\/\ up;}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00047}00047\ }
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ F\ =\ (pi\ /\ 8)\ *\ mu\ *\ d\ *\ CdRe\ *\ slip}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::scalar\ k\ =\ M\_PI\ /\ 8.0\ *\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a4373b1eb324d0f2c38f59148b2912005}{muF}}\ *\ d\ *\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a10586018cf4479b99835e9550d558f7f}{cdRe}};}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00050}00050\ }
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ slip\ *\ k;}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00052}00052\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/parallelAlgorithms.hpp"{}}\ \textcolor{comment}{//\ NEON\_INLINE\_FUNCTION}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ForceContext_8hpp}{ForceContext.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00009}00009\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00010}00010\ \{}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00012}00012\ \textcolor{comment}{/*\ @brief\ Aerodynamic\ drag\ force\ on\ a\ rigid\ sphere.}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00013}00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00014}00014\ \textcolor{comment}{\ *\ \ \ \ \ F\_D\ =\ 0.5\ *\ Cd\ *\ rho\_f\ *\ A\_p\ *\ |slip|\ *\ slip}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00015}00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00016}00016\ \textcolor{comment}{\ *\ where:}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00017}00017\ \textcolor{comment}{\ *\ \ \ \ \ slip\ \ =\ uf\ -\/\ up\ \ \ \ \ \ \ \ \ \ \ (relative\ velocity)}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00018}00018\ \textcolor{comment}{\ *\ \ \ \ \ A\_p\ \ \ =\ pi\ *\ d\string^2\ /\ 4\ \ \ \ \ \ (projected\ area\ of\ the\ sphere)}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00019}00019\ \textcolor{comment}{\ *\ \ \ \ \ Cd\ \ \ \ =\ drag\ coefficient}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00020}00020\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00021}00021\ \textcolor{comment}{\ *\ With\ Re\ =\ rho\_f\ *\ |slip|\ *\ d\ /\ mu\_f\ this\ is\ the\ same\ as}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00022}00022\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00023}00023\ \textcolor{comment}{\ *\ \ \ \ \ F\_D\ =\ (pi\ /\ 8)\ *\ mu\_f\ *\ d\ *\ (Cd\ *\ Re)\ *\ slip}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00024}00024\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00025}00025\ \textcolor{comment}{\ *\ which\ is\ what\ is\ computed:\ Cd\ *\ Re\ (from\ the\ DragModel,\ passed\ in\ ctx)\ is}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00026}00026\ \textcolor{comment}{\ *\ finite\ at\ Re\ =\ 0,\ Cd\ alone\ is\ not.}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00027}00027\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00028}00028\ \textcolor{comment}{\ *\ The\ drag\ force\ always\ points\ in\ the\ direction\ of\ the\ slip\ vector:}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00029}00029\ \textcolor{comment}{\ *\ it\ accelerates\ the\ particle\ toward\ the\ fluid\ velocity.}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00030}00030\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00031}00031\ \textcolor{comment}{\ *\ Callable\ on\ the\ GPU\ (NEON\_INLINE\_FUNCTION).}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00032}00032\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00034}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce}{00034}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce}{DragForce}}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00035}00035\ \{}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00036}00036\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00038}00038\ \ \ \ \ \textcolor{comment}{//\ Method\ to\ compute\ the\ drag\ force\ on\ a\ particle\ given\ its\ velocity,\ diameter,\ and\ the\ force}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00039}00039\ \ \ \ \ \textcolor{comment}{//\ context\ (which\ includes\ fluid\ properties\ and\ drag\ coefficient).\ The\ force\ is\ calculated\ based}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00040}00040\ \ \ \ \ \textcolor{comment}{//\ on\ the\ slip\ velocity\ between\ the\ fluid\ and\ the\ particle.}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00041}00041\ \ \ \ \ NEON\_INLINE\_FUNCTION}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00042}00042\ \ \ \ \ NeoN::Vec3}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00043}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce_a3b90d660ecf86f684666dffb52073a33}{00043}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce_a3b90d660ecf86f684666dffb52073a33}{compute}}(\textcolor{keyword}{const}\ NeoN::Vec3\&\ up,\ NeoN::scalar\ d,\ NeoN::scalar,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}\&\ ctx)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00044}00044\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Slip\ velocity:\ fluid\ minus\ particle\ -\/\ relative\ velocity\ of\ the\ particle\ with\ respect\ to}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ fluid}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Vec3\ slip\ =\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a4dddf56673c9376feeb236b1155aee0c}{uf}}\ -\/\ up;}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ F\ =\ (pi\ /\ 8)\ *\ mu\ *\ d\ *\ CdRe\ *\ slip}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00050}00050\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::scalar\ k\ =\ M\_PI\ /\ 8.0\ *\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a4373b1eb324d0f2c38f59148b2912005}{muF}}\ *\ d\ *\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a10586018cf4479b99835e9550d558f7f}{cdRe}};}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ slip\ *\ k;}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00053}00053\ \ \ \ \ \}}
 \DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00054}00054\ }
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00055}00055\ \ \ \ \ \textcolor{comment}{//\ Method\ to\ compute\ the\ drag\ coefficient:\ F\_D\ =\ Sp\ *\ slip,\ Sp\ =\ (pi\ /\ 8)\ *\ mu\ *\ d\ *\ CdRe.}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00056}00056\ \ \ \ \ NEON\_INLINE\_FUNCTION}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00057}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce_a4ab64c5f2632c97004ede07cd29d6149}{00057}}\ \ \ \ \ NeoN::scalar\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce_a4ab64c5f2632c97004ede07cd29d6149}{sp}}(NeoN::scalar\ d,\ NeoN::scalar,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}\&\ ctx)\textcolor{keyword}{\ const}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00058}00058\ \textcolor{keyword}{\ \ \ \ }\{}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00059}00059\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ M\_PI\ /\ 8.0\ *\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a4373b1eb324d0f2c38f59148b2912005}{muF}}\ *\ d\ *\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a10586018cf4479b99835e9550d558f7f}{cdRe}};}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00060}00060\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00061}00061\ \};}
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00062}00062\ }
-\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00063}00063\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00056}00056\ \ \ \ \ \textcolor{comment}{//\ Method\ to\ compute\ the\ drag\ coefficient:\ F\_D\ =\ Sp\ *\ slip,\ Sp\ =\ (pi\ /\ 8)\ *\ mu\ *\ d\ *\ CdRe.}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00057}00057\ \ \ \ \ NEON\_INLINE\_FUNCTION}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00058}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce_a4ab64c5f2632c97004ede07cd29d6149}{00058}}\ \ \ \ \ NeoN::scalar\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce_a4ab64c5f2632c97004ede07cd29d6149}{sp}}(NeoN::scalar\ d,\ NeoN::scalar,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}\&\ ctx)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00059}00059\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ M\_PI\ /\ 8.0\ *\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a4373b1eb324d0f2c38f59148b2912005}{muF}}\ *\ d\ *\ ctx.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext_a10586018cf4479b99835e9550d558f7f}{cdRe}};}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00061}00061\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00062}00062\ \};}
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{DragForce_8hpp_source_l00064}00064\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
 
 \end{DoxyCode}

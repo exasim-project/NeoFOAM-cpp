@@ -7,37 +7,38 @@
 \DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00003}00003\ }
 \DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
 \DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00005}00005\ }
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Integrator_8hpp}{Integrator.hpp}}"{}}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00007}00007\ }
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00008}00008\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00009}00009\ \{}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00010}00010\ }
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00011}00011\ \textcolor{comment}{//\ Just\ the\ Intergator\ for\ the\ Euler\ scheme,\ use\ by\ evolve()\ in\ ParticleSolver.\ RK2Integrator\ is\ in}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00012}00012\ \textcolor{comment}{//\ RK2Integrator.hpp}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00013}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1EulerIntegrator}{00013}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1EulerIntegrator}{EulerIntegrator}}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00014}00014\ \{}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00015}00015\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00016}00016\ }
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00017}00017\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Advance\ one\ particle\ by\ dt.}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00018}00018\ \textcolor{comment}{\ \ \ \ \ *}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00019}00019\ \textcolor{comment}{\ \ \ \ \ *\ @param\ u\ \ \ \ \ \ particle\ velocity\ (updated\ in\ place)}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00020}00020\ \textcolor{comment}{\ \ \ \ \ *\ @param\ x\ \ \ \ \ \ particle\ position\ (updated\ in\ place)}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00021}00021\ \textcolor{comment}{\ \ \ \ \ *\ @param\ accel\ \ callback\ that\ computes\ acceleration\ (see\ Integrator.hpp)}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00022}00022\ \textcolor{comment}{\ \ \ \ \ *\ @param\ dt\ \ \ \ \ timestep\ [s]}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00023}00023\ \textcolor{comment}{\ \ \ \ \ */}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00024}00024\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ AccelFunc>}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00025}00025\ \ \ \ \ NEON\_INLINE\_FUNCTION\ \textcolor{keywordtype}{void}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00026}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1EulerIntegrator_a3c7816f4eb4b8168670d14d661db4dd9}{00026}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1EulerIntegrator_a3c7816f4eb4b8168670d14d661db4dd9}{step}}(NeoN::Vec3\&\ u,\ NeoN::Vec3\&\ x,\ \textcolor{keyword}{const}\ AccelFunc\&\ accel,\ NeoN::scalar\ dt)\textcolor{keyword}{\ const}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00027}00027\ \textcolor{keyword}{\ \ \ \ }\{}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Evaluate\ acceleration\ and\ implicit\ coefficient\ at\ the\ current\ state}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00029}00029\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1Acceleration}{Acceleration}}\ acc\ =\ accel(u,\ x);}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00030}00030\ }
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00031}00031\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Position\ with\ the\ old\ velocity,\ then\ implicit\ velocity\ update}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00032}00032\ \ \ \ \ \ \ \ \ x\ +=\ u\ *\ dt;}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00033}00033\ \ \ \ \ \ \ \ \ u\ +=\ acc.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1Acceleration_a976056d0b4c27e6f2f88f52e6cc45a0e}{a}}\ *\ (dt\ /\ (1.0\ +\ acc.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1Acceleration_ac879444127b27d93a724803b6f05805a}{bp}}\ *\ dt));}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00034}00034\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00035}00035\ \};}
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00036}00036\ }
-\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00037}00037\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/parallelAlgorithms.hpp"{}}\ \textcolor{comment}{//\ NEON\_INLINE\_FUNCTION}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Integrator_8hpp}{Integrator.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00009}00009\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00010}00010\ \{}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00012}00012\ \textcolor{comment}{//\ Just\ the\ Intergator\ for\ the\ Euler\ scheme,\ use\ by\ evolve()\ in\ ParticleSolver.\ RK2Integrator\ is\ in}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00013}00013\ \textcolor{comment}{//\ RK2Integrator.hpp}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00014}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1EulerIntegrator}{00014}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1EulerIntegrator}{EulerIntegrator}}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00015}00015\ \{}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00016}00016\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00018}00018\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Advance\ one\ particle\ by\ dt.}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00019}00019\ \textcolor{comment}{\ \ \ \ \ *}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00020}00020\ \textcolor{comment}{\ \ \ \ \ *\ @param\ u\ \ \ \ \ \ particle\ velocity\ (updated\ in\ place)}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00021}00021\ \textcolor{comment}{\ \ \ \ \ *\ @param\ x\ \ \ \ \ \ particle\ position\ (updated\ in\ place)}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00022}00022\ \textcolor{comment}{\ \ \ \ \ *\ @param\ accel\ \ callback\ that\ computes\ acceleration\ (see\ Integrator.hpp)}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00023}00023\ \textcolor{comment}{\ \ \ \ \ *\ @param\ dt\ \ \ \ \ timestep\ [s]}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00024}00024\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00025}00025\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ AccelFunc>}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00026}00026\ \ \ \ \ NEON\_INLINE\_FUNCTION\ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00027}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1EulerIntegrator_a3c7816f4eb4b8168670d14d661db4dd9}{00027}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1EulerIntegrator_a3c7816f4eb4b8168670d14d661db4dd9}{step}}(NeoN::Vec3\&\ u,\ NeoN::Vec3\&\ x,\ \textcolor{keyword}{const}\ AccelFunc\&\ accel,\ NeoN::scalar\ dt)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00028}00028\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00029}00029\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Evaluate\ acceleration\ and\ implicit\ coefficient\ at\ the\ current\ state}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00030}00030\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1Acceleration}{Acceleration}}\ acc\ =\ accel(u,\ x);}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Position\ with\ the\ old\ velocity,\ then\ implicit\ velocity\ update}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00033}00033\ \ \ \ \ \ \ \ \ x\ +=\ u\ *\ dt;}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00034}00034\ \ \ \ \ \ \ \ \ u\ +=\ acc.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1Acceleration_a976056d0b4c27e6f2f88f52e6cc45a0e}{a}}\ *\ (dt\ /\ (1.0\ +\ acc.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1Acceleration_ac879444127b27d93a724803b6f05805a}{bp}}\ *\ dt));}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00035}00035\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00036}00036\ \};}
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{EulerIntegrator_8hpp_source_l00038}00038\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
 
 \end{DoxyCode}

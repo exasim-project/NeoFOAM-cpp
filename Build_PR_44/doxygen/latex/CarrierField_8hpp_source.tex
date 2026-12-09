@@ -6,78 +6,86 @@
 \DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2026\ NeoFOAM\ authors}}
 \DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00003}00003\ }
 \DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}NeoN/NeoN.hpp"{}}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}volFields.H"{}}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <string>}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}NeoN/mesh/unstructured/pointInterpolation.hpp"{}}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00009}00009\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00010}00010\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00011}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{00011}}\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00012}00012\ \{}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00013}00013\ \textcolor{comment}{//\ wrapper\ method\ for\ interpolation,\ either\ cell\ or\ cellPoint\ (OpenFOAM's\ volPointInterpolation)}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00014}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{00014}}\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00015}00015\ \{}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00016}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c}{00016}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c}{cell}},}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00017}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a}{00017}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a}{cellPoint}}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00018}00018\ \};}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00019}00019\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00020}00020\ \textcolor{comment}{/*\ @brief\ Map\ a\ config\ string\ to\ an\ Interpolation\ enum\ value.\ */}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00021}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_ac3b1784391db0617ddc91638d1239365}{00021}}\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_ac3b1784391db0617ddc91638d1239365}{interpolationFromName}}(\textcolor{keyword}{const}\ std::string\&\ name)}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00022}00022\ \{}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}cell"{}})\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c}{Interpolation::cell}};}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00024}00024\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}cellPoint"{}})\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a}{Interpolation::cellPoint}};}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00025}00025\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00026}00026\ \ \ \ \ NF\_ERROR\_EXIT(\textcolor{stringliteral}{"{}Unknown\ carrier\ interpolation\ '"{}}\ +\ name\ +\ \textcolor{stringliteral}{"{}'\ (valid:\ cell\ cellPoint)"{}});}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/executor/executor.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/label.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/vec3.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/vector/vector.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/view.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/parallelAlgorithms.hpp"{}}\ \textcolor{comment}{//\ NEON\_INLINE\_FUNCTION}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}NeoN/mesh/unstructured/pointInterpolation.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00016}00016\ \textcolor{comment}{//\ OpenFOAM\ after\ NeoN:\ its\ macros\ (e.g.\ NotImplemented)\ must\ not\ reach\ NeoN/Ginkgo\ headers}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00017}00017\ \textcolor{preprocessor}{\#include\ "{}volFields.H"{}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00019}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{00019}}\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00020}00020\ \{}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00021}00021\ \textcolor{comment}{//\ wrapper\ method\ for\ interpolation,\ either\ cell\ or\ cellPoint\ (OpenFOAM's\ volPointInterpolation)}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00022}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{00022}}\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00023}00023\ \{}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00024}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c}{00024}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c}{cell}},}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00025}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a}{00025}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a}{cellPoint}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00026}00026\ \};}
 \DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00027}00027\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00028}00028\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c}{Interpolation::cell}};\ \textcolor{comment}{//\ unreachable,\ silences\ compiler\ warning}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00029}00029\ \}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00030}00030\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00031}00031\ \textcolor{comment}{//\ Struct\ to\ hold\ carrier\ field,\ cell\ and\ point\ values,\ copied\ to\ the\ executor}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00032}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField}{00032}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField}{CarrierField}}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00033}00033\ \{}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00034}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a29d6b3acfa807af6e80025f6aedbc74c}{00034}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a29d6b3acfa807af6e80025f6aedbc74c}{mode}};}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00035}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a9b515abf29a2e1ebcdffea01ddbfa2fb}{00035}}\ \ \ \ \ NeoN::Vector<NeoN::Vec3>\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a9b515abf29a2e1ebcdffea01ddbfa2fb}{U}};\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00036}00036\ \ \ \ \ NeoN::Vector<NeoN::Vec3>}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00037}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_aaeb98de9b5c3f6eb82cbe59319a1e123}{00037}}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_aaeb98de9b5c3f6eb82cbe59319a1e123}{Upoint}};\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00038}00038\ \};}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00039}00039\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00040}00040\ \textcolor{comment}{//\ Struct\ to\ hold\ read-\/only\ views\ of\ CarrierField,\ captured\ by\ value\ inside\ kernels}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00041}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{00041}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{CarrierFieldView}}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00042}00042\ \{}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00043}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a84782d15bf28bab4624550e7d297bbe1}{00043}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a84782d15bf28bab4624550e7d297bbe1}{cellPoint}};}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00044}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a09001d29095ca3c348aa19dcb2d8e45a}{00044}}\ \ \ \ \ NeoN::View<const\ NeoN::Vec3>\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a09001d29095ca3c348aa19dcb2d8e45a}{U}};}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00045}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a274885a25e2d884a75f015a300d99246}{00045}}\ \ \ \ \ NeoN::View<const\ NeoN::Vec3>\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a274885a25e2d884a75f015a300d99246}{Upoint}};}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00028}00028\ \textcolor{comment}{/*\ @brief\ Map\ a\ config\ string\ to\ an\ Interpolation\ enum\ value.\ */}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00029}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_ac3b1784391db0617ddc91638d1239365}{00029}}\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_ac3b1784391db0617ddc91638d1239365}{interpolationFromName}}(\textcolor{keyword}{const}\ std::string\&\ name)}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00030}00030\ \{}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00031}00031\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}cell"{}})\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c}{Interpolation::cell}};}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00032}00032\ \ \ \ \ \textcolor{keywordflow}{if}\ (name\ ==\ \textcolor{stringliteral}{"{}cellPoint"{}})\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a}{Interpolation::cellPoint}};}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00034}00034\ \ \ \ \ NF\_ERROR\_EXIT(\textcolor{stringliteral}{"{}Unknown\ carrier\ interpolation\ '"{}}\ +\ name\ +\ \textcolor{stringliteral}{"{}'\ (valid:\ cell\ cellPoint)"{}});}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00036}00036\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c}{Interpolation::cell}};\ \textcolor{comment}{//\ unreachable,\ silences\ compiler\ warning}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00037}00037\ \}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00039}00039\ \textcolor{comment}{//\ Struct\ to\ hold\ carrier\ field,\ cell\ and\ point\ values,\ copied\ to\ the\ executor}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00040}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField}{00040}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField}{CarrierField}}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00041}00041\ \{}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00042}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a29d6b3acfa807af6e80025f6aedbc74c}{00042}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a29d6b3acfa807af6e80025f6aedbc74c}{mode}};}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00043}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a9b515abf29a2e1ebcdffea01ddbfa2fb}{00043}}\ \ \ \ \ NeoN::Vector<NeoN::Vec3>\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a9b515abf29a2e1ebcdffea01ddbfa2fb}{U}};\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00044}00044\ \ \ \ \ NeoN::Vector<NeoN::Vec3>}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00045}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_aaeb98de9b5c3f6eb82cbe59319a1e123}{00045}}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_aaeb98de9b5c3f6eb82cbe59319a1e123}{Upoint}};\ }
 \DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00046}00046\ \};}
 \DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00047}00047\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00048}00048\ \textcolor{comment}{//\ Build\ a\ read-\/only\ view\ of\ a\ CarrierField,\ captured\ by\ value\ inside\ kernels.}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00049}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_ab4cec64d9678a4848af23203555b31a4}{00049}}\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{CarrierFieldView}}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_ab4cec64d9678a4848af23203555b31a4}{view}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField}{CarrierField}}\&\ f)}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00048}00048\ \textcolor{comment}{//\ Struct\ to\ hold\ read-\/only\ views\ of\ CarrierField,\ captured\ by\ value\ inside\ kernels}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00049}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{00049}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{CarrierFieldView}}}
 \DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00050}00050\ \{}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00051}00051\ \ \ \ \ \textcolor{keywordflow}{return}\ \{f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a29d6b3acfa807af6e80025f6aedbc74c}{mode}}\ ==\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a}{Interpolation::cellPoint}},\ f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a9b515abf29a2e1ebcdffea01ddbfa2fb}{U}}.view(),\ f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_aaeb98de9b5c3f6eb82cbe59319a1e123}{Upoint}}.view()\};}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00052}00052\ \}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00053}00053\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00054}00054\ \textcolor{comment}{//\ Declare\ a\ function\ to\ build\ a\ CarrierField\ from\ an\ OpenFOAM\ volVectorField\ and\ an\ Interpolation}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00055}00055\ \textcolor{comment}{//\ mode,\ on\ a\ specified\ executor.}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00056}00056\ CarrierField}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00057}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_abbfa284a9f681eb90122f5c69bb79cb4}{00057}}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_abbfa284a9f681eb90122f5c69bb79cb4}{buildCarrierField}}(\textcolor{keyword}{const}\ NeoN::Executor\&\ exec,\ \textcolor{keyword}{const}\ Foam::volVectorField\&\ U,\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}}\ mode);}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00058}00058\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00059}00059\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00060}00060\ \textcolor{comment}{//\ Q2:\ carrier\ velocity\ at\ x\ in\ cell\ c.\ cell:\ the\ cell\ value.\ cellPoint:\ NeoN's}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00061}00061\ \textcolor{comment}{//\ interpolateCellPoint\ (OpenFOAM's\ interpolationCellPoint)\ from\ the\ cell\ and\ point\ values.}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00062}00062\ NEON\_INLINE\_FUNCTION}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00063}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a27d7bd2aadcedf808d0fb47d50b9ed7c}{00063}}\ NeoN::Vec3\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a27d7bd2aadcedf808d0fb47d50b9ed7c}{interpolate}}(}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00064}00064\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{CarrierFieldView}}\&\ f,}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00065}00065\ \ \ \ \ \textcolor{keyword}{const}\ NeoN::TrackingMeshView\&\ m,}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00066}00066\ \ \ \ \ \textcolor{keyword}{const}\ NeoN::label\ c,}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00067}00067\ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Vec3\&\ x}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00068}00068\ )}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00069}00069\ \{}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00070}00070\ \ \ \ \ \textcolor{keywordflow}{if}\ (!f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a84782d15bf28bab4624550e7d297bbe1}{cellPoint}})}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00071}00071\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a09001d29095ca3c348aa19dcb2d8e45a}{U}}[c];}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00073}00073\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00074}00074\ \ \ \ \ \textcolor{keywordflow}{return}\ NeoN::interpolateCellPoint<NeoN::Vec3>(m,\ f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a09001d29095ca3c348aa19dcb2d8e45a}{U}},\ f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a274885a25e2d884a75f015a300d99246}{Upoint}},\ c,\ x);}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00075}00075\ \}}
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00076}00076\ }
-\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00077}00077\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00051}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a84782d15bf28bab4624550e7d297bbe1}{00051}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a84782d15bf28bab4624550e7d297bbe1}{cellPoint}};}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00052}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a09001d29095ca3c348aa19dcb2d8e45a}{00052}}\ \ \ \ \ NeoN::View<const\ NeoN::Vec3>\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a09001d29095ca3c348aa19dcb2d8e45a}{U}};}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00053}\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a274885a25e2d884a75f015a300d99246}{00053}}\ \ \ \ \ NeoN::View<const\ NeoN::Vec3>\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a274885a25e2d884a75f015a300d99246}{Upoint}};}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00054}00054\ \};}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00056}00056\ \textcolor{comment}{//\ Build\ a\ read-\/only\ view\ of\ a\ CarrierField,\ captured\ by\ value\ inside\ kernels.}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00057}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_ab4cec64d9678a4848af23203555b31a4}{00057}}\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{CarrierFieldView}}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_ab4cec64d9678a4848af23203555b31a4}{view}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField}{CarrierField}}\&\ f)}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00058}00058\ \{}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00059}00059\ \ \ \ \ \textcolor{keywordflow}{return}\ \{f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a29d6b3acfa807af6e80025f6aedbc74c}{mode}}\ ==\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a}{Interpolation::cellPoint}},\ f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_a9b515abf29a2e1ebcdffea01ddbfa2fb}{U}}.view(),\ f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierField_aaeb98de9b5c3f6eb82cbe59319a1e123}{Upoint}}.view()\};}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00060}00060\ \}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00062}00062\ \textcolor{comment}{//\ Declare\ a\ function\ to\ build\ a\ CarrierField\ from\ an\ OpenFOAM\ volVectorField\ and\ an\ Interpolation}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00063}00063\ \textcolor{comment}{//\ mode,\ on\ a\ specified\ executor.}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00064}00064\ CarrierField}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00065}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_abbfa284a9f681eb90122f5c69bb79cb4}{00065}}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_abbfa284a9f681eb90122f5c69bb79cb4}{buildCarrierField}}(\textcolor{keyword}{const}\ NeoN::Executor\&\ exec,\ \textcolor{keyword}{const}\ Foam::volVectorField\&\ U,\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a86135f350bb65e95dd4142fc5f2a3021}{Interpolation}}\ mode);}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00068}00068\ \textcolor{comment}{//\ Q2:\ carrier\ velocity\ at\ x\ in\ cell\ c.\ cell:\ the\ cell\ value.\ cellPoint:\ NeoN's}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00069}00069\ \textcolor{comment}{//\ interpolateCellPoint\ (OpenFOAM's\ interpolationCellPoint)\ from\ the\ cell\ and\ point\ values.}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00070}00070\ NEON\_INLINE\_FUNCTION}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00071}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a27d7bd2aadcedf808d0fb47d50b9ed7c}{00071}}\ NeoN::Vec3\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_a27d7bd2aadcedf808d0fb47d50b9ed7c}{interpolate}}(}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00072}00072\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView}{CarrierFieldView}}\&\ f,}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00073}00073\ \ \ \ \ \textcolor{keyword}{const}\ NeoN::TrackingMeshView\&\ m,}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00074}00074\ \ \ \ \ \textcolor{keyword}{const}\ NeoN::label\ c,}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00075}00075\ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Vec3\&\ x}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00076}00076\ )}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00077}00077\ \{}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00078}00078\ \ \ \ \ \textcolor{keywordflow}{if}\ (!f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a84782d15bf28bab4624550e7d297bbe1}{cellPoint}})}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00079}00079\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00080}00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a09001d29095ca3c348aa19dcb2d8e45a}{U}}[c];}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00081}00081\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00082}00082\ \ \ \ \ \textcolor{keywordflow}{return}\ NeoN::interpolateCellPoint<NeoN::Vec3>(m,\ f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a09001d29095ca3c348aa19dcb2d8e45a}{U}},\ f.\mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_a274885a25e2d884a75f015a300d99246}{Upoint}},\ c,\ x);}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00083}00083\ \}}
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{CarrierField_8hpp_source_l00085}00085\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
 
 \end{DoxyCode}

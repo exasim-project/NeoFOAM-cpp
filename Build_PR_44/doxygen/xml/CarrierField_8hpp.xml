@@ -2,10 +2,15 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="CarrierField_8hpp" kind="file" language="C++">
     <compoundname>CarrierField.hpp</compoundname>
-    <includes local="yes">NeoN/NeoN.hpp</includes>
-    <includes local="yes">volFields.H</includes>
-    <includes local="no">string</includes>
+    <includes local="yes">NeoN/core/executor/executor.hpp</includes>
+    <includes local="yes">NeoN/core/primitives/label.hpp</includes>
+    <includes local="yes">NeoN/core/primitives/vec3.hpp</includes>
+    <includes local="yes">NeoN/core/vector/vector.hpp</includes>
+    <includes local="yes">NeoN/core/view.hpp</includes>
+    <includes local="yes">NeoN/core/parallelAlgorithms.hpp</includes>
     <includes local="yes">NeoN/mesh/unstructured/pointInterpolation.hpp</includes>
+    <includes local="no">string</includes>
+    <includes local="yes">volFields.H</includes>
     <includedby refid="ParticleSolver_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp</includedby>
     <incdepgraph>
       <node id="1">
@@ -19,17 +24,42 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
       </node>
       <node id="2">
-        <label>NeoN/NeoN.hpp</label>
+        <label>NeoN/core/executor/executor.hpp</label>
       </node>
-      <node id="5">
-        <label>NeoN/mesh/unstructured/pointInterpolation.hpp</label>
-      </node>
-      <node id="4">
-        <label>string</label>
+      <node id="7">
+        <label>NeoN/core/parallelAlgorithms.hpp</label>
       </node>
       <node id="3">
+        <label>NeoN/core/primitives/label.hpp</label>
+      </node>
+      <node id="4">
+        <label>NeoN/core/primitives/vec3.hpp</label>
+      </node>
+      <node id="5">
+        <label>NeoN/core/vector/vector.hpp</label>
+      </node>
+      <node id="6">
+        <label>NeoN/core/view.hpp</label>
+      </node>
+      <node id="8">
+        <label>NeoN/mesh/unstructured/pointInterpolation.hpp</label>
+      </node>
+      <node id="9">
+        <label>string</label>
+      </node>
+      <node id="10">
         <label>volFields.H</label>
       </node>
     </incdepgraph>
@@ -58,79 +88,87 @@
 <codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-FileCopyrightText:<sp/>2026<sp/>NeoFOAM<sp/>authors</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/NeoN.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;volFields.H&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/mesh/unstructured/pointInterpolation.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="9"><highlight class="normal"></highlight></codeline>
-<codeline lineno="10"><highlight class="normal"></highlight></codeline>
-<codeline lineno="11" refid="namespaceNeoFOAM_1_1lagrangian" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
-<codeline lineno="12"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="13"><highlight class="normal"></highlight><highlight class="comment">//<sp/>wrapper<sp/>method<sp/>for<sp/>interpolation,<sp/>either<sp/>cell<sp/>or<sp/>cellPoint<sp/>(OpenFOAM&apos;s<sp/>volPointInterpolation)</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="14" refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" kindref="member">Interpolation</ref></highlight></codeline>
-<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="16" refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c" kindref="member">cell</ref>,</highlight></codeline>
-<codeline lineno="17" refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a" kindref="member">cellPoint</ref></highlight></codeline>
-<codeline lineno="18"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="19"><highlight class="normal"></highlight></codeline>
-<codeline lineno="20"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>Map<sp/>a<sp/>config<sp/>string<sp/>to<sp/>an<sp/>Interpolation<sp/>enum<sp/>value.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="21" refid="namespaceNeoFOAM_1_1lagrangian_1ac3b1784391db0617ddc91638d1239365" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" kindref="member">Interpolation</ref><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1ac3b1784391db0617ddc91638d1239365" kindref="member">interpolationFromName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name)</highlight></codeline>
-<codeline lineno="22"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(name<sp/>==<sp/></highlight><highlight class="stringliteral">&quot;cell&quot;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c" kindref="member">Interpolation::cell</ref>;</highlight></codeline>
-<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(name<sp/>==<sp/></highlight><highlight class="stringliteral">&quot;cellPoint&quot;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a" kindref="member">Interpolation::cellPoint</ref>;</highlight></codeline>
-<codeline lineno="25"><highlight class="normal"></highlight></codeline>
-<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>NF_ERROR_EXIT(</highlight><highlight class="stringliteral">&quot;Unknown<sp/>carrier<sp/>interpolation<sp/>&apos;&quot;</highlight><highlight class="normal"><sp/>+<sp/>name<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;&apos;<sp/>(valid:<sp/>cell<sp/>cellPoint)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/executor/executor.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/primitives/label.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/primitives/vec3.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/vector/vector.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/view.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/parallelAlgorithms.hpp&quot;</highlight><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>NEON_INLINE_FUNCTION</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/mesh/unstructured/pointInterpolation.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="comment">//<sp/>OpenFOAM<sp/>after<sp/>NeoN:<sp/>its<sp/>macros<sp/>(e.g.<sp/>NotImplemented)<sp/>must<sp/>not<sp/>reach<sp/>NeoN/Ginkgo<sp/>headers</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;volFields.H&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="namespaceNeoFOAM_1_1lagrangian" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
+<codeline lineno="20"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="comment">//<sp/>wrapper<sp/>method<sp/>for<sp/>interpolation,<sp/>either<sp/>cell<sp/>or<sp/>cellPoint<sp/>(OpenFOAM&apos;s<sp/>volPointInterpolation)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22" refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" kindref="member">Interpolation</ref></highlight></codeline>
+<codeline lineno="23"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="24" refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c" kindref="member">cell</ref>,</highlight></codeline>
+<codeline lineno="25" refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a" kindref="member">cellPoint</ref></highlight></codeline>
+<codeline lineno="26"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="27"><highlight class="normal"></highlight></codeline>
-<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c" kindref="member">Interpolation::cell</ref>;<sp/></highlight><highlight class="comment">//<sp/>unreachable,<sp/>silences<sp/>compiler<sp/>warning</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="29"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="30"><highlight class="normal"></highlight></codeline>
-<codeline lineno="31"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Struct<sp/>to<sp/>hold<sp/>carrier<sp/>field,<sp/>cell<sp/>and<sp/>point<sp/>values,<sp/>copied<sp/>to<sp/>the<sp/>executor</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="32" refid="structNeoFOAM_1_1lagrangian_1_1CarrierField" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField" kindref="compound">CarrierField</ref></highlight></codeline>
-<codeline lineno="33"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="34" refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a29d6b3acfa807af6e80025f6aedbc74c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" kindref="member">Interpolation</ref><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a29d6b3acfa807af6e80025f6aedbc74c" kindref="member">mode</ref>;</highlight></codeline>
-<codeline lineno="35" refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a9b515abf29a2e1ebcdffea01ddbfa2fb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;<sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a9b515abf29a2e1ebcdffea01ddbfa2fb" kindref="member">U</ref>;<sp/></highlight></codeline>
-<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;</highlight></codeline>
-<codeline lineno="37" refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1aaeb98de9b5c3f6eb82cbe59319a1e123" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1aaeb98de9b5c3f6eb82cbe59319a1e123" kindref="member">Upoint</ref>;<sp/></highlight></codeline>
-<codeline lineno="38"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="39"><highlight class="normal"></highlight></codeline>
-<codeline lineno="40"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Struct<sp/>to<sp/>hold<sp/>read-only<sp/>views<sp/>of<sp/>CarrierField,<sp/>captured<sp/>by<sp/>value<sp/>inside<sp/>kernels</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="41" refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView" kindref="compound">CarrierFieldView</ref></highlight></codeline>
-<codeline lineno="42"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="43" refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a84782d15bf28bab4624550e7d297bbe1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a84782d15bf28bab4624550e7d297bbe1" kindref="member">cellPoint</ref>;</highlight></codeline>
-<codeline lineno="44" refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a09001d29095ca3c348aa19dcb2d8e45a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::View&lt;const<sp/>NeoN::Vec3&gt;<sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a09001d29095ca3c348aa19dcb2d8e45a" kindref="member">U</ref>;</highlight></codeline>
-<codeline lineno="45" refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a274885a25e2d884a75f015a300d99246" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::View&lt;const<sp/>NeoN::Vec3&gt;<sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a274885a25e2d884a75f015a300d99246" kindref="member">Upoint</ref>;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>Map<sp/>a<sp/>config<sp/>string<sp/>to<sp/>an<sp/>Interpolation<sp/>enum<sp/>value.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29" refid="namespaceNeoFOAM_1_1lagrangian_1ac3b1784391db0617ddc91638d1239365" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" kindref="member">Interpolation</ref><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1ac3b1784391db0617ddc91638d1239365" kindref="member">interpolationFromName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name)</highlight></codeline>
+<codeline lineno="30"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(name<sp/>==<sp/></highlight><highlight class="stringliteral">&quot;cell&quot;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c" kindref="member">Interpolation::cell</ref>;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(name<sp/>==<sp/></highlight><highlight class="stringliteral">&quot;cellPoint&quot;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a" kindref="member">Interpolation::cellPoint</ref>;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>NF_ERROR_EXIT(</highlight><highlight class="stringliteral">&quot;Unknown<sp/>carrier<sp/>interpolation<sp/>&apos;&quot;</highlight><highlight class="normal"><sp/>+<sp/>name<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;&apos;<sp/>(valid:<sp/>cell<sp/>cellPoint)&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021a8d27600b0cae5308441ddf6d9bb3c74c" kindref="member">Interpolation::cell</ref>;<sp/></highlight><highlight class="comment">//<sp/>unreachable,<sp/>silences<sp/>compiler<sp/>warning</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Struct<sp/>to<sp/>hold<sp/>carrier<sp/>field,<sp/>cell<sp/>and<sp/>point<sp/>values,<sp/>copied<sp/>to<sp/>the<sp/>executor</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="structNeoFOAM_1_1lagrangian_1_1CarrierField" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField" kindref="compound">CarrierField</ref></highlight></codeline>
+<codeline lineno="41"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="42" refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a29d6b3acfa807af6e80025f6aedbc74c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" kindref="member">Interpolation</ref><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a29d6b3acfa807af6e80025f6aedbc74c" kindref="member">mode</ref>;</highlight></codeline>
+<codeline lineno="43" refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a9b515abf29a2e1ebcdffea01ddbfa2fb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;<sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a9b515abf29a2e1ebcdffea01ddbfa2fb" kindref="member">U</ref>;<sp/></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vector&lt;NeoN::Vec3&gt;</highlight></codeline>
+<codeline lineno="45" refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1aaeb98de9b5c3f6eb82cbe59319a1e123" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1aaeb98de9b5c3f6eb82cbe59319a1e123" kindref="member">Upoint</ref>;<sp/></highlight></codeline>
 <codeline lineno="46"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="47"><highlight class="normal"></highlight></codeline>
-<codeline lineno="48"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Build<sp/>a<sp/>read-only<sp/>view<sp/>of<sp/>a<sp/>CarrierField,<sp/>captured<sp/>by<sp/>value<sp/>inside<sp/>kernels.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="49" refid="namespaceNeoFOAM_1_1lagrangian_1ab4cec64d9678a4848af23203555b31a4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView" kindref="compound">CarrierFieldView</ref><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1ab4cec64d9678a4848af23203555b31a4" kindref="member">view</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField" kindref="compound">CarrierField</ref>&amp;<sp/>f)</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Struct<sp/>to<sp/>hold<sp/>read-only<sp/>views<sp/>of<sp/>CarrierField,<sp/>captured<sp/>by<sp/>value<sp/>inside<sp/>kernels</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView" kindref="compound">CarrierFieldView</ref></highlight></codeline>
 <codeline lineno="50"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a29d6b3acfa807af6e80025f6aedbc74c" kindref="member">mode</ref><sp/>==<sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a" kindref="member">Interpolation::cellPoint</ref>,<sp/>f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a9b515abf29a2e1ebcdffea01ddbfa2fb" kindref="member">U</ref>.view(),<sp/>f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1aaeb98de9b5c3f6eb82cbe59319a1e123" kindref="member">Upoint</ref>.view()};</highlight></codeline>
-<codeline lineno="52"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="53"><highlight class="normal"></highlight></codeline>
-<codeline lineno="54"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Declare<sp/>a<sp/>function<sp/>to<sp/>build<sp/>a<sp/>CarrierField<sp/>from<sp/>an<sp/>OpenFOAM<sp/>volVectorField<sp/>and<sp/>an<sp/>Interpolation</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="55"><highlight class="normal"></highlight><highlight class="comment">//<sp/>mode,<sp/>on<sp/>a<sp/>specified<sp/>executor.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="56"><highlight class="normal">CarrierField</highlight></codeline>
-<codeline lineno="57" refid="namespaceNeoFOAM_1_1lagrangian_1abbfa284a9f681eb90122f5c69bb79cb4" refkind="member"><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian_1abbfa284a9f681eb90122f5c69bb79cb4" kindref="member">buildCarrierField</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Executor&amp;<sp/>exec,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::volVectorField&amp;<sp/>U,<sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" kindref="member">Interpolation</ref><sp/>mode);</highlight></codeline>
-<codeline lineno="58"><highlight class="normal"></highlight></codeline>
-<codeline lineno="59"><highlight class="normal"></highlight></codeline>
-<codeline lineno="60"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Q2:<sp/>carrier<sp/>velocity<sp/>at<sp/>x<sp/>in<sp/>cell<sp/>c.<sp/>cell:<sp/>the<sp/>cell<sp/>value.<sp/>cellPoint:<sp/>NeoN&apos;s</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="61"><highlight class="normal"></highlight><highlight class="comment">//<sp/>interpolateCellPoint<sp/>(OpenFOAM&apos;s<sp/>interpolationCellPoint)<sp/>from<sp/>the<sp/>cell<sp/>and<sp/>point<sp/>values.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="62"><highlight class="normal">NEON_INLINE_FUNCTION</highlight></codeline>
-<codeline lineno="63" refid="namespaceNeoFOAM_1_1lagrangian_1a27d7bd2aadcedf808d0fb47d50b9ed7c" refkind="member"><highlight class="normal">NeoN::Vec3<sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a27d7bd2aadcedf808d0fb47d50b9ed7c" kindref="member">interpolate</ref>(</highlight></codeline>
-<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView" kindref="compound">CarrierFieldView</ref>&amp;<sp/>f,</highlight></codeline>
-<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::TrackingMeshView&amp;<sp/>m,</highlight></codeline>
-<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::label<sp/>c,</highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Vec3&amp;<sp/>x</highlight></codeline>
-<codeline lineno="68"><highlight class="normal">)</highlight></codeline>
-<codeline lineno="69"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a84782d15bf28bab4624550e7d297bbe1" kindref="member">cellPoint</ref>)</highlight></codeline>
-<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a09001d29095ca3c348aa19dcb2d8e45a" kindref="member">U</ref>[c];</highlight></codeline>
-<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>NeoN::interpolateCellPoint&lt;NeoN::Vec3&gt;(m,<sp/>f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a09001d29095ca3c348aa19dcb2d8e45a" kindref="member">U</ref>,<sp/>f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a274885a25e2d884a75f015a300d99246" kindref="member">Upoint</ref>,<sp/>c,<sp/>x);</highlight></codeline>
-<codeline lineno="75"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"></highlight></codeline>
-<codeline lineno="77"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51" refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a84782d15bf28bab4624550e7d297bbe1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a84782d15bf28bab4624550e7d297bbe1" kindref="member">cellPoint</ref>;</highlight></codeline>
+<codeline lineno="52" refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a09001d29095ca3c348aa19dcb2d8e45a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::View&lt;const<sp/>NeoN::Vec3&gt;<sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a09001d29095ca3c348aa19dcb2d8e45a" kindref="member">U</ref>;</highlight></codeline>
+<codeline lineno="53" refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a274885a25e2d884a75f015a300d99246" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::View&lt;const<sp/>NeoN::Vec3&gt;<sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a274885a25e2d884a75f015a300d99246" kindref="member">Upoint</ref>;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Build<sp/>a<sp/>read-only<sp/>view<sp/>of<sp/>a<sp/>CarrierField,<sp/>captured<sp/>by<sp/>value<sp/>inside<sp/>kernels.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57" refid="namespaceNeoFOAM_1_1lagrangian_1ab4cec64d9678a4848af23203555b31a4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView" kindref="compound">CarrierFieldView</ref><sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1ab4cec64d9678a4848af23203555b31a4" kindref="member">view</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField" kindref="compound">CarrierField</ref>&amp;<sp/>f)</highlight></codeline>
+<codeline lineno="58"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a29d6b3acfa807af6e80025f6aedbc74c" kindref="member">mode</ref><sp/>==<sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021aaf3b78e89272bb0366c6f40522be880a" kindref="member">Interpolation::cellPoint</ref>,<sp/>f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1a9b515abf29a2e1ebcdffea01ddbfa2fb" kindref="member">U</ref>.view(),<sp/>f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierField_1aaeb98de9b5c3f6eb82cbe59319a1e123" kindref="member">Upoint</ref>.view()};</highlight></codeline>
+<codeline lineno="60"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Declare<sp/>a<sp/>function<sp/>to<sp/>build<sp/>a<sp/>CarrierField<sp/>from<sp/>an<sp/>OpenFOAM<sp/>volVectorField<sp/>and<sp/>an<sp/>Interpolation</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight><highlight class="comment">//<sp/>mode,<sp/>on<sp/>a<sp/>specified<sp/>executor.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal">CarrierField</highlight></codeline>
+<codeline lineno="65" refid="namespaceNeoFOAM_1_1lagrangian_1abbfa284a9f681eb90122f5c69bb79cb4" refkind="member"><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian_1abbfa284a9f681eb90122f5c69bb79cb4" kindref="member">buildCarrierField</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Executor&amp;<sp/>exec,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::volVectorField&amp;<sp/>U,<sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a86135f350bb65e95dd4142fc5f2a3021" kindref="member">Interpolation</ref><sp/>mode);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Q2:<sp/>carrier<sp/>velocity<sp/>at<sp/>x<sp/>in<sp/>cell<sp/>c.<sp/>cell:<sp/>the<sp/>cell<sp/>value.<sp/>cellPoint:<sp/>NeoN&apos;s</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight><highlight class="comment">//<sp/>interpolateCellPoint<sp/>(OpenFOAM&apos;s<sp/>interpolationCellPoint)<sp/>from<sp/>the<sp/>cell<sp/>and<sp/>point<sp/>values.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal">NEON_INLINE_FUNCTION</highlight></codeline>
+<codeline lineno="71" refid="namespaceNeoFOAM_1_1lagrangian_1a27d7bd2aadcedf808d0fb47d50b9ed7c" refkind="member"><highlight class="normal">NeoN::Vec3<sp/><ref refid="namespaceNeoFOAM_1_1lagrangian_1a27d7bd2aadcedf808d0fb47d50b9ed7c" kindref="member">interpolate</ref>(</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView" kindref="compound">CarrierFieldView</ref>&amp;<sp/>f,</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::TrackingMeshView&amp;<sp/>m,</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::label<sp/>c,</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Vec3&amp;<sp/>x</highlight></codeline>
+<codeline lineno="76"><highlight class="normal">)</highlight></codeline>
+<codeline lineno="77"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a84782d15bf28bab4624550e7d297bbe1" kindref="member">cellPoint</ref>)</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a09001d29095ca3c348aa19dcb2d8e45a" kindref="member">U</ref>[c];</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>NeoN::interpolateCellPoint&lt;NeoN::Vec3&gt;(m,<sp/>f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a09001d29095ca3c348aa19dcb2d8e45a" kindref="member">U</ref>,<sp/>f.<ref refid="structNeoFOAM_1_1lagrangian_1_1CarrierFieldView_1a274885a25e2d884a75f015a300d99246" kindref="member">Upoint</ref>,<sp/>c,<sp/>x);</highlight></codeline>
+<codeline lineno="83"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/CarrierField.hpp"/>
   </compounddef>

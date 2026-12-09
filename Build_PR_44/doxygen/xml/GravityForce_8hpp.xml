@@ -2,13 +2,16 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="GravityForce_8hpp" kind="file" language="C++">
     <compoundname>GravityForce.hpp</compoundname>
+    <includes local="yes">NeoN/core/parallelAlgorithms.hpp</includes>
     <includes refid="ForceContext_8hpp" local="yes">ForceContext.hpp</includes>
     <includedby refid="ForceModel_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp</includedby>
     <incdepgraph>
-      <node id="2">
+      <node id="3">
         <label>ForceContext.hpp</label>
         <link refid="ForceContext_8hpp"/>
-        <childnode refid="3" relation="include">
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -16,9 +19,17 @@
         <link refid="GravityForce_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
       </node>
-      <node id="3">
-        <label>NeoN/NeoN.hpp</label>
+      <node id="2">
+        <label>NeoN/core/parallelAlgorithms.hpp</label>
+      </node>
+      <node id="4">
+        <label>NeoN/core/primitives/scalar.hpp</label>
+      </node>
+      <node id="5">
+        <label>NeoN/core/primitives/vec3.hpp</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
@@ -52,56 +63,57 @@
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="5"><highlight class="normal"></highlight></codeline>
-<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ForceContext_8hpp" kindref="compound">ForceContext.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="7"><highlight class="normal"></highlight></codeline>
-<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
-<codeline lineno="9"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="10"><highlight class="normal"></highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>Gravity<sp/>+<sp/>buoyancy<sp/>force<sp/>on<sp/>a<sp/>rigid<sp/>sphere.</highlight></codeline>
-<codeline lineno="12"><highlight class="comment"><sp/>*</highlight></codeline>
-<codeline lineno="13"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>F_G<sp/>=<sp/>(rho_p<sp/>-<sp/>rho_f)<sp/>*<sp/>V_p<sp/>*<sp/>g</highlight></codeline>
-<codeline lineno="14"><highlight class="comment"><sp/>*</highlight></codeline>
-<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>where:</highlight></codeline>
-<codeline lineno="16"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>V_p<sp/><sp/><sp/>=<sp/>pi<sp/>*<sp/>d^3<sp/>/<sp/>6<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(volume<sp/>of<sp/>the<sp/>sphere)</highlight></codeline>
-<codeline lineno="17"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>g<sp/><sp/><sp/><sp/><sp/>=<sp/>gravity<sp/>vector<sp/><sp/><sp/><sp/><sp/>(from<sp/>constant/g,<sp/>e.g.<sp/>(0,<sp/>0,<sp/>-9.81)<sp/>m/s^2)</highlight></codeline>
-<codeline lineno="18"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>rho_p<sp/>=<sp/>particle<sp/>density</highlight></codeline>
-<codeline lineno="19"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>rho_f<sp/>=<sp/>fluid<sp/>density<sp/><sp/><sp/><sp/><sp/><sp/>(buoyancy<sp/>correction)</highlight></codeline>
-<codeline lineno="20"><highlight class="comment"><sp/>*</highlight></codeline>
-<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>If<sp/>rho_p<sp/>&gt;<sp/>rho_f,<sp/>the<sp/>net<sp/>force<sp/>points<sp/>in<sp/>the<sp/>direction<sp/>of<sp/>g</highlight></codeline>
-<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>(the<sp/>particle<sp/>sinks<sp/>/<sp/>falls).</highlight></codeline>
-<codeline lineno="23"><highlight class="comment"><sp/>*</highlight></codeline>
-<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>If<sp/>rho_p<sp/>&lt;<sp/>rho_f,<sp/>the<sp/>net<sp/>force<sp/>points<sp/>opposite<sp/>to<sp/>g</highlight></codeline>
-<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>(the<sp/>particle<sp/>rises,<sp/>e.g.<sp/>a<sp/>bubble).</highlight></codeline>
-<codeline lineno="26"><highlight class="comment"><sp/>*</highlight></codeline>
-<codeline lineno="27"><highlight class="comment"><sp/>*<sp/>Callable<sp/>on<sp/>the<sp/>GPU<sp/>(NEON_INLINE_FUNCTION).</highlight></codeline>
-<codeline lineno="28"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="29" refid="classNeoFOAM_1_1lagrangian_1_1GravityForce" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce" kindref="compound">GravityForce</ref></highlight></codeline>
-<codeline lineno="30"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="32"><highlight class="normal"></highlight></codeline>
-<codeline lineno="33" refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ad2f50ba7218bdedd5ed99e17b3ff9098" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vec3<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ad2f50ba7218bdedd5ed99e17b3ff9098" kindref="member">g</ref><sp/>=<sp/>{0.0,<sp/>0.0,<sp/>0.0};<sp/></highlight></codeline>
-<codeline lineno="34"><highlight class="normal"></highlight></codeline>
-<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Compute<sp/>gravity<sp/>+<sp/>buoyancy<sp/>force<sp/>on<sp/>one<sp/>particle.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION</highlight></codeline>
-<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vec3</highlight></codeline>
-<codeline lineno="38" refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1a5b9e1847237200c4bdc3237f62546df2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1a5b9e1847237200c4bdc3237f62546df2" kindref="member">compute</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Vec3&amp;,<sp/>NeoN::scalar<sp/>d,<sp/>NeoN::scalar<sp/>rhoP,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref>&amp;<sp/>ctx)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
-<codeline lineno="39"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Volume<sp/>of<sp/>the<sp/>sphere</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::scalar<sp/>vol<sp/>=<sp/>M_PI<sp/>*<sp/>d<sp/>*<sp/>d<sp/>*<sp/>d<sp/>/<sp/>6.0;</highlight></codeline>
-<codeline lineno="42"><highlight class="normal"></highlight></codeline>
-<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Net<sp/>density<sp/>difference<sp/>(particle<sp/>minus<sp/>fluid)</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::scalar<sp/>drho<sp/>=<sp/>rhoP<sp/>-<sp/>ctx.<ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext_1a3b71e907beac6355143df1e291bc05b0" kindref="member">rhoF</ref>;</highlight></codeline>
-<codeline lineno="45"><highlight class="normal"></highlight></codeline>
-<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>F<sp/>=<sp/>(rho_p<sp/>-<sp/>rho_f)<sp/>*<sp/>V<sp/>*<sp/>g</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ad2f50ba7218bdedd5ed99e17b3ff9098" kindref="member">g</ref><sp/>*<sp/>(drho<sp/>*<sp/>vol);</highlight></codeline>
-<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="49"><highlight class="normal"></highlight></codeline>
-<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Gravity<sp/>does<sp/>not<sp/>depend<sp/>on<sp/>the<sp/>slip:<sp/>fully<sp/>explicit,<sp/>Sp<sp/>=<sp/>0.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION</highlight></codeline>
-<codeline lineno="52" refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ae6f655ed3ef97d7db5569a884644fc77" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::scalar<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ae6f655ed3ef97d7db5569a884644fc77" kindref="member">sp</ref>(NeoN::scalar,<sp/>NeoN::scalar,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref>&amp;)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0.0;<sp/>}</highlight></codeline>
-<codeline lineno="53"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="54"><highlight class="normal"></highlight></codeline>
-<codeline lineno="55"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/parallelAlgorithms.hpp&quot;</highlight><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>NEON_INLINE_FUNCTION</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ForceContext_8hpp" kindref="compound">ForceContext.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
+<codeline lineno="10"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>Gravity<sp/>+<sp/>buoyancy<sp/>force<sp/>on<sp/>a<sp/>rigid<sp/>sphere.</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>F_G<sp/>=<sp/>(rho_p<sp/>-<sp/>rho_f)<sp/>*<sp/>V_p<sp/>*<sp/>g</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>where:</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>V_p<sp/><sp/><sp/>=<sp/>pi<sp/>*<sp/>d^3<sp/>/<sp/>6<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(volume<sp/>of<sp/>the<sp/>sphere)</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>g<sp/><sp/><sp/><sp/><sp/>=<sp/>gravity<sp/>vector<sp/><sp/><sp/><sp/><sp/>(from<sp/>constant/g,<sp/>e.g.<sp/>(0,<sp/>0,<sp/>-9.81)<sp/>m/s^2)</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>rho_p<sp/>=<sp/>particle<sp/>density</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>rho_f<sp/>=<sp/>fluid<sp/>density<sp/><sp/><sp/><sp/><sp/><sp/>(buoyancy<sp/>correction)</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>If<sp/>rho_p<sp/>&gt;<sp/>rho_f,<sp/>the<sp/>net<sp/>force<sp/>points<sp/>in<sp/>the<sp/>direction<sp/>of<sp/>g</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>(the<sp/>particle<sp/>sinks<sp/>/<sp/>falls).</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>If<sp/>rho_p<sp/>&lt;<sp/>rho_f,<sp/>the<sp/>net<sp/>force<sp/>points<sp/>opposite<sp/>to<sp/>g</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/>(the<sp/>particle<sp/>rises,<sp/>e.g.<sp/>a<sp/>bubble).</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/>Callable<sp/>on<sp/>the<sp/>GPU<sp/>(NEON_INLINE_FUNCTION).</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30" refid="classNeoFOAM_1_1lagrangian_1_1GravityForce" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce" kindref="compound">GravityForce</ref></highlight></codeline>
+<codeline lineno="31"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34" refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ad2f50ba7218bdedd5ed99e17b3ff9098" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vec3<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ad2f50ba7218bdedd5ed99e17b3ff9098" kindref="member">g</ref><sp/>=<sp/>{0.0,<sp/>0.0,<sp/>0.0};<sp/></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Compute<sp/>gravity<sp/>+<sp/>buoyancy<sp/>force<sp/>on<sp/>one<sp/>particle.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vec3</highlight></codeline>
+<codeline lineno="39" refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1a5b9e1847237200c4bdc3237f62546df2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1a5b9e1847237200c4bdc3237f62546df2" kindref="member">compute</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Vec3&amp;,<sp/>NeoN::scalar<sp/>d,<sp/>NeoN::scalar<sp/>rhoP,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref>&amp;<sp/>ctx)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="40"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Volume<sp/>of<sp/>the<sp/>sphere</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::scalar<sp/>vol<sp/>=<sp/>M_PI<sp/>*<sp/>d<sp/>*<sp/>d<sp/>*<sp/>d<sp/>/<sp/>6.0;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Net<sp/>density<sp/>difference<sp/>(particle<sp/>minus<sp/>fluid)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::scalar<sp/>drho<sp/>=<sp/>rhoP<sp/>-<sp/>ctx.<ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext_1a3b71e907beac6355143df1e291bc05b0" kindref="member">rhoF</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>F<sp/>=<sp/>(rho_p<sp/>-<sp/>rho_f)<sp/>*<sp/>V<sp/>*<sp/>g</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ad2f50ba7218bdedd5ed99e17b3ff9098" kindref="member">g</ref><sp/>*<sp/>(drho<sp/>*<sp/>vol);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Gravity<sp/>does<sp/>not<sp/>depend<sp/>on<sp/>the<sp/>slip:<sp/>fully<sp/>explicit,<sp/>Sp<sp/>=<sp/>0.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION</highlight></codeline>
+<codeline lineno="53" refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ae6f655ed3ef97d7db5569a884644fc77" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::scalar<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce_1ae6f655ed3ef97d7db5569a884644fc77" kindref="member">sp</ref>(NeoN::scalar,<sp/>NeoN::scalar,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref>&amp;)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0.0;<sp/>}</highlight></codeline>
+<codeline lineno="54"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/GravityForce.hpp"/>
   </compounddef>

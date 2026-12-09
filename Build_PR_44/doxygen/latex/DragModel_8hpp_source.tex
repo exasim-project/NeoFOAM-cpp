@@ -7,61 +7,62 @@
 \DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00003}00003\ }
 \DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
 \DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00005}00005\ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/NeoN.hpp"{}}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00007}00007\ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{SchillerNaumann_8hpp}{SchillerNaumann.hpp}}"{}}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{SphereDrag_8hpp}{SphereDrag.hpp}}"{}}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{StokesDrag_8hpp}{StokesDrag.hpp}}"{}}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00011}00011\ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00012}00012\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00013}00013\ \{}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00014}00014\ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00015}00015\ \textcolor{comment}{/*\ @brief\ Which\ drag\ correlation\ to\ use.\ */}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00016}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727b}{00016}}\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727b}{DragType}}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00017}00017\ \{}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00018}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba34248a9bfcbd589d9b5fccb6a0ac6963}{00018}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba34248a9bfcbd589d9b5fccb6a0ac6963}{sphere}},\ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00019}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727baea4cb7647c5507ecbe18b5ea3eb2c4eb}{00019}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1SchillerNaumann}{SchillerNaumann}},\ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00020}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba494c75f34b48754c9a28701cfce41fe3}{00020}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba494c75f34b48754c9a28701cfce41fe3}{Stokes}}\ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00021}00021\ \};}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00022}00022\ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00023}00023\ \textcolor{comment}{/*\ @brief\ The\ drag\ correlation\ of\ the\ cloud.}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00024}00024\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00025}00025\ \textcolor{comment}{\ *\ A\ drag\ model\ answers\ ONE\ question:}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00026}00026\ \textcolor{comment}{\ *\ \ \ \ \ what\ is\ the\ drag\ coefficient\ of\ this\ particle\ at\ this\ Reynolds\ number?}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00027}00027\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00028}00028\ \textcolor{comment}{\ *\ It\ returns\ Cd\ *\ Re\ instead\ of\ Cd\ (as\ OpenFOAM's\ SphereDragForce::CdRe):}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00029}00029\ \textcolor{comment}{\ *\ Cd\ =\ 24/Re\ is\ infinite\ for\ a\ particle\ at\ rest\ (Re\ =\ 0),\ but\ Cd\ *\ Re\ =\ 24}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00030}00030\ \textcolor{comment}{\ *\ stays\ finite,\ so\ a\ particle\ can\ start\ from\ rest\ without\ giving\ NaN.}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00031}00031\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00032}00032\ \textcolor{comment}{\ *\ GPU:\ a\ virtual\ base\ class\ cannot\ be\ called\ inside\ a\ GPU\ kernel,\ so\ the}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00033}00033\ \textcolor{comment}{\ *\ model\ is\ chosen\ with\ an\ enum\ and\ a\ switch.\ DragModel\ is\ a\ small\ value}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00034}00034\ \textcolor{comment}{\ *\ type,\ copied\ into\ the\ kernel.}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00035}00035\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00036}00036\ \textcolor{comment}{\ *\ To\ add\ a\ correlation:\ write\ a\ class\ with\ a\ NEON\_INLINE\_FUNCTION\ cdRe(re),}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00037}00037\ \textcolor{comment}{\ *\ add\ a\ DragType\ entry\ and\ a\ case\ below.}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00038}00038\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00039}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel}{00039}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel}{DragModel}}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00040}00040\ \{}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00041}00041\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00042}00042\ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00043}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel_a89965043ce1991ab7aacc91ee2008570}{00043}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727b}{DragType}}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel_a89965043ce1991ab7aacc91ee2008570}{type}}\ =\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba34248a9bfcbd589d9b5fccb6a0ac6963}{DragType::sphere}};}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00044}00044\ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00045}00045\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Cd\ *\ Re\ for\ particle\ Reynolds\ number\ Re\ >=\ 0.\ */}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00046}00046\ \ \ \ \ NEON\_INLINE\_FUNCTION}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00047}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel_a25b688328ce4d44e8e9f735a070c9f76}{00047}}\ \ \ \ \ NeoN::scalar\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel_a25b688328ce4d44e8e9f735a070c9f76}{cdRe}}(NeoN::scalar\ re)\textcolor{keyword}{\ const}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00048}00048\ \textcolor{keyword}{\ \ \ \ }\{}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel_a89965043ce1991ab7aacc91ee2008570}{type}})}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00050}00050\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727baea4cb7647c5507ecbe18b5ea3eb2c4eb}{DragType::SchillerNaumann}}:}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1SchillerNaumann}{SchillerNaumann}}\ \{\}.\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1SchillerNaumann_ac1fc3995ff4f598ba36d51db66db3b09}{cdRe}}(re);}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00053}00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba494c75f34b48754c9a28701cfce41fe3}{DragType::Stokes}}:}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1StokesDrag}{StokesDrag}}\ \{\}.\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1StokesDrag_ab4e35acb2c0e2f55b569d6ea827b5a9a}{cdRe}}(re);}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00055}00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00056}00056\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1SphereDrag}{SphereDrag}}\ \{\}.\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1SphereDrag_ac8bae9cc6e0150757fbc6c2181511370}{cdRe}}(re);}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00058}00058\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00059}00059\ \};}
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00060}00060\ }
-\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00061}00061\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/parallelAlgorithms.hpp"{}}\ \textcolor{comment}{//\ NEON\_INLINE\_FUNCTION}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/scalar.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{SchillerNaumann_8hpp}{SchillerNaumann.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{SphereDrag_8hpp}{SphereDrag.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{StokesDrag_8hpp}{StokesDrag.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00013}00013\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00014}00014\ \{}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00016}00016\ \textcolor{comment}{/*\ @brief\ Which\ drag\ correlation\ to\ use.\ */}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00017}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727b}{00017}}\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727b}{DragType}}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00018}00018\ \{}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00019}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba34248a9bfcbd589d9b5fccb6a0ac6963}{00019}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba34248a9bfcbd589d9b5fccb6a0ac6963}{sphere}},\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00020}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727baea4cb7647c5507ecbe18b5ea3eb2c4eb}{00020}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1SchillerNaumann}{SchillerNaumann}},\ }
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00021}\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba494c75f34b48754c9a28701cfce41fe3}{00021}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba494c75f34b48754c9a28701cfce41fe3}{Stokes}}\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00022}00022\ \};}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00024}00024\ \textcolor{comment}{/*\ @brief\ The\ drag\ correlation\ of\ the\ cloud.}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00025}00025\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00026}00026\ \textcolor{comment}{\ *\ A\ drag\ model\ answers\ ONE\ question:}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00027}00027\ \textcolor{comment}{\ *\ \ \ \ \ what\ is\ the\ drag\ coefficient\ of\ this\ particle\ at\ this\ Reynolds\ number?}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00028}00028\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00029}00029\ \textcolor{comment}{\ *\ It\ returns\ Cd\ *\ Re\ instead\ of\ Cd\ (as\ OpenFOAM's\ SphereDragForce::CdRe):}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00030}00030\ \textcolor{comment}{\ *\ Cd\ =\ 24/Re\ is\ infinite\ for\ a\ particle\ at\ rest\ (Re\ =\ 0),\ but\ Cd\ *\ Re\ =\ 24}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00031}00031\ \textcolor{comment}{\ *\ stays\ finite,\ so\ a\ particle\ can\ start\ from\ rest\ without\ giving\ NaN.}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00032}00032\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00033}00033\ \textcolor{comment}{\ *\ GPU:\ a\ virtual\ base\ class\ cannot\ be\ called\ inside\ a\ GPU\ kernel,\ so\ the}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00034}00034\ \textcolor{comment}{\ *\ model\ is\ chosen\ with\ an\ enum\ and\ a\ switch.\ DragModel\ is\ a\ small\ value}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00035}00035\ \textcolor{comment}{\ *\ type,\ copied\ into\ the\ kernel.}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00036}00036\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00037}00037\ \textcolor{comment}{\ *\ To\ add\ a\ correlation:\ write\ a\ class\ with\ a\ NEON\_INLINE\_FUNCTION\ cdRe(re),}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00038}00038\ \textcolor{comment}{\ *\ add\ a\ DragType\ entry\ and\ a\ case\ below.}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00039}00039\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00040}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel}{00040}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel}{DragModel}}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00041}00041\ \{}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00042}00042\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00044}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel_a89965043ce1991ab7aacc91ee2008570}{00044}}\ \ \ \ \ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727b}{DragType}}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel_a89965043ce1991ab7aacc91ee2008570}{type}}\ =\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba34248a9bfcbd589d9b5fccb6a0ac6963}{DragType::sphere}};}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00046}00046\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Cd\ *\ Re\ for\ particle\ Reynolds\ number\ Re\ >=\ 0.\ */}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00047}00047\ \ \ \ \ NEON\_INLINE\_FUNCTION}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00048}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel_a25b688328ce4d44e8e9f735a070c9f76}{00048}}\ \ \ \ \ NeoN::scalar\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel_a25b688328ce4d44e8e9f735a070c9f76}{cdRe}}(NeoN::scalar\ re)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00049}00049\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00050}00050\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragModel_a89965043ce1991ab7aacc91ee2008570}{type}})}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727baea4cb7647c5507ecbe18b5ea3eb2c4eb}{DragType::SchillerNaumann}}:}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00053}00053\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1SchillerNaumann}{SchillerNaumann}}\ \{\}.\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1SchillerNaumann_ac1fc3995ff4f598ba36d51db66db3b09}{cdRe}}(re);}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00054}00054\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian_aa16535b7b7eb08f1b0c5911ce91b727ba494c75f34b48754c9a28701cfce41fe3}{DragType::Stokes}}:}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00055}00055\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1StokesDrag}{StokesDrag}}\ \{\}.\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1StokesDrag_ab4e35acb2c0e2f55b569d6ea827b5a9a}{cdRe}}(re);}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00056}00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1SphereDrag}{SphereDrag}}\ \{\}.\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1SphereDrag_ac8bae9cc6e0150757fbc6c2181511370}{cdRe}}(re);}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00059}00059\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00060}00060\ \};}
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{DragModel_8hpp_source_l00062}00062\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
 
 \end{DoxyCode}

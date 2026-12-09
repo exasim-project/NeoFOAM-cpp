@@ -2,6 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="EulerIntegrator_8hpp" kind="file" language="C++">
     <compoundname>EulerIntegrator.hpp</compoundname>
+    <includes local="yes">NeoN/core/parallelAlgorithms.hpp</includes>
     <includes refid="Integrator_8hpp" local="yes">Integrator.hpp</includes>
     <incdepgraph>
       <node id="1">
@@ -9,15 +10,25 @@
         <link refid="EulerIntegrator_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-      </node>
-      <node id="2">
-        <label>Integrator.hpp</label>
-        <link refid="Integrator_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
       <node id="3">
-        <label>NeoN/NeoN.hpp</label>
+        <label>Integrator.hpp</label>
+        <link refid="Integrator_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NeoN/core/parallelAlgorithms.hpp</label>
+      </node>
+      <node id="4">
+        <label>NeoN/core/primitives/scalar.hpp</label>
+      </node>
+      <node id="5">
+        <label>NeoN/core/primitives/vec3.hpp</label>
       </node>
     </incdepgraph>
     <innerclass refid="classNeoFOAM_1_1lagrangian_1_1EulerIntegrator" prot="public">NeoFOAM::lagrangian::EulerIntegrator</innerclass>
@@ -33,38 +44,39 @@
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="5"><highlight class="normal"></highlight></codeline>
-<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="Integrator_8hpp" kindref="compound">Integrator.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="7"><highlight class="normal"></highlight></codeline>
-<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
-<codeline lineno="9"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="10"><highlight class="normal"></highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Just<sp/>the<sp/>Intergator<sp/>for<sp/>the<sp/>Euler<sp/>scheme,<sp/>use<sp/>by<sp/>evolve()<sp/>in<sp/>ParticleSolver.<sp/>RK2Integrator<sp/>is<sp/>in</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">//<sp/>RK2Integrator.hpp</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="13" refid="classNeoFOAM_1_1lagrangian_1_1EulerIntegrator" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classNeoFOAM_1_1lagrangian_1_1EulerIntegrator" kindref="compound">EulerIntegrator</ref></highlight></codeline>
-<codeline lineno="14"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="16"><highlight class="normal"></highlight></codeline>
-<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Advance<sp/>one<sp/>particle<sp/>by<sp/>dt.</highlight></codeline>
-<codeline lineno="18"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*</highlight></codeline>
-<codeline lineno="19"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>u<sp/><sp/><sp/><sp/><sp/><sp/>particle<sp/>velocity<sp/>(updated<sp/>in<sp/>place)</highlight></codeline>
-<codeline lineno="20"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>x<sp/><sp/><sp/><sp/><sp/><sp/>particle<sp/>position<sp/>(updated<sp/>in<sp/>place)</highlight></codeline>
-<codeline lineno="21"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>accel<sp/><sp/>callback<sp/>that<sp/>computes<sp/>acceleration<sp/>(see<sp/>Integrator.hpp)</highlight></codeline>
-<codeline lineno="22"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>dt<sp/><sp/><sp/><sp/><sp/>timestep<sp/>[s]</highlight></codeline>
-<codeline lineno="23"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>AccelFunc&gt;</highlight></codeline>
-<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="26" refid="classNeoFOAM_1_1lagrangian_1_1EulerIntegrator_1a3c7816f4eb4b8168670d14d661db4dd9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1EulerIntegrator_1a3c7816f4eb4b8168670d14d661db4dd9" kindref="member">step</ref>(NeoN::Vec3&amp;<sp/>u,<sp/>NeoN::Vec3&amp;<sp/>x,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AccelFunc&amp;<sp/>accel,<sp/>NeoN::scalar<sp/>dt)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
-<codeline lineno="27"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Evaluate<sp/>acceleration<sp/>and<sp/>implicit<sp/>coefficient<sp/>at<sp/>the<sp/>current<sp/>state</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1Acceleration" kindref="compound">Acceleration</ref><sp/>acc<sp/>=<sp/>accel(u,<sp/>x);</highlight></codeline>
-<codeline lineno="30"><highlight class="normal"></highlight></codeline>
-<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Position<sp/>with<sp/>the<sp/>old<sp/>velocity,<sp/>then<sp/>implicit<sp/>velocity<sp/>update</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x<sp/>+=<sp/>u<sp/>*<sp/>dt;</highlight></codeline>
-<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>u<sp/>+=<sp/>acc.<ref refid="structNeoFOAM_1_1lagrangian_1_1Acceleration_1a976056d0b4c27e6f2f88f52e6cc45a0e" kindref="member">a</ref><sp/>*<sp/>(dt<sp/>/<sp/>(1.0<sp/>+<sp/>acc.<ref refid="structNeoFOAM_1_1lagrangian_1_1Acceleration_1ac879444127b27d93a724803b6f05805a" kindref="member">bp</ref><sp/>*<sp/>dt));</highlight></codeline>
-<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="35"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="36"><highlight class="normal"></highlight></codeline>
-<codeline lineno="37"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/parallelAlgorithms.hpp&quot;</highlight><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>NEON_INLINE_FUNCTION</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="Integrator_8hpp" kindref="compound">Integrator.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
+<codeline lineno="10"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Just<sp/>the<sp/>Intergator<sp/>for<sp/>the<sp/>Euler<sp/>scheme,<sp/>use<sp/>by<sp/>evolve()<sp/>in<sp/>ParticleSolver.<sp/>RK2Integrator<sp/>is<sp/>in</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="comment">//<sp/>RK2Integrator.hpp</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="classNeoFOAM_1_1lagrangian_1_1EulerIntegrator" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classNeoFOAM_1_1lagrangian_1_1EulerIntegrator" kindref="compound">EulerIntegrator</ref></highlight></codeline>
+<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Advance<sp/>one<sp/>particle<sp/>by<sp/>dt.</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>u<sp/><sp/><sp/><sp/><sp/><sp/>particle<sp/>velocity<sp/>(updated<sp/>in<sp/>place)</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>x<sp/><sp/><sp/><sp/><sp/><sp/>particle<sp/>position<sp/>(updated<sp/>in<sp/>place)</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>accel<sp/><sp/>callback<sp/>that<sp/>computes<sp/>acceleration<sp/>(see<sp/>Integrator.hpp)</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>dt<sp/><sp/><sp/><sp/><sp/>timestep<sp/>[s]</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>AccelFunc&gt;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="classNeoFOAM_1_1lagrangian_1_1EulerIntegrator_1a3c7816f4eb4b8168670d14d661db4dd9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1EulerIntegrator_1a3c7816f4eb4b8168670d14d661db4dd9" kindref="member">step</ref>(NeoN::Vec3&amp;<sp/>u,<sp/>NeoN::Vec3&amp;<sp/>x,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AccelFunc&amp;<sp/>accel,<sp/>NeoN::scalar<sp/>dt)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="28"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Evaluate<sp/>acceleration<sp/>and<sp/>implicit<sp/>coefficient<sp/>at<sp/>the<sp/>current<sp/>state</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1Acceleration" kindref="compound">Acceleration</ref><sp/>acc<sp/>=<sp/>accel(u,<sp/>x);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Position<sp/>with<sp/>the<sp/>old<sp/>velocity,<sp/>then<sp/>implicit<sp/>velocity<sp/>update</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>x<sp/>+=<sp/>u<sp/>*<sp/>dt;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>u<sp/>+=<sp/>acc.<ref refid="structNeoFOAM_1_1lagrangian_1_1Acceleration_1a976056d0b4c27e6f2f88f52e6cc45a0e" kindref="member">a</ref><sp/>*<sp/>(dt<sp/>/<sp/>(1.0<sp/>+<sp/>acc.<ref refid="structNeoFOAM_1_1lagrangian_1_1Acceleration_1ac879444127b27d93a724803b6f05805a" kindref="member">bp</ref><sp/>*<sp/>dt));</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/integrator/EulerIntegrator.hpp"/>
   </compounddef>

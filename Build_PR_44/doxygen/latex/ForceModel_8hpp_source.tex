@@ -7,95 +7,97 @@
 \DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00003}00003\ }
 \DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
 \DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00005}00005\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/NeoN.hpp"{}}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00007}00007\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{DragForce_8hpp}{DragForce.hpp}}"{}}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ForceContext_8hpp}{ForceContext.hpp}}"{}}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{GravityForce_8hpp}{GravityForce.hpp}}"{}}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00011}00011\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00012}00012\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00013}00013\ \{}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00014}00014\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00015}00015\ \textcolor{comment}{/*\ @brief\ The\ set\ of\ forces\ acting\ on\ the\ particles\ of\ the\ cloud.}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00016}00016\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00017}00017\ \textcolor{comment}{\ *\ A\ force\ model\ answers\ ONE\ question:}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00018}00018\ \textcolor{comment}{\ *\ \ \ \ \ what\ force\ acts\ on\ this\ particle\ right\ now?}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00019}00019\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00020}00020\ \textcolor{comment}{\ *\ Different\ models\ represent\ different\ physical\ effects:}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00021}00021\ \textcolor{comment}{\ *\ \ \ \ \ DragForce\ \ \ \ \ \ \ —\ \ drag}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00022}00022\ \textcolor{comment}{\ *\ \ \ \ \ GravityForce\ \ \ \ —\ gravity\ +\ buoyancy}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00023}00023\ \textcolor{comment}{\ *\ \ \ \ \ SaffmanLift\ \ \ \ \ —\ shear-\/induced\ lift\ //\ Not\ yet\ implemented\ or\ consider}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00024}00024\ \textcolor{comment}{\ *\ \ \ \ \ VirtualMass\ \ \ \ \ —\ added\ mass\ \ \ \ \ \ \ \ //\ Not\ yet\ implemented\ or\ consider}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00025}00025\ \textcolor{comment}{\ *\ \ \ \ \ PressureGradient\ —\ pressure\ gradient\ force\ //\ Not\ yet\ implemented\ or\ consider}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00026}00026\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00027}00027\ \textcolor{comment}{\ *\ Fields\ are\ passed\ individually\ (SoA-\/friendly)\ instead\ of\ a}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00028}00028\ \textcolor{comment}{\ *\ Particle\&\ so\ that\ the\ same\ interface\ works\ on\ CPU\ and\ GPU.}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00029}00029\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00030}00030\ \textcolor{comment}{\ *\ GPU:\ a\ list\ of\ virtual\ ForceModel\ pointers\ cannot\ be\ called\ inside\ a\ GPU}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00031}00031\ \textcolor{comment}{\ *\ kernel,\ so\ every\ force\ is\ a\ member\ here,\ switched\ on\ or\ off\ by\ a\ flag.}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00032}00032\ \textcolor{comment}{\ *\ ForceModels\ is\ a\ small\ value\ type,\ copied\ into\ the\ kernel.}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00033}00033\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00034}00034\ \textcolor{comment}{\ *\ To\ add\ a\ force:\ write\ a\ class\ with\ NEON\_INLINE\_FUNCTION\ compute(...)\ and}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00035}00035\ \textcolor{comment}{\ *\ sp(...),\ add\ a\ flag\ and\ a\ member\ below,\ and\ add\ it\ to\ compute()\ and\ sp().}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00036}00036\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00037}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels}{00037}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels}{ForceModels}}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00038}00038\ \{}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00039}00039\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00040}00040\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00041}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a7f285714f3498d42dbecf4922e94664d}{00041}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a7f285714f3498d42dbecf4922e94664d}{useDrag}}\ =\ \textcolor{keyword}{false};\ \ \ \ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00042}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a345cdad79f52a21b32c98f39cdb7b5ba}{00042}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a345cdad79f52a21b32c98f39cdb7b5ba}{useGravity}}\ =\ \textcolor{keyword}{false};\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00043}00043\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00044}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a9d038d600a41267b5f9fc55bab18704b}{00044}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce}{DragForce}}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a9d038d600a41267b5f9fc55bab18704b}{drag}};}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00045}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_abc81e1568769fe2100a72a0c0ad82d41}{00045}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce}{GravityForce}}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_abc81e1568769fe2100a72a0c0ad82d41}{gravity}};}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00046}00046\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00047}00047\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Total\ force\ on\ one\ particle\ [N].}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00048}00048\ \textcolor{comment}{\ \ \ \ \ *}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00049}00049\ \textcolor{comment}{\ \ \ \ \ *\ @param\ up\ \ \ \ \ \ particle\ velocity\ [m/s]}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00050}00050\ \textcolor{comment}{\ \ \ \ \ *\ @param\ d\ \ \ \ \ \ \ particle\ diameter\ [m]}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00051}00051\ \textcolor{comment}{\ \ \ \ \ *\ @param\ rhoP\ \ \ \ particle\ density\ [kg/m\string^3]}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00052}00052\ \textcolor{comment}{\ \ \ \ \ *\ @param\ ctx\ \ \ \ \ fluid\ context\ at\ the\ particle's\ position}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00053}00053\ \textcolor{comment}{\ \ \ \ \ */}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00054}00054\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00055}00055\ \ \ \ \ NEON\_INLINE\_FUNCTION}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00056}00056\ \ \ \ \ NeoN::Vec3}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00057}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a4549c3ec727ba188b74f990ccecd629e}{00057}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a4549c3ec727ba188b74f990ccecd629e}{compute}}(\textcolor{keyword}{const}\ NeoN::Vec3\&\ up,\ NeoN::scalar\ d,\ NeoN::scalar\ rhoP,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}\&\ ctx)\textcolor{keyword}{\ const}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00058}00058\ \textcolor{keyword}{\ \ \ \ }\{}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00059}00059\ \ \ \ \ \ \ \ \ NeoN::Vec3\ force\ =\ \{0.0,\ 0.0,\ 0.0\};}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a7f285714f3498d42dbecf4922e94664d}{useDrag}})}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00061}00061\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ force\ +=\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a9d038d600a41267b5f9fc55bab18704b}{drag}}.compute(up,\ d,\ rhoP,\ ctx);}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00064}00064\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a345cdad79f52a21b32c98f39cdb7b5ba}{useGravity}})}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00065}00065\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \ \ \ \ force\ +=\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_abc81e1568769fe2100a72a0c0ad82d41}{gravity}}.compute(up,\ d,\ rhoP,\ ctx);}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ force;}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00069}00069\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00070}00070\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00071}00071\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Total\ implicit\ coefficient\ Sp\ [kg/s],\ as\ OpenFOAM's\ forceSuSp.}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00072}00072\ \textcolor{comment}{\ \ \ \ \ *}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00073}00073\ \textcolor{comment}{\ \ \ \ \ *\ The\ part\ of\ the\ force\ that\ is\ linear\ in\ the\ slip:\ F\ =\ ...\ +\ Sp\ *\ (uf\ -\/\ up).}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00074}00074\ \textcolor{comment}{\ \ \ \ \ *\ Used\ by\ the\ implicit\ Euler\ integrator.}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00075}00075\ \textcolor{comment}{\ \ \ \ \ */}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00076}00076\ \ \ \ \ NEON\_INLINE\_FUNCTION}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00077}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a565019e9a36d8b3c16d525650c113c58}{00077}}\ \ \ \ \ NeoN::scalar\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a565019e9a36d8b3c16d525650c113c58}{sp}}(NeoN::scalar\ d,\ NeoN::scalar\ rhoP,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}\&\ ctx)\textcolor{keyword}{\ const}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00078}00078\ \textcolor{keyword}{\ \ \ \ }\{}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00079}00079\ \ \ \ \ \ \ \ \ NeoN::scalar\ total\ =\ 0.0;}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00080}00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a7f285714f3498d42dbecf4922e94664d}{useDrag}})}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00081}00081\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00082}00082\ \ \ \ \ \ \ \ \ \ \ \ \ total\ +=\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a9d038d600a41267b5f9fc55bab18704b}{drag}}.sp(d,\ rhoP,\ ctx);}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00083}00083\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00084}00084\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a345cdad79f52a21b32c98f39cdb7b5ba}{useGravity}})}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00085}00085\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00086}00086\ \ \ \ \ \ \ \ \ \ \ \ \ total\ +=\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_abc81e1568769fe2100a72a0c0ad82d41}{gravity}}.sp(d,\ rhoP,\ ctx);}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00087}00087\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00088}00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ total;}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00089}00089\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00090}00090\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00091}00091\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Number\ of\ active\ forces\ (host,\ for\ the\ log).\ */}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00092}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a55c4e2229a8a522ea1cdb6956f06fca3}{00092}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a55c4e2229a8a522ea1cdb6956f06fca3}{size}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ int(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a7f285714f3498d42dbecf4922e94664d}{useDrag}})\ +\ int(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a345cdad79f52a21b32c98f39cdb7b5ba}{useGravity}});\ \}}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00093}00093\ \};}
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00094}00094\ }
-\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00095}00095\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/parallelAlgorithms.hpp"{}}\ \textcolor{comment}{//\ NEON\_INLINE\_FUNCTION}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/scalar.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/vec3.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{DragForce_8hpp}{DragForce.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ForceContext_8hpp}{ForceContext.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{GravityForce_8hpp}{GravityForce.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00014}00014\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00015}00015\ \{}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00017}00017\ \textcolor{comment}{/*\ @brief\ The\ set\ of\ forces\ acting\ on\ the\ particles\ of\ the\ cloud.}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00018}00018\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00019}00019\ \textcolor{comment}{\ *\ A\ force\ model\ answers\ ONE\ question:}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00020}00020\ \textcolor{comment}{\ *\ \ \ \ \ what\ force\ acts\ on\ this\ particle\ right\ now?}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00021}00021\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00022}00022\ \textcolor{comment}{\ *\ Different\ models\ represent\ different\ physical\ effects:}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00023}00023\ \textcolor{comment}{\ *\ \ \ \ \ DragForce\ \ \ \ \ \ \ —\ \ drag}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00024}00024\ \textcolor{comment}{\ *\ \ \ \ \ GravityForce\ \ \ \ —\ gravity\ +\ buoyancy}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00025}00025\ \textcolor{comment}{\ *\ \ \ \ \ SaffmanLift\ \ \ \ \ —\ shear-\/induced\ lift\ //\ Not\ yet\ implemented\ or\ consider}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00026}00026\ \textcolor{comment}{\ *\ \ \ \ \ VirtualMass\ \ \ \ \ —\ added\ mass\ \ \ \ \ \ \ \ //\ Not\ yet\ implemented\ or\ consider}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00027}00027\ \textcolor{comment}{\ *\ \ \ \ \ PressureGradient\ —\ pressure\ gradient\ force\ //\ Not\ yet\ implemented\ or\ consider}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00028}00028\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00029}00029\ \textcolor{comment}{\ *\ Fields\ are\ passed\ individually\ (SoA-\/friendly)\ instead\ of\ a}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00030}00030\ \textcolor{comment}{\ *\ Particle\&\ so\ that\ the\ same\ interface\ works\ on\ CPU\ and\ GPU.}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00031}00031\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00032}00032\ \textcolor{comment}{\ *\ GPU:\ a\ list\ of\ virtual\ ForceModel\ pointers\ cannot\ be\ called\ inside\ a\ GPU}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00033}00033\ \textcolor{comment}{\ *\ kernel,\ so\ every\ force\ is\ a\ member\ here,\ switched\ on\ or\ off\ by\ a\ flag.}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00034}00034\ \textcolor{comment}{\ *\ ForceModels\ is\ a\ small\ value\ type,\ copied\ into\ the\ kernel.}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00035}00035\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00036}00036\ \textcolor{comment}{\ *\ To\ add\ a\ force:\ write\ a\ class\ with\ NEON\_INLINE\_FUNCTION\ compute(...)\ and}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00037}00037\ \textcolor{comment}{\ *\ sp(...),\ add\ a\ flag\ and\ a\ member\ below,\ and\ add\ it\ to\ compute()\ and\ sp().}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00038}00038\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00039}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels}{00039}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels}{ForceModels}}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00040}00040\ \{}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00041}00041\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00043}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a7f285714f3498d42dbecf4922e94664d}{00043}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a7f285714f3498d42dbecf4922e94664d}{useDrag}}\ =\ \textcolor{keyword}{false};\ \ \ \ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00044}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a345cdad79f52a21b32c98f39cdb7b5ba}{00044}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a345cdad79f52a21b32c98f39cdb7b5ba}{useGravity}}\ =\ \textcolor{keyword}{false};\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00046}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a9d038d600a41267b5f9fc55bab18704b}{00046}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1DragForce}{DragForce}}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a9d038d600a41267b5f9fc55bab18704b}{drag}};}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00047}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_abc81e1568769fe2100a72a0c0ad82d41}{00047}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1GravityForce}{GravityForce}}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_abc81e1568769fe2100a72a0c0ad82d41}{gravity}};}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00049}00049\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Total\ force\ on\ one\ particle\ [N].}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00050}00050\ \textcolor{comment}{\ \ \ \ \ *}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00051}00051\ \textcolor{comment}{\ \ \ \ \ *\ @param\ up\ \ \ \ \ \ particle\ velocity\ [m/s]}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00052}00052\ \textcolor{comment}{\ \ \ \ \ *\ @param\ d\ \ \ \ \ \ \ particle\ diameter\ [m]}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00053}00053\ \textcolor{comment}{\ \ \ \ \ *\ @param\ rhoP\ \ \ \ particle\ density\ [kg/m\string^3]}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00054}00054\ \textcolor{comment}{\ \ \ \ \ *\ @param\ ctx\ \ \ \ \ fluid\ context\ at\ the\ particle's\ position}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00055}00055\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00057}00057\ \ \ \ \ NEON\_INLINE\_FUNCTION}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00058}00058\ \ \ \ \ NeoN::Vec3}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00059}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a4549c3ec727ba188b74f990ccecd629e}{00059}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a4549c3ec727ba188b74f990ccecd629e}{compute}}(\textcolor{keyword}{const}\ NeoN::Vec3\&\ up,\ NeoN::scalar\ d,\ NeoN::scalar\ rhoP,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}\&\ ctx)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00060}00060\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00061}00061\ \ \ \ \ \ \ \ \ NeoN::Vec3\ force\ =\ \{0.0,\ 0.0,\ 0.0\};}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a7f285714f3498d42dbecf4922e94664d}{useDrag}})}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ force\ +=\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a9d038d600a41267b5f9fc55bab18704b}{drag}}.compute(up,\ d,\ rhoP,\ ctx);}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00065}00065\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a345cdad79f52a21b32c98f39cdb7b5ba}{useGravity}})}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ force\ +=\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_abc81e1568769fe2100a72a0c0ad82d41}{gravity}}.compute(up,\ d,\ rhoP,\ ctx);}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00069}00069\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ force;}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00071}00071\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00073}00073\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Total\ implicit\ coefficient\ Sp\ [kg/s],\ as\ OpenFOAM's\ forceSuSp.}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00074}00074\ \textcolor{comment}{\ \ \ \ \ *}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00075}00075\ \textcolor{comment}{\ \ \ \ \ *\ The\ part\ of\ the\ force\ that\ is\ linear\ in\ the\ slip:\ F\ =\ ...\ +\ Sp\ *\ (uf\ -\/\ up).}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00076}00076\ \textcolor{comment}{\ \ \ \ \ *\ Used\ by\ the\ implicit\ Euler\ integrator.}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00077}00077\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00078}00078\ \ \ \ \ NEON\_INLINE\_FUNCTION}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00079}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a565019e9a36d8b3c16d525650c113c58}{00079}}\ \ \ \ \ NeoN::scalar\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a565019e9a36d8b3c16d525650c113c58}{sp}}(NeoN::scalar\ d,\ NeoN::scalar\ rhoP,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1lagrangian_1_1ForceContext}{ForceContext}}\&\ ctx)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00080}00080\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00081}00081\ \ \ \ \ \ \ \ \ NeoN::scalar\ total\ =\ 0.0;}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00082}00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a7f285714f3498d42dbecf4922e94664d}{useDrag}})}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00083}00083\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ total\ +=\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a9d038d600a41267b5f9fc55bab18704b}{drag}}.sp(d,\ rhoP,\ ctx);}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00085}00085\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00086}00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a345cdad79f52a21b32c98f39cdb7b5ba}{useGravity}})}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00087}00087\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00088}00088\ \ \ \ \ \ \ \ \ \ \ \ \ total\ +=\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_abc81e1568769fe2100a72a0c0ad82d41}{gravity}}.sp(d,\ rhoP,\ ctx);}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00089}00089\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00090}00090\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ total;}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00091}00091\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00093}00093\ \ \ \ \ \textcolor{comment}{/*\ @brief\ Number\ of\ active\ forces\ (host,\ for\ the\ log).\ */}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00094}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a55c4e2229a8a522ea1cdb6956f06fca3}{00094}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a55c4e2229a8a522ea1cdb6956f06fca3}{size}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ int(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a7f285714f3498d42dbecf4922e94664d}{useDrag}})\ +\ int(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ForceModels_a345cdad79f52a21b32c98f39cdb7b5ba}{useGravity}});\ \}}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00095}00095\ \};}
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{ForceModel_8hpp_source_l00097}00097\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
 
 \end{DoxyCode}

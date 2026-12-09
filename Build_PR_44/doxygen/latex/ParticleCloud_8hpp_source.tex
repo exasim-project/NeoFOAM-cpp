@@ -6,56 +6,60 @@
 \DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2026\ NeoFOAM\ authors}}
 \DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00003}00003\ }
 \DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#pragma\ once}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}NeoN/NeoN.hpp"{}}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <vector>}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00007}00007\ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00008}00008\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00009}00009\ \{}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00010}00010\ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00011}00011\ \textcolor{comment}{//\ Class\ for\ ParticleCloud\ (SOA)\ layout,\ which\ represents\ a\ collection\ of\ particles\ in\ a\ Lagrangian}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00012}00012\ \textcolor{comment}{//\ framework}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00013}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{00013}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afe3a1666b7abcc97827f1f79381a0a56}{ParticleCloud}}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00014}00014\ \{}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00015}00015\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00016}00016\ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00017}00017\ \ \ \ \ \textcolor{comment}{//\ Constructor\ for\ ParticleCloud\ class,\ initializes\ the\ particle\ cloud\ with\ given\ properties}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00018}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afe3a1666b7abcc97827f1f79381a0a56}{00018}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afe3a1666b7abcc97827f1f79381a0a56}{ParticleCloud}}(}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00019}00019\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Executor\&\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<NeoN::Vec3>\&\ x0,}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00021}00021\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<NeoN::Vec3>\&\ u0,}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00022}00022\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<NeoN::scalar>\&\ d0,}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00023}00023\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<NeoN::scalar>\&\ rho0,}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<NeoN::label>\&\ cell0}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00025}00025\ \ \ \ \ )}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00026}00026\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{x}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ x0)}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00027}00027\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a9cb24aafcdca27ee8f9c73c8e353c604}{U}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ u0)}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00028}00028\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adb369d66b289eee9eb0da334bd1d0afa}{d}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ d0)}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00029}00029\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a3fc0ac016714e6e97b6d0213e5e7d631}{rho}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ rho0)}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00030}00030\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adcf894ae1993ca2aefd8e5793739db91}{cell}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ cell0)}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00031}00031\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a7ff910b410692bea8d8f4d20f47f2850}{active}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ static\_cast<\mbox{\hyperlink{namespaceNeoN}{NeoN}}::localIdx>(x0.\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a8b615b41145159892f040531f72bbc73}{size}}()),\ \mbox{\hyperlink{namespaceNeoN}{NeoN}}::label(1))}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00032}00032\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00033}00033\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ n\ =\ x0.size();}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00034}00034\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (u0.size()\ !=\ n\ ||\ d0.size()\ !=\ n\ ||\ rho0.size()\ !=\ n\ ||\ cell0.size()\ !=\ n)}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ NF\_ERROR\_EXIT(\textcolor{stringliteral}{"{}ParticleCloud:\ x0,\ u0,\ d0,\ rho0\ and\ cell0\ must\ have\ the\ same\ size"{}});}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00038}00038\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00039}00039\ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00040}00040\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ number\ of\ particles\ in\ the\ cloud\ by\ returning\ the\ size\ of\ the\ position\ vector\ x.}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00041}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a8b615b41145159892f040531f72bbc73}{00041}}\ \ \ \ \ NeoN::localIdx\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a8b615b41145159892f040531f72bbc73}{size}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{x}}.size();\ \}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00042}00042\ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00043}00043\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ executor\ associated\ with\ the\ particle\ cloud,\ which\ is\ the\ same\ as\ the\ executor\ of}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00044}00044\ \ \ \ \ \textcolor{comment}{//\ the\ position\ vector\ x.}}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00045}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{00045}}\ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Executor\&\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{x}}.exec();\ \}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/executor/executor.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/label.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/scalar.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/vec3.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/vector/vector.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00012}00012\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM_1_1lagrangian}{NeoFOAM::lagrangian}}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00013}00013\ \{}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00015}00015\ \textcolor{comment}{//\ Class\ for\ ParticleCloud\ (SOA)\ layout,\ which\ represents\ a\ collection\ of\ particles\ in\ a\ Lagrangian}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00016}00016\ \textcolor{comment}{//\ framework}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00017}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud}{00017}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afe3a1666b7abcc97827f1f79381a0a56}{ParticleCloud}}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00018}00018\ \{}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00019}00019\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00021}00021\ \ \ \ \ \textcolor{comment}{//\ Constructor\ for\ ParticleCloud\ class,\ initializes\ the\ particle\ cloud\ with\ given\ properties}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00022}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afe3a1666b7abcc97827f1f79381a0a56}{00022}}\ \ \ \ \ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afe3a1666b7abcc97827f1f79381a0a56}{ParticleCloud}}(}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00023}00023\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Executor\&\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<NeoN::Vec3>\&\ x0,}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00025}00025\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<NeoN::Vec3>\&\ u0,}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00026}00026\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<NeoN::scalar>\&\ d0,}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00027}00027\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<NeoN::scalar>\&\ rho0,}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<NeoN::label>\&\ cell0}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00029}00029\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00030}00030\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{x}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ x0)}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00031}00031\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a9cb24aafcdca27ee8f9c73c8e353c604}{U}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ u0)}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00032}00032\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adb369d66b289eee9eb0da334bd1d0afa}{d}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ d0)}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00033}00033\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a3fc0ac016714e6e97b6d0213e5e7d631}{rho}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ rho0)}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00034}00034\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adcf894ae1993ca2aefd8e5793739db91}{cell}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ cell0)}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00035}00035\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a7ff910b410692bea8d8f4d20f47f2850}{active}}(\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}},\ static\_cast<\mbox{\hyperlink{namespaceNeoN}{NeoN}}::localIdx>(x0.\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a8b615b41145159892f040531f72bbc73}{size}}()),\ \mbox{\hyperlink{namespaceNeoN}{NeoN}}::label(1))}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00036}00036\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ n\ =\ x0.size();}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (u0.size()\ !=\ n\ ||\ d0.size()\ !=\ n\ ||\ rho0.size()\ !=\ n\ ||\ cell0.size()\ !=\ n)}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \ \ \ \ NF\_ERROR\_EXIT(\textcolor{stringliteral}{"{}ParticleCloud:\ x0,\ u0,\ d0,\ rho0\ and\ cell0\ must\ have\ the\ same\ size"{}});}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00041}00041\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00042}00042\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00044}00044\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ number\ of\ particles\ in\ the\ cloud\ by\ returning\ the\ size\ of\ the\ position\ vector\ x.}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00045}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a8b615b41145159892f040531f72bbc73}{00045}}\ \ \ \ \ NeoN::localIdx\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a8b615b41145159892f040531f72bbc73}{size}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{x}}.size();\ \}}
 \DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00046}00046\ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00047}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{00047}}\ \ \ \ \ NeoN::Vector<NeoN::Vec3>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{x}};\ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00048}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a9cb24aafcdca27ee8f9c73c8e353c604}{00048}}\ \ \ \ \ NeoN::Vector<NeoN::Vec3>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a9cb24aafcdca27ee8f9c73c8e353c604}{U}};\ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00049}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adb369d66b289eee9eb0da334bd1d0afa}{00049}}\ \ \ \ \ NeoN::Vector<NeoN::scalar>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adb369d66b289eee9eb0da334bd1d0afa}{d}};\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00050}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a3fc0ac016714e6e97b6d0213e5e7d631}{00050}}\ \ \ \ \ NeoN::Vector<NeoN::scalar>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a3fc0ac016714e6e97b6d0213e5e7d631}{rho}};\ \ \ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00051}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adcf894ae1993ca2aefd8e5793739db91}{00051}}\ \ \ \ \ NeoN::Vector<NeoN::label>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adcf894ae1993ca2aefd8e5793739db91}{cell}};\ \ \ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00052}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a7ff910b410692bea8d8f4d20f47f2850}{00052}}\ \ \ \ \ NeoN::Vector<NeoN::label>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a7ff910b410692bea8d8f4d20f47f2850}{active}};\ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00053}00053\ \};}
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00054}00054\ }
-\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00055}00055\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00047}00047\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ executor\ associated\ with\ the\ particle\ cloud,\ which\ is\ the\ same\ as\ the\ executor\ of}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00048}00048\ \ \ \ \ \textcolor{comment}{//\ the\ position\ vector\ x.}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00049}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{00049}}\ \ \ \ \ \textcolor{keyword}{const}\ NeoN::Executor\&\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_afed01ad2da1f87a76c7fd6083583f669}{exec}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{x}}.exec();\ \}}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00051}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{00051}}\ \ \ \ \ NeoN::Vector<NeoN::Vec3>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_aa9823009a338773945af2d069f663e7d}{x}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00052}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a9cb24aafcdca27ee8f9c73c8e353c604}{00052}}\ \ \ \ \ NeoN::Vector<NeoN::Vec3>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a9cb24aafcdca27ee8f9c73c8e353c604}{U}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00053}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adb369d66b289eee9eb0da334bd1d0afa}{00053}}\ \ \ \ \ NeoN::Vector<NeoN::scalar>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adb369d66b289eee9eb0da334bd1d0afa}{d}};\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00054}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a3fc0ac016714e6e97b6d0213e5e7d631}{00054}}\ \ \ \ \ NeoN::Vector<NeoN::scalar>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a3fc0ac016714e6e97b6d0213e5e7d631}{rho}};\ \ \ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00055}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adcf894ae1993ca2aefd8e5793739db91}{00055}}\ \ \ \ \ NeoN::Vector<NeoN::label>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_adcf894ae1993ca2aefd8e5793739db91}{cell}};\ \ \ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00056}\mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a7ff910b410692bea8d8f4d20f47f2850}{00056}}\ \ \ \ \ NeoN::Vector<NeoN::label>\ \mbox{\hyperlink{classNeoFOAM_1_1lagrangian_1_1ParticleCloud_a7ff910b410692bea8d8f4d20f47f2850}{active}};\ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00057}00057\ \};}
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00058}00058\ }
+\DoxyCodeLine{\Hypertarget{ParticleCloud_8hpp_source_l00059}00059\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM::lagrangian}}
 
 \end{DoxyCode}

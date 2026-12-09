@@ -2,22 +2,28 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="ForceModel_8hpp" kind="file" language="C++">
     <compoundname>ForceModel.hpp</compoundname>
-    <includes local="yes">NeoN/NeoN.hpp</includes>
+    <includes local="yes">NeoN/core/parallelAlgorithms.hpp</includes>
+    <includes local="yes">NeoN/core/primitives/scalar.hpp</includes>
+    <includes local="yes">NeoN/core/primitives/vec3.hpp</includes>
     <includes refid="DragForce_8hpp" local="yes">DragForce.hpp</includes>
     <includes refid="ForceContext_8hpp" local="yes">ForceContext.hpp</includes>
     <includes refid="GravityForce_8hpp" local="yes">GravityForce.hpp</includes>
     <includedby refid="ParticleSolver_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/ParticleSolver.hpp</includedby>
     <incdepgraph>
-      <node id="3">
+      <node id="5">
         <label>DragForce.hpp</label>
         <link refid="DragForce_8hpp"/>
-        <childnode refid="4" relation="include">
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="4">
+      <node id="6">
         <label>ForceContext.hpp</label>
         <link refid="ForceContext_8hpp"/>
-        <childnode refid="2" relation="include">
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -31,15 +37,27 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
       </node>
-      <node id="5">
+      <node id="7">
         <label>GravityForce.hpp</label>
         <link refid="GravityForce_8hpp"/>
-        <childnode refid="4" relation="include">
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
         </childnode>
       </node>
       <node id="2">
-        <label>NeoN/NeoN.hpp</label>
+        <label>NeoN/core/parallelAlgorithms.hpp</label>
+      </node>
+      <node id="3">
+        <label>NeoN/core/primitives/scalar.hpp</label>
+      </node>
+      <node id="4">
+        <label>NeoN/core/primitives/vec3.hpp</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
@@ -67,96 +85,98 @@
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="5"><highlight class="normal"></highlight></codeline>
-<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/NeoN.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="7"><highlight class="normal"></highlight></codeline>
-<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="DragForce_8hpp" kindref="compound">DragForce.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ForceContext_8hpp" kindref="compound">ForceContext.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="GravityForce_8hpp" kindref="compound">GravityForce.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight></codeline>
-<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
-<codeline lineno="13"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="14"><highlight class="normal"></highlight></codeline>
-<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>The<sp/>set<sp/>of<sp/>forces<sp/>acting<sp/>on<sp/>the<sp/>particles<sp/>of<sp/>the<sp/>cloud.</highlight></codeline>
-<codeline lineno="16"><highlight class="comment"><sp/>*</highlight></codeline>
-<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>A<sp/>force<sp/>model<sp/>answers<sp/>ONE<sp/>question:</highlight></codeline>
-<codeline lineno="18"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>what<sp/>force<sp/>acts<sp/>on<sp/>this<sp/>particle<sp/>right<sp/>now?</highlight></codeline>
-<codeline lineno="19"><highlight class="comment"><sp/>*</highlight></codeline>
-<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>Different<sp/>models<sp/>represent<sp/>different<sp/>physical<sp/>effects:</highlight></codeline>
-<codeline lineno="21"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>DragForce<sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/><sp/>drag</highlight></codeline>
-<codeline lineno="22"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>GravityForce<sp/><sp/><sp/><sp/>—<sp/>gravity<sp/>+<sp/>buoyancy</highlight></codeline>
-<codeline lineno="23"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>SaffmanLift<sp/><sp/><sp/><sp/><sp/>—<sp/>shear-induced<sp/>lift<sp/>//<sp/>Not<sp/>yet<sp/>implemented<sp/>or<sp/>consider</highlight></codeline>
-<codeline lineno="24"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>VirtualMass<sp/><sp/><sp/><sp/><sp/>—<sp/>added<sp/>mass<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>//<sp/>Not<sp/>yet<sp/>implemented<sp/>or<sp/>consider</highlight></codeline>
-<codeline lineno="25"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>PressureGradient<sp/>—<sp/>pressure<sp/>gradient<sp/>force<sp/>//<sp/>Not<sp/>yet<sp/>implemented<sp/>or<sp/>consider</highlight></codeline>
-<codeline lineno="26"><highlight class="comment"><sp/>*</highlight></codeline>
-<codeline lineno="27"><highlight class="comment"><sp/>*<sp/>Fields<sp/>are<sp/>passed<sp/>individually<sp/>(SoA-friendly)<sp/>instead<sp/>of<sp/>a</highlight></codeline>
-<codeline lineno="28"><highlight class="comment"><sp/>*<sp/>Particle&amp;<sp/>so<sp/>that<sp/>the<sp/>same<sp/>interface<sp/>works<sp/>on<sp/>CPU<sp/>and<sp/>GPU.</highlight></codeline>
-<codeline lineno="29"><highlight class="comment"><sp/>*</highlight></codeline>
-<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>GPU:<sp/>a<sp/>list<sp/>of<sp/>virtual<sp/>ForceModel<sp/>pointers<sp/>cannot<sp/>be<sp/>called<sp/>inside<sp/>a<sp/>GPU</highlight></codeline>
-<codeline lineno="31"><highlight class="comment"><sp/>*<sp/>kernel,<sp/>so<sp/>every<sp/>force<sp/>is<sp/>a<sp/>member<sp/>here,<sp/>switched<sp/>on<sp/>or<sp/>off<sp/>by<sp/>a<sp/>flag.</highlight></codeline>
-<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>ForceModels<sp/>is<sp/>a<sp/>small<sp/>value<sp/>type,<sp/>copied<sp/>into<sp/>the<sp/>kernel.</highlight></codeline>
-<codeline lineno="33"><highlight class="comment"><sp/>*</highlight></codeline>
-<codeline lineno="34"><highlight class="comment"><sp/>*<sp/>To<sp/>add<sp/>a<sp/>force:<sp/>write<sp/>a<sp/>class<sp/>with<sp/>NEON_INLINE_FUNCTION<sp/>compute(...)<sp/>and</highlight></codeline>
-<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>sp(...),<sp/>add<sp/>a<sp/>flag<sp/>and<sp/>a<sp/>member<sp/>below,<sp/>and<sp/>add<sp/>it<sp/>to<sp/>compute()<sp/>and<sp/>sp().</highlight></codeline>
-<codeline lineno="36"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="37" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels" kindref="compound">ForceModels</ref></highlight></codeline>
-<codeline lineno="38"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="39"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="40"><highlight class="normal"></highlight></codeline>
-<codeline lineno="41" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" kindref="member">useDrag</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="42" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" kindref="member">useGravity</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/></highlight></codeline>
-<codeline lineno="43"><highlight class="normal"></highlight></codeline>
-<codeline lineno="44" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a9d038d600a41267b5f9fc55bab18704b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1DragForce" kindref="compound">DragForce</ref><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a9d038d600a41267b5f9fc55bab18704b" kindref="member">drag</ref>;</highlight></codeline>
-<codeline lineno="45" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1abc81e1568769fe2100a72a0c0ad82d41" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce" kindref="compound">GravityForce</ref><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1abc81e1568769fe2100a72a0c0ad82d41" kindref="member">gravity</ref>;</highlight></codeline>
-<codeline lineno="46"><highlight class="normal"></highlight></codeline>
-<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Total<sp/>force<sp/>on<sp/>one<sp/>particle<sp/>[N].</highlight></codeline>
-<codeline lineno="48"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*</highlight></codeline>
-<codeline lineno="49"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>up<sp/><sp/><sp/><sp/><sp/><sp/>particle<sp/>velocity<sp/>[m/s]</highlight></codeline>
-<codeline lineno="50"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>d<sp/><sp/><sp/><sp/><sp/><sp/><sp/>particle<sp/>diameter<sp/>[m]</highlight></codeline>
-<codeline lineno="51"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>rhoP<sp/><sp/><sp/><sp/>particle<sp/>density<sp/>[kg/m^3]</highlight></codeline>
-<codeline lineno="52"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>ctx<sp/><sp/><sp/><sp/><sp/>fluid<sp/>context<sp/>at<sp/>the<sp/>particle&apos;s<sp/>position</highlight></codeline>
-<codeline lineno="53"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="54"><highlight class="normal"></highlight></codeline>
-<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION</highlight></codeline>
-<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vec3</highlight></codeline>
-<codeline lineno="57" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a4549c3ec727ba188b74f990ccecd629e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a4549c3ec727ba188b74f990ccecd629e" kindref="member">compute</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Vec3&amp;<sp/>up,<sp/>NeoN::scalar<sp/>d,<sp/>NeoN::scalar<sp/>rhoP,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref>&amp;<sp/>ctx)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
-<codeline lineno="58"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NeoN::Vec3<sp/>force<sp/>=<sp/>{0.0,<sp/>0.0,<sp/>0.0};</highlight></codeline>
-<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" kindref="member">useDrag</ref>)</highlight></codeline>
-<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>force<sp/>+=<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a9d038d600a41267b5f9fc55bab18704b" kindref="member">drag</ref>.compute(up,<sp/>d,<sp/>rhoP,<sp/>ctx);</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" kindref="member">useGravity</ref>)</highlight></codeline>
-<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>force<sp/>+=<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1abc81e1568769fe2100a72a0c0ad82d41" kindref="member">gravity</ref>.compute(up,<sp/>d,<sp/>rhoP,<sp/>ctx);</highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>force;</highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"></highlight></codeline>
-<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Total<sp/>implicit<sp/>coefficient<sp/>Sp<sp/>[kg/s],<sp/>as<sp/>OpenFOAM&apos;s<sp/>forceSuSp.</highlight></codeline>
-<codeline lineno="72"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*</highlight></codeline>
-<codeline lineno="73"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>The<sp/>part<sp/>of<sp/>the<sp/>force<sp/>that<sp/>is<sp/>linear<sp/>in<sp/>the<sp/>slip:<sp/>F<sp/>=<sp/>...<sp/>+<sp/>Sp<sp/>*<sp/>(uf<sp/>-<sp/>up).</highlight></codeline>
-<codeline lineno="74"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>Used<sp/>by<sp/>the<sp/>implicit<sp/>Euler<sp/>integrator.</highlight></codeline>
-<codeline lineno="75"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION</highlight></codeline>
-<codeline lineno="77" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a565019e9a36d8b3c16d525650c113c58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::scalar<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a565019e9a36d8b3c16d525650c113c58" kindref="member">sp</ref>(NeoN::scalar<sp/>d,<sp/>NeoN::scalar<sp/>rhoP,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref>&amp;<sp/>ctx)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
-<codeline lineno="78"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NeoN::scalar<sp/>total<sp/>=<sp/>0.0;</highlight></codeline>
-<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" kindref="member">useDrag</ref>)</highlight></codeline>
-<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total<sp/>+=<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a9d038d600a41267b5f9fc55bab18704b" kindref="member">drag</ref>.sp(d,<sp/>rhoP,<sp/>ctx);</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" kindref="member">useGravity</ref>)</highlight></codeline>
-<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total<sp/>+=<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1abc81e1568769fe2100a72a0c0ad82d41" kindref="member">gravity</ref>.sp(d,<sp/>rhoP,<sp/>ctx);</highlight></codeline>
-<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>total;</highlight></codeline>
-<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"></highlight></codeline>
-<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Number<sp/>of<sp/>active<sp/>forces<sp/>(host,<sp/>for<sp/>the<sp/>log).<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="92" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a55c4e2229a8a522ea1cdb6956f06fca3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a55c4e2229a8a522ea1cdb6956f06fca3" kindref="member">size</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>int(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" kindref="member">useDrag</ref>)<sp/>+<sp/>int(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" kindref="member">useGravity</ref>);<sp/>}</highlight></codeline>
-<codeline lineno="93"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="94"><highlight class="normal"></highlight></codeline>
-<codeline lineno="95"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/parallelAlgorithms.hpp&quot;</highlight><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>NEON_INLINE_FUNCTION</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/primitives/scalar.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeoN/core/primitives/vec3.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="DragForce_8hpp" kindref="compound">DragForce.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ForceContext_8hpp" kindref="compound">ForceContext.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="GravityForce_8hpp" kindref="compound">GravityForce.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceNeoFOAM_1_1lagrangian" kindref="compound">NeoFOAM::lagrangian</ref></highlight></codeline>
+<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>@brief<sp/>The<sp/>set<sp/>of<sp/>forces<sp/>acting<sp/>on<sp/>the<sp/>particles<sp/>of<sp/>the<sp/>cloud.</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>A<sp/>force<sp/>model<sp/>answers<sp/>ONE<sp/>question:</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>what<sp/>force<sp/>acts<sp/>on<sp/>this<sp/>particle<sp/>right<sp/>now?</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>Different<sp/>models<sp/>represent<sp/>different<sp/>physical<sp/>effects:</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>DragForce<sp/><sp/><sp/><sp/><sp/><sp/><sp/>—<sp/><sp/>drag</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>GravityForce<sp/><sp/><sp/><sp/>—<sp/>gravity<sp/>+<sp/>buoyancy</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>SaffmanLift<sp/><sp/><sp/><sp/><sp/>—<sp/>shear-induced<sp/>lift<sp/>//<sp/>Not<sp/>yet<sp/>implemented<sp/>or<sp/>consider</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>VirtualMass<sp/><sp/><sp/><sp/><sp/>—<sp/>added<sp/>mass<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>//<sp/>Not<sp/>yet<sp/>implemented<sp/>or<sp/>consider</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/>PressureGradient<sp/>—<sp/>pressure<sp/>gradient<sp/>force<sp/>//<sp/>Not<sp/>yet<sp/>implemented<sp/>or<sp/>consider</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>Fields<sp/>are<sp/>passed<sp/>individually<sp/>(SoA-friendly)<sp/>instead<sp/>of<sp/>a</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>Particle&amp;<sp/>so<sp/>that<sp/>the<sp/>same<sp/>interface<sp/>works<sp/>on<sp/>CPU<sp/>and<sp/>GPU.</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>GPU:<sp/>a<sp/>list<sp/>of<sp/>virtual<sp/>ForceModel<sp/>pointers<sp/>cannot<sp/>be<sp/>called<sp/>inside<sp/>a<sp/>GPU</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>kernel,<sp/>so<sp/>every<sp/>force<sp/>is<sp/>a<sp/>member<sp/>here,<sp/>switched<sp/>on<sp/>or<sp/>off<sp/>by<sp/>a<sp/>flag.</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/>ForceModels<sp/>is<sp/>a<sp/>small<sp/>value<sp/>type,<sp/>copied<sp/>into<sp/>the<sp/>kernel.</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>To<sp/>add<sp/>a<sp/>force:<sp/>write<sp/>a<sp/>class<sp/>with<sp/>NEON_INLINE_FUNCTION<sp/>compute(...)<sp/>and</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/>sp(...),<sp/>add<sp/>a<sp/>flag<sp/>and<sp/>a<sp/>member<sp/>below,<sp/>and<sp/>add<sp/>it<sp/>to<sp/>compute()<sp/>and<sp/>sp().</highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels" kindref="compound">ForceModels</ref></highlight></codeline>
+<codeline lineno="40"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" kindref="member">useDrag</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="44" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" kindref="member">useGravity</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a9d038d600a41267b5f9fc55bab18704b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1DragForce" kindref="compound">DragForce</ref><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a9d038d600a41267b5f9fc55bab18704b" kindref="member">drag</ref>;</highlight></codeline>
+<codeline lineno="47" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1abc81e1568769fe2100a72a0c0ad82d41" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1GravityForce" kindref="compound">GravityForce</ref><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1abc81e1568769fe2100a72a0c0ad82d41" kindref="member">gravity</ref>;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Total<sp/>force<sp/>on<sp/>one<sp/>particle<sp/>[N].</highlight></codeline>
+<codeline lineno="50"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*</highlight></codeline>
+<codeline lineno="51"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>up<sp/><sp/><sp/><sp/><sp/><sp/>particle<sp/>velocity<sp/>[m/s]</highlight></codeline>
+<codeline lineno="52"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>d<sp/><sp/><sp/><sp/><sp/><sp/><sp/>particle<sp/>diameter<sp/>[m]</highlight></codeline>
+<codeline lineno="53"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>rhoP<sp/><sp/><sp/><sp/>particle<sp/>density<sp/>[kg/m^3]</highlight></codeline>
+<codeline lineno="54"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>@param<sp/>ctx<sp/><sp/><sp/><sp/><sp/>fluid<sp/>context<sp/>at<sp/>the<sp/>particle&apos;s<sp/>position</highlight></codeline>
+<codeline lineno="55"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Vec3</highlight></codeline>
+<codeline lineno="59" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a4549c3ec727ba188b74f990ccecd629e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a4549c3ec727ba188b74f990ccecd629e" kindref="member">compute</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::Vec3&amp;<sp/>up,<sp/>NeoN::scalar<sp/>d,<sp/>NeoN::scalar<sp/>rhoP,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref>&amp;<sp/>ctx)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="60"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NeoN::Vec3<sp/>force<sp/>=<sp/>{0.0,<sp/>0.0,<sp/>0.0};</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" kindref="member">useDrag</ref>)</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>force<sp/>+=<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a9d038d600a41267b5f9fc55bab18704b" kindref="member">drag</ref>.compute(up,<sp/>d,<sp/>rhoP,<sp/>ctx);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" kindref="member">useGravity</ref>)</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>force<sp/>+=<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1abc81e1568769fe2100a72a0c0ad82d41" kindref="member">gravity</ref>.compute(up,<sp/>d,<sp/>rhoP,<sp/>ctx);</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>force;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Total<sp/>implicit<sp/>coefficient<sp/>Sp<sp/>[kg/s],<sp/>as<sp/>OpenFOAM&apos;s<sp/>forceSuSp.</highlight></codeline>
+<codeline lineno="74"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*</highlight></codeline>
+<codeline lineno="75"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>The<sp/>part<sp/>of<sp/>the<sp/>force<sp/>that<sp/>is<sp/>linear<sp/>in<sp/>the<sp/>slip:<sp/>F<sp/>=<sp/>...<sp/>+<sp/>Sp<sp/>*<sp/>(uf<sp/>-<sp/>up).</highlight></codeline>
+<codeline lineno="76"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>Used<sp/>by<sp/>the<sp/>implicit<sp/>Euler<sp/>integrator.</highlight></codeline>
+<codeline lineno="77"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>NEON_INLINE_FUNCTION</highlight></codeline>
+<codeline lineno="79" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a565019e9a36d8b3c16d525650c113c58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::scalar<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a565019e9a36d8b3c16d525650c113c58" kindref="member">sp</ref>(NeoN::scalar<sp/>d,<sp/>NeoN::scalar<sp/>rhoP,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structNeoFOAM_1_1lagrangian_1_1ForceContext" kindref="compound">ForceContext</ref>&amp;<sp/>ctx)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="80"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NeoN::scalar<sp/>total<sp/>=<sp/>0.0;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" kindref="member">useDrag</ref>)</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total<sp/>+=<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a9d038d600a41267b5f9fc55bab18704b" kindref="member">drag</ref>.sp(d,<sp/>rhoP,<sp/>ctx);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" kindref="member">useGravity</ref>)</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total<sp/>+=<sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1abc81e1568769fe2100a72a0c0ad82d41" kindref="member">gravity</ref>.sp(d,<sp/>rhoP,<sp/>ctx);</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>total;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>@brief<sp/>Number<sp/>of<sp/>active<sp/>forces<sp/>(host,<sp/>for<sp/>the<sp/>log).<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94" refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a55c4e2229a8a522ea1cdb6956f06fca3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a55c4e2229a8a522ea1cdb6956f06fca3" kindref="member">size</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>int(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a7f285714f3498d42dbecf4922e94664d" kindref="member">useDrag</ref>)<sp/>+<sp/>int(<ref refid="classNeoFOAM_1_1lagrangian_1_1ForceModels_1a345cdad79f52a21b32c98f39cdb7b5ba" kindref="member">useGravity</ref>);<sp/>}</highlight></codeline>
+<codeline lineno="95"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM::lagrangian</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/lagrangian/force/ForceModel.hpp"/>
   </compounddef>
