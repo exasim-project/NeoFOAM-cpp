@@ -43,6 +43,10 @@ target_sources(
           "functionObjects/functionObjectIO.cpp"
           "functionObjects/forces.cpp"
           "functionObjects/forceCoeffs.cpp"
-          "fvOptions/fvOptions.cpp")
+          "fvOptions/fvOptions.cpp"
+          "lagrangian/ParticleSolver.cpp"
+          "lagrangian/TrackingMesh.cpp"
+          "lagrangian/CarrierField.cpp"
+          "lagrangian/ParticleOutput.cpp")
 
 install(TARGETS NeoFOAM)
