@@ -288,7 +288,7 @@ TEST_CASE("Distributed PressureVelocityCoupling")
         );
 
         // updateFaceVelocity below reconstructs phi from this system; keep the faceFluxCorrection.
-        pEqn.linearSystem().keepFaceFluxCorrection(true);
+        pEqn.keepFaceFluxCorrection(true);
 
         auto& solverDict = rt.fvSolutionDict.subDict("solvers");
         solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));

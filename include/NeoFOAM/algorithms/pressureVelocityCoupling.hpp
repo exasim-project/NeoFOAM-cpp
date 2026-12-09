@@ -4,6 +4,7 @@
 #pragma once
 
 #include "NeoFOAM/datastructures/pde.hpp"
+#include "NeoFOAM/datastructures/solver.hpp"
 
 #include "NeoN/core/dictionary.hpp"
 #include "NeoN/core/primitives/vec3.hpp"
@@ -30,27 +31,71 @@ void constrainHbyA(
     nnfvcc::VolumeField<Vec3>& HbyA
 );
 
-/* @brief Inverse of the assembled momentum matrix diagonal: rAU = 1/diag.
+/* @brief Does @p p need a reference level, as OpenFOAM's GeometricField::needReference()?
+ *
+ * True when no patch on any rank fixes its value, i.e. the pressure equation is pure Neumann
+ * and determined only up to a constant.
  */
-nnfvcc::VolumeField<scalar> computeRAU(const PDE<Vec3>& expr);
+bool needReference(const nnfvcc::VolumeField<scalar>& p);
+
+/* @brief Balance the boundary fluxes of @p phi, as OpenFOAM's adjustPhi(phi, U, p).
+ *
+ * Only acts when @p p needs a reference (see needReference): a pure Neumann pressure
+ * equation is only solvable when the boundary fluxes balance. Sums the inflow, the outflow
+ * through patches where U fixes its value, and the outflow through the other ("adjustable")
+ * patches -- inletOutlet ones included -- and scales the adjustable outflow so that outflow
+ * equals inflow. Processor and empty patches are skipped, as OpenFOAM skips coupled patches
+ * and empty patches have no faces there. Errors when an imbalance remains and there is no
+ * adjustable outflow to absorb it.
+ *
+ * @return As OpenFOAM: true when p needs a reference and the boundary carries no flux at all
+ * (a closed domain), else false.
+ */
+bool adjustPhi(
+    nnfvcc::SurfaceField<scalar>& phi,
+    const nnfvcc::VolumeField<Vec3>& U,
+    const nnfvcc::VolumeField<scalar>& p
+);
+
+/* @brief Inverse of the assembled momentum matrix diagonal: rAU = 1/diag.
+ *
+ * Assembles (and relaxes) @p expr first unless it is already assembled, see
+ * PDE::assembleIfNeeded().
+ */
+nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr);
+
+/* @brief computeRAU for a PDE that may be expression-only: @p solver binds it to its field and
+ * RunTime first, so it can be assembled when it has not been solved (momentum predictor off).
+ */
+nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr, Solver<Vec3>& solver);
 
 /* @brief Inverse diagonal (rAU) and off-diagonal source (HbyA) of the assembled momentum matrix.
  *
  * rAU  = 1/diag
  * HbyA = offDiag/diag
+ *
+ * Assembles (and relaxes) @p expr first unless it is already assembled, see
+ * PDE::assembleIfNeeded().
+ */
+std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>> computeRAUandHByA(PDE<Vec3>& expr
+);
+
+/* @brief computeRAUandHByA for a PDE that may be expression-only: @p solver binds it to its
+ * field and RunTime first, so it can be assembled when it has not been solved (momentum
+ * predictor off).
  */
 std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
-computeRAUandHByA(const PDE<Vec3>& expr);
+computeRAUandHByA(PDE<Vec3>& expr, Solver<Vec3>& solver);
 
 /* @brief SIMPLEC consistent reciprocal diagonal: rAtU = 1/(1/rAU + sumOffDiag/V).
  *
  * Absorbs off-diagonal neighbour coupling into the diagonal, letting the pressure
  * equation remain consistent with an under-relaxation factor of 1.
- * Requires an assembled momentum system; processor-boundary coupling is folded in
- * via the off-diagonal matrix.
+ * Assembles (and relaxes) @p expr first unless it is already assembled; processor-boundary
+ * coupling is folded in via the off-diagonal matrix.
  */
 nnfvcc::VolumeField<scalar>
-computeRAtU(const PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU);
+computeRAtU(PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU);
 
 /* @brief SIMPLEC flux correction: phiHbyA += interpolate(rAtU - rAU)*snGrad(p)*magSf.
  *

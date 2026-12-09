@@ -303,3 +303,51 @@ TEST_CASE("kEpsilon: NeoFOAM wrapper validate()+correct() matches OpenFOAM")
     REQUIRE_THAT(nfNut, EqualsInternal(nutFoam, ApproxScalar(1e-7)));
     REQUIRE_THAT(nfNut.boundaryData(), EqualsBoundary(nutFoam, ApproxScalar(5e-7)));
 }
+
+// ============================================================
+TEST_CASE("kEpsilon: KEpsilonModel starts k and epsilon without old times (BDF1 startup)")
+// ============================================================
+{
+    Foam::Time& runTime = *timePtr;
+
+    auto [execName, exec] = GENERATE(allAvailableExecutor());
+
+    auto rt = nf::createAdapterRunTime(runTime, exec);
+    rt.fvSchemesDict = nf::mapFvSchemes(rt.fvSchemesDict);
+
+    auto nuBCs = fvcc::createCalculatedBCs<fvcc::VolumeBoundary<NeoN::scalar>>(rt.nfMesh);
+    fvcc::VolumeField<NeoN::scalar> nu(rt.exec, "nu", rt.nfMesh, nuBCs);
+    NeoN::fill(nu.internalVector(), 1e-5);
+    NeoN::fill(nu.boundaryData().value(), 1e-5);
+
+    nf::KEpsilonModel model(rt, nu);
+
+    // the model registers its fields in the solver's collection but exposes no accessors
+    auto& collection = fvcc::VectorCollection::instance(rt.db, "VectorCollection");
+    auto registered = [&collection](const std::string& name) -> fvcc::VolumeField<NeoN::scalar>&
+    {
+        const auto keys = collection.find([&name](const NeoN::Document& doc)
+                                          { return doc.get<std::string>("name") == name; });
+        REQUIRE(keys.size() == 1);
+        return collection.fieldDoc(keys[0]).field<fvcc::VolumeField<NeoN::scalar>>();
+    };
+    auto& k = registered("k");
+    auto& epsilon = registered("epsilon");
+    auto& nut = registered("nut");
+
+    // NOTE oldTimeLevel cannot be queried before the first rotation: its const lookup of the
+    // old-time collection throws until a rotation has created it. Level 1 after the first
+    // rotation shows k and epsilon had no old time before (otherwise it would be 2).
+
+    // first time step: one old time, so a backward ddt runs its BDF1 startup step
+    nf::rotateOldTimes(rt);
+    REQUIRE(fvcc::oldTimeLevel(k) == 1);
+    REQUIRE(fvcc::oldTimeLevel(epsilon) == 1);
+    REQUIRE(fvcc::oldTimeLevel(nut) == 0);
+
+    // second time step: two old times, BDF2 becomes active
+    nf::rotateOldTimes(rt);
+    REQUIRE(fvcc::oldTimeLevel(k) == 2);
+    REQUIRE(fvcc::oldTimeLevel(epsilon) == 2);
+    REQUIRE(fvcc::oldTimeLevel(nut) == 0);
+}

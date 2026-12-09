@@ -22,6 +22,10 @@ target_sources(
           "auxiliary/writers.cpp"
           "auxiliary/comparison.cpp"
           "auxiliary/bound.cpp"
+          "auxiliary/incompressibleFields.cpp"
+          "auxiliary/oldTimes.cpp"
+          "auxiliary/prevIter.cpp"
+          "auxiliary/boundaryContext.cpp"
           "datastructures/meshAdapter.cpp"
           "datastructures/databaseWrapper.cpp"
           "datastructures/pde.cpp"
@@ -38,6 +42,7 @@ target_sources(
           "fvcc/operators/viscousStressOperator.cpp"
           "functionObjects/functionObjectIO.cpp"
           "functionObjects/forces.cpp"
-          "functionObjects/forceCoeffs.cpp")
+          "functionObjects/forceCoeffs.cpp"
+          "fvOptions/fvOptions.cpp")
 
 install(TARGETS NeoFOAM)

@@ -4,6 +4,7 @@
 #include "NeoN/core/dictionary.hpp"
 #include "NeoN/core/error.hpp"
 #include "NeoN/core/input.hpp"
+#include "NeoN/core/mpi/environment.hpp"
 #include "NeoN/core/parallelAlgorithms.hpp"
 #include "NeoN/core/primitives/vec3.hpp"
 #include "NeoN/core/tokenList.hpp"
@@ -22,6 +23,8 @@
 #include "NeoN/linearAlgebra/matrix.hpp"
 
 #include "NeoFOAM/algorithms/pressureVelocityCoupling.hpp"
+
+#include <cmath>
 #include "Kokkos_Core.hpp"
 
 namespace la = NeoN::la;
@@ -53,13 +56,153 @@ void constrainHbyA(
     }
 }
 
-nnfvcc::VolumeField<scalar> computeRAU(const PDE<Vec3>& expr)
+bool needReference(const nnfvcc::VolumeField<scalar>& p)
 {
-    const auto& ls = expr.linearSystem();
-    NF_ASSERT(
-        ls.matrix().values().size() > 0,
-        "computeRAU: linear system not assembled - call PDE::assemble() before reading rAU"
+    bool needRef = true;
+    for (const auto& bc : p.boundaryConditions())
+    {
+        if (bc.attributes().fixesValue)
+        {
+            needRef = false;
+            break;
+        }
+    }
+#ifdef NF_WITH_MPI_SUPPORT
+    if (p.mesh().boundaryMesh().isDistributed())
+    {
+        NeoN::mpi::Environment env;
+        int flag = needRef ? 1 : 0;
+        MPI_Allreduce(MPI_IN_PLACE, &flag, 1, MPI_INT, MPI_LAND, env.comm());
+        needRef = flag != 0;
+    }
+#endif
+    return needRef;
+}
+
+bool adjustPhi(
+    nnfvcc::SurfaceField<scalar>& phi,
+    const nnfvcc::VolumeField<Vec3>& u,
+    const nnfvcc::VolumeField<scalar>& p
+)
+{
+    if (!needReference(p))
+    {
+        return false;
+    }
+
+    // OpenFOAM's double-precision VSMALL and SMALL, used for the same thresholds there
+    constexpr scalar vSmall = 1.0e-300;
+    constexpr scalar small = 1.0e-15;
+
+    const auto exec = phi.exec();
+    const auto& mesh = phi.mesh();
+    auto phiB = phi.boundaryData().value().view();
+    const auto phiIn = phi.internalVector().view();
+    const auto& uBCs = u.boundaryConditions();
+
+    // OpenFOAM skips coupled patches; empty patches have no faces in OpenFOAM
+    auto skipped = [](const auto& bc) { return bc.name() == "processor" || bc.name() == "empty"; };
+    // inletOutlet does not fix its value in NeoN, OpenFOAM tests it explicitly
+    auto adjustable = [](const auto& bc)
+    { return !bc.attributes().fixesValue || bc.name() == "inletOutlet"; };
+
+    // massIn, fixedMassOut, adjustableMassOut, sum of |phi| over the internal faces
+    scalar sums[4] = {0.0, 0.0, 0.0, 0.0};
+    for (std::size_t patchi = 0; patchi < uBCs.size(); ++patchi)
+    {
+        if (skipped(uBCs[patchi]))
+        {
+            continue;
+        }
+        const auto range = phi.boundaryData().range(patchi);
+        scalar in = 0.0;
+        NeoN::parallelReduce(
+            exec,
+            range,
+            NEON_LAMBDA(const NeoN::localIdx i, scalar& s) {
+                if (phiB[i] < 0.0)
+                {
+                    s -= phiB[i];
+                }
+            },
+            in
+        );
+        scalar out = 0.0;
+        NeoN::parallelReduce(
+            exec,
+            range,
+            NEON_LAMBDA(const NeoN::localIdx i, scalar& s) {
+                if (phiB[i] >= 0.0)
+                {
+                    s += phiB[i];
+                }
+            },
+            out
+        );
+        sums[0] += in;
+        sums[adjustable(uBCs[patchi]) ? 2 : 1] += out;
+    }
+    // OpenFOAM's sum(mag(phi)) sums the internal faces only
+    NeoN::parallelReduce(
+        exec,
+        {0, static_cast<NeoN::localIdx>(mesh.nInternalFaces())},
+        NEON_LAMBDA(const NeoN::localIdx i, scalar& s) { s += Kokkos::abs(phiIn[i]); },
+        sums[3]
     );
+#ifdef NF_WITH_MPI_SUPPORT
+    if (mesh.boundaryMesh().isDistributed())
+    {
+        NeoN::mpi::Environment env;
+        MPI_Allreduce(MPI_IN_PLACE, sums, 4, NeoN::mpi::getType<scalar>(), MPI_SUM, env.comm());
+    }
+#endif
+    const auto [massIn, fixedMassOut, adjustableMassOut, sumMagPhi] = sums;
+    const scalar totalFlux = vSmall + sumMagPhi;
+
+    scalar massCorr = 1.0;
+    const scalar magAdjustableMassOut = std::abs(adjustableMassOut);
+    if (magAdjustableMassOut > vSmall && magAdjustableMassOut / totalFlux > small)
+    {
+        massCorr = (massIn - fixedMassOut) / adjustableMassOut;
+    }
+    else if (std::abs(fixedMassOut - massIn) / totalFlux > 1e-8)
+    {
+        NF_ERROR_EXIT(
+            "Continuity error cannot be removed by adjusting the outflow.\n"
+            "Please check the velocity boundary conditions and/or run potentialFoam to "
+            "initialise the outflow.\n"
+            << "Total flux              : " << totalFlux << "\n"
+            << "Specified mass inflow   : " << massIn << "\n"
+            << "Specified mass outflow  : " << fixedMassOut << "\n"
+            << "Adjustable mass outflow : " << adjustableMassOut
+        );
+    }
+
+    for (std::size_t patchi = 0; patchi < uBCs.size(); ++patchi)
+    {
+        if (skipped(uBCs[patchi]) || !adjustable(uBCs[patchi]))
+        {
+            continue;
+        }
+        NeoN::parallelFor(
+            exec,
+            phi.boundaryData().range(patchi),
+            NEON_LAMBDA(const NeoN::localIdx i) {
+                if (phiB[i] > 0.0)
+                {
+                    phiB[i] *= massCorr;
+                }
+            }
+        );
+    }
+
+    return std::abs(massIn) / totalFlux < small && std::abs(fixedMassOut) / totalFlux < small
+        && std::abs(adjustableMassOut) / totalFlux < small;
+}
+
+nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr)
+{
+    const auto& ls = expr.assembleIfNeeded();
     const auto& mesh = expr.getField().mesh();
 
     auto rABCs = nnfvcc::createExtrapolatedBCs<nnfvcc::VolumeBoundary<scalar>>(mesh);
@@ -75,17 +218,23 @@ nnfvcc::VolumeField<scalar> computeRAU(const PDE<Vec3>& expr)
     return rAU;
 }
 
-std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
-computeRAUandHByA(const PDE<Vec3>& expr)
+nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr, Solver<Vec3>& solver)
 {
+    return computeRAU(solver.bind(expr));
+}
+
+std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>>
+computeRAUandHByA(PDE<Vec3>& expr, Solver<Vec3>& solver)
+{
+    return computeRAUandHByA(solver.bind(expr));
+}
+
+std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>> computeRAUandHByA(PDE<Vec3>& expr
+)
+{
+    const auto& ls = expr.assembleIfNeeded();
     const auto& u = expr.getField();
     const auto& mesh = u.mesh();
-    const auto& ls = expr.linearSystem();
-    NF_ASSERT(
-        ls.matrix().values().size() > 0,
-        "computeRAUandHByA: linear system not assembled - call PDE::assemble() before "
-        "reading rAU/HbyA"
-    );
 
     auto rABCs = nnfvcc::createExtrapolatedBCs<nnfvcc::VolumeBoundary<scalar>>(mesh);
     auto rAU = nnfvcc::VolumeField<scalar>(expr.exec(), "rAU", mesh, rABCs);
@@ -147,15 +296,11 @@ computeRAUandHByA(const PDE<Vec3>& expr)
 
 
 nnfvcc::VolumeField<scalar>
-computeRAtU(const PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU)
+computeRAtU(PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU)
 {
+    const auto& ls = expr.assembleIfNeeded();
     const auto& u = expr.getField();
     const auto& mesh = u.mesh();
-    const auto& ls = expr.linearSystem();
-    NF_ASSERT(
-        ls.matrix().values().size() > 0,
-        "computeRAtU: linear system not assembled - call PDESolver::assemble() before reading rAtU"
-    );
 
     auto rAtUBCs = nnfvcc::createExtrapolatedBCs<nnfvcc::VolumeBoundary<scalar>>(mesh);
     auto rAtU = nnfvcc::VolumeField<scalar>(expr.exec(), "rAtU", mesh, rAtUBCs);

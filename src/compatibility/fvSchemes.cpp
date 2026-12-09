@@ -8,6 +8,7 @@
 #include <any>
 #include <map>
 #include <memory>
+#include <optional>
 
 #include <NeoN/core/logging.hpp>
 
@@ -48,6 +49,27 @@ void updateDdtSchemes(NeoN::Dictionary& schemeDict)
                 key
             );
             schemeName = it->second;
+        }
+    }
+}
+
+void expandDdtDefault(NeoN::Dictionary& schemesDict, const std::string& fieldName)
+{
+    if (!schemesDict.contains("ddtSchemes"))
+    {
+        return;
+    }
+
+    // DdtOperator::read() expects std::string, not TokenList, so insert the string directly
+    auto& ddtSub = schemesDict.subDict("ddtSchemes");
+    const std::string ddtKey = "ddt(" + fieldName + ")";
+    if (!ddtSub.contains(ddtKey) && ddtSub.contains("default")
+        && ddtSub.isType<std::string>("default"))
+    {
+        const auto& def = ddtSub.get<std::string>("default");
+        if (def != "none")
+        {
+            ddtSub.insert(ddtKey, def);
         }
     }
 }
@@ -224,6 +246,55 @@ NeoN::Dictionary mapFvSchemes(const NeoN::Dictionary& schemesDict)
     return modSchemesDict;
 }
 
+namespace
+{
+
+// The tokens of the @p schemesName entry @p entry, else of its "default" entry; std::nullopt
+// when neither exists.
+std::optional<NeoN::TokenList> lookupScheme(
+    const NeoN::Dictionary& fvSchemes,
+    const std::string& schemesName,
+    const std::string& entry
+)
+{
+    if (!fvSchemes.contains(schemesName))
+    {
+        return std::nullopt;
+    }
+    const auto& schemes = fvSchemes.subDict(schemesName);
+    // A single-word scheme (e.g. "leastSquares") is stored as a std::string rather than a
+    // TokenList, so it has to be wrapped before the factory sees it -- the same
+    // normalisation expandSchemeDefaults applies. Reading it as a TokenList directly, or
+    // skipping string entries, would silently discretise with the fallback scheme instead.
+    auto readEntry = [&](const std::string& key) -> std::optional<NeoN::TokenList>
+    {
+        if (!schemes.contains(key))
+        {
+            return std::nullopt;
+        }
+        if (schemes.isType<std::string>(key))
+        {
+            const auto& word = schemes.get<std::string>(key);
+            // "none" declares that no scheme applies; picking one anyway would change the
+            // discretisation without saying so, so require an explicit entry instead.
+            NF_ASSERT(
+                word != "none",
+                schemesName << " entry '" << key << "' is 'none'; add an explicit " << entry
+                            << " entry."
+            );
+            return NeoN::TokenList({word});
+        }
+        return schemes.get<NeoN::TokenList>(key);
+    };
+    if (auto tokens = readEntry(entry))
+    {
+        return tokens;
+    }
+    return readEntry("default");
+}
+
+} // namespace
+
 std::unique_ptr<fvcc::GradOperatorFactory<NeoN::Vec3>> makeGradOperator(
     const NeoN::Executor& exc,
     const NeoN::UnstructuredMesh& mesh,
@@ -231,46 +302,21 @@ std::unique_ptr<fvcc::GradOperatorFactory<NeoN::Vec3>> makeGradOperator(
     const std::string& gradEntry
 )
 {
-    NeoN::TokenList tokens;
-    bool found = false;
-    if (fvSchemes.contains("gradSchemes"))
-    {
-        const auto& gradSchemes = fvSchemes.subDict("gradSchemes");
-        // A single-word scheme (e.g. "leastSquares") is stored as a std::string rather than a
-        // TokenList, so it has to be wrapped before the factory sees it -- the same
-        // normalisation expandSchemeDefaults applies. Reading it as a TokenList directly, or
-        // skipping string entries, would silently discretise with the fallback scheme instead.
-        auto readEntry = [&](const std::string& key)
-        {
-            if (!gradSchemes.contains(key)) return false;
-            if (gradSchemes.isType<std::string>(key))
-            {
-                const auto& word = gradSchemes.get<std::string>(key);
-                // "none" declares that no scheme applies; picking one anyway would change the
-                // discretisation without saying so, so require an explicit entry instead.
-                NF_ASSERT(
-                    word != "none",
-                    "gradSchemes entry '" << key << "' is 'none'; add an explicit " << gradEntry
-                                          << " entry."
-                );
-                tokens = NeoN::TokenList({word});
-            }
-            else
-            {
-                tokens = gradSchemes.get<NeoN::TokenList>(key);
-            }
-            return true;
-        };
-        found = readEntry(gradEntry) || readEntry("default");
-    }
-    if (!found)
-    {
-        tokens = NeoN::TokenList({std::string("Gauss"), std::string("linear")});
-    }
+    auto tokens = lookupScheme(fvSchemes, "gradSchemes", gradEntry)
+                      .value_or(NeoN::TokenList({std::string("Gauss"), std::string("linear")}));
     // Rewind the read cursor: the dictionary's stored TokenList may have been
     // advanced by a previous create(), and create() reads from the cursor.
     tokens.reset();
     return fvcc::GradOperatorFactory<NeoN::Vec3>::create(exc, mesh, tokens);
+}
+
+NeoN::TokenList
+interpolationSchemeTokens(const NeoN::Dictionary& fvSchemes, const std::string& interpolateEntry)
+{
+    auto tokens = lookupScheme(fvSchemes, "interpolationSchemes", interpolateEntry)
+                      .value_or(NeoN::TokenList({std::string("linear")}));
+    tokens.reset();
+    return tokens;
 }
 
 } // namespace NeoFOAM

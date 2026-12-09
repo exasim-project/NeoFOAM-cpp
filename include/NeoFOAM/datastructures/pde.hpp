@@ -11,6 +11,7 @@
 #include "NeoN/core/primitives/vec3.hpp"
 #include "NeoN/core/vector/vector.hpp"
 #include "NeoN/core/view.hpp"
+#include "NeoN/dsl/equation.hpp"
 #include "NeoN/dsl/expression.hpp"
 #include "NeoN/dsl/optimizer.hpp"
 #include "NeoN/dsl/solver.hpp"
@@ -74,9 +75,10 @@ void assignFixedValues(
 
 /*@brief extends expression by giving access to assembled matrix
  * @note used in neoIcoFOAM directly instead of dsl::expression
- * TODO: implement flag if matrix is assembled or not -> if not assembled call assemble
- * for dependent operations like discrete momentum fields
- * needs storage for assembled matrix? and whether update is needed like for rAU and HbyA
+ *
+ * The PDE tracks whether its linear system has been assembled, so dependent operations like
+ * computeRAUandHByA can call assembleIfNeeded() instead of requiring the solver loop to
+ * assemble explicitly when the momentum predictor is off.
  */
 template<
     typename ValueType,
@@ -84,14 +86,14 @@ template<
     typename IndexType = NeoN::localIdx>
 class PDE
 {
+public:
+
     using VolumeField = NeoN::finiteVolume::cellCentred::VolumeField<ValueType>;
     // Matrix coefficients use MatrixValueType (scalar by default, giving the segregated
     // vector-solve form for Vec3 fields); the rhs/solution use the field's ValueType.
     // TODO: future work selects MatrixValueType == ValueType (the coupled Vec3 matrix)
     // based on the presence of boundary conditions that require the full block-coupled form.
     using LinearSystem = NeoN::la::LinearSystem<MatrixValueType, ValueType>;
-
-public:
 
     PDE(dsl::Expression<ValueType> expr, VolumeField& psi, RunTime& runTime)
         : psi_(&psi)
@@ -144,11 +146,34 @@ public:
         , ls_(nullptr)
     {}
 
+    /** @brief Construct from an equation `lhs == rhs`, as OpenFOAM's `solve(UEqn == -grad(p))`.
+     *
+     * The lhs becomes the stored expression: assemble() and the owned linear system hold the
+     * lhs only, so computeRAUandHByA reads the diagonal and H operator without the rhs (e.g.
+     * the pressure gradient of a momentum equation). The rhs is added to the system for each
+     * solve and removed again afterwards. It must be explicit.
+     */
+    PDE(dsl::Equation<ValueType> eqn, VolumeField& psi, RunTime& runTime)
+        : PDE(eqn.lhs(), psi, runTime)
+    {
+        setRhs(eqn.rhs());
+    }
+
+    /** @brief Expression-only form of PDE(Equation, VolumeField&, RunTime&); field and RunTime
+     *  are injected by the first assemble(psi, rt) or solveWith(...) call via Solver. */
+    PDE(dsl::Equation<ValueType> eqn)
+        : PDE(eqn.lhs())
+    {
+        setRhs(eqn.rhs());
+    }
+
     PDE(const PDE& expr)
         : psi_(expr.psi_)
         , expr_(expr.expr_)
+        , rhs_(expr.rhs_)
         , runTime_(expr.runTime_)
-        , ls_(expr.ls_) {};
+        , ls_(expr.ls_)
+        , assembled_(expr.assembled_) {};
 
     ~PDE() = default;
 
@@ -193,8 +218,16 @@ public:
         return NeoN::finiteVolume::cellCentred::DdtScheme::None;
     }
 
-    /** @brief Pin pRefCell to pRefValue. pRefCell is a local cell index; ranks that do not own
-     *         the reference cell pass a negative index. */
+    /** @brief Pin the solution in cell @p pRefCell to @p pRefValue.
+     *
+     * As OpenFOAM's fvMatrix::setReference, a negative @p pRefCell pins nothing, so solvers can
+     * pass the result of (NeoFOAM::)setRefCell unconditionally: it is -1 when the field needs no
+     * reference (a boundary fixes its value) and on every rank that does not own the cell. In
+     * parallel the rank that owns the cell pins it.
+     *
+     * @param pRefCell  Local cell index, signed so -1 survives builds where localIdx is
+     *                  unsigned (NeoN_US_IDX).
+     */
     void setReference(NeoN::label pRefCell, NeoN::scalar pRefValue)
     {
         needReference_ = true;
@@ -202,6 +235,23 @@ public:
                       ? std::optional<NeoN::localIdx>(static_cast<NeoN::localIdx>(pRefCell))
                       : std::nullopt;
         pRefValue_ = pRefValue;
+    }
+
+    /** @brief Keep the non-orthogonal face flux correction of the assembled system.
+     *
+     * Required when the flux is reconstructed from this system (updateFaceVelocity), as
+     * OpenFOAM's fvMatrix::flux() adds faceFluxCorrectionPtr_. Can be called before the
+     * first solve of an expression-only PDE: the flag is applied to the linear system once
+     * it is bound. The linear system is cached in the RunTime per field, so the flag also
+     * stays set for later PDEs of the same field.
+     */
+    void keepFaceFluxCorrection(bool keep = true)
+    {
+        keepFaceFluxCorrection_ = keep;
+        if (ls_ != nullptr)
+        {
+            ls_->keepFaceFluxCorrection(keep);
+        }
     }
 
     /** @brief When true, selects the <field>Final relaxation factor and solver subdict. */
@@ -254,9 +304,10 @@ public:
 
     /** @brief Register a constraint applied to the assembled system after relaxation.
      *
-     * NeoFOAM's analogue of OpenFOAM's `fvOptions.constrain(eqn)` (e.g. the
-     * velocityDampingConstraint, see NeoFOAM/algorithms/velocityDamping.hpp). simpleFoam's
-     * UEqn.H orders these as
+     * The hook behind NeoFOAM's `FvOptions::constrain(eqn)`, the analogue of OpenFOAM's
+     * `fvOptions.constrain(eqn)` (e.g. the velocityDampingConstraint, see
+     * NeoFOAM/fvOptions/fvOptions.hpp). The constraint receives the system and the equation's
+     * field. simpleFoam's UEqn.H orders these as
      *
      *     UEqn.relax();
      *     fvOptions.constrain(UEqn);
@@ -268,7 +319,7 @@ public:
      * where the constrained diagonal feeds rAU). Unlike setConstraints(), which pins cell
      * values, this may modify the system arbitrarily.
      */
-    void setPostRelaxConstraint(std::function<void(LinearSystem&)> constraint)
+    void setPostRelaxConstraint(std::function<void(LinearSystem&, const VolumeField&)> constraint)
     {
         postRelaxConstraint_ = std::move(constraint);
     }
@@ -278,6 +329,7 @@ public:
     {
         ls_->reset();
         expr_.assemble(runTime_->t, runTime_->dt, *ls_, psi_->mesh());
+        assembled_ = true;
         return *ls_;
     }
 
@@ -287,6 +339,7 @@ public:
         initIfNeeded(psi, rt);
         ls_->reset();
         expr_.assemble(rt.t, rt.dt, *ls_, psi.mesh());
+        assembled_ = true;
         return *ls_;
     }
 
@@ -303,6 +356,41 @@ public:
         return *ls_;
     }
 
+    /** @brief Assemble and relax the owned ls_ unless this PDE has already assembled it.
+     *
+     * Used by computeRAU, computeRAUandHByA and computeRAtU, so the solver loop needs no
+     * explicit assembly when the momentum predictor is off. Relaxation is applied as in
+     * assembleAndRelax(), matching OpenFOAM, where UEqn.relax() runs before the predictor
+     * check. After any assemble or solve the stored system holds the lhs (an rhs is removed
+     * again after the solve), so it is not reassembled.
+     *
+     * @note The flag is per PDE, while the linear system is shared through the RunTime by all
+     * PDEs of the same field; assembling another PDE of that field in between is not detected.
+     */
+    LinearSystem& assembleIfNeeded()
+    {
+        NF_ASSERT(
+            psi_ != nullptr,
+            "PDE::assembleIfNeeded: the PDE has no field and RunTime; construct it with both, "
+            "or pass its nf::Solver, e.g. computeRAUandHByA(UEqn, uSolver)"
+        );
+        if (!assembled_)
+        {
+            assembleAndRelax();
+        }
+        return *ls_;
+    }
+
+    /** @brief Bind an expression-only PDE to its field and RunTime without assembling.
+     *
+     * Usually done by nf::Solver (solve, assemble or bind). A PDE that is already bound must be
+     * passed the same field and RunTime.
+     */
+    void bind(VolumeField& psi, RunTime& rt) { initIfNeeded(psi, rt); }
+
+    /** @brief Whether this PDE has assembled its linear system (by assemble or solve). */
+    [[nodiscard]] bool assembled() const { return assembled_; }
+
     /** @brief assemble the linear system with an additional rhs term
      *
      * the following assembly logic is applied
@@ -312,6 +400,7 @@ public:
      */
     LinearSystem assemble(dsl::SpatialOperator<NeoN::Vec3>&& rhs)
     {
+        requireNoEquationRhs();
         auto rhsExpr = dsl::Expression<ValueType>(-1.0 * rhs);
         rhsExpr.read(NeoFOAM::expandSchemeDefaults(runTime_->fvSchemesDict, rhsExpr, psi_->name));
         auto ls = LinearSystem(assemble());
@@ -334,6 +423,7 @@ public:
      */
     NeoN::la::SolverStats solve(dsl::SpatialOperator<NeoN::Vec3>&& rhs)
     {
+        requireNoEquationRhs();
         // Assemble and relax the owned ls_ so computeRAUandHByA reads the relaxed diagonal.
         // Apply -grad p to ls_->rhs() in place (avoids copying the matrix), snapshot the rhs
         // beforehand and restore it after solve so ls_ retains the H-system for computeRAUandHByA.
@@ -380,6 +470,7 @@ public:
         expr_.read(NeoFOAM::expandSchemeDefaults(rt.fvSchemesDict, expr_, psi.name));
         ls_->reset();
         expr_.assemble(rt.t, rt.dt, *ls_, psi.mesh());
+        assembled_ = true;
 
         applyRelaxation(*ls_, psi, rt);
 
@@ -390,6 +481,14 @@ public:
                 NeoN::dsl::SetReference<ValueType> refFunct(pRefCell_, pRefValue_);
                 refFunct(*ls_);
             }
+        }
+
+        // rhs of `lhs == rhs`: add it for this solve only, so ls_ keeps the lhs system
+        std::optional<NeoN::Vector<ValueType>> savedRhs;
+        if (rhs_)
+        {
+            savedRhs.emplace(ls_->rhs());
+            addEquationRhs(*ls_, psi, rt);
         }
 
         auto solverDict = rt.fvSolutionDict.subDict("solvers");
@@ -418,6 +517,11 @@ public:
         }
         refreshBoundary(psi);
 
+        if (savedRhs)
+        {
+            ls_->rhs() = *savedRhs;
+        }
+
         reportSolverStats(stats, fieldSolverDict);
         return stats;
     }
@@ -430,11 +534,13 @@ public:
         dsl::SpatialOperator<ValueType>&& rhs
     )
     {
+        requireNoEquationRhs();
         initIfNeeded(psi, rt);
 
         expr_.read(NeoFOAM::expandSchemeDefaults(rt.fvSchemesDict, expr_, psi.name));
         ls_->reset();
         expr_.assemble(rt.t, rt.dt, *ls_, psi.mesh());
+        assembled_ = true;
 
         applyRelaxation(*ls_, psi, rt);
 
@@ -487,6 +593,10 @@ public:
         // to ensure correct polymorphic dispatch — storing PostAssemblyBase by value causes
         // object slicing that silently disables virtual overrides.
         expr.assemble(runTime_->t, runTime_->dt, ls, psi_->mesh());
+        if (&ls == ls_)
+        {
+            assembled_ = true;
+        }
 
         // Relaxation MUST precede SetReference: SetReference doubles the ref-cell diagonal,
         // and relaxing afterwards would corrupt the pin.
@@ -499,6 +609,15 @@ public:
             {
                 detail::applySetReference(ls, pRefCell_, pRefValue_);
             }
+        }
+
+        // rhs of `lhs == rhs`: add it for this solve only, so ls keeps the lhs system. Added
+        // before the fixed-value constraints, which must have the last word on their rows.
+        std::optional<NeoN::Vector<ValueType>> savedRhs;
+        if (rhs_)
+        {
+            savedRhs.emplace(ls.rhs());
+            addEquationRhs(ls, *psi_, *runTime_);
         }
 
         if constexpr (std::is_same_v<ValueType, NeoN::scalar>)
@@ -553,6 +672,11 @@ public:
         auto stats = solver->solve(ls, psi_->internalVector());
         refreshBoundary(*psi_);
 
+        if (savedRhs)
+        {
+            ls.rhs() = *savedRhs;
+        }
+
         reportSolverStats(stats, fieldSolverDict);
 
         return stats;
@@ -574,7 +698,10 @@ public:
                 lookupEqnRelaxation(rt.fvSolutionDict, psi.name, finalIter_).value_or(1.0);
             NeoN::dsl::applyMatrixRelaxation(ls, psi, alpha);
         }
-        if (postRelaxConstraint_) postRelaxConstraint_(ls);
+        if (postRelaxConstraint_)
+        {
+            postRelaxConstraint_(ls, psi);
+        }
     }
 
     // Remove NeoFOAM-specific control keys from a per-field solver dict before it
@@ -593,6 +720,44 @@ public:
 
 private:
 
+    /** @brief Store the rhs of `lhs == rhs`, which must be explicit.
+     *
+     * It is applied as an explicit source per solve; an implicit term there would need its own
+     * matrix contribution, which would then also end up in the stored lhs system.
+     */
+    void setRhs(const dsl::Expression<ValueType>& rhs)
+    {
+        NF_ASSERT(
+            rhs.temporalOperators().empty(),
+            "PDE: the rhs of `lhs == rhs` must not contain temporal operators; move them to the lhs"
+        );
+        for (const auto& op : rhs.spatialOperators())
+        {
+            NF_ASSERT(
+                op.getType() == dsl::Operator::Type::Explicit,
+                "PDE: the rhs of `lhs == rhs` must be explicit; move implicit terms to the lhs"
+            );
+        }
+        rhs_ = rhs;
+    }
+
+    /** @brief Add the rhs of `lhs == rhs` to @p ls as an explicit source (ls.rhs += rhs * V). */
+    void addEquationRhs(LinearSystem& ls, const VolumeField& psi, const RunTime& rt) const
+    {
+        auto rhsExpr = dsl::Expression<ValueType>(-1.0 * *rhs_);
+        rhsExpr.read(NeoFOAM::expandSchemeDefaults(rt.fvSchemesDict, rhsExpr, psi.name));
+        rhsExpr.assembleExplicitSource(ls, psi.mesh());
+    }
+
+    /** @brief Fail when an extra rhs is passed to a PDE that already has one from `==`. */
+    void requireNoEquationRhs() const
+    {
+        NF_ASSERT(
+            !rhs_.has_value(),
+            "PDE: built from `lhs == rhs`; solve or assemble it without an additional rhs"
+        );
+    }
+
     /** @brief update the boundary and processor values of a solved field, with the boundary
      *         context when one was set */
     void refreshBoundary(VolumeField& psi) const
@@ -607,10 +772,22 @@ private:
         }
     }
 
-    /** @brief initialize field and runTime on first use (1-arg constructor path) */
+    /** @brief initialize field and runTime on first use (1-arg constructor path)
+     *
+     * A PDE that is already bound must be used with the same field and RunTime: assembling or
+     * solving it for another field would mix that field with this PDE's linear system.
+     */
     void initIfNeeded(VolumeField& psi, RunTime& rt)
     {
-        if (psi_ != nullptr) return;
+        if (psi_ != nullptr)
+        {
+            NF_ASSERT(
+                psi_ == &psi && runTime_ == &rt,
+                "PDE for field '" << psi_->name << "' used with field '" << psi.name
+                                  << "' or another RunTime; use the nf::Solver of its own field"
+            );
+            return;
+        }
 
         psi_ = &psi;
         runTime_ = &rt;
@@ -645,6 +822,10 @@ private:
                 }
             }
         );
+        if (keepFaceFluxCorrection_)
+        {
+            ls_->keepFaceFluxCorrection(*keepFaceFluxCorrection_);
+        }
     }
 
     // Per-component name (Ux/Uy/Uz) when a vector field is solved as separate
@@ -686,12 +867,18 @@ private:
 
     VolumeField* psi_;
     dsl::Expression<ValueType> expr_;
+    // rhs of `lhs == rhs` (explicit only); added to the system per solve, never stored in ls_
+    std::optional<dsl::Expression<ValueType>> rhs_ {};
     RunTime* runTime_;
     // The linear system stored in the RunTime controlDict under "linearSystem<field>". Held by
     // pointer, not copied: a PDE is typically constructed every time step, and a copy would
     // reallocate the matrix each step, defeating the solver's caches keyed on its storage.
     LinearSystem* ls_;
+    // Set once this PDE has assembled ls_ (assemble or solve); see assembleIfNeeded()
+    bool assembled_ = false;
     bool needReference_ = false;
+    // Set by keepFaceFluxCorrection(); applied to ls_ when it is bound (empty: leave ls_ as is)
+    std::optional<bool> keepFaceFluxCorrection_ {};
     std::optional<NeoN::localIdx> pRefCell_;
     NeoN::scalar pRefValue_ = 0.0;
     bool finalIter_ = false;
@@ -704,7 +891,7 @@ private:
     std::optional<NeoN::Vector<ValueType>> ownedConstraintValues_;
     // Post-relaxation constraint on the assembled system (fvOptions.constrain analogue).
     // Empty unless setPostRelaxConstraint() was called. See applyRelaxation().
-    std::function<void(LinearSystem&)> postRelaxConstraint_ {};
+    std::function<void(LinearSystem&, const VolumeField&)> postRelaxConstraint_ {};
 };
 
 

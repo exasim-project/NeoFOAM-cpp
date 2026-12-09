@@ -95,9 +95,10 @@ void updatePreconditioner(NeoN::Dictionary& solverDict);
 /* @brief Look up the equation under-relaxation factor for a field from fvSolution.
  *
  * Parses the OpenFOAM `relaxationFactors.equations` sub-dictionary and returns the
- * scalar relaxation factor for the given field. When `finalIter` is true the
- * `<field>Final` key is preferred (Final-suffix seam), falling back to the base
- * `<field>` key. Returns std::nullopt when no entry exists -> the caller uses 1.0 ->
+ * scalar relaxation factor for the given field, as OpenFOAM's solution::relaxEquation: the
+ * `<field>Final` entry when `finalIter` is true, else the `<field>` entry (regex keys match),
+ * else the `default` entry. A missing `<field>Final` does not fall back to `<field>`.
+ * Returns std::nullopt when neither entry exists -> the caller uses 1.0 ->
  * the kernel is a no-op (matches OpenFOAM's "no entry, no relax" semantics).
  *
  * Keeping this parsing in NeoFOAM means NeoN's applyMatrixRelaxation only ever
@@ -113,10 +114,11 @@ lookupEqnRelaxation(const NeoN::Dictionary& fvSolution, const std::string& field
 /* @brief Look up the explicit field under-relaxation factor for a field from fvSolution.
  *
  * Parses the OpenFOAM `relaxationFactors.fields` sub-dictionary and returns the scalar
- * relaxation factor for the given field. When `finalIter` is true the `<field>Final` key is
- * preferred (Final-suffix seam), falling back to the base `<field>` key. Returns
- * std::nullopt when no entry exists -> the caller uses 1.0 -> the kernel is a no-op (matches
- * OpenFOAM's "no entry, no relax" semantics).
+ * relaxation factor for the given field, as OpenFOAM's solution::relaxField: the
+ * `<field>Final` entry when `finalIter` is true, else the `<field>` entry (regex keys match),
+ * else the `default` entry. A missing `<field>Final` does not fall back to `<field>`. Returns
+ * std::nullopt when neither entry exists -> the caller uses 1.0 -> the kernel is a no-op
+ * (matches OpenFOAM's "no entry, no relax" semantics).
  *
  * `relaxationFactors.equations` and `relaxationFactors.fields` are independent dicts:
  * a field present only under `equations` (e.g. momentum `U`) returns nullopt here, so
@@ -145,6 +147,8 @@ NeoN::Dictionary mapFvSolution(const NeoN::Dictionary& solverDict);
  * format.
  *
  * pFinal and UFinal are skipped when absent (not all cases define Final subdicts).
+ * The turbulence models map the settings of their own fields (e.g. k, epsilon, omega,
+ * nuTilda and their Final entries) when they are constructed, so solvers do not map them.
  */
 void createMappedFvSolutionDicts(RunTime& rt);
 
