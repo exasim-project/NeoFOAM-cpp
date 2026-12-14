@@ -1,0 +1,490 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="prev" title="Using Kokkos Tools" href="../debugProfileTools.html">
+        <link rel="canonical" href="https://exasim-project.com/NeoFOAM/ordering/architecture.html">
+
+    <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>Ordering Framework Developer Guide - NeoFOAM documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6a4ff913" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">NeoFOAM  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">NeoFOAM  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Welcome to NeoFOAM!</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gettingStarted.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testcases.html">Test cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ci.html">Continuous Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugProfileTools.html">Using Kokkos Tools</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../ci.html">Continuous Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugProfileTools.html">Using Kokkos Tools</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Ordering Framework Developer Guide</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/ordering/architecture.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="ordering-framework-developer-guide">
+<h1>Ordering Framework Developer Guide<a class="headerlink" href="#ordering-framework-developer-guide" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>The NeoFOAM ordering framework provides a common way to reorder computational
+entities while keeping three concerns separate:</p>
+<ul class="simple">
+<li><p>determining an ordering;</p></li>
+<li><p>representing the resulting permutation;</p></li>
+<li><p>applying that permutation to CFD data.</p></li>
+</ul>
+<p>This separation keeps ordering algorithms independent of <code class="docutils literal notranslate"><span class="pre">NeoN::UnstructuredMesh</span></code>
+and solver-specific code, while making execution and data movement explicit.</p>
+</section>
+<section id="current-scope">
+<h2>Current scope<a class="headerlink" href="#current-scope" title="Link to this heading">¶</a></h2>
+<p>The initial implementation targets local cell ordering of
+<code class="docutils literal notranslate"><span class="pre">NeoN::UnstructuredMesh</span></code>.</p>
+<p>The framework is designed to accommodate topology- or geometry-based strategies,
+but distributed/global MPI ordering, dynamic or matrix-derived ordering,
+external ordering libraries, and GPU-specific ordering implementations are
+currently outside the scope.</p>
+</section>
+<section id="architecture">
+<h2>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">¶</a></h2>
+<p>An ordering operation follows this flow:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">CFD</span><span class="w"> </span><span class="n">mesh</span><span class="o">/</span><span class="n">data</span>
+<span class="w">      </span><span class="o">|</span>
+<span class="w">      </span><span class="n">v</span>
+<span class="n">ordering</span><span class="o">-</span><span class="n">domain</span><span class="w"> </span><span class="n">input</span>
+<span class="w">      </span><span class="o">|</span>
+<span class="w">      </span><span class="n">v</span>
+<span class="n">ordering</span><span class="w"> </span><span class="n">algorithm</span>
+<span class="w">      </span><span class="o">|</span>
+<span class="w">      </span><span class="n">v</span>
+<span class="n">Permutation</span>
+<span class="w">      </span><span class="o">|</span>
+<span class="w">      </span><span class="n">v</span>
+<span class="n">permutation</span><span class="w"> </span><span class="n">application</span>
+<span class="w">      </span><span class="o">|</span>
+<span class="w">      </span><span class="n">v</span>
+<span class="n">reordered</span><span class="w"> </span><span class="n">CFD</span><span class="w"> </span><span class="n">data</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt><strong>Ordering input</strong></dt><dd><p>Adapts NeoN mesh data into the representation required by an algorithm.</p>
+</dd>
+<dt><strong>Ordering algorithm</strong></dt><dd><p>Computes and returns a <code class="docutils literal notranslate"><span class="pre">Permutation</span></code>. It does not modify the mesh,
+apply the result, or perform hidden data transfers.</p>
+</dd>
+<dt><strong>Permutation application</strong></dt><dd><p>Applies the permutation to mesh- and field-associated data and remaps
+entity references so that the discretization remains consistent.</p>
+</dd>
+</dl>
+</section>
+<section id="core-components">
+<h2>Core components<a class="headerlink" href="#core-components" title="Link to this heading">¶</a></h2>
+<dl class="simple">
+<dt><strong>Permutation</strong></dt><dd><p>Represents the bijection between old and new entity indices. It has no
+mesh knowledge and no ordering policy.</p>
+</dd>
+<dt><strong>Ordering algorithm</strong></dt><dd><p>Consumes ordering-domain information and produces a <code class="docutils literal notranslate"><span class="pre">Permutation</span></code>.
+Different algorithms may require different inputs, for example entity
+count, cell adjacency, or cell coordinates.</p>
+</dd>
+<dt><strong>Ordering context / input provider</strong></dt><dd><p>Forms the boundary between the CFD representation and the ordering domain.
+It exposes or derives only the information required by an algorithm rather
+than acting as a universal copy of the mesh.</p>
+</dd>
+<dt><strong>Permutation application</strong></dt><dd><p>Reorders entity-associated data and remaps references independently of how
+the permutation was generated.</p>
+</dd>
+</dl>
+</section>
+<section id="execution-and-memory">
+<h2>Execution and memory<a class="headerlink" href="#execution-and-memory" title="Link to this heading">¶</a></h2>
+<p>The design separates:</p>
+<dl class="simple">
+<dt><strong>Data residency</strong></dt><dd><p>Where the data currently resides, such as host or device memory.</p>
+</dd>
+<dt><strong>Execution capability</strong></dt><dd><p>Which executors an ordering implementation supports.</p>
+</dd>
+<dt><strong>Selected execution</strong></dt><dd><p>The executor chosen for the current ordering operation.</p>
+</dd>
+</dl>
+<p>The application or orchestration layer selects the execution environment.
+The framework validates compatibility and reports unsupported combinations
+explicitly.</p>
+<p>Ordering and simulation execution are independent:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="n">mesh</span>
+<span class="w">    </span><span class="o">|</span>
+<span class="w">    </span><span class="n">v</span>
+<span class="n">prepare</span><span class="w"> </span><span class="n">ordering</span><span class="w"> </span><span class="n">data</span>
+<span class="w">    </span><span class="o">|</span>
+<span class="w">    </span><span class="n">v</span>
+<span class="n">compute</span><span class="w"> </span><span class="n">permutation</span>
+<span class="w">    </span><span class="o">|</span>
+<span class="w">    </span><span class="n">v</span>
+<span class="n">apply</span><span class="w"> </span><span class="n">permutation</span>
+<span class="w">    </span><span class="o">|</span>
+<span class="w">    </span><span class="o">+----&gt;</span><span class="w"> </span><span class="n">transfer</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">simulation</span><span class="w"> </span><span class="n">executor</span><span class="w"> </span><span class="n">differs</span>
+<span class="w">    </span><span class="o">|</span>
+<span class="w">    </span><span class="n">v</span>
+<span class="n">run</span><span class="w"> </span><span class="n">simulation</span>
+</pre></div>
+</div>
+<p>Ordering implementations do not perform implicit host/device transfers.
+Inputs are prepared explicitly in a compatible memory space so that data
+movement and ordering cost remain visible.</p>
+</section>
+<section id="neon-integration">
+<h2>NeoN integration<a class="headerlink" href="#neon-integration" title="Link to this heading">¶</a></h2>
+<p>The framework uses NeoN’s existing mesh, executor, and memory model.</p>
+<p>Relevant mesh information is available through interfaces such as:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">mesh</span><span class="p">.</span><span class="n">nCells</span><span class="p">()</span>
+<span class="n">mesh</span><span class="p">.</span><span class="n">faceOwners</span><span class="p">().</span><span class="n">view</span><span class="p">()</span>
+<span class="n">mesh</span><span class="p">.</span><span class="n">faceNeighbors</span><span class="p">().</span><span class="n">view</span><span class="p">()</span>
+<span class="n">mesh</span><span class="p">.</span><span class="n">cellCenters</span><span class="p">().</span><span class="n">view</span><span class="p">()</span>
+<span class="n">mesh</span><span class="p">.</span><span class="n">exec</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>NeoN remains the source of truth for mesh storage, execution, and memory
+management.</p>
+</section>
+<section id="adding-an-ordering-strategy">
+<h2>Adding an ordering strategy<a class="headerlink" href="#adding-an-ordering-strategy" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Identify the algorithm’s required information.</p></li>
+<li><p>Determine how that information is obtained from NeoN.</p></li>
+<li><p>Expose or derive it through the ordering context/provider.</p></li>
+<li><p>Implement the algorithm against the ordering-domain interface.</p></li>
+<li><p>Return a valid <code class="docutils literal notranslate"><span class="pre">Permutation</span></code> without modifying the mesh.</p></li>
+<li><p>Reuse the common permutation-application path.</p></li>
+<li><p>Declare supported executors and relevant guarantees such as determinism.</p></li>
+<li><p>Add unit tests independent of a complete CFD simulation and integration
+tests for the reordered mesh and associated data.</p></li>
+</ol>
+<p>Application code should select strategies through the framework rather than
+depending directly on concrete algorithm types.</p>
+</section>
+<section id="correctness-and-performance">
+<h2>Correctness and performance<a class="headerlink" href="#correctness-and-performance" title="Link to this heading">¶</a></h2>
+<p>A valid permutation must preserve the meaning of the discretization. For cell
+ordering, cell-associated data, connectivity references, geometry, and fields
+must remain correctly associated after reordering.</p>
+<p>Tests should therefore cover both:</p>
+<ul class="simple">
+<li><p>the correctness of the generated <code class="docutils literal notranslate"><span class="pre">Permutation</span></code>;</p></li>
+<li><p>the consistency of the resulting reordered CFD representation.</p></li>
+</ul>
+<p>Performance should be evaluated as a complete preprocessing stage. Keep input
+preparation, data transfers, ordering computation, permutation application,
+and any transfer to the simulation executor separately measurable.</p>
+</section>
+<section id="current-design-direction">
+<h2>Current design direction<a class="headerlink" href="#current-design-direction" title="Link to this heading">¶</a></h2>
+<p>The framework currently aims to:</p>
+<ul class="simple">
+<li><p>keep <code class="docutils literal notranslate"><span class="pre">Permutation</span></code> small and algorithm-independent;</p></li>
+<li><p>use the ordering context/provider as the mesh-to-algorithm boundary;</p></li>
+<li><p>keep algorithms independent of mesh ownership and data mutation;</p></li>
+<li><p>let orchestration control execution and compatibility;</p></li>
+<li><p>keep data movement explicit;</p></li>
+<li><p>use a common permutation-application path for consistency.</p></li>
+</ul>
+<p>The main remaining lower-level decisions concern the concrete storage/API for
+graph-based ordering inputs and the policy for geometry arrays affected by cell
+reordering.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          <a class="prev-page" href="../debugProfileTools.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Using Kokkos Tools</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025, NeoFOAM authors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Ordering Framework Developer Guide</a><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#current-scope">Current scope</a></li>
+<li><a class="reference internal" href="#architecture">Architecture</a></li>
+<li><a class="reference internal" href="#core-components">Core components</a></li>
+<li><a class="reference internal" href="#execution-and-memory">Execution and memory</a></li>
+<li><a class="reference internal" href="#neon-integration">NeoN integration</a></li>
+<li><a class="reference internal" href="#adding-an-ordering-strategy">Adding an ordering strategy</a></li>
+<li><a class="reference internal" href="#correctness-and-performance">Correctness and performance</a></li>
+<li><a class="reference internal" href="#current-design-direction">Current design direction</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>
