@@ -17,12 +17,14 @@ Table of Contents
    self
    gettingStarted
    testcases
-   ci
-   debugProfileTools
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Contents:
+   :maxdepth: 1
+   :caption: Project
+
+   ci
+   debugProfileTools
+   ordering/architecture
 
 Indices and tables
 ==================
