@@ -705,8 +705,9 @@
     <member refid="namespaceNeoFOAM_1aa381da68fd4489342918190157e336b0" kind="function"><name>computeRAUandHByA</name></member>
     <member refid="namespaceNeoFOAM_1a3315cc97a0372c4298bc881fd71185cf" kind="function"><name>computeRAUandHByA</name></member>
     <member refid="namespaceNeoFOAM_1adebf4b06b8ddf4e650a7f835a9a29c05" kind="function"><name>computeRAtU</name></member>
-    <member refid="namespaceNeoFOAM_1a8cb1800d5b6a017b3c9003bce3ea6a4b" kind="function"><name>addConsistentFluxCorrection</name></member>
-    <member refid="namespaceNeoFOAM_1a222e258d8cf0cd2d7f3134c2df8d6342" kind="function"><name>subtractConsistentHbyA</name></member>
+    <member refid="namespaceNeoFOAM_1a7f8c24b4e49b9cc84fc440cb68fd8c45" kind="function"><name>addConsistentFluxCorrection</name></member>
+    <member refid="namespaceNeoFOAM_1a21ac2211933017afd34842945b322a62" kind="function"><name>subtractConsistentHbyA</name></member>
+    <member refid="namespaceNeoFOAM_1a9c9c6d0f16bb6a052c53804bb64b139a" kind="function"><name>consistentRAtU</name></member>
     <member refid="namespaceNeoFOAM_1adf06ff73f2db547389c03e2181600d76" kind="function"><name>updateFaceVelocity</name></member>
     <member refid="namespaceNeoFOAM_1a1a89cbc2a1aaa29473e86e780907ca57" kind="function"><name>updateVelocity</name></member>
     <member refid="namespaceNeoFOAM_1a62eb8e5a163de38a7fbebd7a25c7b624" kind="function"><name>updateVelocity</name></member>

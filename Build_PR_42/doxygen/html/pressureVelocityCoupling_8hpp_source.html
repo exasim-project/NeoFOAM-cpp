@@ -181,80 +181,104 @@ $(function() {
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment">/* @brief SIMPLEC flux correction: phiHbyA += interpolate(rAtU - rAU)*snGrad(p)*magSf.</span></div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment"> * The face-normal gradient scheme is resolved from the snGradSchemes subdict of fvSchemes,</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment"> * as fvc::snGrad(p) does. Applied to internal and non-processor boundary faces.</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a8cb1800d5b6a017b3c9003bce3ea6a4b">  105</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceNeoFOAM.html#a8cb1800d5b6a017b3c9003bce3ea6a4b">addConsistentFluxCorrection</a>(</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    nnfvcc::SurfaceField&lt;scalar&gt;&amp; phiHbyA,</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAU,</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAtU,</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; p,</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keyword">const</span> NeoN::Dictionary&amp; fvSchemes</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>);</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="comment">/* @brief SIMPLEC HbyA correction: hByA -= (rAU - rAtU)*grad(p).</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="comment"> * At convergence, combined with U = HbyA - rAtU*grad(p), this recovers</span></div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="comment"> * U = HbyA0 - rAU*grad(p), matching the plain-SIMPLE velocity corrector.</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a222e258d8cf0cd2d7f3134c2df8d6342">  118</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceNeoFOAM.html#a222e258d8cf0cd2d7f3134c2df8d6342">subtractConsistentHbyA</a>(</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    nnfvcc::VolumeField&lt;Vec3&gt;&amp; hByA,</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAU,</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAtU,</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; p</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>);</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="comment">/* @brief Updates the face flux: phi = phiHbyA - pEqn.flux().</span></div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="comment"> * pEqn.flux() includes both the orthogonal matrix-coefficient flux and the non-orthogonal</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="comment"> * face flux correction stashed in the linear system. Without the correction div(phi) != 0</span></div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="comment"> * on non-orthogonal meshes. Requires an assembled pressure system with</span></div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="comment"> * keepFaceFluxCorrection(true).</span></div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#adf06ff73f2db547389c03e2181600d76">  132</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceNeoFOAM.html#adf06ff73f2db547389c03e2181600d76">updateFaceVelocity</a>(</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keyword">const</span> nnfvcc::SurfaceField&lt;scalar&gt;&amp; predictedPhi,</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keyword">const</span> <a class="code hl_class" href="classNeoFOAM_1_1PDE.html">PDE&lt;scalar&gt;</a>&amp; expr,</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    nnfvcc::SurfaceField&lt;scalar&gt;&amp; phi</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>);</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment">/* @brief Velocity corrector: U = HbyA - rAU*grad(p).</span></div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a1a89cbc2a1aaa29473e86e780907ca57">  140</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceNeoFOAM.html#a1a89cbc2a1aaa29473e86e780907ca57">updateVelocity</a>(</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;Vec3&gt;&amp; hByA,</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAU,</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; p,</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    nnfvcc::VolumeField&lt;Vec3&gt;&amp; U,</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keyword">const</span> nnfvcc::GradOperatorFactory&lt;NeoN::Vec3&gt;&amp; gradPScheme</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment"> * As fvc::interpolate and fvc::snGrad in simpleFoam/pEqn.H: rAtU - rAU is interpolated with the</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment"> * interpolationSchemes default (OpenFOAM&#39;s expression name has no entry of its own) and the</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment"> * face-normal gradient scheme is the snGradSchemes entry for p, else default. Applied to</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="comment"> * internal and non-processor boundary faces.</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a7f8c24b4e49b9cc84fc440cb68fd8c45">  107</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceNeoFOAM.html#a7f8c24b4e49b9cc84fc440cb68fd8c45">addConsistentFluxCorrection</a>(</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    nnfvcc::SurfaceField&lt;scalar&gt;&amp; phiHbyA,</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAU,</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAtU,</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; p,</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <a class="code hl_struct" href="structNeoFOAM_1_1RunTime.html">RunTime</a>&amp; runTime</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="comment">/* @brief SIMPLEC HbyA correction: hByA -= (rAU - rAtU)*grad(p).</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="comment"> * grad(p) uses the gradSchemes entry for p (RunTime::gradScheme), as fvc::grad(p) and</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="comment"> * updateVelocity. At convergence, combined with U = HbyA - rAtU*grad(p), this recovers</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="comment"> * U = HbyA0 - rAU*grad(p), matching the plain-SIMPLE velocity corrector.</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a21ac2211933017afd34842945b322a62">  121</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceNeoFOAM.html#a21ac2211933017afd34842945b322a62">subtractConsistentHbyA</a>(</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    nnfvcc::VolumeField&lt;Vec3&gt;&amp; hByA,</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAU,</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAtU,</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; p,</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <a class="code hl_struct" href="structNeoFOAM_1_1RunTime.html">RunTime</a>&amp; runTime</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="comment">/* @brief The pressure equation&#39;s reciprocal diagonal: SIMPLEC&#39;s rAtU when @p consistent, else rAU.</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="comment"> * The `if (simple.consistent())` block of simpleFoam/pEqn.H, called after adjustPhi. SIMPLEC</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="comment"> * (`consistent yes` in the SIMPLE dict) replaces rAU = 1/A by rAtU = 1/(1/rAU - H1), which</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="comment"> * includes the neighbour coefficients, so the pressure needs little or no under-relaxation.</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="comment"> * To keep the converged solution that of SIMPLE, phiHbyA and hByA are corrected with</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="comment"> * addConsistentFluxCorrection and subtractConsistentHbyA. Without @p consistent this returns</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="comment"> * rAU and leaves phiHbyA and hByA unchanged.</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a9c9c6d0f16bb6a052c53804bb64b139a">  138</a></span>nnfvcc::VolumeField&lt;scalar&gt; <a class="code hl_function" href="namespaceNeoFOAM.html#a9c9c6d0f16bb6a052c53804bb64b139a">consistentRAtU</a>(</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordtype">bool</span> consistent,</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <a class="code hl_typedef" href="namespaceNeoFOAM.html#ac6c705c531174e3db7514bee80618ae1">PDESolver&lt;Vec3&gt;</a>&amp; UEqn,</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAU,</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    nnfvcc::SurfaceField&lt;scalar&gt;&amp; phiHbyA,</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    nnfvcc::VolumeField&lt;Vec3&gt;&amp; hByA,</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; p,</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <a class="code hl_struct" href="structNeoFOAM_1_1RunTime.html">RunTime</a>&amp; runTime</div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>);</div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span><span class="comment">/* @brief Velocity corrector using the gradSchemes entry configured for @p p.</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span><span class="comment">/* @brief Updates the face flux: phi = phiHbyA - pEqn.flux().</span></div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="comment"> * Resolves &quot;grad(&lt;p.name&gt;)&quot; through RunTime::gradScheme, which builds and caches the</span></div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="comment"> * operator, so solvers need not construct one themselves.</span></div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a62eb8e5a163de38a7fbebd7a25c7b624">  153</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceNeoFOAM.html#a1a89cbc2a1aaa29473e86e780907ca57">updateVelocity</a>(</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;Vec3&gt;&amp; hByA,</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAU,</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; p,</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    nnfvcc::VolumeField&lt;Vec3&gt;&amp; U,</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <a class="code hl_struct" href="structNeoFOAM_1_1RunTime.html">RunTime</a>&amp; runTime</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="comment"> * pEqn.flux() includes both the orthogonal matrix-coefficient flux and the non-orthogonal</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="comment"> * face flux correction stashed in the linear system. Without the correction div(phi) != 0</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="comment"> * on non-orthogonal meshes. Requires an assembled pressure system with</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="comment"> * keepFaceFluxCorrection(true).</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#adf06ff73f2db547389c03e2181600d76">  155</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceNeoFOAM.html#adf06ff73f2db547389c03e2181600d76">updateFaceVelocity</a>(</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keyword">const</span> nnfvcc::SurfaceField&lt;scalar&gt;&amp; predictedPhi,</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keyword">const</span> <a class="code hl_class" href="classNeoFOAM_1_1PDE.html">PDE&lt;scalar&gt;</a>&amp; expr,</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    nnfvcc::SurfaceField&lt;scalar&gt;&amp; phi</div>
 <div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>);</div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="comment">/* @brief Face flux from a volume vector field: phi = U·Sf.</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="comment">/* @brief Velocity corrector: U = HbyA - rAU*grad(p).</span></div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a0d9937816ddfe9d997066890d86705a3">  163</a></span>nnfvcc::SurfaceField&lt;scalar&gt; <a class="code hl_function" href="namespaceNeoFOAM.html#a0d9937816ddfe9d997066890d86705a3">flux</a>(<span class="keyword">const</span> nnfvcc::VolumeField&lt;Vec3&gt;&amp; volField);</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>}</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a1a89cbc2a1aaa29473e86e780907ca57">  163</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceNeoFOAM.html#a1a89cbc2a1aaa29473e86e780907ca57">updateVelocity</a>(</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;Vec3&gt;&amp; hByA,</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAU,</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; p,</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    nnfvcc::VolumeField&lt;Vec3&gt;&amp; U,</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keyword">const</span> nnfvcc::GradOperatorFactory&lt;NeoN::Vec3&gt;&amp; gradPScheme</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="comment">/* @brief Velocity corrector using the gradSchemes entry configured for @p p.</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span><span class="comment"> * Resolves &quot;grad(&lt;p.name&gt;)&quot; through RunTime::gradScheme, which builds and caches the</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="comment"> * operator, so solvers need not construct one themselves.</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a62eb8e5a163de38a7fbebd7a25c7b624">  176</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceNeoFOAM.html#a1a89cbc2a1aaa29473e86e780907ca57">updateVelocity</a>(</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;Vec3&gt;&amp; hByA,</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; rAU,</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keyword">const</span> nnfvcc::VolumeField&lt;scalar&gt;&amp; p,</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    nnfvcc::VolumeField&lt;Vec3&gt;&amp; U,</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <a class="code hl_struct" href="structNeoFOAM_1_1RunTime.html">RunTime</a>&amp; runTime</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>);</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="comment">/* @brief Face flux from a volume vector field: phi = U·Sf.</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="namespaceNeoFOAM.html#a0d9937816ddfe9d997066890d86705a3">  186</a></span>nnfvcc::SurfaceField&lt;scalar&gt; <a class="code hl_function" href="namespaceNeoFOAM.html#a0d9937816ddfe9d997066890d86705a3">flux</a>(<span class="keyword">const</span> nnfvcc::VolumeField&lt;Vec3&gt;&amp; volField);</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>}</div>
 </div>
 <div class="ttc" id="aclassNeoFOAM_1_1PDE_html"><div class="ttname"><a href="classNeoFOAM_1_1PDE.html">NeoFOAM::PDE</a></div><div class="ttdef"><b>Definition</b> <a href="pde_8hpp_source.html#l00087">pde.hpp:88</a></div></div>
 <div class="ttc" id="aclassNeoFOAM_1_1Solver_html"><div class="ttname"><a href="classNeoFOAM_1_1Solver.html">NeoFOAM::Solver</a></div><div class="ttdoc">Caches a NeoN::la::Solver instance for a given field to avoid reconstructing it (and re-parsing the s...</div><div class="ttdef"><b>Definition</b> <a href="solver_8hpp_source.html#l00040">solver.hpp:41</a></div></div>
 <div class="ttc" id="anamespaceNeoFOAM_html"><div class="ttname"><a href="namespaceNeoFOAM.html">NeoFOAM</a></div><div class="ttdef"><b>Definition</b> <a href="#l00019">pressureVelocityCoupling.hpp:20</a></div></div>
 <div class="ttc" id="anamespaceNeoFOAM_html_a0d9937816ddfe9d997066890d86705a3"><div class="ttname"><a href="namespaceNeoFOAM.html#a0d9937816ddfe9d997066890d86705a3">NeoFOAM::flux</a></div><div class="ttdeci">nnfvcc::SurfaceField&lt; scalar &gt; flux(const nnfvcc::VolumeField&lt; Vec3 &gt; &amp;volField)</div></div>
 <div class="ttc" id="anamespaceNeoFOAM_html_a1a89cbc2a1aaa29473e86e780907ca57"><div class="ttname"><a href="namespaceNeoFOAM.html#a1a89cbc2a1aaa29473e86e780907ca57">NeoFOAM::updateVelocity</a></div><div class="ttdeci">void updateVelocity(const nnfvcc::VolumeField&lt; Vec3 &gt; &amp;hByA, const nnfvcc::VolumeField&lt; scalar &gt; &amp;rAU, const nnfvcc::VolumeField&lt; scalar &gt; &amp;p, nnfvcc::VolumeField&lt; Vec3 &gt; &amp;U, const nnfvcc::GradOperatorFactory&lt; NeoN::Vec3 &gt; &amp;gradPScheme)</div></div>
-<div class="ttc" id="anamespaceNeoFOAM_html_a222e258d8cf0cd2d7f3134c2df8d6342"><div class="ttname"><a href="namespaceNeoFOAM.html#a222e258d8cf0cd2d7f3134c2df8d6342">NeoFOAM::subtractConsistentHbyA</a></div><div class="ttdeci">void subtractConsistentHbyA(nnfvcc::VolumeField&lt; Vec3 &gt; &amp;hByA, const nnfvcc::VolumeField&lt; scalar &gt; &amp;rAU, const nnfvcc::VolumeField&lt; scalar &gt; &amp;rAtU, const nnfvcc::VolumeField&lt; scalar &gt; &amp;p)</div></div>
+<div class="ttc" id="anamespaceNeoFOAM_html_a21ac2211933017afd34842945b322a62"><div class="ttname"><a href="namespaceNeoFOAM.html#a21ac2211933017afd34842945b322a62">NeoFOAM::subtractConsistentHbyA</a></div><div class="ttdeci">void subtractConsistentHbyA(nnfvcc::VolumeField&lt; Vec3 &gt; &amp;hByA, const nnfvcc::VolumeField&lt; scalar &gt; &amp;rAU, const nnfvcc::VolumeField&lt; scalar &gt; &amp;rAtU, const nnfvcc::VolumeField&lt; scalar &gt; &amp;p, RunTime &amp;runTime)</div></div>
 <div class="ttc" id="anamespaceNeoFOAM_html_a245578fafa0f06ca663bb1e75f0db407"><div class="ttname"><a href="namespaceNeoFOAM.html#a245578fafa0f06ca663bb1e75f0db407">NeoFOAM::needReference</a></div><div class="ttdeci">bool needReference(const nnfvcc::VolumeField&lt; scalar &gt; &amp;p)</div></div>
 <div class="ttc" id="anamespaceNeoFOAM_html_a386425b9e39dc89773b9248909cf4139"><div class="ttname"><a href="namespaceNeoFOAM.html#a386425b9e39dc89773b9248909cf4139">NeoFOAM::constrainHbyA</a></div><div class="ttdeci">void constrainHbyA(const nnfvcc::VolumeField&lt; Vec3 &gt; &amp;U, const nnfvcc::VolumeField&lt; scalar &gt; &amp;p, nnfvcc::VolumeField&lt; Vec3 &gt; &amp;HbyA)</div></div>
-<div class="ttc" id="anamespaceNeoFOAM_html_a8cb1800d5b6a017b3c9003bce3ea6a4b"><div class="ttname"><a href="namespaceNeoFOAM.html#a8cb1800d5b6a017b3c9003bce3ea6a4b">NeoFOAM::addConsistentFluxCorrection</a></div><div class="ttdeci">void addConsistentFluxCorrection(nnfvcc::SurfaceField&lt; scalar &gt; &amp;phiHbyA, const nnfvcc::VolumeField&lt; scalar &gt; &amp;rAU, const nnfvcc::VolumeField&lt; scalar &gt; &amp;rAtU, const nnfvcc::VolumeField&lt; scalar &gt; &amp;p, const NeoN::Dictionary &amp;fvSchemes)</div></div>
+<div class="ttc" id="anamespaceNeoFOAM_html_a7f8c24b4e49b9cc84fc440cb68fd8c45"><div class="ttname"><a href="namespaceNeoFOAM.html#a7f8c24b4e49b9cc84fc440cb68fd8c45">NeoFOAM::addConsistentFluxCorrection</a></div><div class="ttdeci">void addConsistentFluxCorrection(nnfvcc::SurfaceField&lt; scalar &gt; &amp;phiHbyA, const nnfvcc::VolumeField&lt; scalar &gt; &amp;rAU, const nnfvcc::VolumeField&lt; scalar &gt; &amp;rAtU, const nnfvcc::VolumeField&lt; scalar &gt; &amp;p, RunTime &amp;runTime)</div></div>
+<div class="ttc" id="anamespaceNeoFOAM_html_a9c9c6d0f16bb6a052c53804bb64b139a"><div class="ttname"><a href="namespaceNeoFOAM.html#a9c9c6d0f16bb6a052c53804bb64b139a">NeoFOAM::consistentRAtU</a></div><div class="ttdeci">nnfvcc::VolumeField&lt; scalar &gt; consistentRAtU(bool consistent, PDESolver&lt; Vec3 &gt; &amp;UEqn, const nnfvcc::VolumeField&lt; scalar &gt; &amp;rAU, nnfvcc::SurfaceField&lt; scalar &gt; &amp;phiHbyA, nnfvcc::VolumeField&lt; Vec3 &gt; &amp;hByA, const nnfvcc::VolumeField&lt; scalar &gt; &amp;p, RunTime &amp;runTime)</div></div>
 <div class="ttc" id="anamespaceNeoFOAM_html_aa381da68fd4489342918190157e336b0"><div class="ttname"><a href="namespaceNeoFOAM.html#aa381da68fd4489342918190157e336b0">NeoFOAM::computeRAUandHByA</a></div><div class="ttdeci">std::tuple&lt; nnfvcc::VolumeField&lt; scalar &gt;, nnfvcc::VolumeField&lt; Vec3 &gt; &gt; computeRAUandHByA(PDE&lt; Vec3 &gt; &amp;expr)</div></div>
 <div class="ttc" id="anamespaceNeoFOAM_html_ab21ef46472112a7f67a72de1b05d53a9"><div class="ttname"><a href="namespaceNeoFOAM.html#ab21ef46472112a7f67a72de1b05d53a9">NeoFOAM::computeRAU</a></div><div class="ttdeci">nnfvcc::VolumeField&lt; scalar &gt; computeRAU(PDE&lt; Vec3 &gt; &amp;expr)</div></div>
 <div class="ttc" id="anamespaceNeoFOAM_html_ab75ee8639dc3b7cfd171dc49bd1c780f"><div class="ttname"><a href="namespaceNeoFOAM.html#ab75ee8639dc3b7cfd171dc49bd1c780f">NeoFOAM::adjustPhi</a></div><div class="ttdeci">bool adjustPhi(nnfvcc::SurfaceField&lt; scalar &gt; &amp;phi, const nnfvcc::VolumeField&lt; Vec3 &gt; &amp;U, const nnfvcc::VolumeField&lt; scalar &gt; &amp;p)</div></div>
