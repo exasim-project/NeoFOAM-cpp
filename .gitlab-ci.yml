@@ -8,6 +8,9 @@
 # OpenFOAM v2512 + Ginkgo develop + MPICH built from source (GPU-aware for CUDA and ROCm;
 # Intel MPI on SYCL), built by
 # exasim-project/openfoam-conda on top of the exasim-project/ginkgo-packaging images.
+# Pinned by digest: the runner caches SIF images by name, so a rebuilt tag would not be pulled
+# again. These 2512 images are built on the Ginkgo nightly-20261212 images (Ginkgo develop
+# 986fa9f), the Ginkgo NeoN develop needs and pins in its own CI.
 .gpu-base:
   variables:
     PYTHONPATH: /opt/intel/oneapi/advisor/2025.3/pythonapi
@@ -15,21 +18,21 @@
 .gpu-nvidia:
   extends: .gpu-base
   tags: ["nvidia-gpus"]
-  image: ghcr.io/exasim-project/openfoam-ginkgo-cuda:2512
+  image: ghcr.io/exasim-project/openfoam-ginkgo-cuda@sha256:42452015431f9e9bf1302b7e48e699d9af63944cfd351f038d08af2410f4c282 # 2512
   variables:
     GPU_VENDOR: nvidia
 
 .gpu-amd:
   extends: .gpu-base
   tags: ["amd-gpus"]
-  image: ghcr.io/exasim-project/openfoam-ginkgo-rocm:2512
+  image: ghcr.io/exasim-project/openfoam-ginkgo-rocm@sha256:e2c206b7b9a5e8cadd83f6137038e5df91f32c93c0842fad426cf7ffd87043f0 # 2512
   variables:
     GPU_VENDOR: amd
 
 .gpu-intel:
   extends: .gpu-base
   tags: ["intel-gpus"]
-  image: ghcr.io/exasim-project/openfoam-ginkgo-sycl:2512
+  image: ghcr.io/exasim-project/openfoam-ginkgo-sycl@sha256:906e97ce1c38475d11735d5f2cf06d967fd73a7b3d88d68a49989d2d0798a4dc # 2512
   variables:
     GPU_VENDOR: intel
 
