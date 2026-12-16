@@ -153,42 +153,43 @@
 \DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00149}00149\ \textcolor{comment}{\ *}}
 \DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00150}00150\ \textcolor{comment}{\ *\ pEqn.flux()\ includes\ both\ the\ orthogonal\ matrix-\/coefficient\ flux\ and\ the\ non-\/orthogonal}}
 \DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00151}00151\ \textcolor{comment}{\ *\ face\ flux\ correction\ stashed\ in\ the\ linear\ system.\ Without\ the\ correction\ div(phi)\ !=\ 0}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00152}00152\ \textcolor{comment}{\ *\ on\ non-\/orthogonal\ meshes.\ Requires\ an\ assembled\ pressure\ system\ with}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00153}00153\ \textcolor{comment}{\ *\ keepFaceFluxCorrection(true).}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00154}00154\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00155}\mbox{\hyperlink{namespaceNeoFOAM_adf06ff73f2db547389c03e2181600d76}{00155}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_adf06ff73f2db547389c03e2181600d76}{updateFaceVelocity}}(}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00156}00156\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::SurfaceField<scalar>\&\ predictedPhi,}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00157}00157\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classNeoFOAM_1_1PDE}{PDE<scalar>}}\&\ expr,}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00158}00158\ \ \ \ \ nnfvcc::SurfaceField<scalar>\&\ phi}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00159}00159\ );}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00160}00160\ }
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00161}00161\ \textcolor{comment}{/*\ @brief\ Velocity\ corrector:\ U\ =\ HbyA\ -\/\ rAU*grad(p).}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00162}00162\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00163}\mbox{\hyperlink{namespaceNeoFOAM_a1a89cbc2a1aaa29473e86e780907ca57}{00163}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a1a89cbc2a1aaa29473e86e780907ca57}{updateVelocity}}(}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00164}00164\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<Vec3>\&\ hByA,}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00165}00165\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<scalar>\&\ rAU,}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00166}00166\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<scalar>\&\ p,}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00167}00167\ \ \ \ \ nnfvcc::VolumeField<Vec3>\&\ U,}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00168}00168\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::GradOperatorFactory<NeoN::Vec3>\&\ gradPScheme}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00169}00169\ );}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00170}00170\ }
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00171}00171\ \textcolor{comment}{/*\ @brief\ Velocity\ corrector\ using\ the\ gradSchemes\ entry\ configured\ for\ @p\ p.}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00172}00172\ \textcolor{comment}{\ *}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00173}00173\ \textcolor{comment}{\ *\ Resolves\ "{}grad(<p.name>)"{}\ through\ RunTime::gradScheme,\ which\ builds\ and\ caches\ the}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00174}00174\ \textcolor{comment}{\ *\ operator,\ so\ solvers\ need\ not\ construct\ one\ themselves.}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00175}00175\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00176}\mbox{\hyperlink{namespaceNeoFOAM_a62eb8e5a163de38a7fbebd7a25c7b624}{00176}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a1a89cbc2a1aaa29473e86e780907ca57}{updateVelocity}}(}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00177}00177\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<Vec3>\&\ hByA,}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00178}00178\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<scalar>\&\ rAU,}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00179}00179\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<scalar>\&\ p,}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00180}00180\ \ \ \ \ nnfvcc::VolumeField<Vec3>\&\ U,}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00181}00181\ \ \ \ \ \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ runTime}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00182}00182\ );}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00183}00183\ }
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00184}00184\ \textcolor{comment}{/*\ @brief\ Face\ flux\ from\ a\ volume\ vector\ field:\ phi\ =\ U·Sf.}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00185}00185\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00186}\mbox{\hyperlink{namespaceNeoFOAM_a0d9937816ddfe9d997066890d86705a3}{00186}}\ nnfvcc::SurfaceField<scalar>\ \mbox{\hyperlink{namespaceNeoFOAM_a0d9937816ddfe9d997066890d86705a3}{flux}}(\textcolor{keyword}{const}\ nnfvcc::VolumeField<Vec3>\&\ volField);}
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00187}00187\ }
-\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00188}00188\ \}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00152}00152\ \textcolor{comment}{\ *\ on\ non-\/orthogonal\ meshes.\ Requires\ an\ assembled\ pressure\ system\ that\ kept\ the\ correction:}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00153}00153\ \textcolor{comment}{\ *\ p\ flux-\/required\ (mesh.setFluxRequired(p.name()),\ as\ OpenFOAM)\ or}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00154}00154\ \textcolor{comment}{\ *\ keepFaceFluxCorrection(true).\ Aborts\ otherwise.}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00155}00155\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00156}\mbox{\hyperlink{namespaceNeoFOAM_adf06ff73f2db547389c03e2181600d76}{00156}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_adf06ff73f2db547389c03e2181600d76}{updateFaceVelocity}}(}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00157}00157\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::SurfaceField<scalar>\&\ predictedPhi,}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00158}00158\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classNeoFOAM_1_1PDE}{PDE<scalar>}}\&\ expr,}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00159}00159\ \ \ \ \ nnfvcc::SurfaceField<scalar>\&\ phi}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00160}00160\ );}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00161}00161\ }
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00162}00162\ \textcolor{comment}{/*\ @brief\ Velocity\ corrector:\ U\ =\ HbyA\ -\/\ rAU*grad(p).}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00163}00163\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00164}\mbox{\hyperlink{namespaceNeoFOAM_a1a89cbc2a1aaa29473e86e780907ca57}{00164}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a1a89cbc2a1aaa29473e86e780907ca57}{updateVelocity}}(}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00165}00165\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<Vec3>\&\ hByA,}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00166}00166\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<scalar>\&\ rAU,}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00167}00167\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<scalar>\&\ p,}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00168}00168\ \ \ \ \ nnfvcc::VolumeField<Vec3>\&\ U,}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00169}00169\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::GradOperatorFactory<NeoN::Vec3>\&\ gradPScheme}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00170}00170\ );}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00171}00171\ }
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00172}00172\ \textcolor{comment}{/*\ @brief\ Velocity\ corrector\ using\ the\ gradSchemes\ entry\ configured\ for\ @p\ p.}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00173}00173\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00174}00174\ \textcolor{comment}{\ *\ Resolves\ "{}grad(<p.name>)"{}\ through\ RunTime::gradScheme,\ which\ builds\ and\ caches\ the}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00175}00175\ \textcolor{comment}{\ *\ operator,\ so\ solvers\ need\ not\ construct\ one\ themselves.}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00176}00176\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00177}\mbox{\hyperlink{namespaceNeoFOAM_a62eb8e5a163de38a7fbebd7a25c7b624}{00177}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a1a89cbc2a1aaa29473e86e780907ca57}{updateVelocity}}(}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00178}00178\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<Vec3>\&\ hByA,}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00179}00179\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<scalar>\&\ rAU,}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00180}00180\ \ \ \ \ \textcolor{keyword}{const}\ nnfvcc::VolumeField<scalar>\&\ p,}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00181}00181\ \ \ \ \ nnfvcc::VolumeField<Vec3>\&\ U,}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00182}00182\ \ \ \ \ \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ runTime}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00183}00183\ );}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00184}00184\ }
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00185}00185\ \textcolor{comment}{/*\ @brief\ Face\ flux\ from\ a\ volume\ vector\ field:\ phi\ =\ U·Sf.}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00186}00186\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00187}\mbox{\hyperlink{namespaceNeoFOAM_a0d9937816ddfe9d997066890d86705a3}{00187}}\ nnfvcc::SurfaceField<scalar>\ \mbox{\hyperlink{namespaceNeoFOAM_a0d9937816ddfe9d997066890d86705a3}{flux}}(\textcolor{keyword}{const}\ nnfvcc::VolumeField<Vec3>\&\ volField);}
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00188}00188\ }
+\DoxyCodeLine{\Hypertarget{pressureVelocityCoupling_8hpp_source_l00189}00189\ \}}
 
 \end{DoxyCode}

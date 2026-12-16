@@ -262,7 +262,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>Construct from expression only; field and <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> are injected on first assemble(psi, rt) or solveWith(...) call via <a class="el" href="classNeoFOAM_1_1Solver.html" title="Caches a NeoN::la::Solver instance for a given field to avoid reconstructing it (and re-parsing the s...">Solver</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00142">142</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00110">110</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -303,7 +303,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 <p>Construct from an equation <span class="tt">lhs == rhs</span>, as OpenFOAM's <span class="tt"><a class="el" href="#adc6783a51aa3e6a0b2bf822e8d354c95">solve</a>(UEqn == -grad(p))</span>. </p>
 <p>The lhs becomes the stored expression: <a class="el" href="#a56dc3d06d1616cf7726cee7c009fa756" title="assemble the linear system owned by the solver based on the current expression">assemble()</a> and the owned linear system hold the lhs only, so computeRAUandHByA reads the diagonal and H operator without the rhs (e.g. the pressure gradient of a momentum equation). The rhs is added to the system for each solve and removed again afterwards. It must be explicit. </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00156">156</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00124">124</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -334,7 +334,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>Expression-only form of PDE(Equation, VolumeField&amp;, RunTime&amp;); field and <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> are injected by the first assemble(psi, rt) or solveWith(...) call via <a class="el" href="classNeoFOAM_1_1Solver.html" title="Caches a NeoN::la::Solver instance for a given field to avoid reconstructing it (and re-parsing the s...">Solver</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00164">164</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00132">132</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -363,7 +363,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00170">170</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00138">138</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -429,7 +429,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00693">693</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00663">663</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -460,7 +460,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>assemble the linear system owned by the solver based on the current expression </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00328">328</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00298">298</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -496,7 +496,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 <li>the new linear system with rhs is returned </li>
 </ol>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00401">401</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00371">371</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -531,7 +531,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>assemble using injected field and runTime (for lazy-init <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a>) </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00337">337</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00307">307</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -563,7 +563,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 <p>Assemble and relax the owned ls_ without solving. </p>
 <p>Ensures computeRAUandHByA reads the relaxed diagonal even when the momentum predictor is disabled. Without <a class="el" href="#a3f3d060625b54e55b1877b210e9b1f23" title="Request relaxationFactors.equations under-relaxation of this matrix.">relax()</a> (or with no relaxation factor configured), this is a plain <a class="el" href="#a56dc3d06d1616cf7726cee7c009fa756" title="assemble the linear system owned by the solver based on the current expression">assemble()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00352">352</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00322">322</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -594,7 +594,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>Whether this <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a> has assembled its linear system (by assemble or solve). </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00392">392</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00362">362</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -627,7 +627,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 <p>Used by computeRAU, computeRAUandHByA and computeRAtU, so the solver loop needs no explicit assembly when the momentum predictor is off. Relaxation is applied as in <a class="el" href="#a8fd8c810990be74009144741fe40dced" title="Assemble and relax the owned ls_ without solving.">assembleAndRelax()</a>, matching OpenFOAM, where UEqn.relax() runs before the predictor check. After any assemble or solve the stored system holds the lhs (an rhs is removed again after the solve), so it is not reassembled.</p>
 <dl class="section note"><dt>Note</dt><dd>The flag is per <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a>, while the linear system is shared through the <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> by all PDEs of the same field; assembling another <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a> of that field in between is not detected. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00370">370</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00340">340</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -663,7 +663,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 <p>Bind an expression-only <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a> to its field and <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> without assembling. </p>
 <p>Usually done by nf::Solver (solve, assemble or bind). A <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a> that is already bound must be passed the same field and <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00389">389</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00359">359</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -692,7 +692,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00208">208</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00176">176</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -721,7 +721,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00205">205</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00173">173</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -750,7 +750,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00203">203</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00171">171</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -779,7 +779,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00180">180</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00148">148</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -808,7 +808,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00182">182</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00150">150</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -838,9 +838,9 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </div><div class="memdoc">
 
 <p>Keep the non-orthogonal face flux correction of the assembled system. </p>
-<p>Required when the flux is reconstructed from this system (updateFaceVelocity), as OpenFOAM's fvMatrix::flux() adds faceFluxCorrectionPtr_. Can be called before the first solve of an expression-only <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a>: the flag is applied to the linear system once it is bound. The linear system is cached in the <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> per field, so the flag also stays set for later PDEs of the same field. </p>
+<p>Required when the flux is reconstructed from this system (updateFaceVelocity), as OpenFOAM's fvMatrix::flux() adds faceFluxCorrectionPtr_. By default the system keeps it when the field is flux-required, as in OpenFOAM: mesh.setFluxRequired(p.name()) in the solver's createFields, or a fluxRequired entry in fvSchemes. Calling this overrides that default. Can be called before the first solve of an expression-only <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a>: the flag is applied to the linear system once it is bound. The linear system is cached in the <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> per field, so the flag also stays set for later PDEs of the same field. </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00248">248</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00218">218</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -869,7 +869,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00185">185</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00153">153</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -898,7 +898,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00194">194</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00162">162</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -930,7 +930,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 <p>Request <span class="tt">relaxationFactors.equations</span> under-relaxation of this matrix. </p>
 <p>Mirrors <span class="tt">Foam::fvMatrix::relax()</span>: OpenFOAM relaxes a matrix only where the solver explicitly asks for it — the momentum and turbulence transport equations — and never the pressure equation, whose Poisson operator would become a Helmholtz one. Relaxation is therefore opt-in and OFF by default; the flag is read after assembly, so call it any time before <a class="el" href="#adc6783a51aa3e6a0b2bf822e8d354c95">solve()</a>/assembleAndRelax(). </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00281">281</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00251">251</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -959,7 +959,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00688">688</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00658">658</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -991,7 +991,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 <p>Fields the boundary conditions of the solved field read when its boundary is refreshed after a solve, e.g. phi for inletOutlet. </p>
 <p>Without it the refresh is context-free: inletOutlet then takes the cell value on inflow faces too, and a caller that reads the boundary right after the solve (<a class="el" href="namespaceNeoFOAM.html#a6cbdfd4b2fffd39d6929b34f32cb586f" title="Bound a scalar field from below, following OpenFOAM&#39;s Foam::bound().">bound()</a>) sees the wrong value. Mirrors fvMatrix::solve, whose psi.correctBoundaryConditions() finds phi in the object registry. The context holds pointers: its fields must outlive the solve. </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00268">268</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00238">238</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1026,7 +1026,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>Hard-pin a set of cells to prescribed values after assembly (omega wall function). </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00285">285</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00255">255</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1061,7 +1061,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>As setConstraints, but the <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a> keeps its own copies of the mask/values so the caller need not keep them alive until <a class="el" href="#adc6783a51aa3e6a0b2bf822e8d354c95">solve()</a> — used by the Python one-shot epsilon-wall-cell pin helper (epsilonWallFunction). </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00294">294</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00264">264</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1092,7 +1092,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>When true, selects the &lt;field&gt;Final relaxation factor and solver subdict. </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00258">258</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00228">228</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1127,7 +1127,7 @@ fvOptions.constrain(UEqn);
 solve(UEqn == -fvc::grad(p));
 </pre><p>so the callback runs AFTER relaxation (also when no relaxation is requested) and BEFORE the rhs term is added, the reference cell is set and the system is solved. It operates on the owned linear system, hence it is also seen by computeRAUandHByA (as it is in OpenFOAM, where the constrained diagonal feeds rAU). Unlike <a class="el" href="#afa2dcd0c96d7c1593df5b41cbb867ab2" title="Hard-pin a set of cells to prescribed values after assembly (omega wall function).">setConstraints()</a>, which pins cell values, this may modify the system arbitrarily. </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00322">322</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00292">292</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1169,7 +1169,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00231">231</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00199">199</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1198,7 +1198,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00412">412</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00382">382</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1233,7 +1233,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 <li>a temporary linear system with rhs assembled and solved </li>
 </ol>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00424">424</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00394">394</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1266,7 +1266,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00587">587</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00557">557</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1306,7 +1306,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>solve using a pre-created, cached NeoN::la::Solver </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00466">466</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00436">436</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1351,7 +1351,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>solve with additional rhs using a pre-created, cached NeoN::la::Solver </p>
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00530">530</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00500">500</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
@@ -1380,7 +1380,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00710">710</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pde_8hpp_source.html#l00680">680</a> of file <a class="el" href="pde_8hpp_source.html">pde.hpp</a>.</p>
 
 </div>
 </div>
