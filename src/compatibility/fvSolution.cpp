@@ -673,17 +673,19 @@ static std::optional<NeoN::scalar> lookupRelaxation(
     auto asScalar = [](const NeoN::Dictionary& d, const std::string& k) -> NeoN::scalar
     { return d.isType<int>(k) ? NeoN::scalar(d.get<int>(k)) : d.get<NeoN::scalar>(k); };
 
-    // Final-suffix selection: prefer <field>Final on the final iteration, then fall
-    // back to the base <field> key (matches OpenFOAM's *Final relaxation convention).
-    // matchKey honours OpenFOAM regex keys, e.g. "(k|omega|epsilon).*" covering both
-    // `epsilon` and `epsilonFinal`.
-    if (const auto finalKey = matchKey(sub, finalIter ? field + "Final" : field))
-    {
-        return asScalar(sub, *finalKey);
-    }
-    if (const auto key = matchKey(sub, field))
+    // As OpenFOAM's solution::relaxField/relaxEquation for the name fvMatrix::relax() and
+    // GeometricField::relax() pass: <field>Final on the final iteration, else <field>, then
+    // `default`. There is no fallback from <field>Final to <field>: on the final iteration a
+    // case without <field>Final (and without default) is not relaxed. matchKey honours
+    // OpenFOAM regex keys, e.g. "(k|omega|epsilon).*" covering both `epsilon` and
+    // `epsilonFinal`.
+    if (const auto key = matchKey(sub, finalIter ? field + "Final" : field))
     {
         return asScalar(sub, *key);
+    }
+    if (sub.contains("default"))
+    {
+        return asScalar(sub, "default");
     }
     return std::nullopt;
 }

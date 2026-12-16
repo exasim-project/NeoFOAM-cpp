@@ -134,4 +134,44 @@ TEST_CASE("Momentum")
         REQUIRE_THAT(nfU, EqualsInternal(ofU, ApproxVector({1e-08, 1e-08, 1e-08})));
         REQUIRE_THAT(nfU.boundaryData(), EqualsBoundary(ofU, ApproxVector({1e-08, 1e-08, 1e-08})));
     }
+
+    SECTION("Solve transient momentum written as UEqn == -grad(p) on " + execName)
+    {
+        Foam::fvVectorMatrix ofUEqn(
+            fvm::ddt(ofU) + fvm::div(ofPhi, ofU) - fvm::laplacian(ofNu, ofU)
+        );
+
+        auto& solverDict = rt.fvSolutionDict.subDict("solvers");
+        solverDict.subDict("U") = nf::mapFvSolution(solverDict.subDict("U"));
+
+        // as neoIcoFoam: an expression-only PDE from `==`, bound and solved by nf::Solver
+        auto uSolver = nf::Solver(nfU, rt);
+
+        // the lhs on its own, assembled before U changes: its rhs is what nfUEqn must keep
+        nf::PDE<NeoN::Vec3> lhsOnly(
+            dsl::imp::ddt(nfU) + dsl::imp::div(nfPhi, nfU) - dsl::imp::laplacian(nfNu, nfU)
+        );
+        auto lhsRhs = NeoN::Vector<NeoN::Vec3>(uSolver.assemble(lhsOnly).rhs()).copyToHost();
+
+        nf::PDE<NeoN::Vec3> nfUEqn(
+            dsl::imp::ddt(nfU) + dsl::imp::div(nfPhi, nfU) - dsl::imp::laplacian(nfNu, nfU)
+            == -1.0 * dsl::exp::grad(nfP)
+        );
+
+        Foam::solve(ofUEqn == -fvc::grad(ofp));
+
+        nfUEqn.setFinalIter(true);
+        uSolver.solve(nfUEqn);
+        nfU.correctBoundaryConditions();
+        REQUIRE_THAT(nfU, EqualsInternal(ofU, ApproxVector({1e-08, 1e-08, 1e-08})));
+        REQUIRE_THAT(nfU.boundaryData(), EqualsBoundary(ofU, ApproxVector({1e-08, 1e-08, 1e-08})));
+
+        // the stored system excludes grad(p), as OpenFOAM's UEqn after solve(UEqn == ...)
+        auto storedRhs = nfUEqn.linearSystem().rhs().copyToHost();
+        REQUIRE(storedRhs.size() == lhsRhs.size());
+        for (std::size_t i = 0; i < storedRhs.size(); ++i)
+        {
+            REQUIRE(storedRhs.view()[i] == lhsRhs.view()[i]);
+        }
+    }
 }

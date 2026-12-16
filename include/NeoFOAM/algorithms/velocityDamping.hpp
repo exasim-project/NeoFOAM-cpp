@@ -6,6 +6,7 @@
 #include "NeoN/core/primitives/label.hpp"
 #include "NeoN/core/primitives/scalar.hpp"
 #include "NeoN/core/primitives/vec3.hpp"
+#include "NeoN/core/vector/vector.hpp"
 
 #include <type_traits>
 
@@ -15,15 +16,13 @@ namespace NeoFOAM
 /**
  * @brief Port of OpenFOAM's fv::velocityDampingConstraint (fvOptions).
  *
- * NeoFOAM has no fvOptions layer, so a case that ships
+ * Applied by NeoFOAM::FvOptions (NeoFOAM/fvOptions/fvOptions.hpp) for a case that ships e.g.
  *
  *     velocityDamping { type velocityDampingConstraint; selectionMode all; UMax 300; }
  *
- * in system/fvOptions gets that constraint applied by simpleFoam and silently
- * NOT applied by neoSimpleFoam. On the occDrivAer cold start this is not
- * cosmetic: the reference run damps 12 cells on iteration 1 (and none of the
- * remaining 3999), i.e. it is exactly the startup safety net that keeps the
- * initial transient bounded.
+ * in constant/ or system/fvOptions. On the occDrivAer cold start this is not cosmetic: the
+ * reference run damps 12 cells on iteration 1 (and none of the remaining 3999), i.e. it is
+ * exactly the startup safety net that keeps the initial transient bounded.
  *
  * Faithful to upstream `addDamping` (velocityDampingConstraint.C), which is a
  * DIAGONAL-ONLY constraint -- there is no source/rhs contribution:
@@ -41,13 +40,11 @@ namespace NeoFOAM
  * Applied to the ALREADY RELAXED system, matching simpleFoam's ordering
  * (`UEqn.relax(); fvOptions.constrain(UEqn);`) -- see PDE::setPostRelaxConstraint.
  *
- * Only `selectionMode all` is supported; the caller is responsible for
- * rejecting cell-set restricted variants.
- *
  * @param ls    The assembled (and relaxed) linear system; its diagonal is modified in place.
  * @param U     The velocity field whose current internal values decide which cells are damped.
  * @param UMax  Velocity magnitude above which damping engages.
  * @param c     Upstream's `C` coefficient (default 1, as in fv::velocityDampingConstraint).
+ * @param cells The selected cells (fv::cellSetOption::cells()), all cells for `selectionMode all`.
  * @return Number of cells damped on THIS rank (caller reduces across ranks for reporting).
  */
 template<typename LinearSystemType, typename VolumeFieldType>
@@ -55,7 +52,8 @@ NeoN::label applyVelocityDamping(
     LinearSystemType& ls,
     const VolumeFieldType& U,
     NeoN::scalar UMax,
-    NeoN::scalar c = 1.0
+    NeoN::scalar c,
+    const NeoN::Vector<NeoN::localIdx>& cells
 )
 {
     // The segregated momentum system (PDE<Vec3>) has scalar coefficients; a coupled Vec3
@@ -74,14 +72,16 @@ NeoN::label applyVelocityDamping(
     const auto ma = ls.faceToMatrixAddress()->view(ls.matrix().sparsity()->rowOffs().view());
     const auto uV = U.internalVector().view();
     const auto volV = U.mesh().cellVolumes().view();
+    const auto cellsV = cells.view();
 
-    const auto nCells = static_cast<NeoN::localIdx>(uV.size());
+    const auto nSelected = static_cast<NeoN::localIdx>(cellsV.size());
 
     NeoN::label nDamped = 0;
     NeoN::parallelReduce(
         U.exec(),
-        {0, nCells},
-        NEON_LAMBDA(const NeoN::localIdx celli, NeoN::label& count) {
+        {0, nSelected},
+        NEON_LAMBDA(const NeoN::localIdx i, NeoN::label& count) {
+            const NeoN::localIdx celli = cellsV[i];
             const NeoN::scalar magU = NeoN::mag(uV[celli]);
             if (magU > UMax)
             {
@@ -95,6 +95,26 @@ NeoN::label applyVelocityDamping(
     );
 
     return nDamped;
+}
+
+/** @brief applyVelocityDamping on all cells, as for `selectionMode all`. */
+template<typename LinearSystemType, typename VolumeFieldType>
+NeoN::label applyVelocityDamping(
+    LinearSystemType& ls,
+    const VolumeFieldType& U,
+    NeoN::scalar UMax,
+    NeoN::scalar c = 1.0
+)
+{
+    const auto nCells = static_cast<NeoN::localIdx>(U.internalVector().size());
+    NeoN::Vector<NeoN::localIdx> cells(U.exec(), nCells);
+    auto cellsV = cells.view();
+    NeoN::parallelFor(
+        U.exec(),
+        {0, nCells},
+        NEON_LAMBDA(const NeoN::localIdx i) { cellsV[i] = i; }
+    );
+    return applyVelocityDamping(ls, U, UMax, c, cells);
 }
 
 } // namespace NeoFOAM

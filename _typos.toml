@@ -21,3 +21,5 @@ ilda = "ilda"
 tilda = "tilda"
 # The (occ)DrivAer car model.
 aer = "aer"
+# "of" (OpenFOAM) prefix of test fields, e.g. ofrAUf for OpenFOAM's rAUf.
+ofr = "ofr"

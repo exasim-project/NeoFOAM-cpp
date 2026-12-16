@@ -120,7 +120,7 @@ TEST_CASE("VelocityDamping")
         auto refRhs = refLs.rhs().copyToHost();
 
         NeoN::label nDamped = -1;
-        UEqn.setPostRelaxConstraint([&](auto& ls)
+        UEqn.setPostRelaxConstraint([&](auto& ls, const auto&)
                                     { nDamped = nf::applyVelocityDamping(ls, nfU, UMax, dampingC); }
         );
         auto& ls = UEqn.assembleAndRelax();
@@ -153,7 +153,7 @@ TEST_CASE("VelocityDamping")
         nf::PDE<NeoN::Vec3> UEqn(dsl::imp::laplacian(nfNu, nfU), nfU, rt);
 
         NeoN::label nDamped = -1;
-        UEqn.setPostRelaxConstraint([&](auto& ls)
+        UEqn.setPostRelaxConstraint([&](auto& ls, const auto&)
                                     { nDamped = nf::applyVelocityDamping(ls, nfU, UMax, dampingC); }
         );
         auto ofp = randomScalarField(runTime, mesh, "p");

@@ -57,4 +57,6 @@ Foam::surfaceScalarField ofPhi(
 Foam::label pRefCell = 0;
 Foam::scalar pRefValue = 0.0;
 NeoFOAM::setRefCell(ofP, mesh.solutionDict().subDict("PISO"), pRefCell, pRefValue);
-// mesh.setFluxRequired(p.name());
+// p carries a flux (OpenFOAM setFluxRequired): its pressure system keeps the non-orthogonal
+// faceFluxCorrection, which updateFaceVelocity adds back when it reconstructs phi
+mesh.setFluxRequired(ofP.name());

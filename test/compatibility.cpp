@@ -322,16 +322,43 @@ TEST_CASE("fvSolution relaxation lookup")
         REQUIRE(NeoFOAM::lookupEqnRelaxation(fvSolution, "U", false) == NeoN::scalar(0.7));
     }
 
-    SECTION("the final iteration falls back to the base key")
+    SECTION("the final iteration does not fall back to the base key")
     {
+        // as OpenFOAM's fvMatrix::relax() and GeometricField::relax(), which look up only
+        // <name>Final on the final iteration: without it (and without default) no relaxation
         NeoN::Dictionary fvSolution(
             {{std::string("relaxationFactors"),
               NeoN::Dictionary(
                   {{std::string("equations"),
-                    NeoN::Dictionary({{std::string("U"), NeoN::scalar(0.7)}})}}
+                    NeoN::Dictionary({{std::string("U"), NeoN::scalar(0.7)}})},
+                   {std::string("fields"), NeoN::Dictionary({{std::string("p"), NeoN::scalar(0.3)}})
+                   }}
               )}}
         );
-        REQUIRE(NeoFOAM::lookupEqnRelaxation(fvSolution, "U", true) == NeoN::scalar(0.7));
+        REQUIRE_FALSE(NeoFOAM::lookupEqnRelaxation(fvSolution, "U", true).has_value());
+        REQUIRE_FALSE(NeoFOAM::lookupFieldRelaxation(fvSolution, "p", true).has_value());
+    }
+
+    SECTION("default applies to fields and Final names without an entry")
+    {
+        // as OpenFOAM's solution::relaxEquation and relaxField
+        NeoN::Dictionary fvSolution(
+            {{std::string("relaxationFactors"),
+              NeoN::Dictionary(
+                  {{std::string("equations"),
+                    NeoN::Dictionary(
+                        {{std::string("U"), NeoN::scalar(0.7)},
+                         {std::string("default"), NeoN::scalar(0.9)}}
+                    )},
+                   {std::string("fields"),
+                    NeoN::Dictionary({{std::string("default"), NeoN::scalar(0.3)}})}}
+              )}}
+        );
+        REQUIRE(NeoFOAM::lookupEqnRelaxation(fvSolution, "U", false) == NeoN::scalar(0.7));
+        REQUIRE(NeoFOAM::lookupEqnRelaxation(fvSolution, "U", true) == NeoN::scalar(0.9));
+        REQUIRE(NeoFOAM::lookupEqnRelaxation(fvSolution, "k", false) == NeoN::scalar(0.9));
+        REQUIRE(NeoFOAM::lookupFieldRelaxation(fvSolution, "p", false) == NeoN::scalar(0.3));
+        REQUIRE(NeoFOAM::lookupFieldRelaxation(fvSolution, "p", true) == NeoN::scalar(0.3));
     }
 
     SECTION("an int entry is coerced to scalar")
@@ -389,6 +416,40 @@ TEST_CASE("fvSolution relaxation lookup")
 // Two rewrites need covering, both of which silently degrade the convection term when missing:
 // linearUpwind's reconstruction gradient arrives as a *key* into gradSchemes, and limitedLinear's
 // limiter gradient is not in its spec at all (OpenFOAM looks it up as grad(<field>)).
+TEST_CASE("fvSchemes interpolationSchemes")
+{
+    using NeoN::TokenList;
+
+    auto firstWord = [](const TokenList& tl)
+    {
+        TokenList copy(tl);
+        return std::any_cast<std::string>(copy.tokens().front());
+    };
+
+    SECTION("without interpolationSchemes the scheme is linear")
+    {
+        REQUIRE(firstWord(NeoFOAM::interpolationSchemeTokens({}, "interpolate(rAU)")) == "linear");
+    }
+
+    NeoN::Dictionary interpolationSchemes;
+    interpolationSchemes.insert("default", std::string("defaultScheme"));
+    NeoN::Dictionary schemes;
+
+    SECTION("the field's entry takes precedence over default")
+    {
+        interpolationSchemes.insert("interpolate(rAU)", TokenList({std::string("rAUScheme")}));
+        schemes.insert("interpolationSchemes", interpolationSchemes);
+        REQUIRE(
+            firstWord(NeoFOAM::interpolationSchemeTokens(schemes, "interpolate(rAU)"))
+            == "rAUScheme"
+        );
+        REQUIRE(
+            firstWord(NeoFOAM::interpolationSchemeTokens(schemes, "interpolate(rAtU)"))
+            == "defaultScheme"
+        );
+    }
+}
+
 TEST_CASE("fvSchemes")
 {
     using NeoN::TokenList;

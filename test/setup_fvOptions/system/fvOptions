@@ -1,0 +1,62 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2406                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// all cells
+dampAll
+{
+    type            velocityDampingConstraint;
+    selectionMode   all;
+    UMax            5;
+    C               2;
+}
+
+// only the cell containing the point, cell 7 of the 3x3x3 block
+dampPoint
+{
+    type            velocityDampingConstraint;
+    selectionMode   points;
+    points          ((0.5 0.8 0.15));
+    UMax            4;
+}
+
+// inactive at t = 0
+dampLater
+{
+    type            velocityDampingConstraint;
+    selectionMode   all;
+    UMax            1;
+    timeStart       100;
+    duration        1;
+}
+
+// switched off
+dampOff
+{
+    type            velocityDampingConstraint;
+    active          false;
+    selectionMode   all;
+    UMax            1;
+}
+
+// not implemented by NeoFOAM: reported, not applied
+limitU
+{
+    type            limitVelocity;
+    selectionMode   all;
+    max             100;
+}
+
+// ************************************************************************* //

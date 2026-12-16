@@ -6,6 +6,7 @@
 
 #include "common.hpp"
 #include "constrainHbyA.H"
+#include "NeoFOAM/auxiliary/prevIter.hpp"
 
 namespace fvc = Foam::fvc;
 namespace fvm = Foam::fvm;
@@ -119,6 +120,89 @@ TEST_CASE("PressureVelocityCoupling")
         REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, ApproxScalar(1e-15)));
     }
 
+    SECTION("interpolate rAU as fvc::interpolate" + execName)
+    {
+        Foam::volScalarField forAU("rAU", 1.0 / ofUEqn.A());
+        Foam::surfaceScalarField ofrAUf("rAUf", fvc::interpolate(forAU));
+
+        nfUEqn.assemble();
+        auto nfrAU = nf::computeRAU(nfUEqn);
+        // the setup's interpolationSchemes only has a default (linear) for interpolate(rAU)
+        auto nfrAUf = nf::interpolate(rt, nfrAU);
+
+        REQUIRE(rt.interpolationOps.contains("interpolate(rAU)"));
+        REQUIRE_THAT(nfrAUf, EqualsInternal(ofrAUf, ApproxScalar(1e-15)));
+        REQUIRE_THAT(nfrAUf.boundaryData(), EqualsBoundary(ofrAUf, ApproxScalar(1e-15)));
+    }
+
+    SECTION("rAU assembles an unassembled PDE" + execName)
+    {
+        // momentum predictor off: no assemble/solve before computeRAU
+        REQUIRE_FALSE(nfUEqn.assembled());
+        Foam::volScalarField forAU("rAU", 1.0 / ofUEqn.A());
+
+        auto nfrAU = nf::computeRAU(nfUEqn);
+
+        REQUIRE(nfUEqn.assembled());
+        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, ApproxScalar(1e-15)));
+        REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, ApproxScalar(1e-15)));
+    }
+
+    SECTION("rAU binds an expression-only PDE via its solver" + execName)
+    {
+        // as neoIcoFoam with the momentum predictor off: UEqn is neither bound nor assembled
+        {
+            auto& solverDict = rt.fvSolutionDict.subDict("solvers");
+            solverDict.subDict("U") = nf::mapFvSolution(solverDict.subDict("U"));
+        }
+        auto uSolver = nf::Solver(nfU, rt);
+        nf::PDE<NeoN::Vec3> exprUEqn(
+            dsl::imp::ddt(nfU) + dsl::imp::div(nfPhi, nfU) - dsl::imp::laplacian(nfNu, nfU)
+        );
+        Foam::volScalarField forAU("rAU", 1.0 / ofUEqn.A());
+
+        auto nfrAU = nf::computeRAU(exprUEqn, uSolver);
+
+        REQUIRE(exprUEqn.assembled());
+        REQUIRE(&exprUEqn.getField() == &nfU);
+        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, ApproxScalar(1e-15)));
+        REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, ApproxScalar(1e-15)));
+    }
+
+    SECTION("rAU of an unassembled PDE is relaxed" + execName)
+    {
+        // as OpenFOAM's UEqn.relax() before the predictor check: the lazy assembly relaxes too
+        nfUEqn.relax();
+        auto lazyRAU = nf::computeRAU(nfUEqn).internalVector().copyToHost();
+
+        nf::PDE<NeoN::Vec3> explicitUEqn(
+            dsl::imp::ddt(nfU) + dsl::imp::div(nfPhi, nfU) - dsl::imp::laplacian(nfNu, nfU),
+            nfU,
+            rt
+        );
+        explicitUEqn.relax();
+        explicitUEqn.assembleAndRelax();
+        auto relaxedRAU = nf::computeRAU(explicitUEqn).internalVector().copyToHost();
+
+        auto unrelaxedUEqn = nf::PDE<NeoN::Vec3>(
+            dsl::imp::ddt(nfU) + dsl::imp::div(nfPhi, nfU) - dsl::imp::laplacian(nfNu, nfU),
+            nfU,
+            rt
+        );
+        auto unrelaxedRAU = nf::computeRAU(unrelaxedUEqn).internalVector().copyToHost();
+
+        auto lazy = lazyRAU.view();
+        auto relaxed = relaxedRAU.view();
+        auto unrelaxed = unrelaxedRAU.view();
+        bool differsFromUnrelaxed = false;
+        for (NeoN::localIdx c = 0; c < lazy.size(); ++c)
+        {
+            REQUIRE(lazy[c] == Catch::Approx(relaxed[c]).epsilon(1e-14));
+            differsFromUnrelaxed = differsFromUnrelaxed || lazy[c] != Catch::Approx(unrelaxed[c]);
+        }
+        REQUIRE(differsFromUnrelaxed);
+    }
+
     SECTION("rAtU" + execName)
     {
         // SIMPLEC consistent diagonal OF-parity: computeRAtU must reproduce OpenFOAM's
@@ -140,6 +224,80 @@ TEST_CASE("PressureVelocityCoupling")
         // whereas OF's field algebra extrapolates 1/rAU and H1 separately then combines, so the
         // two boundary values legitimately differ (both are extrapolations of the same internal).
         REQUIRE_THAT(nfrAtU, EqualsInternal(rAtURef, ApproxScalar(1e-12)));
+    }
+
+    SECTION("consistentRAtU as simpleFoam's SIMPLEC" + execName)
+    {
+        // grad(p) set to the limited entry, so the HbyA correction is checked to use the
+        // configured gradient as fvc::grad(p) does, not a plain Gauss one
+        auto& gradSchemes = rt.fvSchemesDict.subDict("gradSchemes");
+        gradSchemes.insert("grad(p)", gradSchemes.get<NeoN::TokenList>("limited"));
+
+        // simpleFoam/pEqn.H with `consistent yes`; the corrections are compared, as HbyA itself
+        // is covered by the HbyA section
+        Foam::volScalarField forAU("rAU", 1.0 / ofUEqn.A());
+        Foam::volScalarField ofrAtU("rAtU", 1.0 / (1.0 / forAU - ofUEqn.H1()));
+        Foam::surfaceScalarField ofDPhi(
+            "dPhi",
+            fvc::interpolate(ofrAtU - forAU) * fvc::snGrad(ofp) * mesh.magSf()
+        );
+        Foam::volVectorField ofGradP("gradP", fvc::grad(ofp, "limited"));
+        Foam::volVectorField ofDHbyA("dHbyA", -(forAU - ofrAtU) * ofGradP);
+        // the limiter is active, so a Gauss gradient would not pass
+        REQUIRE(Foam::max(Foam::mag(ofGradP - fvc::grad(ofp, "grad(T)"))).value() > 1e-3);
+
+        nfUEqn.assemble();
+        auto [nfrAU, nfHbyA] = nf::computeRAUandHByA(nfUEqn);
+        auto nfPhiHbyA = nf::flux(nfHbyA);
+        const auto phi0 = nfPhiHbyA.internalVector().copyToHost();
+        const auto hByA0 = nfHbyA.internalVector().copyToHost();
+
+        // plain SIMPLE: rAU, nothing corrected
+        auto nfrAUSame = nf::consistentRAtU(false, nfUEqn, nfrAU, nfPhiHbyA, nfHbyA, nfP, rt);
+        REQUIRE_THAT(nfrAUSame, EqualsInternal(forAU, ApproxScalar(1e-15)));
+        {
+            const auto phiSame = nfPhiHbyA.internalVector().copyToHost();
+            const auto hByASame = nfHbyA.internalVector().copyToHost();
+            for (NeoN::localIdx i = 0; i < phiSame.size(); ++i)
+            {
+                REQUIRE(phiSame.view()[i] == phi0.view()[i]);
+            }
+            for (NeoN::localIdx i = 0; i < hByASame.size(); ++i)
+            {
+                REQUIRE(hByASame.view()[i] == hByA0.view()[i]);
+            }
+        }
+
+        auto nfrAtU = nf::consistentRAtU(true, nfUEqn, nfrAU, nfPhiHbyA, nfHbyA, nfP, rt);
+        REQUIRE_THAT(nfrAtU, EqualsInternal(ofrAtU, ApproxScalar(1e-12)));
+
+        // internal faces and cells only: rAtU's boundary values differ legitimately, see rAtU
+        const auto phi1Host = nfPhiHbyA.internalVector().copyToHost();
+        const auto hByA1Host = nfHbyA.internalVector().copyToHost();
+        const auto [phiA, phiB, hA, hB] =
+            std::tuple(phi0.view(), phi1Host.view(), hByA0.view(), hByA1Host.view());
+        const auto& dPhi = ofDPhi.primitiveField();
+        const auto& dHbyA = ofDHbyA.primitiveField();
+        const NeoN::scalar dPhiScale = Foam::gMax(Foam::mag(dPhi));
+        const NeoN::scalar dHbyAScale = Foam::gMax(Foam::mag(dHbyA));
+        REQUIRE(dPhiScale > 0.0);
+        REQUIRE(dHbyAScale > 0.0);
+        for (Foam::label facei = 0; facei < dPhi.size(); ++facei)
+        {
+            REQUIRE(
+                phiB[facei] - phiA[facei] == Catch::Approx(dPhi[facei]).margin(1e-12 * dPhiScale)
+            );
+        }
+        for (Foam::label celli = 0; celli < dHbyA.size(); ++celli)
+        {
+            for (int d = 0; d < 3; ++d)
+            {
+                REQUIRE(
+                    hB[celli][d] - hA[celli][d]
+                    == Catch::Approx(dHbyA[celli][d]).margin(1e-12 * dHbyAScale)
+                );
+            }
+        }
     }
 
     SECTION("relaxedRAU" + execName)
@@ -345,6 +503,82 @@ TEST_CASE("PressureVelocityCoupling")
         //    the same fixed point — assert internal only here. The boundary is intentionally NOT
         //    asserted at a tight margin.
         REQUIRE_THAT(nfP, EqualsInternal(ofp, ApproxScalar {1e-10}));
+    }
+
+    SECTION("storePrevIterFields and relax match OpenFOAM on " + execName)
+    {
+        // The library path of the solvers: nf::storePrevIterFields(rt) at the start of the
+        // iteration and nf::relax(p, rt) after the pressure solve, against OpenFOAM's
+        // p.storePrevIter() and p.relax() with fields { p 0.3; pFinal 1; }.
+        NeoFOAM::storePrevIterFields(rt);
+        ofp.storePrevIter();
+
+        // the same "solved" state on both sides
+        {
+            Foam::scalarField& ofInternal = ofp.primitiveFieldRef();
+            auto nfHost = nfP.internalVector().copyToHost();
+            auto nfView = nfHost.view();
+            forAll(ofInternal, celli)
+            {
+                const Foam::scalar delta = 0.05 * static_cast<Foam::scalar>(celli + 1);
+                ofInternal[celli] += delta;
+                nfView[celli] += delta;
+            }
+            nfP.internalVector() = nfHost.copyToExecutor(exec);
+        }
+        nfP.correctBoundaryConditions();
+        auto solved = nfP.internalVector().copyToHost();
+
+        // pFinal is 1: the final iteration leaves p unchanged, bitwise
+        NeoFOAM::relax(nfP, rt, /*finalIter=*/true);
+        auto afterFinal = nfP.internalVector().copyToHost();
+        for (NeoN::localIdx i = 0; i < solved.view().size(); ++i)
+        {
+            REQUIRE(afterFinal.view()[i] == solved.view()[i]);
+        }
+
+        NeoFOAM::relax(nfP, rt);
+        nfP.correctBoundaryConditions();
+        Foam::scalar alpha = 0;
+        REQUIRE(mesh.relaxField("p", alpha));
+        ofp.relax(alpha);
+
+        // internal values only: OpenFOAM relaxes the boundary values as well, see nf::relax
+        REQUIRE_THAT(nfP, EqualsInternal(ofp, ApproxScalar {1e-10}));
+    }
+
+    SECTION("storePrevIterFields snapshots a Final-only factor on " + execName)
+    {
+        // fields { pFinal 1; } only: relax(p, rt, true) reads pFinal, so the snapshot is needed
+        auto& relaxationFactors = rt.fvSolutionDict.subDict("relaxationFactors");
+        relaxationFactors.insert("fields", NeoN::Dictionary {{"pFinal", NeoN::scalar(1.0)}});
+        REQUIRE_FALSE(
+            NeoFOAM::lookupFieldRelaxation(rt.fvSolutionDict, "p", /*finalIter=*/false).has_value()
+        );
+
+        NeoFOAM::storePrevIterFields(rt);
+        REQUIRE(vectorCollection.fieldDoc(nfP.key).doc().contains(NeoFOAM::prevIterKey));
+
+        auto before = nfP.internalVector().copyToHost();
+        NeoFOAM::relax(nfP, rt, /*finalIter=*/true);
+        auto after = nfP.internalVector().copyToHost();
+        for (NeoN::localIdx i = 0; i < before.view().size(); ++i)
+        {
+            REQUIRE(after.view()[i] == before.view()[i]);
+        }
+    }
+
+    SECTION("storePrevIterFields skips the old-time fields on " + execName)
+    {
+        // fields { default 0.5; } matches every name, U_0 included, but old times are never
+        // field-relaxed
+        auto& relaxationFactors = rt.fvSolutionDict.subDict("relaxationFactors");
+        relaxationFactors.insert("fields", NeoN::Dictionary {{"default", NeoN::scalar(0.5)}});
+        NeoFOAM::storePrevIterFields(rt);
+
+        REQUIRE(vectorCollection.fieldDoc(nfP.key).doc().contains(NeoFOAM::prevIterKey));
+        REQUIRE(vectorCollection.fieldDoc(nfU.key).doc().contains(NeoFOAM::prevIterKey));
+        REQUIRE_FALSE(vectorCollection.fieldDoc(nfOldU.key).doc().contains(NeoFOAM::prevIterKey));
     }
 
     SECTION("relaxationLookup" + execName)
@@ -611,7 +845,7 @@ TEST_CASE("PressureVelocityCoupling")
         );
 
         // updateFaceVelocity below reconstructs phi from this system; keep the faceFluxCorrection.
-        pEqn.linearSystem().keepFaceFluxCorrection(true);
+        pEqn.keepFaceFluxCorrection(true);
 
         auto& solverDict = rt.fvSolutionDict.subDict("solvers");
         solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));
@@ -630,6 +864,70 @@ TEST_CASE("PressureVelocityCoupling")
         nf::updateFaceVelocity(nfPhi, pEqn, nfPhi0);
         REQUIRE_THAT(nfPhi0, EqualsInternal(ofPhi0, ApproxScalar(1e-15)));
         REQUIRE_THAT(nfPhi0.boundaryData(), EqualsBoundary(ofPhi0, ApproxScalar(1e-15)));
+    }
+
+    SECTION("keepFaceFluxCorrection on an expression-only pEqn")
+    {
+        auto& solverDict = rt.fvSolutionDict.subDict("solvers");
+        solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));
+
+        auto forAUf =
+            NeoFOAM::randDimField<Foam::surfaceScalarField>(mesh, {0, 0, 1, 0, 0}, "rAUf");
+        auto nfrAUf = NeoFOAM::constructFrom(rt.exec, rt.nfMesh, forAUf);
+
+        auto pSolver = nf::Solver(nfP, rt);
+
+        // the linear system is cached in rt per field, so start from a known state
+        nf::PDE<NeoN::scalar> pEqnOff(dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi));
+        pEqnOff.keepFaceFluxCorrection(false);
+        pSolver.assemble(pEqnOff);
+        REQUIRE_FALSE(pEqnOff.linearSystem().keepFaceFluxCorrection());
+
+        // set before the linear system is bound: applied when pSolver binds p and rt
+        nf::PDE<NeoN::scalar> pEqn(dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi));
+        pEqn.keepFaceFluxCorrection(true);
+        pSolver.assemble(pEqn);
+        REQUIRE(pEqn.linearSystem().keepFaceFluxCorrection());
+    }
+
+    SECTION("keepFaceFluxCorrection follows OpenFOAM's fluxRequired")
+    {
+        auto& solverDict = rt.fvSolutionDict.subDict("solvers");
+        solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));
+
+        auto forAUf =
+            NeoFOAM::randDimField<Foam::surfaceScalarField>(mesh, {0, 0, 1, 0, 0}, "rAUf");
+        auto nfrAUf = NeoFOAM::constructFrom(rt.exec, rt.nfMesh, forAUf);
+
+        auto pSolver = nf::Solver(nfP, rt);
+
+        // the linear system is cached in rt per field, so start from a known state
+        nf::PDE<NeoN::scalar> pEqnOff(dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi));
+        pEqnOff.keepFaceFluxCorrection(false);
+        pSolver.assemble(pEqnOff);
+        REQUIRE_FALSE(pEqnOff.linearSystem().keepFaceFluxCorrection());
+
+        // as a solver's createFields: no keepFaceFluxCorrection call, p is flux-required
+        rt.mesh.setFluxRequired(nfP.name);
+        nf::PDE<NeoN::scalar> pEqn(dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi));
+        pSolver.assemble(pEqn);
+        REQUIRE(pEqn.linearSystem().keepFaceFluxCorrection());
+
+        // a PDE constructed with its field binds the same way (reset the cached system first)
+        pEqnOff.keepFaceFluxCorrection(false);
+        REQUIRE_FALSE(pEqnOff.linearSystem().keepFaceFluxCorrection());
+        nf::PDE<NeoN::scalar> pEqnBound(
+            dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi),
+            nfP,
+            rt
+        );
+        REQUIRE(pEqnBound.linearSystem().keepFaceFluxCorrection());
+
+        // an explicit keepFaceFluxCorrection still overrides the flag
+        nf::PDE<NeoN::scalar> pEqnOverride(dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi));
+        pEqnOverride.keepFaceFluxCorrection(false);
+        pSolver.assemble(pEqnOverride);
+        REQUIRE_FALSE(pEqnOverride.linearSystem().keepFaceFluxCorrection());
     }
 
     SECTION("assemble pEqn")

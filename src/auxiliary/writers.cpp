@@ -22,7 +22,8 @@ void write(const NeoN::scalarVector& sf, const Foam::fvMesh& mesh, const std::st
                 mesh.time().timeName(),
                 mesh,
                 Foam::IOobject::NO_READ,
-                Foam::IOobject::AUTO_WRITE
+                Foam::IOobject::AUTO_WRITE,
+                Foam::IOobject::NO_REGISTER
             ),
             mesh,
             Foam::dimensionedScalar(Foam::dimless, 0)
@@ -53,7 +54,8 @@ void write(
                 mesh.time().timeName(),
                 mesh,
                 Foam::IOobject::NO_READ,
-                Foam::IOobject::AUTO_WRITE
+                Foam::IOobject::AUTO_WRITE,
+                Foam::IOobject::NO_REGISTER
             ),
             mesh,
             Foam::dimensionedVector(Foam::dimless, Foam::Zero)
@@ -100,7 +102,8 @@ void write(const fvcc::VolumeField<NeoN::scalar>& volField, const Foam::fvMesh& 
             mesh.time().timeName(mesh.time().startTime().value()),
             mesh,
             Foam::IOobject::READ_IF_PRESENT,
-            Foam::IOobject::NO_WRITE
+            Foam::IOobject::NO_WRITE,
+            Foam::IOobject::NO_REGISTER
         ),
         mesh,
         Foam::dimensionedScalar(Foam::dimless, Foam::Zero)
@@ -154,7 +157,8 @@ void write(const fvcc::VolumeField<NeoN::Vec3>& volField, const Foam::fvMesh& me
             mesh.time().timeName(mesh.time().startTime().value()),
             mesh,
             Foam::IOobject::READ_IF_PRESENT,
-            Foam::IOobject::NO_WRITE
+            Foam::IOobject::NO_WRITE,
+            Foam::IOobject::NO_REGISTER
         ),
         mesh,
         Foam::dimensionedVector(Foam::dimless, Foam::Zero)
@@ -181,7 +185,12 @@ void write(const fvcc::VolumeField<NeoN::Vec3>& volField, const Foam::fvMesh& me
     foamField.write();
 }
 
-void write(const fvcc::SurfaceField<NeoN::scalar>& surfField, const Foam::fvMesh& mesh)
+void write(
+    const fvcc::SurfaceField<NeoN::scalar>& surfField,
+    const Foam::fvMesh& mesh,
+    const Foam::dimensionSet& dimensions,
+    bool oriented
+)
 {
     Foam::surfaceScalarField foamField(
         Foam::IOobject(
@@ -189,11 +198,13 @@ void write(const fvcc::SurfaceField<NeoN::scalar>& surfField, const Foam::fvMesh
             mesh.time().timeName(),
             mesh,
             Foam::IOobject::NO_READ,
-            Foam::IOobject::AUTO_WRITE
+            Foam::IOobject::AUTO_WRITE,
+            Foam::IOobject::NO_REGISTER
         ),
         mesh,
-        Foam::dimensionedScalar(Foam::dimless, Foam::Zero)
+        Foam::dimensionedScalar(dimensions, Foam::Zero)
     );
+    foamField.setOriented(oriented);
     // split storage: internalVector() is nInternalFaces; primitiveFieldRef() is the same size
     detail::copyImpl(surfField.internalVector(), foamField.primitiveFieldRef());
 
@@ -220,7 +231,8 @@ void write(const fvcc::SurfaceField<NeoN::Vec3>& surfField, const Foam::fvMesh& 
             mesh.time().timeName(),
             mesh,
             Foam::IOobject::NO_READ,
-            Foam::IOobject::AUTO_WRITE
+            Foam::IOobject::AUTO_WRITE,
+            Foam::IOobject::NO_REGISTER
         ),
         mesh,
         Foam::dimensionedVector(Foam::dimless, Foam::Zero)

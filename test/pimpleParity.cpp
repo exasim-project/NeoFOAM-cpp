@@ -208,6 +208,8 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
     fvcc::GaussGreenGrad gradOp(rt.exec, rt.nfMesh);
 
     auto& phi = nf::constructAndRegister(vectorCollection, rt, ofPhi, false);
+    nf::keepOldTimes(U);
+    nf::keepOldTimes(phi);
 
     auto surfInterpol = fvcc::SurfaceInterpolation<NeoN::scalar>(
         rt.exec,
@@ -231,11 +233,17 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
         return {mi, mf};
     };
 
+    const auto ddtSchemeU = nf::ddtScheme(rt, U);
+    NF_ASSERT(
+        ddtSchemeU == fvcc::DdtScheme::BDF1 || ddtSchemeU == fvcc::DdtScheme::BDF2,
+        "neoPimpleFoam: only Euler/backward ddt schemes are supported; use neoSimpleFoam "
+        "for steady cases"
+    );
+
     // --- Time loop (verbatim mirror of neoPimpleFoam.cpp lines 137-291) ---
     while (runTime.loop())
     {
-        fvcc::rotateOldTimes(U);
-        fvcc::rotateOldTimes(phi);
+        nf::rotateOldTimes(rt);
 
         auto [maxCoNum, meanCoNum] = fvcc::computeCoNum(phi, rt.dt);
         nf::syncRunTimes(runTime, rt, maxCoNum);
@@ -255,11 +263,6 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
                 rt
             );
 
-            const auto ddtScheme = UEqn.ddtScheme();
-            NF_ASSERT(
-                ddtScheme != fvcc::DdtScheme::None,
-                "neoPimpleFoam: steadyState ddt unsupported in v1 (BDF1/BDF2 only)"
-            );
 
             UEqn.setFinalIter(finalIter);
             UEqn.relax(); // pimpleFoam/UEqn.H: UEqn.relax()
@@ -285,7 +288,7 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
                 nnfvcc::SurfaceField<NeoN::scalar> rAU = surfInterpol.interpolate(crAU);
                 rAU.name = "rAUf";
 
-                auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtScheme);
+                auto phiHbyA = nf::flux(hByA) + rAU * fvcc::ddtFluxCorr(U, phi, rt.dt, ddtSchemeU);
 
                 while (piso.correctNonOrthogonal())
                 {
@@ -297,10 +300,11 @@ TEST_CASE("neoPimpleFoam converges to OpenFOAM pimpleFoam on the cavity", "[pimp
 
                     pEqn.setFinalIter(finalIter);
 
-                    if (ofP.needReference() && pRefCell >= 0)
-                    {
-                        pEqn.setReference(pRefCell, pRefValue);
-                    }
+                    // as neoPimpleFoam: updateFaceVelocity reconstructs phi from this system
+                    pEqn.keepFaceFluxCorrection(true);
+
+                    // no-op when pRefCell is -1 (no reference needed, or not on this rank)
+                    pEqn.setReference(pRefCell, pRefValue);
 
                     auto statsP = pEqn.solve();
                     if (!havePRes)

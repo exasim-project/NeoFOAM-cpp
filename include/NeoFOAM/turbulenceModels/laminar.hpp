@@ -47,12 +47,6 @@ public:
     /** @brief Recompute gradU in place at the given velocity. */
     void updateGradU(const nnfvcc::VolumeField<NeoN::Vec3>& U) override;
 
-    /** @brief No-op: laminar model has no time-dependent fields. */
-    void rotateOldTimes() override {}
-
-    /** @brief No-op: laminar model owns no fields to write. */
-    void write(MeshAdapter&) const override {}
-
 private:
 
     NeoN::Executor exec_;

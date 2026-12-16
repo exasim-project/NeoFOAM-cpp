@@ -287,10 +287,7 @@ TEST_CASE("PDE finalIter selects field-Final solver subdict", "[pimpleControl][f
             nfP,
             rt
         );
-        if (ofp.needReference() && pRefCell >= 0)
-        {
-            pEqn.setReference(static_cast<NeoN::localIdx>(pRefCell), pRefValue);
-        }
+        pEqn.setReference(pRefCell, pRefValue);
         pEqn.setFinalIter(finalIter);
         auto stats = pEqn.solve();
         return stats.entries[0].numIter;
@@ -431,10 +428,7 @@ TEST_CASE("neoPimpleFoam closed-domain setReference pin", "[pimpleControl][setre
             nfP,
             rt
         );
-        if (ofp.needReference() && pRefCell >= 0)
-        {
-            pEqn.setReference(static_cast<NeoN::localIdx>(pRefCell), pRefValue);
-        }
+        pEqn.setReference(pRefCell, pRefValue);
 
         auto stats = pEqn.solve();
 
