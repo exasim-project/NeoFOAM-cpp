@@ -4,6 +4,7 @@
 #include "NeoFOAM/auxiliary/prevIter.hpp"
 
 #include "NeoN/core/database/fieldCollection.hpp"
+#include "NeoN/core/database/oldTimeCollection.hpp"
 #include "NeoN/core/error.hpp"
 #include "NeoN/core/vector/vector.hpp"
 #include "NeoN/dsl/solver.hpp"
@@ -19,7 +20,10 @@ namespace
 {
 
 /** @brief Store the previous iteration of @p fieldDoc's field if it holds a FieldType with a
- * field relaxation factor; returns whether the field is a FieldType. */
+ * field relaxation factor; returns whether the field is a FieldType.
+ *
+ * A factor for either iteration counts: relax(field, rt, true) reads <field>Final without
+ * falling back to <field>, so a case with only `pFinal` still needs the snapshot. */
 template<typename FieldType>
 bool storeIfType(fvcc::VectorDocument& fieldDoc, const NeoN::Dictionary& fvSolution)
 {
@@ -28,7 +32,8 @@ bool storeIfType(fvcc::VectorDocument& fieldDoc, const NeoN::Dictionary& fvSolut
         return false;
     }
     const auto& field = fieldDoc.field<FieldType>();
-    if (lookupFieldRelaxation(fvSolution, field.name, false).has_value())
+    if (lookupFieldRelaxation(fvSolution, field.name, false).has_value()
+        || lookupFieldRelaxation(fvSolution, field.name, true).has_value())
     {
         fieldDoc.doc().insert(prevIterKey, NeoN::dsl::fieldRelaxationSnapshot(field));
     }
@@ -65,8 +70,19 @@ void storePrevIterFields(RunTime& rt)
     auto& collection = fvcc::VectorCollection::instance(rt.db, "VectorCollection");
     const auto keys = collection.find([](const NeoN::Document&) { return true; });
 
+    // The old-time fields (U_0, U_0_0, ...) live in the same collection but are never
+    // field-relaxed, so a `default` field factor must not snapshot them. Their collection exists
+    // once a field has an old time; looking it up does not create it.
+    const auto oldTimeName = collection.name() + "_oldTime";
+    const fvcc::OldTimeCollection* oldTimes =
+        rt.db.contains(oldTimeName) ? &fvcc::OldTimeCollection::instance(collection) : nullptr;
+
     for (const auto& key : keys)
     {
+        if (oldTimes != nullptr && !oldTimes->findPreviousTime(key).empty())
+        {
+            continue;
+        }
         auto& fieldDoc = collection.fieldDoc(key);
         if (!storeIfType<fvcc::VolumeField<NeoN::scalar>>(fieldDoc, rt.fvSolutionDict))
         {

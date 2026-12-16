@@ -547,6 +547,40 @@ TEST_CASE("PressureVelocityCoupling")
         REQUIRE_THAT(nfP, EqualsInternal(ofp, ApproxScalar {1e-10}));
     }
 
+    SECTION("storePrevIterFields snapshots a Final-only factor on " + execName)
+    {
+        // fields { pFinal 1; } only: relax(p, rt, true) reads pFinal, so the snapshot is needed
+        auto& relaxationFactors = rt.fvSolutionDict.subDict("relaxationFactors");
+        relaxationFactors.insert("fields", NeoN::Dictionary {{"pFinal", NeoN::scalar(1.0)}});
+        REQUIRE_FALSE(
+            NeoFOAM::lookupFieldRelaxation(rt.fvSolutionDict, "p", /*finalIter=*/false).has_value()
+        );
+
+        NeoFOAM::storePrevIterFields(rt);
+        REQUIRE(vectorCollection.fieldDoc(nfP.key).doc().contains(NeoFOAM::prevIterKey));
+
+        auto before = nfP.internalVector().copyToHost();
+        NeoFOAM::relax(nfP, rt, /*finalIter=*/true);
+        auto after = nfP.internalVector().copyToHost();
+        for (NeoN::localIdx i = 0; i < before.view().size(); ++i)
+        {
+            REQUIRE(after.view()[i] == before.view()[i]);
+        }
+    }
+
+    SECTION("storePrevIterFields skips the old-time fields on " + execName)
+    {
+        // fields { default 0.5; } matches every name, U_0 included, but old times are never
+        // field-relaxed
+        auto& relaxationFactors = rt.fvSolutionDict.subDict("relaxationFactors");
+        relaxationFactors.insert("fields", NeoN::Dictionary {{"default", NeoN::scalar(0.5)}});
+        NeoFOAM::storePrevIterFields(rt);
+
+        REQUIRE(vectorCollection.fieldDoc(nfP.key).doc().contains(NeoFOAM::prevIterKey));
+        REQUIRE(vectorCollection.fieldDoc(nfU.key).doc().contains(NeoFOAM::prevIterKey));
+        REQUIRE_FALSE(vectorCollection.fieldDoc(nfOldU.key).doc().contains(NeoFOAM::prevIterKey));
+    }
+
     SECTION("relaxationLookup" + execName)
     {
         // The equation relaxation factor lookup resolves U / UFinal from
