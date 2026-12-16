@@ -59,12 +59,18 @@
 \DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00055}00055\ }
 \DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00056}00056\ \textcolor{comment}{/*@brief\ writes\ a\ NeoN\ surface\ field\ back\ to\ disk\ using\ OF\ field\ file\ format.}}
 \DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00057}00057\ \textcolor{comment}{\ *\ Adapted\ to\ the\ split-\/storage\ SurfaceField\ (internalVector()\ is\ nInternalFaces\ only;}}
-\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00058}00058\ \textcolor{comment}{\ *\ boundary\ +\ processor\ faces\ live\ in\ boundaryData().value()).\ */}}
-\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00059}\mbox{\hyperlink{namespaceNeoFOAM_a83dd7a8c4cb9a0c13d825e8ca93d8587}{00059}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a0fdc041fbcfcb89b3d2f87395606b3c7}{write}}(\textcolor{keyword}{const}\ fvcc::SurfaceField<NeoN::scalar>\&\ surfField,\ \textcolor{keyword}{const}\ Foam::fvMesh\&\ mesh);}
-\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00060}00060\ }
-\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00061}00061\ \textcolor{comment}{/*@brief\ writes\ a\ NeoN\ surface\ field\ back\ to\ disk\ using\ OF\ field\ file\ format*/}}
-\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00062}\mbox{\hyperlink{namespaceNeoFOAM_a49741d30e00030f5926fb9d488f8661a}{00062}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a0fdc041fbcfcb89b3d2f87395606b3c7}{write}}(\textcolor{keyword}{const}\ fvcc::SurfaceField<NeoN::Vec3>\&\ surfField,\ \textcolor{keyword}{const}\ Foam::fvMesh\&\ mesh);}
-\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00063}00063\ }
-\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00064}00064\ \}\ \textcolor{comment}{//\ namespace\ Foam}}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00058}00058\ \textcolor{comment}{\ *\ boundary\ +\ processor\ faces\ live\ in\ boundaryData().value()).\ NeoN\ fields\ carry\ no}}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00059}00059\ \textcolor{comment}{\ *\ dimensions,\ so\ they\ are\ passed\ here;\ a\ face\ flux\ such\ as\ phi\ is\ also\ oriented.\ */}}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00060}\mbox{\hyperlink{namespaceNeoFOAM_a70b3e2064f38bf8f5da311ba1370b8d4}{00060}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a0fdc041fbcfcb89b3d2f87395606b3c7}{write}}(}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00061}00061\ \ \ \ \ \textcolor{keyword}{const}\ fvcc::SurfaceField<NeoN::scalar>\&\ surfField,}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00062}00062\ \ \ \ \ \textcolor{keyword}{const}\ Foam::fvMesh\&\ mesh,}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00063}00063\ \ \ \ \ \textcolor{keyword}{const}\ Foam::dimensionSet\&\ dimensions\ =\ Foam::dimless,}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00064}00064\ \ \ \ \ \textcolor{keywordtype}{bool}\ oriented\ =\ \textcolor{keyword}{false}}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00065}00065\ );}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00067}00067\ \textcolor{comment}{/*@brief\ writes\ a\ NeoN\ surface\ field\ back\ to\ disk\ using\ OF\ field\ file\ format*/}}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00068}\mbox{\hyperlink{namespaceNeoFOAM_a49741d30e00030f5926fb9d488f8661a}{00068}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a0fdc041fbcfcb89b3d2f87395606b3c7}{write}}(\textcolor{keyword}{const}\ fvcc::SurfaceField<NeoN::Vec3>\&\ surfField,\ \textcolor{keyword}{const}\ Foam::fvMesh\&\ mesh);}
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{writers_8hpp_source_l00070}00070\ \}\ \textcolor{comment}{//\ namespace\ Foam}}
 
 \end{DoxyCode}

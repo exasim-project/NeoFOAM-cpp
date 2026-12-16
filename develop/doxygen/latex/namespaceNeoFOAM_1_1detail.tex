@@ -21,6 +21,8 @@ using \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_af8297b606cbfe29daecce2edc35b6
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
+void \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_a322bac4a69bb8d61ffb92da8a5ead4ac}{store\+Writer}} (const std\+::string \&field\+Name, const void \texorpdfstring{$\ast$}{*}field, const Foam\+::fv\+Mesh \&mesh, std\+::function$<$ void()$>$ write\+Field)
+\item 
 Neo\+N\+::scalar \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_a2f0eec60b1c730f1f28d6bf8bd1fbf0f}{token\+As\+Scalar}} (Neo\+N\+::\+Token\+List \&token\+List, std\+::size\+\_\+t idx)
 \begin{DoxyCompactList}\small\item\em Promote a single Token\+List entry to a Neo\+N\+::scalar regardless of whether Open\+FOAM\textquotesingle{}s lexer classified it as a SCALAR (double) or a LABEL (int). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{structNeoFOAM_1_1detail_1_1PatchNormal}{Patch\+Normal}} \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_a53f3814af050089e9e1102903162706b}{mean\+Unit\+Normal}} (const Foam\+::fv\+Patch \&patch)
@@ -57,7 +59,7 @@ using \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_af8297b606cbfe29daecce2edc35b6
 
 
 
-Definition at line \mbox{\hyperlink{pde_8hpp_source_l00046}{46}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
+Definition at line \mbox{\hyperlink{pde_8hpp_source_l00047}{47}} of file \mbox{\hyperlink{pde_8hpp_source}{pde.\+hpp}}.
 
 
 
@@ -134,6 +136,16 @@ Definition at line \mbox{\hyperlink{readers_8hpp_source_l00142}{142}} of file \m
 
 
 Definition at line \mbox{\hyperlink{readers_8hpp_source_l00073}{73}} of file \mbox{\hyperlink{readers_8hpp_source}{readers.\+hpp}}.
+
+\Hypertarget{namespaceNeoFOAM_1_1detail_a322bac4a69bb8d61ffb92da8a5ead4ac}\index{NeoFOAM::detail@{NeoFOAM::detail}!storeWriter@{storeWriter}}
+\index{storeWriter@{storeWriter}!NeoFOAM::detail@{NeoFOAM::detail}}
+\doxysubsubsection{\texorpdfstring{storeWriter()}{storeWriter()}}
+{\footnotesize\ttfamily \label{namespaceNeoFOAM_1_1detail_a322bac4a69bb8d61ffb92da8a5ead4ac} 
+void Neo\+FOAM\+::detail\+::store\+Writer (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{field\+Name}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{field}{, }\item[{const Foam\+::fv\+Mesh \&}]{mesh}{, }\item[{std\+::function$<$ void()$>$}]{write\+Field}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{autoWrite_8hpp_source_l00084}{84}} of file \mbox{\hyperlink{autoWrite_8hpp_source}{auto\+Write.\+hpp}}.
 
 \Hypertarget{namespaceNeoFOAM_1_1detail_a2f0eec60b1c730f1f28d6bf8bd1fbf0f}\index{NeoFOAM::detail@{NeoFOAM::detail}!tokenAsScalar@{tokenAsScalar}}
 \index{tokenAsScalar@{tokenAsScalar}!NeoFOAM::detail@{NeoFOAM::detail}}

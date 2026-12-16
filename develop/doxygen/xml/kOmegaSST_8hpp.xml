@@ -38,7 +38,7 @@
         <childnode refid="10" relation="include">
         </childnode>
       </node>
-      <node id="47">
+      <node id="48">
         <label>NeoFOAM/compatibility/fvSchemes.hpp</label>
         <link refid="fvSchemes_8hpp"/>
         <childnode refid="22" relation="include">
@@ -47,9 +47,9 @@
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
@@ -60,42 +60,42 @@
         <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="49">
+      <node id="50">
         <label>NeoFOAM/compatibility/fvSolution.hpp</label>
         <link refid="fvSolution_8hpp"/>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
         <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="45">
+      <node id="46">
         <label>NeoFOAM/datastructures/databaseWrapper.hpp</label>
         <link refid="databaseWrapper_8hpp"/>
-        <childnode refid="40" relation="include">
+        <childnode refid="41" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
       </node>
-      <node id="43">
+      <node id="44">
         <label>NeoFOAM/datastructures/meshAdapter.hpp</label>
         <link refid="meshAdapter_8hpp"/>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
       </node>
       <node id="21">
@@ -125,9 +125,9 @@
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
         <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
@@ -143,21 +143,23 @@
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
         <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="39" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="40" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
         </childnode>
       </node>
-      <node id="39">
+      <node id="40">
         <label>NeoFOAM/datastructures/runTime.hpp</label>
         <link refid="runTime_8hpp"/>
-        <childnode refid="40" relation="include">
+        <childnode refid="41" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
@@ -167,19 +169,27 @@
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
         <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
         </childnode>
         <childnode refid="42" relation="include">
         </childnode>
         <childnode refid="43" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -213,10 +223,10 @@
         </childnode>
         <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="52" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
       </node>
-      <node id="52">
+      <node id="53">
         <label>NeoFOAM/turbulenceModels/turbulenceModel.hpp</label>
         <link refid="turbulenceModel_8hpp"/>
         <childnode refid="11" relation="include">
@@ -225,16 +235,16 @@
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="53" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
+        <childnode refid="40" relation="include">
         </childnode>
       </node>
-      <node id="40">
+      <node id="41">
         <label>NeoN/core/database/database.hpp</label>
       </node>
       <node id="11">
@@ -270,10 +280,10 @@
       <node id="15">
         <label>NeoN/core/primitives/vec3.hpp</label>
       </node>
-      <node id="53">
+      <node id="54">
         <label>NeoN/core/runtimeSelectionFactory.hpp</label>
       </node>
-      <node id="48">
+      <node id="49">
         <label>NeoN/core/tokenList.hpp</label>
       </node>
       <node id="7">
@@ -283,18 +293,21 @@
         <label>NeoN/core/view.hpp</label>
       </node>
       <node id="25">
-        <label>NeoN/dsl/expression.hpp</label>
+        <label>NeoN/dsl/equation.hpp</label>
       </node>
       <node id="26">
-        <label>NeoN/dsl/optimizer.hpp</label>
+        <label>NeoN/dsl/expression.hpp</label>
       </node>
       <node id="27">
-        <label>NeoN/dsl/solver.hpp</label>
+        <label>NeoN/dsl/optimizer.hpp</label>
       </node>
       <node id="28">
-        <label>NeoN/dsl/spatialOperator.hpp</label>
+        <label>NeoN/dsl/solver.hpp</label>
       </node>
       <node id="29">
+        <label>NeoN/dsl/spatialOperator.hpp</label>
+      </node>
+      <node id="30">
         <label>NeoN/finiteVolume/cellCentred/boundary/boundaryContext.hpp</label>
       </node>
       <node id="16">
@@ -306,7 +319,7 @@
       <node id="17">
         <label>NeoN/finiteVolume/cellCentred/interpolation/surfaceInterpolation.hpp</label>
       </node>
-      <node id="30">
+      <node id="31">
         <label>NeoN/finiteVolume/cellCentred/operators/ddtOperator.hpp</label>
       </node>
       <node id="18">
@@ -318,52 +331,52 @@
       <node id="9">
         <label>NeoN/finiteVolume/cellCentred/stencil/geometryScheme.hpp</label>
       </node>
-      <node id="31">
+      <node id="32">
         <label>NeoN/linearAlgebra/linearSystem.hpp</label>
       </node>
-      <node id="32">
+      <node id="33">
         <label>NeoN/linearAlgebra/meshIterationStrategies.hpp</label>
       </node>
-      <node id="33">
+      <node id="34">
         <label>NeoN/linearAlgebra/solver.hpp</label>
       </node>
-      <node id="34">
+      <node id="35">
         <label>NeoN/linearAlgebra/utilities.hpp</label>
       </node>
       <node id="20">
         <label>NeoN/mesh/unstructured/unstructuredMesh.hpp</label>
       </node>
-      <node id="35">
+      <node id="36">
         <label>algorithm</label>
       </node>
-      <node id="36">
+      <node id="37">
         <label>cmath</label>
       </node>
-      <node id="37">
+      <node id="38">
         <label>functional</label>
       </node>
-      <node id="41">
+      <node id="42">
         <label>fvMesh.H</label>
       </node>
-      <node id="42">
+      <node id="43">
         <label>map</label>
       </node>
-      <node id="44">
+      <node id="45">
         <label>memory</label>
       </node>
       <node id="10">
         <label>optional</label>
       </node>
-      <node id="46">
+      <node id="47">
         <label>regIOobject.H</label>
       </node>
-      <node id="50">
+      <node id="51">
         <label>stdexcept</label>
       </node>
-      <node id="38">
+      <node id="39">
         <label>string</label>
       </node>
-      <node id="51">
+      <node id="52">
         <label>vector</label>
       </node>
     </incdepgraph>
@@ -590,22 +603,18 @@
 <codeline lineno="299" refid="classNeoFOAM_1_1KOmegaSSTModel_1adff9d9cf49cc663230517be883740a88" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nnfvcc::VolumeField&lt;NeoN::Tensor&gt;&amp;<sp/><ref refid="classNeoFOAM_1_1KOmegaSSTModel_1adff9d9cf49cc663230517be883740a88" kindref="member">gradU</ref>()<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="301" refid="classNeoFOAM_1_1KOmegaSSTModel_1adb3cd890de1c275d9a83926f2e99788b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1KOmegaSSTModel_1adb3cd890de1c275d9a83926f2e99788b" kindref="member">updateGradU</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nnfvcc::VolumeField&lt;Vec3&gt;&amp;<sp/>U)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="302"><highlight class="normal"></highlight></codeline>
-<codeline lineno="304" refid="classNeoFOAM_1_1KOmegaSSTModel_1ac017de6008e41c7ae741f5b22c3283d3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1KOmegaSSTModel_1ac017de6008e41c7ae741f5b22c3283d3" kindref="member">write</ref>(<ref refid="classNeoFOAM_1_1MeshAdapter" kindref="compound">MeshAdapter</ref>&amp;<sp/>mesh)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="305"><highlight class="normal"></highlight></codeline>
-<codeline lineno="307" refid="classNeoFOAM_1_1KOmegaSSTModel_1a8ed36f464c90ef237eb1ce45d39d20da" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1KOmegaSSTModel_1a8ed36f464c90ef237eb1ce45d39d20da" kindref="member">rotateOldTimes</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="308"><highlight class="normal"></highlight></codeline>
-<codeline lineno="309"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="310"><highlight class="normal"></highlight></codeline>
-<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nnfvcc::VolumeField&lt;scalar&gt;&amp;<sp/>nu_;</highlight></codeline>
-<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;scalar&gt;<sp/>wallDist_;</highlight></codeline>
-<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;scalar&gt;*<sp/>k_<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;scalar&gt;*<sp/>omega_<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;scalar&gt;*<sp/>nut_<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1KOmegaSST" kindref="compound">KOmegaSST</ref><sp/>model_;</highlight></codeline>
-<codeline lineno="317"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="318"><highlight class="normal"></highlight></codeline>
-<codeline lineno="319"><highlight class="normal"></highlight></codeline>
-<codeline lineno="320"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="303"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="304"><highlight class="normal"></highlight></codeline>
+<codeline lineno="305"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nnfvcc::VolumeField&lt;scalar&gt;&amp;<sp/>nu_;</highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;scalar&gt;<sp/>wallDist_;</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;scalar&gt;*<sp/>k_<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;scalar&gt;*<sp/>omega_<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;scalar&gt;*<sp/>nut_<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classNeoFOAM_1_1KOmegaSST" kindref="compound">KOmegaSST</ref><sp/>model_;</highlight></codeline>
+<codeline lineno="311"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"></highlight></codeline>
+<codeline lineno="313"><highlight class="normal"></highlight></codeline>
+<codeline lineno="314"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/turbulenceModels/kOmegaSST.hpp"/>
   </compounddef>

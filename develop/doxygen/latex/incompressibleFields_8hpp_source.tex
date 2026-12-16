@@ -1,0 +1,43 @@
+\doxysection{incompressible\+Fields.\+hpp}
+\hypertarget{incompressibleFields_8hpp_source}{}\label{incompressibleFields_8hpp_source}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp}}
+\mbox{\hyperlink{incompressibleFields_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00001}00001\ \textcolor{comment}{//\ SPDX-\/License-\/Identifier:\ GPL-\/3.0-\/or-\/later}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2026\ NeoFOAM\ authors}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00003}00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/scalar.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/vec3.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}NeoN/finiteVolume/cellCentred/fields/surfaceField.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{runTime_8hpp}{NeoFOAM/datastructures/runTime.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00014}00014\ \textcolor{preprocessor}{\#include\ "{}volFields.H"{}}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00015}00015\ \textcolor{preprocessor}{\#include\ "{}surfaceFields.H"{}}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00017}00017\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM}{NeoFOAM}}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00018}00018\ \{}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00027}\mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields}{00027}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields}{IncompressibleFields}}}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00028}00028\ \{}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00029}\mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields_a17ec8b040727fdc88110fe98d63889cf}{00029}}\ \ \ \ \ NeoN::finiteVolume::cellCentred::VolumeField<NeoN::scalar>\&\ \mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields_a17ec8b040727fdc88110fe98d63889cf}{p}};}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00030}\mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields_a33e5ea799ae76285d6cdad03d0300ffc}{00030}}\ \ \ \ \ NeoN::finiteVolume::cellCentred::SurfaceField<NeoN::scalar>\&\ \mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields_a33e5ea799ae76285d6cdad03d0300ffc}{phi}};}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00031}\mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields_a8e6e79ef3e4d53f79531e41a2a645363}{00031}}\ \ \ \ \ NeoN::finiteVolume::cellCentred::VolumeField<NeoN::Vec3>\&\ \mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields_a8e6e79ef3e4d53f79531e41a2a645363}{U}};}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00032}00032\ \};}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00043}\mbox{\hyperlink{namespaceNeoFOAM_a7650e3bef60dd5ed75b5c7812218fa46}{00043}}\ \mbox{\hyperlink{structNeoFOAM_1_1IncompressibleFields}{IncompressibleFields}}\ \mbox{\hyperlink{namespaceNeoFOAM_a7650e3bef60dd5ed75b5c7812218fa46}{createIncompressibleFields}}(}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00044}00044\ \ \ \ \ \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ rt,}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00045}00045\ \ \ \ \ \textcolor{keyword}{const}\ Foam::volScalarField\&\ ofP,}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00046}00046\ \ \ \ \ \textcolor{keyword}{const}\ Foam::volVectorField\&\ ofU,}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00047}00047\ \ \ \ \ \textcolor{keyword}{const}\ Foam::surfaceScalarField\&\ ofPhi}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00048}00048\ );}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00054}00054\ NeoN::finiteVolume::cellCentred::SurfaceField<NeoN::scalar>}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00055}\mbox{\hyperlink{namespaceNeoFOAM_ad2523cd69c0d41744a174c7feb96e702}{00055}}\ \mbox{\hyperlink{namespaceNeoFOAM_ad2523cd69c0d41744a174c7feb96e702}{createUniformSurfaceField}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ rt,\ \textcolor{keyword}{const}\ std::string\&\ name,\ NeoN::scalar\ value);}
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{incompressibleFields_8hpp_source_l00057}00057\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM}}
+
+\end{DoxyCode}

@@ -36,6 +36,10 @@
       </node>
     </incdepgraph>
     <invincdepgraph>
+      <node id="5">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp</label>
+        <link refid="autoWrite_8hpp"/>
+      </node>
       <node id="1">
         <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/convert.hpp</label>
         <link refid="convert_8hpp"/>
@@ -59,6 +63,8 @@
       <node id="4">
         <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/writers.hpp</label>
         <link refid="writers_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
       </node>
     </invincdepgraph>
     <innernamespace refid="namespaceNeoFOAM">NeoFOAM</innernamespace>

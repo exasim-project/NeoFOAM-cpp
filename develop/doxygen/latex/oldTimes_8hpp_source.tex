@@ -1,0 +1,33 @@
+\doxysection{old\+Times.\+hpp}
+\hypertarget{oldTimes_8hpp_source}{}\label{oldTimes_8hpp_source}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/oldTimes.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/oldTimes.hpp}}
+\mbox{\hyperlink{oldTimes_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00001}00001\ \textcolor{comment}{//\ SPDX-\/License-\/Identifier:\ GPL-\/3.0-\/or-\/later}}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2026\ NeoFOAM\ authors}}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00003}00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/database/fieldCollection.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{runTime_8hpp}{NeoFOAM/datastructures/runTime.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00011}00011\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM}{NeoFOAM}}}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00012}00012\ \{}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00015}\mbox{\hyperlink{namespaceNeoFOAM_a24baeeb0076c9a0c37d5c61dcd9c11fd}{00015}}\ \textcolor{keyword}{inline}\ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespaceNeoFOAM_a24baeeb0076c9a0c37d5c61dcd9c11fd}{keepOldTimesKey}}\ =\ \textcolor{stringliteral}{"{}keepOldTimes"{}};}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00027}00027\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ FieldType>}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00028}\mbox{\hyperlink{namespaceNeoFOAM_a0201b64c22cb3fc9e4e6bc530023f426}{00028}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a0201b64c22cb3fc9e4e6bc530023f426}{keepOldTimes}}(FieldType\&\ field)}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00029}00029\ \{}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00030}00030\ \ \ \ \ \textcolor{keyword}{auto}\&\ collection\ =\ NeoN::finiteVolume::cellCentred::VectorCollection::instance(field);}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00031}00031\ \ \ \ \ collection.fieldDoc(field.key).doc().insert(\mbox{\hyperlink{namespaceNeoFOAM_a24baeeb0076c9a0c37d5c61dcd9c11fd}{keepOldTimesKey}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00032}00032\ \}}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00041}\mbox{\hyperlink{namespaceNeoFOAM_a4c6d20cf441ad4039864344b329396c8}{00041}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a4c6d20cf441ad4039864344b329396c8}{rotateOldTimes}}(NeoN::finiteVolume::cellCentred::VectorCollection\&\ collection);}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00044}\mbox{\hyperlink{namespaceNeoFOAM_a7b158bb5e416ccea8bfe90150b100247}{00044}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a4c6d20cf441ad4039864344b329396c8}{rotateOldTimes}}(\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ rt);}
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{oldTimes_8hpp_source_l00046}00046\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM}}
+
+\end{DoxyCode}

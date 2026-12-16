@@ -31,11 +31,7 @@ const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hp
 const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::\+Tensor $>$ \& \mbox{\hyperlink{classNeoFOAM_1_1KOmegaSSTModel_adff9d9cf49cc663230517be883740a88}{gradU}} () const override
 \begin{DoxyCompactList}\small\item\em Velocity gradient tensor (updated each \doxylink{classNeoFOAM_1_1KOmegaSSTModel_ab2f3809b0456fa9b51de6941d4272cfa}{correct()}). \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classNeoFOAM_1_1KOmegaSSTModel_adb3cd890de1c275d9a83926f2e99788b}{update\+GradU}} (const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&U) override
-\begin{DoxyCompactList}\small\item\em Recompute gradU in place at the given velocity. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classNeoFOAM_1_1KOmegaSSTModel_ac017de6008e41c7ae741f5b22c3283d3}{write}} (\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&mesh) const override
-\begin{DoxyCompactList}\small\item\em Write k, omega and nut fields to disk. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classNeoFOAM_1_1KOmegaSSTModel_a8ed36f464c90ef237eb1ce45d39d20da}{rotate\+Old\+Times}} () override
-\begin{DoxyCompactList}\small\item\em Rotate k, omega and nut old-\/time levels for BDF2. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Recompute gradU in place at the given velocity. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Static Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
@@ -134,16 +130,6 @@ const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hp
 
 Cell-\/centred turbulent viscosity. 
 
-\Hypertarget{classNeoFOAM_1_1KOmegaSSTModel_a8ed36f464c90ef237eb1ce45d39d20da}\index{NeoFOAM::KOmegaSSTModel@{NeoFOAM::KOmegaSSTModel}!rotateOldTimes@{rotateOldTimes}}
-\index{rotateOldTimes@{rotateOldTimes}!NeoFOAM::KOmegaSSTModel@{NeoFOAM::KOmegaSSTModel}}
-\doxysubsubsection{\texorpdfstring{rotateOldTimes()}{rotateOldTimes()}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1KOmegaSSTModel_a8ed36f464c90ef237eb1ce45d39d20da} 
-void Neo\+FOAM\+::\+KOmega\+SSTModel\+::rotate\+Old\+Times (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}}
-
-
-
-Rotate k, omega and nut old-\/time levels for BDF2. 
-
 \Hypertarget{classNeoFOAM_1_1KOmegaSSTModel_ab15c351750e09115bf6db7b621adc7be}\index{NeoFOAM::KOmegaSSTModel@{NeoFOAM::KOmegaSSTModel}!schema@{schema}}
 \index{schema@{schema}!NeoFOAM::KOmegaSSTModel@{NeoFOAM::KOmegaSSTModel}}
 \doxysubsubsection{\texorpdfstring{schema()}{schema()}}
@@ -173,16 +159,6 @@ void Neo\+FOAM\+::\+KOmega\+SSTModel\+::validate (\begin{DoxyParamCaption}\item[
 
 
 Initialise nut and diffusivities from the on-\/disk k/omega. 
-
-\Hypertarget{classNeoFOAM_1_1KOmegaSSTModel_ac017de6008e41c7ae741f5b22c3283d3}\index{NeoFOAM::KOmegaSSTModel@{NeoFOAM::KOmegaSSTModel}!write@{write}}
-\index{write@{write}!NeoFOAM::KOmegaSSTModel@{NeoFOAM::KOmegaSSTModel}}
-\doxysubsubsection{\texorpdfstring{write()}{write()}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1KOmegaSSTModel_ac017de6008e41c7ae741f5b22c3283d3} 
-void Neo\+FOAM\+::\+KOmega\+SSTModel\+::write (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&}]{mesh}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}}
-
-
-
-Write k, omega and nut fields to disk. 
 
 
 

@@ -33,11 +33,7 @@ virtual const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \& \mbox{\hyperl
 virtual const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::\+Tensor $>$ \& \mbox{\hyperlink{classNeoFOAM_1_1TurbulenceModel_aef72cb4809fc873b080a0d4ae3f00d4b}{gradU}} () const =0
 \begin{DoxyCompactList}\small\item\em Velocity gradient tensor updated each \doxylink{classNeoFOAM_1_1TurbulenceModel_abadc7ca738620793708e34a467610289}{correct()} call. \end{DoxyCompactList}\item 
 virtual void \mbox{\hyperlink{classNeoFOAM_1_1TurbulenceModel_ac20133231a12abcd1199bd00d8d72a89}{update\+GradU}} (const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::\+Vec3 $>$ \&U)=0
-\begin{DoxyCompactList}\small\item\em Recompute the model-\/owned gradU in place at the given velocity. \end{DoxyCompactList}\item 
-virtual void \mbox{\hyperlink{classNeoFOAM_1_1TurbulenceModel_a6af2db926d7eb7d289a1afc6b8df18e9}{rotate\+Old\+Times}} ()=0
-\begin{DoxyCompactList}\small\item\em Rotate time-\/dependent fields for BDF2 time advancement. \end{DoxyCompactList}\item 
-virtual void \mbox{\hyperlink{classNeoFOAM_1_1TurbulenceModel_a732733c4179c9ae7a361ce73ccb408ec}{write}} (\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&mesh) const =0
-\begin{DoxyCompactList}\small\item\em Write model-\/owned fields (nu\+Tilda, nut, …) to disk. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Recompute the model-\/owned gradU in place at the given velocity. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Static Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
@@ -50,9 +46,9 @@ static std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classNeoFOAM_1_1TurbulenceMode
 \doxysubsection{Detailed Description}
 Abstract base for \doxylink{namespaceNeoFOAM}{Neo\+FOAM} turbulence models with runtime selection. 
 
-Concrete models register via {\ttfamily Turbulence\+Model\+::\+Register\texorpdfstring{$<$}{<}Derived\texorpdfstring{$>$}{>}} and are instantiated by name through {\ttfamily Turbulence\+Model\+::create(rt, nu)}, which reads the model name from constant/turbulence\+Properties. Models own all transport scalars (nu\+Tilda, nut, …) and map their own solver subdicts in their constructors. 
+Concrete models register via {\ttfamily Turbulence\+Model\+::\+Register\texorpdfstring{$<$}{<}Derived\texorpdfstring{$>$}{>}} and are instantiated by name through {\ttfamily Turbulence\+Model\+::create(rt, nu)}, which reads the model name from constant/turbulence\+Properties. Models own all transport scalars (nu\+Tilda, nut, …) and map their own solver subdicts in their constructors. Transported fields with a time derivative are registered in the \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time}\textquotesingle{}s "{}\+Vector\+Collection"{} and marked with \doxylink{namespaceNeoFOAM_a0201b64c22cb3fc9e4e6bc530023f426}{keep\+Old\+Times()}, so the solver\textquotesingle{}s rotate\+Old\+Times(rt) rotates them together with U and phi. Models built from a \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time} register their output fields (k, epsilon, omega, nu\+Tilda, nut) with \doxylink{namespaceNeoFOAM_a50c170b2903900fa3e011bd56e195d79}{auto\+Write()}, so {\ttfamily run\+Time.\+write()} writes them. 
 
-Definition at line \mbox{\hyperlink{turbulenceModel_8hpp_source_l00027}{27}} of file \mbox{\hyperlink{turbulenceModel_8hpp_source}{turbulence\+Model.\+hpp}}.
+Definition at line \mbox{\hyperlink{turbulenceModel_8hpp_source_l00031}{31}} of file \mbox{\hyperlink{turbulenceModel_8hpp_source}{turbulence\+Model.\+hpp}}.
 
 
 
@@ -112,7 +108,7 @@ Seed internal transport scalars from disk-\/read \doxylink{namespaceNeoN}{NeoN} 
 
 Optional hook; the default is a no-\/op. Override to initialise model-\/owned fields (e.\+g. nu\+Tilda) from values already loaded from disk by the caller. 
 
-Definition at line \mbox{\hyperlink{turbulenceModel_8hpp_source_l00057}{57}} of file \mbox{\hyperlink{turbulenceModel_8hpp_source}{turbulence\+Model.\+hpp}}.
+Definition at line \mbox{\hyperlink{turbulenceModel_8hpp_source_l00061}{61}} of file \mbox{\hyperlink{turbulenceModel_8hpp_source}{turbulence\+Model.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1TurbulenceModel_a057e4bc3c9f6c0776fa975c519434f95}\index{NeoFOAM::TurbulenceModel@{NeoFOAM::TurbulenceModel}!name@{name}}
 \index{name@{name}!NeoFOAM::TurbulenceModel@{NeoFOAM::TurbulenceModel}}
@@ -122,7 +118,7 @@ std\+::string Neo\+FOAM\+::\+Turbulence\+Model\+::name (\begin{DoxyParamCaption}
 
 
 
-Definition at line \mbox{\hyperlink{turbulenceModel_8hpp_source_l00039}{39}} of file \mbox{\hyperlink{turbulenceModel_8hpp_source}{turbulence\+Model.\+hpp}}.
+Definition at line \mbox{\hyperlink{turbulenceModel_8hpp_source_l00043}{43}} of file \mbox{\hyperlink{turbulenceModel_8hpp_source}{turbulence\+Model.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1TurbulenceModel_a39bed7c59f3724ff70fcf9ce3001d343}\index{NeoFOAM::TurbulenceModel@{NeoFOAM::TurbulenceModel}!nuEff@{nuEff}}
 \index{nuEff@{nuEff}!NeoFOAM::TurbulenceModel@{NeoFOAM::TurbulenceModel}}
@@ -144,16 +140,6 @@ virtual const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \& Neo\+FOAM\+::
 
 Cell-\/centred turbulent viscosity for the explicit viscous\+Stress term. 
 
-\Hypertarget{classNeoFOAM_1_1TurbulenceModel_a6af2db926d7eb7d289a1afc6b8df18e9}\index{NeoFOAM::TurbulenceModel@{NeoFOAM::TurbulenceModel}!rotateOldTimes@{rotateOldTimes}}
-\index{rotateOldTimes@{rotateOldTimes}!NeoFOAM::TurbulenceModel@{NeoFOAM::TurbulenceModel}}
-\doxysubsubsection{\texorpdfstring{rotateOldTimes()}{rotateOldTimes()}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1TurbulenceModel_a6af2db926d7eb7d289a1afc6b8df18e9} 
-virtual void Neo\+FOAM\+::\+Turbulence\+Model\+::rotate\+Old\+Times (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
-
-
-
-Rotate time-\/dependent fields for BDF2 time advancement. 
-
 \Hypertarget{classNeoFOAM_1_1TurbulenceModel_ac20133231a12abcd1199bd00d8d72a89}\index{NeoFOAM::TurbulenceModel@{NeoFOAM::TurbulenceModel}!updateGradU@{updateGradU}}
 \index{updateGradU@{updateGradU}!NeoFOAM::TurbulenceModel@{NeoFOAM::TurbulenceModel}}
 \doxysubsubsection{\texorpdfstring{updateGradU()}{updateGradU()}}
@@ -173,16 +159,6 @@ virtual void Neo\+FOAM\+::\+Turbulence\+Model\+::validate (\begin{DoxyParamCapti
 
 
 Seed gradU and nut before the time loop. 
-
-\Hypertarget{classNeoFOAM_1_1TurbulenceModel_a732733c4179c9ae7a361ce73ccb408ec}\index{NeoFOAM::TurbulenceModel@{NeoFOAM::TurbulenceModel}!write@{write}}
-\index{write@{write}!NeoFOAM::TurbulenceModel@{NeoFOAM::TurbulenceModel}}
-\doxysubsubsection{\texorpdfstring{write()}{write()}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1TurbulenceModel_a732733c4179c9ae7a361ce73ccb408ec} 
-virtual void Neo\+FOAM\+::\+Turbulence\+Model\+::write (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&}]{mesh}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
-
-
-
-Write model-\/owned fields (nu\+Tilda, nut, …) to disk. 
 
 
 
