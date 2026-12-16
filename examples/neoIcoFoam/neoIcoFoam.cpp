@@ -133,11 +133,6 @@ int main(int argc, char* argv[])
                         dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA)
                     );
 
-                    // updateFaceVelocity reconstructs phi from this pressure system; keep the
-                    // non-orthogonal faceFluxCorrection so the reconstruction can add it back.
-                    // TODO 5 find a more suitable spot
-                    pEqn.keepFaceFluxCorrection(true);
-
                     // no-op when pRefCell is -1 (no reference needed, or not on this rank)
                     pEqn.setReference(pRefCell, pRefValue);
 

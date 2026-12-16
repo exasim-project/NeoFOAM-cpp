@@ -38,10 +38,6 @@
         // p and rt are bound by pSolver.solve, as for UEqn
         nf::PDE<NeoN::scalar> pEqn(dsl::imp::laplacian(rAU, p) == dsl::exp::div(phiHbyA));
 
-        // Required so updateFaceVelocity can subtract the non-orthogonal
-        // faceFluxCorrection and keep phi consistent with the corrected snGrad.
-        pEqn.keepFaceFluxCorrection(true);
-
         // no-op when pRefCell is -1 (no reference needed, or not on this rank)
         pEqn.setReference(pRefCell, pRefValue);
 

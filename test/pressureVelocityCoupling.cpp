@@ -856,6 +856,46 @@ TEST_CASE("PressureVelocityCoupling")
         REQUIRE(pEqn.linearSystem().keepFaceFluxCorrection());
     }
 
+    SECTION("keepFaceFluxCorrection follows OpenFOAM's fluxRequired")
+    {
+        auto& solverDict = rt.fvSolutionDict.subDict("solvers");
+        solverDict.subDict("p") = nf::mapFvSolution(solverDict.subDict("p"));
+
+        auto forAUf =
+            NeoFOAM::randDimField<Foam::surfaceScalarField>(mesh, {0, 0, 1, 0, 0}, "rAUf");
+        auto nfrAUf = NeoFOAM::constructFrom(rt.exec, rt.nfMesh, forAUf);
+
+        auto pSolver = nf::Solver(nfP, rt);
+
+        // the linear system is cached in rt per field, so start from a known state
+        nf::PDE<NeoN::scalar> pEqnOff(dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi));
+        pEqnOff.keepFaceFluxCorrection(false);
+        pSolver.assemble(pEqnOff);
+        REQUIRE_FALSE(pEqnOff.linearSystem().keepFaceFluxCorrection());
+
+        // as a solver's createFields: no keepFaceFluxCorrection call, p is flux-required
+        rt.mesh.setFluxRequired(nfP.name);
+        nf::PDE<NeoN::scalar> pEqn(dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi));
+        pSolver.assemble(pEqn);
+        REQUIRE(pEqn.linearSystem().keepFaceFluxCorrection());
+
+        // a PDE constructed with its field binds the same way (reset the cached system first)
+        pEqnOff.keepFaceFluxCorrection(false);
+        REQUIRE_FALSE(pEqnOff.linearSystem().keepFaceFluxCorrection());
+        nf::PDE<NeoN::scalar> pEqnBound(
+            dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi),
+            nfP,
+            rt
+        );
+        REQUIRE(pEqnBound.linearSystem().keepFaceFluxCorrection());
+
+        // an explicit keepFaceFluxCorrection still overrides the flag
+        nf::PDE<NeoN::scalar> pEqnOverride(dsl::imp::laplacian(nfrAUf, nfP) - dsl::exp::div(nfPhi));
+        pEqnOverride.keepFaceFluxCorrection(false);
+        pSolver.assemble(pEqnOverride);
+        REQUIRE_FALSE(pEqnOverride.linearSystem().keepFaceFluxCorrection());
+    }
+
     SECTION("assemble pEqn")
     {
         REQUIRE_THAT(nfPhi, EqualsInternal(ofPhi, ApproxScalar(epsilon)));

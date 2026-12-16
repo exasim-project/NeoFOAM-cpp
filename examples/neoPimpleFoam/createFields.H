@@ -47,3 +47,6 @@ auto tnu = laminarTransport.nu();
 Foam::label pRefCell = 0;
 Foam::scalar pRefValue = 0.0;
 NeoFOAM::setRefCell(ofP, mesh.solutionDict().subDict("PIMPLE"), pRefCell, pRefValue);
+// p carries a flux (OpenFOAM setFluxRequired): its pressure system keeps the non-orthogonal
+// faceFluxCorrection, which updateFaceVelocity adds back when it reconstructs phi
+mesh.setFluxRequired(ofP.name());

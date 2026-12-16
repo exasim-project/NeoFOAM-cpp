@@ -149,8 +149,9 @@ nnfvcc::VolumeField<scalar> consistentRAtU(
  *
  * pEqn.flux() includes both the orthogonal matrix-coefficient flux and the non-orthogonal
  * face flux correction stashed in the linear system. Without the correction div(phi) != 0
- * on non-orthogonal meshes. Requires an assembled pressure system with
- * keepFaceFluxCorrection(true).
+ * on non-orthogonal meshes. Requires an assembled pressure system that kept the correction:
+ * p flux-required (mesh.setFluxRequired(p.name()), as OpenFOAM) or
+ * keepFaceFluxCorrection(true). Aborts otherwise.
  */
 void updateFaceVelocity(
     const nnfvcc::SurfaceField<scalar>& predictedPhi,

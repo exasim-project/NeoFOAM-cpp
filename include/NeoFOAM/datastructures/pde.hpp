@@ -96,46 +96,14 @@ public:
     using LinearSystem = NeoN::la::LinearSystem<MatrixValueType, ValueType>;
 
     PDE(dsl::Expression<ValueType> expr, VolumeField& psi, RunTime& runTime)
-        : psi_(&psi)
-        , expr_(expr)
-        , runTime_(&runTime)
-        , ls_(&readOrCreate<LinearSystem>(
-              runTime,
-              "linearSystem" + psi.name,
-              // FIXME find a proper place
-              [&psi, &runTime]()
-              {
-                  if (NeoFOAM::solverSettings(runTime.fvSolutionDict.subDict("solvers"), psi.name)
-                          .template get<std::string>("assemblyStrategy", "face-based")
-                      == "cell-based")
-                  {
-                      auto cellIterator = std::make_shared<NeoN::la::CellBasedIterator>();
-                      return NeoN::la::createEmptyLinearSystem<MatrixValueType, ValueType>(
-                          psi.mesh(),
-                          cellIterator
-                      );
-                  }
-                  else
-                  {
-                      return NeoN::la::createEmptyLinearSystem<MatrixValueType, ValueType>(psi.mesh(
-                      ));
-                  }
-              }
-          ))
+        : psi_(nullptr)
+        , expr_(std::move(expr))
+        , runTime_(nullptr)
+        , ls_(nullptr)
     {
-        // TODO run NeoN expr_ = NeoN::dsl::optimize(expr); if optimize is set in fvSolution
-        // NOTE OpenFOAM tokenizes a switch like 'optimize true;' as a word, so it is stored
-        // as a std::string in the NeoN dictionary; reading it as bool throws bad_any_cast.
-        auto optimize =
-            NeoFOAM::solverSettings(runTime_->fvSolutionDict.subDict("solvers"), psi_->name)
-                .template get<std::string>("optimize", "false");
-        if (optimize == "true" || optimize == "yes" || optimize == "on" || optimize == "1")
-        {
-            expr_ = NeoN::dsl::optimize(expr_);
-        };
-
-        expr_.read(NeoFOAM::expandSchemeDefaults(runTime_->fvSchemesDict, expr_, psi_->name));
-    };
+        // the same binding as an expression-only PDE gets from its first assemble or solve
+        initIfNeeded(psi, runTime);
+    }
 
     /** @brief Construct from expression only; field and RunTime are injected on first
      *  assemble(psi, rt) or solveWith(...) call via Solver. */
@@ -240,10 +208,12 @@ public:
     /** @brief Keep the non-orthogonal face flux correction of the assembled system.
      *
      * Required when the flux is reconstructed from this system (updateFaceVelocity), as
-     * OpenFOAM's fvMatrix::flux() adds faceFluxCorrectionPtr_. Can be called before the
-     * first solve of an expression-only PDE: the flag is applied to the linear system once
-     * it is bound. The linear system is cached in the RunTime per field, so the flag also
-     * stays set for later PDEs of the same field.
+     * OpenFOAM's fvMatrix::flux() adds faceFluxCorrectionPtr_. By default the system keeps it
+     * when the field is flux-required, as in OpenFOAM: mesh.setFluxRequired(p.name()) in the
+     * solver's createFields, or a fluxRequired entry in fvSchemes. Calling this overrides that
+     * default. Can be called before the first solve of an expression-only PDE: the flag is
+     * applied to the linear system once it is bound. The linear system is cached in the
+     * RunTime per field, so the flag also stays set for later PDEs of the same field.
      */
     void keepFaceFluxCorrection(bool keep = true)
     {
@@ -822,9 +792,15 @@ private:
                 }
             }
         );
+        // as OpenFOAM's laplacian keeps faceFluxCorrectionPtr_ when mesh.fluxRequired(psi): set
+        // by setFluxRequired in createFields or a fluxRequired entry of fvSchemes
         if (keepFaceFluxCorrection_)
         {
             ls_->keepFaceFluxCorrection(*keepFaceFluxCorrection_);
+        }
+        else if (rt.mesh.fluxRequired(psi.name))
+        {
+            ls_->keepFaceFluxCorrection(true);
         }
     }
 
@@ -877,7 +853,8 @@ private:
     // Set once this PDE has assembled ls_ (assemble or solve); see assembleIfNeeded()
     bool assembled_ = false;
     bool needReference_ = false;
-    // Set by keepFaceFluxCorrection(); applied to ls_ when it is bound (empty: leave ls_ as is)
+    // Set by keepFaceFluxCorrection(); applied to ls_ when it is bound (empty: keep it when
+    // psi is flux-required, else leave ls_ as is)
     std::optional<bool> keepFaceFluxCorrection_ {};
     std::optional<NeoN::localIdx> pRefCell_;
     NeoN::scalar pRefValue_ = 0.0;

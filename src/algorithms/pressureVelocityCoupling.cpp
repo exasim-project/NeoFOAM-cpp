@@ -529,6 +529,14 @@ void updateFaceVelocity(
         views(mesh.faceOwners(), mesh.faceNeighbors(), p.internalVector());
 
     const auto& ls = expr.linearSystem();
+    // without the kept correction phi would silently miss it on non-orthogonal meshes
+    NF_ASSERT(
+        ls.keepFaceFluxCorrection(),
+        "updateFaceVelocity: the system of " << p.name
+                                             << " drops the faceFluxCorrection; call "
+                                                "mesh.setFluxRequired(\""
+                                             << p.name << "\") as OpenFOAM's createFields"
+    );
     const auto rowPtrs = ls.matrix().sparsity()->rowOffs().view();
     const auto neiOffs = ls.faceToMatrixAddress()->neighbourOffset().view();
     const auto ownOffs = ls.faceToMatrixAddress()->ownerOffset().view();
