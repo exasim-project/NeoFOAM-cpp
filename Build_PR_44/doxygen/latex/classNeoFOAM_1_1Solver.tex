@@ -18,6 +18,8 @@ Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1Solver_ac9fb3f3
 \begin{DoxyCompactList}\small\item\em Assemble and solve {\ttfamily pde} using the cached solver. \end{DoxyCompactList}\item 
 Neo\+N\+::la\+::\+Solver\+Stats \mbox{\hyperlink{classNeoFOAM_1_1Solver_a87eb53fbec90b0a7353071be63386f2d}{solve}} (PDEType \&pde, dsl\+::\+Spatial\+Operator$<$ Value\+Type $>$ \&\&rhs)
 \begin{DoxyCompactList}\small\item\em Assemble and solve {\ttfamily pde} with an additional explicit RHS term. \end{DoxyCompactList}\item 
+PDEType \& \mbox{\hyperlink{classNeoFOAM_1_1Solver_aa334524459552294e4d7b0d1d292d371}{bind}} (PDEType \&pde)
+\begin{DoxyCompactList}\small\item\em Bind {\ttfamily pde} to this solver\textquotesingle{}s field and \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time} without assembling it. \end{DoxyCompactList}\item 
 Linear\+System\+Type \& \mbox{\hyperlink{classNeoFOAM_1_1Solver_a7a7ea1bc3bdbe2616189eaaca665b22f}{assemble}} (PDEType \&pde)
 \begin{DoxyCompactList}\small\item\em Assemble the linear system of {\ttfamily pde} without solving. \end{DoxyCompactList}\item 
 Linear\+System\+Type \& \mbox{\hyperlink{classNeoFOAM_1_1Solver_ac1b779d09de38cf1d2beff2f4ea2436b}{assemble\+And\+Relax}} (PDEType \&pde)
@@ -33,14 +35,16 @@ Usage\+:
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\textcolor{keyword}{auto}\ uSolver\ =\ nf::Solver(U,\ rt);\ \ \ \textcolor{comment}{//\ once\ before\ the\ time\ loop}}
 \DoxyCodeLine{\textcolor{comment}{//\ inside\ the\ loop:}}
-\DoxyCodeLine{nf::PDE<NeoN::Vec3>\ UEqn(dsl::imp::ddt(U)\ +\ ...);}
-\DoxyCodeLine{uSolver.solve(UEqn,\ -\/1.0\ *\ dsl::exp::grad(p));\ \ \ \textcolor{comment}{//\ momentum\ predictor}}
-\DoxyCodeLine{uSolver.assemble(UEqn);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ or\ explicit\ assembly\ only}}
+\DoxyCodeLine{nf::PDE<NeoN::Vec3>\ UEqn(dsl::imp::ddt(U)\ +\ ...\ ==\ -\/1.0\ *\ dsl::exp::grad(p));}
+\DoxyCodeLine{uSolver.solve(UEqn);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ momentum\ predictor}}
+\DoxyCodeLine{\textcolor{keyword}{auto}\ [rAU,\ HbyA]\ =\ nf::computeRAUandHByA(UEqn,\ uSolver);\ \ \textcolor{comment}{//\ assembles\ if\ not\ solved}}
 
 \end{DoxyCode}
- 
 
-Definition at line \mbox{\hyperlink{solver_8hpp_source_l00037}{37}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
+
+The first solve, assemble or bind binds an expression-\/only \doxylink{classNeoFOAM_1_1PDE}{PDE} to the solver\textquotesingle{}s field and \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time}; a \doxylink{classNeoFOAM_1_1PDE}{PDE} bound to another field is rejected. 
+
+Definition at line \mbox{\hyperlink{solver_8hpp_source_l00040}{40}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
 
 
 
@@ -60,7 +64,7 @@ Construct and cache the \doxylink{namespaceNeoN}{NeoN} solver for {\ttfamily fie
 
 
 
-Definition at line \mbox{\hyperlink{solver_8hpp_source_l00046}{46}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
+Definition at line \mbox{\hyperlink{solver_8hpp_source_l00049}{49}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
 
 
 
@@ -80,7 +84,7 @@ Assemble the linear system of {\ttfamily pde} without solving.
 
 
 
-Definition at line \mbox{\hyperlink{solver_8hpp_source_l00062}{62}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
+Definition at line \mbox{\hyperlink{solver_8hpp_source_l00072}{72}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1Solver_ac1b779d09de38cf1d2beff2f4ea2436b}\index{NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$}!assembleAndRelax@{assembleAndRelax}}
 \index{assembleAndRelax@{assembleAndRelax}!NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -92,6 +96,21 @@ Linear\+System\+Type \& \mbox{\hyperlink{classNeoFOAM_1_1Solver}{Neo\+FOAM\+::\+
 
 
 Assemble and apply equation relaxation without solving. 
+
+
+
+Definition at line \mbox{\hyperlink{solver_8hpp_source_l00075}{75}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1Solver_aa334524459552294e4d7b0d1d292d371}\index{NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$}!bind@{bind}}
+\index{bind@{bind}!NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1Solver_aa334524459552294e4d7b0d1d292d371} 
+template$<$typename Value\+Type, typename Matrix\+Value\+Type = Neo\+N\+::scalar, typename Index\+Type = Neo\+N\+::local\+Idx$>$ \\
+PDEType \& \mbox{\hyperlink{classNeoFOAM_1_1Solver}{Neo\+FOAM\+::\+Solver}}$<$ Value\+Type, Matrix\+Value\+Type, Index\+Type $>$\+::bind (\begin{DoxyParamCaption}\item[{PDEType \&}]{pde}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind {\ttfamily pde} to this solver\textquotesingle{}s field and \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time} without assembling it. 
 
 
 
@@ -110,7 +129,7 @@ Assemble and solve {\ttfamily pde} using the cached solver.
 
 
 
-Definition at line \mbox{\hyperlink{solver_8hpp_source_l00053}{53}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
+Definition at line \mbox{\hyperlink{solver_8hpp_source_l00056}{56}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1Solver_a87eb53fbec90b0a7353071be63386f2d}\index{NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$}!solve@{solve}}
 \index{solve@{solve}!NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$@{NeoFOAM::Solver$<$ ValueType, MatrixValueType, IndexType $>$}}
@@ -125,7 +144,7 @@ Assemble and solve {\ttfamily pde} with an additional explicit RHS term.
 
 
 
-Definition at line \mbox{\hyperlink{solver_8hpp_source_l00056}{56}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
+Definition at line \mbox{\hyperlink{solver_8hpp_source_l00059}{59}} of file \mbox{\hyperlink{solver_8hpp_source}{solver.\+hpp}}.
 
 
 

@@ -12,6 +12,7 @@
     <includes local="yes">volFields.H</includes>
     <includes local="yes">surfaceFields.H</includes>
     <includes refid="convert_8hpp" local="yes">NeoFOAM/auxiliary/convert.hpp</includes>
+    <includedby refid="autoWrite_8hpp" local="yes">/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp</includedby>
     <incdepgraph>
       <node id="11">
         <label>NeoFOAM/auxiliary/convert.hpp</label>
@@ -86,6 +87,18 @@
         <label>volFields.H</label>
       </node>
     </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp</label>
+        <link refid="autoWrite_8hpp"/>
+      </node>
+      <node id="1">
+        <label>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/writers.hpp</label>
+        <link refid="writers_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
     <innernamespace refid="namespaceNeoFOAM">NeoFOAM</innernamespace>
     <innernamespace refid="namespaceNeoFOAM_1_1detail">NeoFOAM::detail</innernamespace>
     <briefdescription>
@@ -150,13 +163,19 @@
 <codeline lineno="55"><highlight class="normal"></highlight></codeline>
 <codeline lineno="56"><highlight class="normal"></highlight><highlight class="comment">/*@brief<sp/>writes<sp/>a<sp/>NeoN<sp/>surface<sp/>field<sp/>back<sp/>to<sp/>disk<sp/>using<sp/>OF<sp/>field<sp/>file<sp/>format.</highlight></codeline>
 <codeline lineno="57"><highlight class="comment"><sp/>*<sp/>Adapted<sp/>to<sp/>the<sp/>split-storage<sp/>SurfaceField<sp/>(internalVector()<sp/>is<sp/>nInternalFaces<sp/>only;</highlight></codeline>
-<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>boundary<sp/>+<sp/>processor<sp/>faces<sp/>live<sp/>in<sp/>boundaryData().value()).<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="59" refid="namespaceNeoFOAM_1a83dd7a8c4cb9a0c13d825e8ca93d8587" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1a0fdc041fbcfcb89b3d2f87395606b3c7" kindref="member">write</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>fvcc::SurfaceField&lt;NeoN::scalar&gt;&amp;<sp/>surfField,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::fvMesh&amp;<sp/>mesh);</highlight></codeline>
-<codeline lineno="60"><highlight class="normal"></highlight></codeline>
-<codeline lineno="61"><highlight class="normal"></highlight><highlight class="comment">/*@brief<sp/>writes<sp/>a<sp/>NeoN<sp/>surface<sp/>field<sp/>back<sp/>to<sp/>disk<sp/>using<sp/>OF<sp/>field<sp/>file<sp/>format*/</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="62" refid="namespaceNeoFOAM_1a49741d30e00030f5926fb9d488f8661a" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1a0fdc041fbcfcb89b3d2f87395606b3c7" kindref="member">write</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>fvcc::SurfaceField&lt;NeoN::Vec3&gt;&amp;<sp/>surfField,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::fvMesh&amp;<sp/>mesh);</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"></highlight></codeline>
-<codeline lineno="64"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Foam</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>boundary<sp/>+<sp/>processor<sp/>faces<sp/>live<sp/>in<sp/>boundaryData().value()).<sp/>NeoN<sp/>fields<sp/>carry<sp/>no</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*<sp/>dimensions,<sp/>so<sp/>they<sp/>are<sp/>passed<sp/>here;<sp/>a<sp/>face<sp/>flux<sp/>such<sp/>as<sp/>phi<sp/>is<sp/>also<sp/>oriented.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60" refid="namespaceNeoFOAM_1a70b3e2064f38bf8f5da311ba1370b8d4" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1a0fdc041fbcfcb89b3d2f87395606b3c7" kindref="member">write</ref>(</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>fvcc::SurfaceField&lt;NeoN::scalar&gt;&amp;<sp/>surfField,</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::fvMesh&amp;<sp/>mesh,</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::dimensionSet&amp;<sp/>dimensions<sp/>=<sp/>Foam::dimless,</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>oriented<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal">);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight><highlight class="comment">/*@brief<sp/>writes<sp/>a<sp/>NeoN<sp/>surface<sp/>field<sp/>back<sp/>to<sp/>disk<sp/>using<sp/>OF<sp/>field<sp/>file<sp/>format*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68" refid="namespaceNeoFOAM_1a49741d30e00030f5926fb9d488f8661a" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespaceNeoFOAM_1a0fdc041fbcfcb89b3d2f87395606b3c7" kindref="member">write</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>fvcc::SurfaceField&lt;NeoN::Vec3&gt;&amp;<sp/>surfField,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Foam::fvMesh&amp;<sp/>mesh);</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Foam</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/writers.hpp"/>
   </compounddef>

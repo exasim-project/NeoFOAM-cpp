@@ -4,7 +4,7 @@
     <compoundname>laminar.hpp</compoundname>
     <includes refid="turbulenceModel_8hpp" local="yes">NeoFOAM/turbulenceModels/turbulenceModel.hpp</includes>
     <incdepgraph>
-      <node id="23">
+      <node id="25">
         <label>NeoFOAM/compatibility/fvSchemes.hpp</label>
         <link refid="fvSchemes_8hpp"/>
         <childnode refid="11" relation="include">
@@ -13,39 +13,39 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="23">
         <label>NeoFOAM/datastructures/databaseWrapper.hpp</label>
         <link refid="databaseWrapper_8hpp"/>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
       </node>
-      <node id="18">
+      <node id="20">
         <label>NeoFOAM/datastructures/meshAdapter.hpp</label>
         <link refid="meshAdapter_8hpp"/>
-        <childnode refid="19" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="16" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
       <node id="9">
@@ -61,6 +61,10 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
         <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
@@ -71,9 +75,13 @@
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -124,10 +132,10 @@
       <node id="6">
         <label>NeoN/core/runtimeSelectionFactory.hpp</label>
       </node>
-      <node id="24">
+      <node id="26">
         <label>NeoN/core/tokenList.hpp</label>
       </node>
-      <node id="25">
+      <node id="27">
         <label>NeoN/dsl/expression.hpp</label>
       </node>
       <node id="7">
@@ -137,24 +145,30 @@
         <label>NeoN/finiteVolume/cellCentred/fields/volumeField.hpp</label>
       </node>
       <node id="14">
-        <label>NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp</label>
+        <label>NeoN/finiteVolume/cellCentred/interpolation/surfaceInterpolation.hpp</label>
       </node>
       <node id="15">
-        <label>NeoN/mesh/unstructured/unstructuredMesh.hpp</label>
-      </node>
-      <node id="19">
-        <label>functional</label>
+        <label>NeoN/finiteVolume/cellCentred/operators/ddtOperator.hpp</label>
       </node>
       <node id="16">
-        <label>fvMesh.H</label>
+        <label>NeoN/finiteVolume/cellCentred/operators/gradOperator.hpp</label>
       </node>
       <node id="17">
+        <label>NeoN/mesh/unstructured/unstructuredMesh.hpp</label>
+      </node>
+      <node id="21">
+        <label>functional</label>
+      </node>
+      <node id="18">
+        <label>fvMesh.H</label>
+      </node>
+      <node id="19">
         <label>map</label>
       </node>
-      <node id="20">
+      <node id="22">
         <label>memory</label>
       </node>
-      <node id="22">
+      <node id="24">
         <label>regIOobject.H</label>
       </node>
     </incdepgraph>
@@ -201,24 +215,20 @@
 <codeline lineno="46"><highlight class="normal"></highlight></codeline>
 <codeline lineno="48" refid="classNeoFOAM_1_1Laminar_1a52578a3fa7284a660438228da1975f97" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1Laminar_1a52578a3fa7284a660438228da1975f97" kindref="member">updateGradU</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nnfvcc::VolumeField&lt;NeoN::Vec3&gt;&amp;<sp/>U)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="49"><highlight class="normal"></highlight></codeline>
-<codeline lineno="51" refid="classNeoFOAM_1_1Laminar_1a995332ed6034abe073d56dcf2578d26e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1Laminar_1a995332ed6034abe073d56dcf2578d26e" kindref="member">rotateOldTimes</ref>()</highlight><highlight class="keyword"><sp/>override<sp/></highlight><highlight class="normal">{}</highlight></codeline>
-<codeline lineno="52"><highlight class="normal"></highlight></codeline>
-<codeline lineno="54" refid="classNeoFOAM_1_1Laminar_1a71a647bb466a1b82993b726ac2da302d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classNeoFOAM_1_1Laminar_1a71a647bb466a1b82993b726ac2da302d" kindref="member">write</ref>(<ref refid="classNeoFOAM_1_1MeshAdapter" kindref="compound">MeshAdapter</ref>&amp;)</highlight><highlight class="keyword"><sp/>const<sp/>override<sp/></highlight><highlight class="normal">{}</highlight></codeline>
-<codeline lineno="55"><highlight class="normal"></highlight></codeline>
-<codeline lineno="56"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="57"><highlight class="normal"></highlight></codeline>
-<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Executor<sp/>exec_;</highlight></codeline>
-<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::UnstructuredMesh&amp;<sp/>mesh_;</highlight></codeline>
-<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nnfvcc::VolumeField&lt;NeoN::scalar&gt;&amp;<sp/>nu_;</highlight></codeline>
-<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>gradSchemes-configured<sp/>tensor-gradient<sp/>operator,<sp/>shared<sp/>with<sp/>RunTime&apos;s<sp/>gradScheme<sp/>cache</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;nnfvcc::GradOperatorFactory&lt;NeoN::Vec3&gt;&gt;<sp/>gradUOp_;</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;NeoN::Tensor&gt;<sp/>gradU_;</highlight></codeline>
-<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::SurfaceField&lt;NeoN::scalar&gt;<sp/>nuEff_;</highlight></codeline>
-<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;NeoN::scalar&gt;<sp/>nut_;</highlight></codeline>
-<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::SurfaceInterpolation&lt;NeoN::scalar&gt;<sp/>surfInterp_;</highlight></codeline>
-<codeline lineno="67"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="68"><highlight class="normal"></highlight></codeline>
-<codeline lineno="69"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>NeoN::Executor<sp/>exec_;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>NeoN::UnstructuredMesh&amp;<sp/>mesh_;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nnfvcc::VolumeField&lt;NeoN::scalar&gt;&amp;<sp/>nu_;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>gradSchemes-configured<sp/>tensor-gradient<sp/>operator,<sp/>shared<sp/>with<sp/>RunTime&apos;s<sp/>gradScheme<sp/>cache</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>std::shared_ptr&lt;nnfvcc::GradOperatorFactory&lt;NeoN::Vec3&gt;&gt;<sp/>gradUOp_;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;NeoN::Tensor&gt;<sp/>gradU_;</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::SurfaceField&lt;NeoN::scalar&gt;<sp/>nuEff_;</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::VolumeField&lt;NeoN::scalar&gt;<sp/>nut_;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/>nnfvcc::SurfaceInterpolation&lt;NeoN::scalar&gt;<sp/>surfInterp_;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>NeoFOAM</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/turbulenceModels/laminar.hpp"/>
   </compounddef>

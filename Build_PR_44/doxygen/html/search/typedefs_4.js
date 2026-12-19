@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['residualmap_0',['ResidualMap',['../namespaceNeoFOAM.html#ac29fa0e27622dcb0c44a8a2bb7a6d33b',1,'NeoFOAM']]]
+  ['pdesolver_0',['PDESolver',['../namespaceNeoFOAM.html#ac6c705c531174e3db7514bee80618ae1',1,'NeoFOAM']]]
 ];

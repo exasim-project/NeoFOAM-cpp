@@ -4,6 +4,7 @@
 {\ttfamily \#include "{}Neo\+N/core/primitives/label.\+hpp"{}}\newline
 {\ttfamily \#include "{}Neo\+N/core/primitives/scalar.\+hpp"{}}\newline
 {\ttfamily \#include "{}Neo\+N/core/primitives/vec3.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/core/vector/vector.\+hpp"{}}\newline
 {\ttfamily \#include $<$type\+\_\+traits$>$}\newline
 \doxysubsubsection*{Namespaces}
 \begin{DoxyCompactItemize}
@@ -13,5 +14,7 @@ namespace \mbox{\hyperlink{namespaceNeoFOAM}{Neo\+FOAM}}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
+{\footnotesize template$<$typename Linear\+System\+Type, typename Volume\+Field\+Type$>$ }\\Neo\+N\+::label \mbox{\hyperlink{namespaceNeoFOAM_a6d8fbf666999e55fa9309fe39923712b}{Neo\+FOAM\+::apply\+Velocity\+Damping}} (Linear\+System\+Type \&ls, const Volume\+Field\+Type \&U, Neo\+N\+::scalar UMax, Neo\+N\+::scalar c, const Neo\+N\+::\+Vector$<$ Neo\+N\+::local\+Idx $>$ \&cells)
+\begin{DoxyCompactList}\small\item\em Port of Open\+FOAM\textquotesingle{}s fv\+::velocity\+Damping\+Constraint (fv\+Options). \end{DoxyCompactList}\item 
 {\footnotesize template$<$typename Linear\+System\+Type, typename Volume\+Field\+Type$>$ }\\Neo\+N\+::label \mbox{\hyperlink{namespaceNeoFOAM_aca8e5369391e08afdc881d14e3309957}{Neo\+FOAM\+::apply\+Velocity\+Damping}} (Linear\+System\+Type \&ls, const Volume\+Field\+Type \&U, Neo\+N\+::scalar UMax, Neo\+N\+::scalar c=1.\+0)
-\begin{DoxyCompactList}\small\item\em Port of Open\+FOAM\textquotesingle{}s fv\+::velocity\+Damping\+Constraint (fv\+Options). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em apply\+Velocity\+Damping on all cells, as for {\ttfamily selection\+Mode all}. \end{DoxyCompactList}\end{DoxyCompactItemize}

@@ -25,18 +25,22 @@ struct \mbox{\hyperlink{structNeoFOAM_1_1SpalartAllmarasDDES_1_1Coefficients}{Co
 \item 
 \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_aede00b7d4e4000554fe8818cea9aa091}{Spalart\+Allmaras\+DDES}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&nu)
 \begin{DoxyCompactList}\small\item\em Factory constructor — reads all turbulence infrastructure from \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time}. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a6815d845eec277bb568ef90ab66fecb1}{Spalart\+Allmaras\+DDES}} (const Neo\+N\+::\+Executor \&exec, \mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&mesh, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&nu)
+\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_aedf70d05440c789166e31bdb47ce2018}{\texorpdfstring{$\sim$}{\string~}\+Spalart\+Allmaras\+DDES}} () override
+\begin{DoxyCompactList}\small\item\em Removes nut\textquotesingle{}s writer from the mesh, as nut is destroyed with the model. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_ac4bd47aad14676ca31b1e00a3874c7b2}{Spalart\+Allmaras\+DDES}} (const Neo\+N\+::\+Executor \&exec, \mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&mesh, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&nu, Neo\+N\+::\+Database \texorpdfstring{$\ast$}{*}field\+Db=nullptr)
 \begin{DoxyCompactList}\small\item\em Construct from an explicit \doxylink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter} (no Run\+Time/fv\+Solution access). \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_aeb3ae19e8acb36b656d547de8837c33f}{Spalart\+Allmaras\+DDES}} (const Neo\+N\+::\+Executor \&exec, const Neo\+N\+::\+Unstructured\+Mesh \&mesh, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&nu, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&wall\+Dist, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&near\+Wall\+Dist, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&delta)
+\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a782ac2b526381a64fffbadaa4678dd15}{Spalart\+Allmaras\+DDES}} (const Neo\+N\+::\+Executor \&exec, const Neo\+N\+::\+Unstructured\+Mesh \&mesh, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&nu, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&wall\+Dist, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&near\+Wall\+Dist, const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&delta, Neo\+N\+::\+Database \texorpdfstring{$\ast$}{*}field\+Db=nullptr)
 \begin{DoxyCompactList}\small\item\em Backward-\/compatible constructor for callers that supply prebuilt \doxylink{namespaceNeoN}{NeoN} fields. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a3c0ce97c52d3cc20099747f4728acda0}{validate}} (const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&U, nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&nu\+Tilda, nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_acee656603eee86c991995030845fc555}{nut}})
+void \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a3c0ce97c52d3cc20099747f4728acda0}{validate}} (const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&U, nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a5101d15bba08825b50efcc0179d7a4e0}{nu\+Tilda}}, nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_acee656603eee86c991995030845fc555}{nut}})
 \begin{DoxyCompactList}\small\item\em Initialise nut from the current nu\+Tilda. Call once at setup. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a17ab835e02aad16cbe7ddd1d7cf05f4c}{correct}} (const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&U, nnfvcc\+::\+Surface\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&phi, nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&nu\+Tilda, nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_acee656603eee86c991995030845fc555}{nut}}, \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
+void \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a17ab835e02aad16cbe7ddd1d7cf05f4c}{correct}} (const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&U, nnfvcc\+::\+Surface\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&phi, nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a5101d15bba08825b50efcc0179d7a4e0}{nu\+Tilda}}, nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&\mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_acee656603eee86c991995030845fc555}{nut}}, \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
 \begin{DoxyCompactList}\small\item\em Full turbulence update\+: compute sources, solve nu\+Tilda \doxylink{classNeoFOAM_1_1PDE}{PDE}, update nut. \end{DoxyCompactList}\item 
 nnfvcc\+::\+Surface\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \& \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a2e91793073c08869c9e7be21fb86dcc0}{nu\+Eff}} () override
 \begin{DoxyCompactList}\small\item\em Effective viscosity on faces\+: nu + nut (for momentum equation laplacian). \end{DoxyCompactList}\item 
 const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \& \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_acee656603eee86c991995030845fc555}{nut}} () const override
 \begin{DoxyCompactList}\small\item\em Turbulent viscosity (model-\/owned; seeded by \doxylink{classNeoFOAM_1_1SpalartAllmarasDDES_ac43050c3c177a80bad14cf5a56284c6c}{initialize()}). \end{DoxyCompactList}\item 
+const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \& \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a5101d15bba08825b50efcc0179d7a4e0}{nu\+Tilda}} () const
+\begin{DoxyCompactList}\small\item\em The transported SA variable (registered in the \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time}\textquotesingle{}s collection if given). \end{DoxyCompactList}\item 
 const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::\+Tensor $>$ \& \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a8f2b6292ee3033e967c70004d7dc1fa9}{gradU}} () const override
 \begin{DoxyCompactList}\small\item\em Velocity gradient tensor (updated each \doxylink{classNeoFOAM_1_1SpalartAllmarasDDES_a17ab835e02aad16cbe7ddd1d7cf05f4c}{correct()} call, for viscous\+Stress term). \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a316db482bfe204437861a82182f17c30}{update\+GradU}} (const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::\+Vec3 $>$ \&U) override
@@ -47,10 +51,8 @@ void \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_af5f4e186e51eec77994b0
 \item 
 void \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_ab3d3d7a530d66278cdb1acfb7f3075a5}{correct}} (const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&U, nnfvcc\+::\+Surface\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&phi, \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt) override
 \item 
-void \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_ad151a477a7928654ac8116f7865165d0}{rotate\+Old\+Times}} () override
-\item 
-void \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a7afbd70108d9b3f1086ce7ec5352fa37}{write}} (\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&mesh) const override
-\item 
+void \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_ae0ac969a6b3850abdfa50c542940bd34}{rotate\+Old\+Times}} ()
+\begin{DoxyCompactList}\small\item\em Rotate nu\+Tilda\textquotesingle{}s old times when it lives in the model-\/owned database. \end{DoxyCompactList}\item 
 Neo\+N\+::\+Vector$<$ Neo\+N\+::\+Symm\+Tensor $>$ \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_ac253c51b5267125370b87ac879bb96b9}{dev\+Rho\+Reff}} () const
 \begin{DoxyCompactList}\small\item\em Returns the deviatoric stress at all boundary faces as Vector$<$\+Symm\+Tensor$>$. \end{DoxyCompactList}\item 
 const \mbox{\hyperlink{structNeoFOAM_1_1SpalartAllmarasDDES_1_1Coefficients}{Coefficients}} \& \mbox{\hyperlink{classNeoFOAM_1_1SpalartAllmarasDDES_a9ae39524a1d6f531ef27edac5c92d8f3}{coeffs}} () const
@@ -106,21 +108,38 @@ Neo\+FOAM\+::\+Spalart\+Allmaras\+DDES\+::\+Spalart\+Allmaras\+DDES (\begin{Doxy
 
 Factory constructor — reads all turbulence infrastructure from \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time}. 
 
-Maps the nu\+Tilda solver subdict, then computes wall\+Dist/near\+Wall\+Dist/delta from the Open\+FOAM mesh and reads the initial nu\+Tilda/nut from the current time directory. \Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_a6815d845eec277bb568ef90ab66fecb1}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!SpalartAllmarasDDES@{SpalartAllmarasDDES}}
+Maps the nu\+Tilda solver subdict, then computes wall\+Dist/near\+Wall\+Dist/delta from the Open\+FOAM mesh and reads the initial nu\+Tilda/nut from the current time directory. nu\+Tilda and nut are registered with \doxylink{namespaceNeoFOAM_a50c170b2903900fa3e011bd56e195d79}{auto\+Write()}, so {\ttfamily run\+Time.\+write()} writes them. \Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_aedf70d05440c789166e31bdb47ce2018}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!````~SpalartAllmarasDDES@{\texorpdfstring{$\sim$}{\string~}SpalartAllmarasDDES}}
+\index{````~SpalartAllmarasDDES@{\texorpdfstring{$\sim$}{\string~}SpalartAllmarasDDES}!NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}SpalartAllmarasDDES()}{\string~SpalartAllmarasDDES()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1SpalartAllmarasDDES_aedf70d05440c789166e31bdb47ce2018} 
+Neo\+FOAM\+::\+Spalart\+Allmaras\+DDES\+::\texorpdfstring{$\sim$}{\string~}\+Spalart\+Allmaras\+DDES (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}}
+
+
+
+Removes nut\textquotesingle{}s writer from the mesh, as nut is destroyed with the model. 
+
+\Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_ac4bd47aad14676ca31b1e00a3874c7b2}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!SpalartAllmarasDDES@{SpalartAllmarasDDES}}
 \index{SpalartAllmarasDDES@{SpalartAllmarasDDES}!NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}}
 \doxysubsubsection{\texorpdfstring{SpalartAllmarasDDES()}{SpalartAllmarasDDES()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1SpalartAllmarasDDES_a6815d845eec277bb568ef90ab66fecb1} 
-Neo\+FOAM\+::\+Spalart\+Allmaras\+DDES\+::\+Spalart\+Allmaras\+DDES (\begin{DoxyParamCaption}\item[{const Neo\+N\+::\+Executor \&}]{exec}{, }\item[{\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&}]{mesh}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{nu}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1SpalartAllmarasDDES_ac4bd47aad14676ca31b1e00a3874c7b2} 
+Neo\+FOAM\+::\+Spalart\+Allmaras\+DDES\+::\+Spalart\+Allmaras\+DDES (\begin{DoxyParamCaption}\item[{const Neo\+N\+::\+Executor \&}]{exec}{, }\item[{\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&}]{mesh}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{nu}{, }\item[{Neo\+N\+::\+Database \texorpdfstring{$\ast$}{*}}]{field\+Db}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
 
 
 
 Construct from an explicit \doxylink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter} (no Run\+Time/fv\+Solution access). 
 
-Computes wall\+Dist, near\+Wall\+Dist, and delta internally from the mesh, and reads the initial nu\+Tilda/nut fields from the current time directory. \Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_aeb3ae19e8acb36b656d547de8837c33f}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!SpalartAllmarasDDES@{SpalartAllmarasDDES}}
+Computes wall\+Dist, near\+Wall\+Dist, and delta internally from the mesh, and reads the initial nu\+Tilda/nut fields from the current time directory.
+
+
+\begin{DoxyParams}{Parameters}
+{\em field\+Db} & Database whose "{}\+Vector\+Collection"{} nu\+Tilda is registered in, marked with \doxylink{namespaceNeoFOAM_a0201b64c22cb3fc9e4e6bc530023f426}{keep\+Old\+Times()} so rotate\+Old\+Times(rt) rotates it. nullptr\+: a model-\/owned database, rotated by \doxylink{classNeoFOAM_1_1SpalartAllmarasDDES_ae0ac969a6b3850abdfa50c542940bd34}{rotate\+Old\+Times()}. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_a782ac2b526381a64fffbadaa4678dd15}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!SpalartAllmarasDDES@{SpalartAllmarasDDES}}
 \index{SpalartAllmarasDDES@{SpalartAllmarasDDES}!NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}}
 \doxysubsubsection{\texorpdfstring{SpalartAllmarasDDES()}{SpalartAllmarasDDES()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1SpalartAllmarasDDES_aeb3ae19e8acb36b656d547de8837c33f} 
-Neo\+FOAM\+::\+Spalart\+Allmaras\+DDES\+::\+Spalart\+Allmaras\+DDES (\begin{DoxyParamCaption}\item[{const Neo\+N\+::\+Executor \&}]{exec}{, }\item[{const Neo\+N\+::\+Unstructured\+Mesh \&}]{mesh}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{nu}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{wall\+Dist}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{near\+Wall\+Dist}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{delta}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1SpalartAllmarasDDES_a782ac2b526381a64fffbadaa4678dd15} 
+Neo\+FOAM\+::\+Spalart\+Allmaras\+DDES\+::\+Spalart\+Allmaras\+DDES (\begin{DoxyParamCaption}\item[{const Neo\+N\+::\+Executor \&}]{exec}{, }\item[{const Neo\+N\+::\+Unstructured\+Mesh \&}]{mesh}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{nu}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{wall\+Dist}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{near\+Wall\+Dist}{, }\item[{const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \&}]{delta}{, }\item[{Neo\+N\+::\+Database \texorpdfstring{$\ast$}{*}}]{field\+Db}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
 
 
 
@@ -139,6 +158,8 @@ Backward-\/compatible constructor for callers that supply prebuilt \doxylink{nam
 {\em near\+Wall\+Dist} & Boundary-\/face wall distances (near\+Wall\+Dist\+::y()\mbox{[}patchi\mbox{]}) \\
 \hline
 {\em delta} & LES filter width (cube root of cell volume or LESModel\+::delta()) \\
+\hline
+{\em field\+Db} & Database to register nu\+Tilda in, see the \doxylink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter} constructor \\
 \hline
 \end{DoxyParams}
 
@@ -170,7 +191,7 @@ Read-\/only access to model coefficients (for testing/inspection).
 
 
 
-Definition at line \mbox{\hyperlink{spalartAllmarasDDES_8hpp_source_l00182}{182}} of file \mbox{\hyperlink{spalartAllmarasDDES_8hpp_source}{spalart\+Allmaras\+DDES.\+hpp}}.
+Definition at line \mbox{\hyperlink{spalartAllmarasDDES_8hpp_source_l00201}{201}} of file \mbox{\hyperlink{spalartAllmarasDDES_8hpp_source}{spalart\+Allmaras\+DDES.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_ab9f6ab154a6e1f6fbaff7ba190464a83}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!computeProdSpDDES@{computeProdSpDDES}}
 \index{computeProdSpDDES@{computeProdSpDDES}!NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}}
@@ -227,7 +248,7 @@ Computed cw1 coefficient (for testing/inspection).
 
 
 
-Definition at line \mbox{\hyperlink{spalartAllmarasDDES_8hpp_source_l00185}{185}} of file \mbox{\hyperlink{spalartAllmarasDDES_8hpp_source}{spalart\+Allmaras\+DDES.\+hpp}}.
+Definition at line \mbox{\hyperlink{spalartAllmarasDDES_8hpp_source_l00204}{204}} of file \mbox{\hyperlink{spalartAllmarasDDES_8hpp_source}{spalart\+Allmaras\+DDES.\+hpp}}.
 
 \Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_ac253c51b5267125370b87ac879bb96b9}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!devRhoReff@{devRhoReff}}
 \index{devRhoReff@{devRhoReff}!NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}}
@@ -295,13 +316,31 @@ const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hp
 
 Turbulent viscosity (model-\/owned; seeded by \doxylink{classNeoFOAM_1_1SpalartAllmarasDDES_ac43050c3c177a80bad14cf5a56284c6c}{initialize()}). 
 
-\Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_ad151a477a7928654ac8116f7865165d0}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!rotateOldTimes@{rotateOldTimes}}
+\Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_a5101d15bba08825b50efcc0179d7a4e0}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!nuTilda@{nuTilda}}
+\index{nuTilda@{nuTilda}!NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}}
+\doxysubsubsection{\texorpdfstring{nuTilda()}{nuTilda()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1SpalartAllmarasDDES_a5101d15bba08825b50efcc0179d7a4e0} 
+const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_acc912e7a5a44b028589fda3fd76ba7ea}{scalar}} $>$ \& Neo\+FOAM\+::\+Spalart\+Allmaras\+DDES\+::nu\+Tilda (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The transported SA variable (registered in the \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time}\textquotesingle{}s collection if given). 
+
+
+
+Definition at line \mbox{\hyperlink{spalartAllmarasDDES_8hpp_source_l00164}{164}} of file \mbox{\hyperlink{spalartAllmarasDDES_8hpp_source}{spalart\+Allmaras\+DDES.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_ae0ac969a6b3850abdfa50c542940bd34}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!rotateOldTimes@{rotateOldTimes}}
 \index{rotateOldTimes@{rotateOldTimes}!NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}}
 \doxysubsubsection{\texorpdfstring{rotateOldTimes()}{rotateOldTimes()}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1SpalartAllmarasDDES_ad151a477a7928654ac8116f7865165d0} 
-void Neo\+FOAM\+::\+Spalart\+Allmaras\+DDES\+::rotate\+Old\+Times (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1SpalartAllmarasDDES_ae0ac969a6b3850abdfa50c542940bd34} 
+void Neo\+FOAM\+::\+Spalart\+Allmaras\+DDES\+::rotate\+Old\+Times (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
-\Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_a3b7d53d1f35e409b3828d1e2990c4e32}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!schema@{schema}}
+
+
+Rotate nu\+Tilda\textquotesingle{}s old times when it lives in the model-\/owned database. 
+
+Only needed for a model constructed without a database (tests); with one, as from \doxylink{structNeoFOAM_1_1RunTime}{Run\+Time}, nu\+Tilda is marked with \doxylink{namespaceNeoFOAM_a0201b64c22cb3fc9e4e6bc530023f426}{keep\+Old\+Times()} and rotate\+Old\+Times(rt) rotates it, so this does nothing. \Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_a3b7d53d1f35e409b3828d1e2990c4e32}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!schema@{schema}}
 \index{schema@{schema}!NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}}
 \doxysubsubsection{\texorpdfstring{schema()}{schema()}}
 {\footnotesize\ttfamily \label{classNeoFOAM_1_1SpalartAllmarasDDES_a3b7d53d1f35e409b3828d1e2990c4e32} 
@@ -348,12 +387,6 @@ Equivalent to Open\+FOAM\textquotesingle{}s turbulence-\/\texorpdfstring{$>$}{>}
 {\em nut} & Turbulent viscosity (updated in place) \\
 \hline
 \end{DoxyParams}
-\Hypertarget{classNeoFOAM_1_1SpalartAllmarasDDES_a7afbd70108d9b3f1086ce7ec5352fa37}\index{NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}!write@{write}}
-\index{write@{write}!NeoFOAM::SpalartAllmarasDDES@{NeoFOAM::SpalartAllmarasDDES}}
-\doxysubsubsection{\texorpdfstring{write()}{write()}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1SpalartAllmarasDDES_a7afbd70108d9b3f1086ce7ec5352fa37} 
-void Neo\+FOAM\+::\+Spalart\+Allmaras\+DDES\+::write (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&}]{mesh}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}}
-
 
 
 The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}

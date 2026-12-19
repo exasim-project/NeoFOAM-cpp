@@ -1,0 +1,24 @@
+\doxysection{/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/auxiliary/old\+Times.hpp File Reference}
+\hypertarget{oldTimes_8hpp}{}\label{oldTimes_8hpp}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/oldTimes.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/oldTimes.hpp}}
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}Neo\+N/core/database/field\+Collection.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+FOAM/datastructures/run\+Time.\+hpp"{}}\newline
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceNeoFOAM}{Neo\+FOAM}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename Field\+Type$>$ }\\void \mbox{\hyperlink{namespaceNeoFOAM_a0201b64c22cb3fc9e4e6bc530023f426}{Neo\+FOAM\+::keep\+Old\+Times}} (Field\+Type \&field)
+\begin{DoxyCompactList}\small\item\em Mark a registered field so that rotate\+Old\+Times(collection) rotates it every time step. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespaceNeoFOAM_a4c6d20cf441ad4039864344b329396c8}{Neo\+FOAM\+::rotate\+Old\+Times}} (Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Vector\+Collection \&collection)
+\begin{DoxyCompactList}\small\item\em Rotate the old times of every field in {\ttfamily collection} marked with \doxylink{namespaceNeoFOAM_a0201b64c22cb3fc9e4e6bc530023f426}{keep\+Old\+Times()}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespaceNeoFOAM_a7b158bb5e416ccea8bfe90150b100247}{Neo\+FOAM\+::rotate\+Old\+Times}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
+\begin{DoxyCompactList}\small\item\em rotate\+Old\+Times(collection) on the "{}\+Vector\+Collection"{} of the run time\textquotesingle{}s database. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const std\+::string \mbox{\hyperlink{namespaceNeoFOAM_a24baeeb0076c9a0c37d5c61dcd9c11fd}{Neo\+FOAM\+::keep\+Old\+Times\+Key}} = "{}keep\+Old\+Times"{}
+\begin{DoxyCompactList}\small\item\em Key of the flag in a field\textquotesingle{}s Vector\+Document that marks it for old-\/time rotation. \end{DoxyCompactList}\end{DoxyCompactItemize}

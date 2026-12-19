@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['writers_2ehpp_0',['writers.hpp',['../writers_8hpp.html',1,'']]]
+  ['velocitydamping_2ehpp_0',['velocityDamping.hpp',['../velocityDamping_8hpp.html',1,'']]],
+  ['viscousstressoperator_2ehpp_1',['viscousStressOperator.hpp',['../viscousStressOperator_8hpp.html',1,'']]]
 ];

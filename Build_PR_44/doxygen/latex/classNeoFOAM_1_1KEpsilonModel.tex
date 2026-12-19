@@ -31,11 +31,7 @@ const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hp
 const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::\+Tensor $>$ \& \mbox{\hyperlink{classNeoFOAM_1_1KEpsilonModel_aa54a489f48cd572a1ca96c7d7197a0b2}{gradU}} () const override
 \begin{DoxyCompactList}\small\item\em Velocity gradient tensor (updated each \doxylink{classNeoFOAM_1_1KEpsilonModel_a7e635aceb3beaf77497cc339563b8493}{correct()}). \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classNeoFOAM_1_1KEpsilonModel_af1460f777d1d15d350f228c6586fbba4}{update\+GradU}} (const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hpp_ae261b7f2859c508a432e8a334ad179d2}{Vec3}} $>$ \&U) override
-\begin{DoxyCompactList}\small\item\em Recompute gradU in place at the given velocity. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classNeoFOAM_1_1KEpsilonModel_a2e800ed3faaf880b86855cd920b807c0}{write}} (\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&mesh) const override
-\begin{DoxyCompactList}\small\item\em Write k, epsilon and nut fields to disk. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classNeoFOAM_1_1KEpsilonModel_a00304067c26e23ed40d25d3b9ccafced}{rotate\+Old\+Times}} () override
-\begin{DoxyCompactList}\small\item\em Rotate k, epsilon and nut old-\/time levels for BDF2. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Recompute gradU in place at the given velocity. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Static Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
@@ -134,16 +130,6 @@ const nnfvcc\+::\+Volume\+Field$<$ \mbox{\hyperlink{pressureVelocityCoupling_8hp
 
 Cell-\/centred turbulent viscosity. 
 
-\Hypertarget{classNeoFOAM_1_1KEpsilonModel_a00304067c26e23ed40d25d3b9ccafced}\index{NeoFOAM::KEpsilonModel@{NeoFOAM::KEpsilonModel}!rotateOldTimes@{rotateOldTimes}}
-\index{rotateOldTimes@{rotateOldTimes}!NeoFOAM::KEpsilonModel@{NeoFOAM::KEpsilonModel}}
-\doxysubsubsection{\texorpdfstring{rotateOldTimes()}{rotateOldTimes()}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1KEpsilonModel_a00304067c26e23ed40d25d3b9ccafced} 
-void Neo\+FOAM\+::\+KEpsilon\+Model\+::rotate\+Old\+Times (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}}
-
-
-
-Rotate k, epsilon and nut old-\/time levels for BDF2. 
-
 \Hypertarget{classNeoFOAM_1_1KEpsilonModel_ae4c147b850afc2d3c584c78beff51ad0}\index{NeoFOAM::KEpsilonModel@{NeoFOAM::KEpsilonModel}!schema@{schema}}
 \index{schema@{schema}!NeoFOAM::KEpsilonModel@{NeoFOAM::KEpsilonModel}}
 \doxysubsubsection{\texorpdfstring{schema()}{schema()}}
@@ -173,16 +159,6 @@ void Neo\+FOAM\+::\+KEpsilon\+Model\+::validate (\begin{DoxyParamCaption}\item[{
 
 
 Initialise ν\+\_\+t and diffusivities from the on-\/disk k/ε. 
-
-\Hypertarget{classNeoFOAM_1_1KEpsilonModel_a2e800ed3faaf880b86855cd920b807c0}\index{NeoFOAM::KEpsilonModel@{NeoFOAM::KEpsilonModel}!write@{write}}
-\index{write@{write}!NeoFOAM::KEpsilonModel@{NeoFOAM::KEpsilonModel}}
-\doxysubsubsection{\texorpdfstring{write()}{write()}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1KEpsilonModel_a2e800ed3faaf880b86855cd920b807c0} 
-void Neo\+FOAM\+::\+KEpsilon\+Model\+::write (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&}]{mesh}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}}
-
-
-
-Write k, epsilon and nut fields to disk. 
 
 
 

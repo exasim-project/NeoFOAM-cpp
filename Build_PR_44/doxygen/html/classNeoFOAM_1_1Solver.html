@@ -96,6 +96,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ac9fb3f3e3beac5ea3e1f4f2259681c60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assemble and solve <code class="param">pde</code> using the cached solver.  <br /></td></tr>
 <tr class="memitem:a87eb53fbec90b0a7353071be63386f2d" id="r_a87eb53fbec90b0a7353071be63386f2d"><td class="memItemLeft" align="right" valign="top">NeoN::la::SolverStats&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87eb53fbec90b0a7353071be63386f2d">solve</a> (PDEType &amp;pde, dsl::SpatialOperator&lt; ValueType &gt; &amp;&amp;rhs)</td></tr>
 <tr class="memdesc:a87eb53fbec90b0a7353071be63386f2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assemble and solve <code class="param">pde</code> with an additional explicit RHS term.  <br /></td></tr>
+<tr class="memitem:aa334524459552294e4d7b0d1d292d371" id="r_aa334524459552294e4d7b0d1d292d371"><td class="memItemLeft" align="right" valign="top">PDEType &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa334524459552294e4d7b0d1d292d371">bind</a> (PDEType &amp;pde)</td></tr>
+<tr class="memdesc:aa334524459552294e4d7b0d1d292d371"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind <code class="param">pde</code> to this solver's field and <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> without assembling it.  <br /></td></tr>
 <tr class="memitem:a7a7ea1bc3bdbe2616189eaaca665b22f" id="r_a7a7ea1bc3bdbe2616189eaaca665b22f"><td class="memItemLeft" align="right" valign="top">LinearSystemType &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a7ea1bc3bdbe2616189eaaca665b22f">assemble</a> (PDEType &amp;pde)</td></tr>
 <tr class="memdesc:a7a7ea1bc3bdbe2616189eaaca665b22f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assemble the linear system of <code class="param">pde</code> without solving.  <br /></td></tr>
 <tr class="memitem:ac1b779d09de38cf1d2beff2f4ea2436b" id="r_ac1b779d09de38cf1d2beff2f4ea2436b"><td class="memItemLeft" align="right" valign="top">LinearSystemType &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1b779d09de38cf1d2beff2f4ea2436b">assembleAndRelax</a> (PDEType &amp;pde)</td></tr>
@@ -106,11 +108,12 @@ Public Member Functions</h2></td></tr>
 class NeoFOAM::Solver&lt; ValueType, MatrixValueType, IndexType &gt;</div><p>Caches a NeoN::la::Solver instance for a given field to avoid reconstructing it (and re-parsing the solver dictionary) on every time-step iteration. </p>
 <p>Usage: </p><div class="fragment"><div class="line"><span class="keyword">auto</span> uSolver = nf::Solver(U, rt);   <span class="comment">// once before the time loop</span></div>
 <div class="line"><span class="comment">// inside the loop:</span></div>
-<div class="line">nf::PDE&lt;NeoN::Vec3&gt; UEqn(dsl::imp::ddt(U) + ...);</div>
-<div class="line">uSolver.solve(UEqn, -1.0 * dsl::exp::grad(p));   <span class="comment">// momentum predictor</span></div>
-<div class="line">uSolver.assemble(UEqn);                           <span class="comment">// or explicit assembly only</span></div>
-</div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00037">37</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
+<div class="line">nf::PDE&lt;NeoN::Vec3&gt; UEqn(dsl::imp::ddt(U) + ... == -1.0 * dsl::exp::grad(p));</div>
+<div class="line">uSolver.solve(UEqn);                                       <span class="comment">// momentum predictor</span></div>
+<div class="line"><span class="keyword">auto</span> [rAU, HbyA] = nf::computeRAUandHByA(UEqn, uSolver);  <span class="comment">// assembles if not solved</span></div>
+</div><!-- fragment --><p>The first solve, assemble or bind binds an expression-only <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a> to the solver's field and <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a>; a <a class="el" href="classNeoFOAM_1_1PDE.html">PDE</a> bound to another field is rejected. </p>
+
+<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00040">40</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="af4ade45d4be71a39d82d8717b5a439c9" name="af4ade45d4be71a39d82d8717b5a439c9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af4ade45d4be71a39d82d8717b5a439c9">&#9670;&#160;</a></span>Solver()</h2>
@@ -143,7 +146,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>Construct and cache the <a class="el" href="namespaceNeoN.html">NeoN</a> solver for <code class="param">field</code> using <code class="param">rt's</code> fvSolution dict. </p>
 
-<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00046">46</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00049">49</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
 
 </div>
 </div>
@@ -175,7 +178,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>Assemble the linear system of <code class="param">pde</code> without solving. </p>
 
-<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00062">62</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00072">72</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
 
 </div>
 </div>
@@ -205,6 +208,37 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 </div><div class="memdoc">
 
 <p>Assemble and apply equation relaxation without solving. </p>
+
+<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00075">75</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa334524459552294e4d7b0d1d292d371" name="aa334524459552294e4d7b0d1d292d371"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa334524459552294e4d7b0d1d292d371">&#9670;&#160;</a></span>bind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typename IndexType = NeoN::localIdx&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">PDEType &amp; <a class="el" href="classNeoFOAM_1_1Solver.html">NeoFOAM::Solver</a>&lt; ValueType, MatrixValueType, IndexType &gt;::bind </td>
+          <td>(</td>
+          <td class="paramtype">PDEType &amp;</td>          <td class="paramname"><span class="paramname"><em>pde</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bind <code class="param">pde</code> to this solver's field and <a class="el" href="structNeoFOAM_1_1RunTime.html">RunTime</a> without assembling it. </p>
 
 <p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00065">65</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
 
@@ -237,7 +271,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>Assemble and solve <code class="param">pde</code> using the cached solver. </p>
 
-<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00053">53</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00056">56</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
 
 </div>
 </div>
@@ -272,7 +306,7 @@ template&lt;typename ValueType, typename MatrixValueType = NeoN::scalar, typenam
 
 <p>Assemble and solve <code class="param">pde</code> with an additional explicit RHS term. </p>
 
-<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00056">56</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solver_8hpp_source.html#l00059">59</a> of file <a class="el" href="solver_8hpp_source.html">solver.hpp</a>.</p>
 
 </div>
 </div>

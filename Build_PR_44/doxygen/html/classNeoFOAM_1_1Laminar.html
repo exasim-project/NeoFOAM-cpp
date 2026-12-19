@@ -111,10 +111,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a233c808400e5b0970c6c13276fba07ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocity gradient tensor (updated each <a class="el" href="#a4a3ef51d2f64b3c925facf9f413020c9" title="Recompute gradU each time step (nut stays zero).">correct()</a>).  <br /></td></tr>
 <tr class="memitem:a52578a3fa7284a660438228da1975f97" id="r_a52578a3fa7284a660438228da1975f97"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a52578a3fa7284a660438228da1975f97">updateGradU</a> (const nnfvcc::VolumeField&lt; NeoN::Vec3 &gt; &amp;U) override</td></tr>
 <tr class="memdesc:a52578a3fa7284a660438228da1975f97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recompute gradU in place at the given velocity.  <br /></td></tr>
-<tr class="memitem:a995332ed6034abe073d56dcf2578d26e" id="r_a995332ed6034abe073d56dcf2578d26e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a995332ed6034abe073d56dcf2578d26e">rotateOldTimes</a> () override</td></tr>
-<tr class="memdesc:a995332ed6034abe073d56dcf2578d26e"><td class="mdescLeft">&#160;</td><td class="mdescRight">No-op: laminar model has no time-dependent fields.  <br /></td></tr>
-<tr class="memitem:a71a647bb466a1b82993b726ac2da302d" id="r_a71a647bb466a1b82993b726ac2da302d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71a647bb466a1b82993b726ac2da302d">write</a> (<a class="el" href="classNeoFOAM_1_1MeshAdapter.html">MeshAdapter</a> &amp;) const override</td></tr>
-<tr class="memdesc:a71a647bb466a1b82993b726ac2da302d"><td class="mdescLeft">&#160;</td><td class="mdescRight">No-op: laminar model owns no fields to write.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -323,35 +319,6 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a995332ed6034abe073d56dcf2578d26e" name="a995332ed6034abe073d56dcf2578d26e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a995332ed6034abe073d56dcf2578d26e">&#9670;&#160;</a></span>rotateOldTimes()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void NeoFOAM::Laminar::rotateOldTimes </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>No-op: laminar model has no time-dependent fields. </p>
-
-<p class="definition">Definition at line <a class="el" href="laminar_8hpp_source.html#l00051">51</a> of file <a class="el" href="laminar_8hpp_source.html">laminar.hpp</a>.</p>
-
-</div>
-</div>
 <a id="a576ec012ba4d4d98728438f4431cbcaa" name="a576ec012ba4d4d98728438f4431cbcaa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a576ec012ba4d4d98728438f4431cbcaa">&#9670;&#160;</a></span>schema()</h2>
 
@@ -430,35 +397,6 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Compute gradU once before the time loop. </p>
-
-</div>
-</div>
-<a id="a71a647bb466a1b82993b726ac2da302d" name="a71a647bb466a1b82993b726ac2da302d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71a647bb466a1b82993b726ac2da302d">&#9670;&#160;</a></span>write()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void NeoFOAM::Laminar::write </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classNeoFOAM_1_1MeshAdapter.html">MeshAdapter</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>No-op: laminar model owns no fields to write. </p>
-
-<p class="definition">Definition at line <a class="el" href="laminar_8hpp_source.html#l00054">54</a> of file <a class="el" href="laminar_8hpp_source.html">laminar.hpp</a>.</p>
 
 </div>
 </div>

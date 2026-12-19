@@ -31,11 +31,7 @@ const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \& \mbox{\hyperlink{clas
 const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::\+Tensor $>$ \& \mbox{\hyperlink{classNeoFOAM_1_1Laminar_a233c808400e5b0970c6c13276fba07ca}{gradU}} () const override
 \begin{DoxyCompactList}\small\item\em Velocity gradient tensor (updated each \doxylink{classNeoFOAM_1_1Laminar_a4a3ef51d2f64b3c925facf9f413020c9}{correct()}). \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classNeoFOAM_1_1Laminar_a52578a3fa7284a660438228da1975f97}{update\+GradU}} (const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::\+Vec3 $>$ \&U) override
-\begin{DoxyCompactList}\small\item\em Recompute gradU in place at the given velocity. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classNeoFOAM_1_1Laminar_a995332ed6034abe073d56dcf2578d26e}{rotate\+Old\+Times}} () override
-\begin{DoxyCompactList}\small\item\em No-\/op\+: laminar model has no time-\/dependent fields. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{classNeoFOAM_1_1Laminar_a71a647bb466a1b82993b726ac2da302d}{write}} (\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&) const override
-\begin{DoxyCompactList}\small\item\em No-\/op\+: laminar model owns no fields to write. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Recompute gradU in place at the given velocity. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Static Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
@@ -134,20 +130,6 @@ const nnfvcc\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \& Neo\+FOAM\+::\+Lamina
 
 Returns the zero turbulent viscosity field. 
 
-\Hypertarget{classNeoFOAM_1_1Laminar_a995332ed6034abe073d56dcf2578d26e}\index{NeoFOAM::Laminar@{NeoFOAM::Laminar}!rotateOldTimes@{rotateOldTimes}}
-\index{rotateOldTimes@{rotateOldTimes}!NeoFOAM::Laminar@{NeoFOAM::Laminar}}
-\doxysubsubsection{\texorpdfstring{rotateOldTimes()}{rotateOldTimes()}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1Laminar_a995332ed6034abe073d56dcf2578d26e} 
-void Neo\+FOAM\+::\+Laminar\+::rotate\+Old\+Times (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}}
-
-
-
-No-\/op\+: laminar model has no time-\/dependent fields. 
-
-
-
-Definition at line \mbox{\hyperlink{laminar_8hpp_source_l00051}{51}} of file \mbox{\hyperlink{laminar_8hpp_source}{laminar.\+hpp}}.
-
 \Hypertarget{classNeoFOAM_1_1Laminar_a576ec012ba4d4d98728438f4431cbcaa}\index{NeoFOAM::Laminar@{NeoFOAM::Laminar}!schema@{schema}}
 \index{schema@{schema}!NeoFOAM::Laminar@{NeoFOAM::Laminar}}
 \doxysubsubsection{\texorpdfstring{schema()}{schema()}}
@@ -177,20 +159,6 @@ void Neo\+FOAM\+::\+Laminar\+::validate (\begin{DoxyParamCaption}\item[{const nn
 
 
 Compute gradU once before the time loop. 
-
-\Hypertarget{classNeoFOAM_1_1Laminar_a71a647bb466a1b82993b726ac2da302d}\index{NeoFOAM::Laminar@{NeoFOAM::Laminar}!write@{write}}
-\index{write@{write}!NeoFOAM::Laminar@{NeoFOAM::Laminar}}
-\doxysubsubsection{\texorpdfstring{write()}{write()}}
-{\footnotesize\ttfamily \label{classNeoFOAM_1_1Laminar_a71a647bb466a1b82993b726ac2da302d} 
-void Neo\+FOAM\+::\+Laminar\+::write (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNeoFOAM_1_1MeshAdapter}{Mesh\+Adapter}} \&}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}}
-
-
-
-No-\/op\+: laminar model owns no fields to write. 
-
-
-
-Definition at line \mbox{\hyperlink{laminar_8hpp_source_l00054}{54}} of file \mbox{\hyperlink{laminar_8hpp_source}{laminar.\+hpp}}.
 
 
 

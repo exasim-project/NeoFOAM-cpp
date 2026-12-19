@@ -111,10 +111,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:adff9d9cf49cc663230517be883740a88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocity gradient tensor (updated each <a class="el" href="#ab2f3809b0456fa9b51de6941d4272cfa" title="Solve the k and omega PDEs and update nut.">correct()</a>).  <br /></td></tr>
 <tr class="memitem:adb3cd890de1c275d9a83926f2e99788b" id="r_adb3cd890de1c275d9a83926f2e99788b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb3cd890de1c275d9a83926f2e99788b">updateGradU</a> (const nnfvcc::VolumeField&lt; <a class="el" href="pressureVelocityCoupling_8hpp.html#ae261b7f2859c508a432e8a334ad179d2">Vec3</a> &gt; &amp;U) override</td></tr>
 <tr class="memdesc:adb3cd890de1c275d9a83926f2e99788b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recompute gradU in place at the given velocity.  <br /></td></tr>
-<tr class="memitem:ac017de6008e41c7ae741f5b22c3283d3" id="r_ac017de6008e41c7ae741f5b22c3283d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac017de6008e41c7ae741f5b22c3283d3">write</a> (<a class="el" href="classNeoFOAM_1_1MeshAdapter.html">MeshAdapter</a> &amp;mesh) const override</td></tr>
-<tr class="memdesc:ac017de6008e41c7ae741f5b22c3283d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write k, omega and nut fields to disk.  <br /></td></tr>
-<tr class="memitem:a8ed36f464c90ef237eb1ce45d39d20da" id="r_a8ed36f464c90ef237eb1ce45d39d20da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ed36f464c90ef237eb1ce45d39d20da">rotateOldTimes</a> () override</td></tr>
-<tr class="memdesc:a8ed36f464c90ef237eb1ce45d39d20da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotate k, omega and nut old-time levels for BDF2.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -323,33 +319,6 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a8ed36f464c90ef237eb1ce45d39d20da" name="a8ed36f464c90ef237eb1ce45d39d20da"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8ed36f464c90ef237eb1ce45d39d20da">&#9670;&#160;</a></span>rotateOldTimes()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void NeoFOAM::KOmegaSSTModel::rotateOldTimes </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Rotate k, omega and nut old-time levels for BDF2. </p>
-
-</div>
-</div>
 <a id="ab15c351750e09115bf6db7b621adc7be" name="ab15c351750e09115bf6db7b621adc7be"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab15c351750e09115bf6db7b621adc7be">&#9670;&#160;</a></span>schema()</h2>
 
@@ -428,33 +397,6 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Initialise nut and diffusivities from the on-disk k/omega. </p>
-
-</div>
-</div>
-<a id="ac017de6008e41c7ae741f5b22c3283d3" name="ac017de6008e41c7ae741f5b22c3283d3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac017de6008e41c7ae741f5b22c3283d3">&#9670;&#160;</a></span>write()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void NeoFOAM::KOmegaSSTModel::write </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classNeoFOAM_1_1MeshAdapter.html">MeshAdapter</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Write k, omega and nut fields to disk. </p>
 
 </div>
 </div>
