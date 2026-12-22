@@ -29,6 +29,22 @@ struct BoundCache
 };
 
 /**
+ * @brief Which cells bound() refills from the neighbourhood instead of raising to the bound.
+ *
+ * nonPositive is OpenFOAM's Foam::bound(): only cells <= 0 are refilled, cells in (0, bound) are
+ * raised to the bound. belowBound also refills those cells, and cells sitting exactly at the
+ * bound. It is meant for omega, whose cross-diffusion term divides by it: a cell driven towards
+ * zero by the cross-diffusion sink stays positive, so nonPositive pins it at the bound, and the
+ * explicit cross-diffusion source evaluated there (~ grad k . grad omega / omegaMin) blows omega
+ * up by many orders of magnitude once grad k . grad omega changes sign.
+ */
+enum class BoundRefill
+{
+    nonPositive,
+    belowBound
+};
+
+/**
  * @brief Bound a scalar field from below, following OpenFOAM's Foam::bound().
  *
  * A plain clamp to the lower bound is not equivalent and is actively harmful for the turbulence
@@ -42,9 +58,13 @@ struct BoundCache
  * The min test and the reported extrema are global, so a distributed run bounds and reports the
  * same way a serial one does.
  *
+ * With BoundRefill::belowBound, cells at or below the bound are refilled as well (see
+ * BoundRefill), and the field is bounded as soon as one cell sits at the bound.
+ *
  * @param vsf         [in,out] field to bound
  * @param lowerBound  the lower bound
  * @param cache       [in,out] mesh-derived scratch, reused across calls
+ * @param refill      which cells are refilled from the neighbourhood
  * @return true if the field was out of bounds and has been modified
  */
 // Defined in src/auxiliary/bound.cpp, not inline here: its NEON_LAMBDA kernels would otherwise be
@@ -54,7 +74,8 @@ struct BoundCache
 bool bound(
     NeoN::finiteVolume::cellCentred::VolumeField<NeoN::scalar>& vsf,
     const NeoN::scalar lowerBound,
-    BoundCache& cache
+    BoundCache& cache,
+    BoundRefill refill = BoundRefill::nonPositive
 );
 
 /**
@@ -64,11 +85,12 @@ bool bound(
  */
 inline bool bound(
     NeoN::finiteVolume::cellCentred::VolumeField<NeoN::scalar>& vsf,
-    const NeoN::scalar lowerBound
+    const NeoN::scalar lowerBound,
+    BoundRefill refill = BoundRefill::nonPositive
 )
 {
     BoundCache scratch;
-    return bound(vsf, lowerBound, scratch);
+    return bound(vsf, lowerBound, scratch, refill);
 }
 
 } // namespace NeoFOAM

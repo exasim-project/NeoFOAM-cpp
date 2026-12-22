@@ -427,7 +427,9 @@ void KOmegaSST::correct(
     omegaEqn.setBoundaryContext(ctx);
     omegaEqn.solve();
 
-    bound(omega, KOSST_OMEGA_MIN, boundCache_);
+    // refill omega cells at or below the floor from their neighbourhood: a cell pinned at
+    // KOSST_OMEGA_MIN turns the explicit cross-diffusion source (~ 1/omega) into a blow-up
+    bound(omega, KOSST_OMEGA_MIN, boundCache_, BoundRefill::belowBound);
     omega.correctBoundaryConditions(ctx);
 
     freeVecs(

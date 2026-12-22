@@ -96,4 +96,43 @@ TEST_CASE("bound")
         REQUIRE(host.view()[1] == Catch::Approx(1e-3).margin(1e-15));
         REQUIRE(host.view()[2] > 1e-3);
     }
+
+    SECTION("BoundRefill::belowBound refills positive cells below the bound as well")
+    {
+        // omega: a cell the cross-diffusion sink drives towards zero stays positive; with the
+        // OpenFOAM selection it would be pinned at the bound, here it is refilled
+        std::vector<NeoN::scalar> values(static_cast<std::size_t>(nCells), 1.0);
+        values[1] = 1e-12; // positive but below the bound -> refilled
+        values[2] = -1.0;  // non-positive -> refilled
+        auto field = makeField(values);
+
+        REQUIRE(NeoFOAM::bound(field, 1e-3, NeoFOAM::BoundRefill::belowBound) == true);
+
+        auto host = field.internalVector().copyToHost();
+        // neighbourhood-scale values, not the bound (see the negative-cell section for the range)
+        REQUIRE(host.view()[1] >= 0.5);
+        REQUIRE(host.view()[1] <= 1.0);
+        REQUIRE(host.view()[2] >= 0.5);
+        REQUIRE(host.view()[2] <= 1.0);
+        for (NeoN::localIdx i = 3; i < nCells; i++)
+        {
+            REQUIRE(host.view()[i] == Catch::Approx(1.0).margin(1e-12));
+        }
+    }
+
+    SECTION("BoundRefill::belowBound repairs a cell left exactly at the bound")
+    {
+        std::vector<NeoN::scalar> values(static_cast<std::size_t>(nCells), 1.0);
+        values[1] = 1e-3; // pinned at the bound by an earlier call
+        auto field = makeField(values);
+
+        // the OpenFOAM selection leaves the field alone: nothing is below the bound
+        auto pinned = makeField(values);
+        REQUIRE(NeoFOAM::bound(pinned, 1e-3) == false);
+
+        REQUIRE(NeoFOAM::bound(field, 1e-3, NeoFOAM::BoundRefill::belowBound) == true);
+        auto host = field.internalVector().copyToHost();
+        REQUIRE(host.view()[1] >= 0.5);
+        REQUIRE(host.view()[1] <= 1.0);
+    }
 }
