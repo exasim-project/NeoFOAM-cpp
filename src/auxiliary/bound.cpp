@@ -11,7 +11,8 @@ namespace NeoFOAM
 bool bound(
     NeoN::finiteVolume::cellCentred::VolumeField<NeoN::scalar>& vsf,
     const NeoN::scalar lowerBound,
-    BoundCache& cache
+    BoundCache& cache,
+    BoundRefill refill
 )
 {
     namespace fvcc = NeoN::finiteVolume::cellCentred;
@@ -64,7 +65,9 @@ bool bound(
     }
 #endif
 
-    if (minVsf >= lowerBound)
+    // belowBound also repairs cells left exactly at the bound by an earlier call
+    const bool refillBelowBound = refill == BoundRefill::belowBound;
+    if (refillBelowBound ? minVsf > lowerBound : minVsf >= lowerBound)
     {
         return false;
     }
@@ -172,12 +175,15 @@ bool bound(
     }
 
     // max(max(vsf, average * pos0(-vsf)), lowerBound): the average only replaces cells that are
-    // zero or negative; everything else keeps its value and is merely floored.
+    // zero or negative; everything else keeps its value and is merely floored. With
+    // BoundRefill::belowBound the average replaces every cell at or below the bound.
+    // The refill threshold is a plain scalar so the device lambda does not capture the enum.
     // Kokkos::max takes its arguments by const reference, and binding one to the namespace-scope
     // NeoN::ROOTVSMALL would ODR-use a host-only constant from device code ("identifier
     // NeoN::ROOTVSMALL is undefined in device code" under nvcc). Copy it into a local the lambda
     // captures by value instead.
     const scalar rootVSmall = NeoN::ROOTVSMALL;
+    const scalar refillThreshold = refillBelowBound ? lowerBound : scalar(0);
     NeoN::parallelFor(
         exec,
         {0, nCells},
@@ -186,8 +192,8 @@ bool bound(
             // into an unconditional division, which would raise FE_INVALID under FOAM_SIGFPE for
             // a zero face-area sum even though the quotient is discarded.
             const scalar avg = numV[celli] / Kokkos::max(denV[celli], rootVSmall);
-            const scalar refill = vsfV[celli] <= scalar(0) ? avg : scalar(0);
-            vsfV[celli] = Kokkos::max(Kokkos::max(vsfV[celli], refill), lowerBound);
+            const scalar refillValue = vsfV[celli] <= refillThreshold ? avg : scalar(0);
+            vsfV[celli] = Kokkos::max(Kokkos::max(vsfV[celli], refillValue), lowerBound);
         },
         "bound::apply"
     );
