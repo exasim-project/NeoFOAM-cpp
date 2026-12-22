@@ -13,7 +13,7 @@ void reorderCellData(
     NeoN::Vector<T>& data
 )
 {
-    auto oldData = data.makeCopy();
+    auto oldData(data);
 
     const auto oldToNew = permutation.oldToNew();
 
