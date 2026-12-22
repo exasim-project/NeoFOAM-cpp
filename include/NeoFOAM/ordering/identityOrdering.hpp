@@ -17,6 +17,5 @@ public:
     {
         return Permutation::identity(size);
     }
-
 };
 } // namespace NeoFOAM::ordering
