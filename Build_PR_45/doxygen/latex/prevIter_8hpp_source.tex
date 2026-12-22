@@ -1,0 +1,38 @@
+\doxysection{prev\+Iter.\+hpp}
+\hypertarget{prevIter_8hpp_source}{}\label{prevIter_8hpp_source}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/prevIter.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/prevIter.hpp}}
+\mbox{\hyperlink{prevIter_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00001}00001\ \textcolor{comment}{//\ SPDX-\/License-\/Identifier:\ GPL-\/3.0-\/or-\/later}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00002}00002\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2026\ NeoFOAM\ authors}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00003}00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/scalar.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}NeoN/core/primitives/vec3.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}NeoN/finiteVolume/cellCentred/fields/volumeField.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{runTime_8hpp}{NeoFOAM/datastructures/runTime.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00013}00013\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceNeoFOAM}{NeoFOAM}}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00014}00014\ \{}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00017}\mbox{\hyperlink{namespaceNeoFOAM_a5fafdfb8564e1d02f6de19c0f0713e8f}{00017}}\ \textcolor{keyword}{inline}\ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespaceNeoFOAM_a5fafdfb8564e1d02f6de19c0f0713e8f}{prevIterKey}}\ =\ \textcolor{stringliteral}{"{}prevIter"{}};}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00029}\mbox{\hyperlink{namespaceNeoFOAM_a97b64fcc8c76f423b62de79413cee51d}{00029}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_a97b64fcc8c76f423b62de79413cee51d}{storePrevIterFields}}(\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ rt);}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00048}\mbox{\hyperlink{namespaceNeoFOAM_af7a746d619588ad63385212f3ddaaa09}{00048}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_af7a746d619588ad63385212f3ddaaa09}{relax}}(}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00049}00049\ \ \ \ \ NeoN::finiteVolume::cellCentred::VolumeField<NeoN::scalar>\&\ field,}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00050}00050\ \ \ \ \ \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ rt,}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00051}00051\ \ \ \ \ \textcolor{keywordtype}{bool}\ finalIter\ =\ \textcolor{keyword}{false}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00052}00052\ );}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00055}\mbox{\hyperlink{namespaceNeoFOAM_a9aed0aa80de0930a0597aaacde527bf8}{00055}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespaceNeoFOAM_af7a746d619588ad63385212f3ddaaa09}{relax}}(}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00056}00056\ \ \ \ \ NeoN::finiteVolume::cellCentred::VolumeField<NeoN::Vec3>\&\ field,}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00057}00057\ \ \ \ \ \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{RunTime}}\&\ rt,}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00058}00058\ \ \ \ \ \textcolor{keywordtype}{bool}\ finalIter\ =\ \textcolor{keyword}{false}}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00059}00059\ );}
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{prevIter_8hpp_source_l00061}00061\ \}\ \textcolor{comment}{//\ namespace\ NeoFOAM}}
+
+\end{DoxyCode}

@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1FieldWriter" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::FieldWriter</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Foam::regIOobject</basecompoundref>
+    <includes refid="autoWrite_8hpp" local="no">autoWrite.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classNeoFOAM_1_1FieldWriter_1a16e9ecf8ea59cffad3b516ba01a74b13" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string NeoFOAM::FieldWriter::fieldName_</definition>
+        <argsstring></argsstring>
+        <name>fieldName_</name>
+        <qualifiedname>NeoFOAM::FieldWriter::fieldName_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" line="77" column="17" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1FieldWriter_1a6e246697061c0703cad99c09588369e1" prot="private" static="no" mutable="no">
+        <type>const void *</type>
+        <definition>const void* NeoFOAM::FieldWriter::field_</definition>
+        <argsstring></argsstring>
+        <name>field_</name>
+        <qualifiedname>NeoFOAM::FieldWriter::field_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" line="78" column="16" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classNeoFOAM_1_1FieldWriter_1a2b4439d00bf739f1a3f014a4aedef611" prot="private" static="no" mutable="no">
+        <type>std::function&lt; void()&gt;</type>
+        <definition>std::function&lt;void()&gt; NeoFOAM::FieldWriter::writeField_</definition>
+        <argsstring></argsstring>
+        <name>writeField_</name>
+        <qualifiedname>NeoFOAM::FieldWriter::writeField_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" line="79" column="19" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1FieldWriter_1a62fc594dc56ae18f6010e69267e559dd" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Foam::word</type>
+        <definition>static Foam::word NeoFOAM::FieldWriter::registryName</definition>
+        <argsstring>(const std::string &amp;fieldName)</argsstring>
+        <name>registryName</name>
+        <qualifiedname>NeoFOAM::FieldWriter::registryName</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>fieldName</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" line="33" column="23" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" bodystart="33" bodyend="36"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1FieldWriter_1a7fc37104b66169a820b63e972c88c3eb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>NeoFOAM::FieldWriter::FieldWriter</definition>
+        <argsstring>(const std::string &amp;fieldName, const void *field, const Foam::fvMesh &amp;mesh, std::function&lt; void()&gt; writeField)</argsstring>
+        <name>FieldWriter</name>
+        <qualifiedname>NeoFOAM::FieldWriter::FieldWriter</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>fieldName</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>field</declname>
+        </param>
+        <param>
+          <type>const Foam::fvMesh &amp;</type>
+          <declname>mesh</declname>
+        </param>
+        <param>
+          <type>std::function&lt; void()&gt;</type>
+          <declname>writeField</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fieldName</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>name of the written field </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>field</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>address of the field, identifies the writer in <ref refid="namespaceNeoFOAM_1a742fd824478d5727952efde2665edd63" kindref="member">stopAutoWrite()</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>writeField</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>writes the field into the current time directory </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" line="43" column="5" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" bodystart="43" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1FieldWriter_1afc9e6d9bc04d967e35b018c697568a5f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool NeoFOAM::FieldWriter::writes</definition>
+        <argsstring>(const void *field) const</argsstring>
+        <name>writes</name>
+        <qualifiedname>NeoFOAM::FieldWriter::writes</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>field</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" line="62" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" bodystart="62" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1FieldWriter_1af21257104ccadb232ccd3f9853573ee5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool NeoFOAM::FieldWriter::writeObject</definition>
+        <argsstring>(Foam::IOstreamOption, const bool) const override</argsstring>
+        <name>writeObject</name>
+        <qualifiedname>NeoFOAM::FieldWriter::writeObject</qualifiedname>
+        <param>
+          <type>Foam::IOstreamOption</type>
+        </param>
+        <param>
+          <type>const bool</type>
+        </param>
+        <briefdescription>
+<para>Writes the field as an OpenFOAM field file into the current time directory. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" line="65" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" bodystart="65" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1FieldWriter_1adb86d664d18dd3ebe761c70f18b3f165" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool NeoFOAM::FieldWriter::writeData</definition>
+        <argsstring>(Foam::Ostream &amp;) const override</argsstring>
+        <name>writeData</name>
+        <qualifiedname>NeoFOAM::FieldWriter::writeData</qualifiedname>
+        <param>
+          <type>Foam::Ostream &amp;</type>
+        </param>
+        <briefdescription>
+<para>Not used: <ref refid="classNeoFOAM_1_1FieldWriter_1af21257104ccadb232ccd3f9853573ee5" kindref="member">writeObject()</ref> writes the field file itself. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" line="73" column="10" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" bodystart="73" bodyend="73"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Registry entry that writes a <ref refid="namespaceNeoN" kindref="compound">NeoN</ref> field when OpenFOAM writes the mesh&apos;s objects. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>It is registered in the mesh&apos;s objectRegistry with AUTO_WRITE, so <computeroutput>runTime.write()</computeroutput> calls <ref refid="classNeoFOAM_1_1FieldWriter_1af21257104ccadb232ccd3f9853573ee5" kindref="member">writeObject()</ref> at every write time (writeControl, writeNow, writeAndEnd), which writes the field with <ref refid="namespaceNeoFOAM_1a0fdc041fbcfcb89b3d2f87395606b3c7" kindref="member">NeoFOAM::write</ref>. Its registry name is &quot;NeoFOAM:&lt;field name&gt;&quot;, so it does not hide an OpenFOAM field of the same name that <ref refid="namespaceNeoFOAM_1a0fdc041fbcfcb89b3d2f87395606b3c7" kindref="member">NeoFOAM::write</ref> looks up.</para>
+<para>It refers to the field: the field must outlive any write of the mesh, or be removed with <ref refid="namespaceNeoFOAM_1a742fd824478d5727952efde2665edd63" kindref="member">stopAutoWrite()</ref> before it is destroyed. Create it with <ref refid="namespaceNeoFOAM_1a50c170b2903900fa3e011bd56e195d79" kindref="member">autoWrite()</ref>. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Foam::regIOobject</label>
+      </node>
+      <node id="1">
+        <label>NeoFOAM::FieldWriter</label>
+        <link refid="classNeoFOAM_1_1FieldWriter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Foam::regIOobject</label>
+      </node>
+      <node id="1">
+        <label>NeoFOAM::FieldWriter</label>
+        <link refid="classNeoFOAM_1_1FieldWriter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" line="29" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/autoWrite.hpp" bodystart="30" bodyend="80"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1FieldWriter_1a6e246697061c0703cad99c09588369e1" prot="private" virt="non-virtual"><scope>NeoFOAM::FieldWriter</scope><name>field_</name></member>
+      <member refid="classNeoFOAM_1_1FieldWriter_1a16e9ecf8ea59cffad3b516ba01a74b13" prot="private" virt="non-virtual"><scope>NeoFOAM::FieldWriter</scope><name>fieldName_</name></member>
+      <member refid="classNeoFOAM_1_1FieldWriter_1a7fc37104b66169a820b63e972c88c3eb" prot="public" virt="non-virtual"><scope>NeoFOAM::FieldWriter</scope><name>FieldWriter</name></member>
+      <member refid="classNeoFOAM_1_1FieldWriter_1a62fc594dc56ae18f6010e69267e559dd" prot="public" virt="non-virtual"><scope>NeoFOAM::FieldWriter</scope><name>registryName</name></member>
+      <member refid="classNeoFOAM_1_1FieldWriter_1adb86d664d18dd3ebe761c70f18b3f165" prot="public" virt="non-virtual"><scope>NeoFOAM::FieldWriter</scope><name>writeData</name></member>
+      <member refid="classNeoFOAM_1_1FieldWriter_1a2b4439d00bf739f1a3f014a4aedef611" prot="private" virt="non-virtual"><scope>NeoFOAM::FieldWriter</scope><name>writeField_</name></member>
+      <member refid="classNeoFOAM_1_1FieldWriter_1af21257104ccadb232ccd3f9853573ee5" prot="public" virt="non-virtual"><scope>NeoFOAM::FieldWriter</scope><name>writeObject</name></member>
+      <member refid="classNeoFOAM_1_1FieldWriter_1afc9e6d9bc04d967e35b018c697568a5f" prot="public" virt="non-virtual"><scope>NeoFOAM::FieldWriter</scope><name>writes</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

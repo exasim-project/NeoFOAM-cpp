@@ -1,0 +1,17 @@
+\doxysection{/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/auxiliary/boundary\+Context.hpp File Reference}
+\hypertarget{boundaryContext_8hpp}{}\label{boundaryContext_8hpp}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/boundaryContext.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/boundaryContext.hpp}}
+{\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/boundary/boundary\+Context.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/fields/volume\+Field.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+FOAM/datastructures/run\+Time.\+hpp"{}}\newline
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceNeoFOAM}{Neo\+FOAM}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Boundary\+Context \mbox{\hyperlink{namespaceNeoFOAM_aeb2e3336d036d149114104b0ce81498c}{Neo\+FOAM\+::boundary\+Context}} (\mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
+\begin{DoxyCompactList}\small\item\em A Boundary\+Context with every field registered in the run time\textquotesingle{}s "{}\+Vector\+Collection"{}, by name. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Value\+Type$>$ }\\void \mbox{\hyperlink{namespaceNeoFOAM_a4f4f1b4c1d8953189dddc5593f9eff4d}{Neo\+FOAM\+::correct\+Boundary\+Conditions}} (Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$ Value\+Type $>$ \&field, \mbox{\hyperlink{structNeoFOAM_1_1RunTime}{Run\+Time}} \&rt)
+\begin{DoxyCompactList}\small\item\em field.\+correct\+Boundary\+Conditions(boundary\+Context(rt))\+: update the boundary conditions as Open\+FOAM\textquotesingle{}s \doxylink{namespaceNeoFOAM_a4f4f1b4c1d8953189dddc5593f9eff4d}{correct\+Boundary\+Conditions()}, with the registered fields available to them. \end{DoxyCompactList}\end{DoxyCompactItemize}

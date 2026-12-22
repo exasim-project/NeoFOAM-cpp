@@ -1,0 +1,34 @@
+\doxysection{/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/auxiliary/bound.hpp File Reference}
+\hypertarget{bound_8hpp}{}\label{bound_8hpp}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/bound.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/bound.hpp}}
+{\ttfamily \#include "{}Neo\+N/core/logging.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/core/mpi/environment.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/core/parallel\+Algorithms.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/core/primitives/scalar.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/core/vector/vector.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/fields/volume\+Field.\+hpp"{}}\newline
+{\ttfamily \#include "{}Neo\+N/finite\+Volume/cell\+Centred/stencil/geometry\+Scheme.\+hpp"{}}\newline
+{\ttfamily \#include $<$optional$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structNeoFOAM_1_1BoundCache}{Neo\+FOAM\+::\+Bound\+Cache}}
+\begin{DoxyCompactList}\small\item\em Per-\/mesh scratch reused across \doxylink{namespaceNeoFOAM_ad1b8e0608f85967c4c40f0adefcdbbb4}{bound()} calls. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceNeoFOAM}{Neo\+FOAM}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{namespaceNeoFOAM_a5a0d7d3d651bd70d292f3480613826e9}{Neo\+FOAM\+::\+Bound\+Refill}} \{ \mbox{\hyperlink{namespaceNeoFOAM_a5a0d7d3d651bd70d292f3480613826e9affda8e1f7bdebc610d6ab3077c666004}{Neo\+FOAM\+::non\+Positive}}
+, \mbox{\hyperlink{namespaceNeoFOAM_a5a0d7d3d651bd70d292f3480613826e9afb91f005e286eb6bd6a13cc8f7f7af06}{Neo\+FOAM\+::below\+Bound}}
+ \}
+\begin{DoxyCompactList}\small\item\em Which cells bound() refills from the neighbourhood instead of raising to the bound. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{namespaceNeoFOAM_ad1b8e0608f85967c4c40f0adefcdbbb4}{Neo\+FOAM\+::bound}} (Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \&vsf, const Neo\+N\+::scalar lower\+Bound, \mbox{\hyperlink{structNeoFOAM_1_1BoundCache}{Bound\+Cache}} \&cache, \mbox{\hyperlink{namespaceNeoFOAM_a5a0d7d3d651bd70d292f3480613826e9}{Bound\+Refill}} refill=\mbox{\hyperlink{namespaceNeoFOAM_a5a0d7d3d651bd70d292f3480613826e9affda8e1f7bdebc610d6ab3077c666004}{Bound\+Refill\+::non\+Positive}})
+\begin{DoxyCompactList}\small\item\em Bound a scalar field from below, following Open\+FOAM\textquotesingle{}s Foam\+::bound(). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespaceNeoFOAM_a08cea7bb4fbf6efd284c47eeb319f95f}{Neo\+FOAM\+::bound}} (Neo\+N\+::finite\+Volume\+::cell\+Centred\+::\+Volume\+Field$<$ Neo\+N\+::scalar $>$ \&vsf, const Neo\+N\+::scalar lower\+Bound, \mbox{\hyperlink{namespaceNeoFOAM_a5a0d7d3d651bd70d292f3480613826e9}{Bound\+Refill}} refill=\mbox{\hyperlink{namespaceNeoFOAM_a5a0d7d3d651bd70d292f3480613826e9affda8e1f7bdebc610d6ab3077c666004}{Bound\+Refill\+::non\+Positive}})
+\begin{DoxyCompactList}\small\item\em \doxylink{namespaceNeoFOAM_ad1b8e0608f85967c4c40f0adefcdbbb4}{bound()} without a caller-\/held cache; rebuilds the mesh scratch on every call. \end{DoxyCompactList}\end{DoxyCompactItemize}

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_18a98d0af7d26b7ea0dec5dd7b5db10b" kind="dir">
+    <compoundname>/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary</compoundname>
+    <innerfile refid="autoWrite_8hpp">autoWrite.hpp</innerfile>
+    <innerfile refid="bound_8hpp">bound.hpp</innerfile>
+    <innerfile refid="boundaryContext_8hpp">boundaryContext.hpp</innerfile>
+    <innerfile refid="comparison_8hpp">comparison.hpp</innerfile>
+    <innerfile refid="continuityError_8hpp">continuityError.hpp</innerfile>
+    <innerfile refid="convert_8hpp">convert.hpp</innerfile>
+    <innerfile refid="fieldTraits_8hpp">fieldTraits.hpp</innerfile>
+    <innerfile refid="incompressibleFields_8hpp">incompressibleFields.hpp</innerfile>
+    <innerfile refid="oldTimes_8hpp">oldTimes.hpp</innerfile>
+    <innerfile refid="prevIter_8hpp">prevIter.hpp</innerfile>
+    <innerfile refid="readers_8hpp">readers.hpp</innerfile>
+    <innerfile refid="setup_8hpp">setup.hpp</innerfile>
+    <innerfile refid="typeConversion_8hpp">typeConversion.hpp</innerfile>
+    <innerfile refid="writers_8hpp">writers.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/"/>
+  </compounddef>
+</doxygen>
