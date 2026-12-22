@@ -149,6 +149,19 @@ void PermutationApplicator::validateCompatibility(
     const NeoN::UnstructuredMesh& mesh
 ) const
 {
+    // TODO(ordering-mpi): distributed meshes are not supported yet. Supporting them requires
+    //  1. remapping processor-boundary face owners (the boundary loop currently covers
+    //     nBoundaryFaces(), which excludes processor faces), and
+    //  2. rebuilding BoundaryMesh's rowSortPerm_/rowOrderWriteIndex_, which are derived
+    //     from those owners (see NeoN BoundaryMesh::computeRowOrderWriteIndex).
+    if (mesh.boundaryMesh().isDistributed())
+    {
+        throw std::invalid_argument(
+            "PermutationApplicator: reordering distributed meshes (with processor "
+            "boundaries) is not supported yet."
+        );
+    }
+
     if (permutation.size() != mesh.nCells())
     {
         throw std::invalid_argument(
