@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2025 NeoFOAM authors
 
 #include "NeoN/core/dictionary.hpp"
+#include "NeoN/core/atomicOps.hpp"
 #include "NeoN/core/error.hpp"
 #include "NeoN/core/input.hpp"
 #include "NeoN/core/mpi/operators.hpp"
