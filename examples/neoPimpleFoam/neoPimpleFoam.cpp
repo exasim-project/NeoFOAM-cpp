@@ -77,7 +77,7 @@ int main(int argc, char* argv[])
             rt.exec,
             "gradU",
             rt.nfMesh,
-            fvcc::createCalculatedProcBCs<fvcc::VolumeBoundary<NeoN::Tensor>>(rt.nfMesh)
+            fvcc::createCalculatedBCs<fvcc::VolumeBoundary<NeoN::Tensor>>(rt.nfMesh)
         );
         NeoN::fill(localGradU.internalVector(), NeoN::zero<NeoN::Tensor>());
         // grad(U) for the explicit deviatoric viscous-stress term: the full viscous term is
@@ -85,9 +85,9 @@ int main(int argc, char* argv[])
         // so the implicit laplacian alone is not sufficient. gradScheme caches the operator,
         // so resolving it per call is a lookup, not a rebuild.
         nf::gradScheme(rt, "grad(U)").gradTensor(U, localGradU, dsl::Coeff {});
-        // Exchange the neighbour-cell gradient into the processor tail so the explicit
-        // viscous-stress term sees correct proc-boundary gradients in parallel runs.
+        // the explicit viscous-stress term reads the neighbour's gradient at processor faces
         localGradU.correctBoundaryConditions();
+        localGradU.exchangeGhostCells();
 
         NeoN::scalar cumulativeContErr = 0.0;
 

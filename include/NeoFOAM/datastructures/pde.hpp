@@ -423,7 +423,7 @@ public:
         );
         // Do some sanity checks before trying to solve
         // NF_ASSERT(ls.exec() == solution.exec(), "Executors are not the same");
-        auto stats = solver->solve(*ls_, psi_->internalVector());
+        auto stats = solveAndExchange(*solver, *ls_, *psi_);
 
         ls_->rhs() = savedRhs;
         refreshBoundary(*psi_);
@@ -479,11 +479,11 @@ public:
                 "solver:" + finalKey,
                 [&] { return std::make_shared<NeoN::la::Solver>(psi.exec(), fieldSolverDict); }
             );
-            stats = finalSolver->solve(*ls_, psi.internalVector());
+            stats = solveAndExchange(*finalSolver, *ls_, psi);
         }
         else
         {
-            stats = solver.solve(*ls_, psi.internalVector());
+            stats = solveAndExchange(solver, *ls_, psi);
         }
         refreshBoundary(psi);
 
@@ -538,11 +538,11 @@ public:
                 "solver:" + finalKey,
                 [&] { return std::make_shared<NeoN::la::Solver>(psi.exec(), fieldSolverDict); }
             );
-            stats = finalSolver->solve(*ls_, psi.internalVector());
+            stats = solveAndExchange(*finalSolver, *ls_, psi);
         }
         else
         {
-            stats = solver.solve(*ls_, psi.internalVector());
+            stats = solveAndExchange(solver, *ls_, psi);
         }
 
         ls_->rhs() = savedRhs;
@@ -639,7 +639,7 @@ public:
             solverKey,
             [&] { return std::make_shared<NeoN::la::Solver>(psi_->exec(), fieldSolverDict); }
         );
-        auto stats = solver->solve(ls, psi_->internalVector());
+        auto stats = solveAndExchange(*solver, ls, *psi_);
         refreshBoundary(*psi_);
 
         if (savedRhs)
@@ -740,6 +740,17 @@ private:
         {
             psi.correctBoundaryConditions();
         }
+    }
+
+    // The solver writes the owned cells only. fvMatrix::solve ends with
+    // correctBoundaryConditions(); the patch values are left to the caller, who may have a
+    // BoundaryContext for them.
+    static NeoN::la::SolverStats
+    solveAndExchange(NeoN::la::Solver& solver, LinearSystem& ls, VolumeField& psi)
+    {
+        auto stats = solver.solve(ls, psi.internalVector());
+        psi.exchangeGhostCells();
+        return stats;
     }
 
     /** @brief initialize field and runTime on first use (1-arg constructor path)

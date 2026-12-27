@@ -3,10 +3,12 @@
 
 #pragma once
 
+#include <array>
+
 #include "NeoN/core/logging.hpp"
-#include "NeoN/core/mpi/environment.hpp"
 #include "NeoN/core/parallelAlgorithms.hpp"
 #include "NeoN/core/vector/vector.hpp"
+#include "NeoN/core/mpi/operators.hpp"
 #include "NeoN/dsl/explicit.hpp"
 #include "NeoN/dsl/expression.hpp"
 #include "NeoN/dsl/implicit.hpp"
@@ -73,30 +75,14 @@ inline ContinuityErrors computeContinuityError(
         localTotalVol
     );
 
-    NeoN::scalar globalAbsVolSum = localAbsVolSum;
-    NeoN::scalar globalSignedVolSum = localSignedVolSum;
-    NeoN::scalar totalVol = localTotalVol;
-
-#ifdef NF_WITH_MPI_SUPPORT
-    if (rt.nfMesh.boundaryMesh().isDistributed())
+    std::array<NeoN::scalar, 3> sums {localAbsVolSum, localSignedVolSum, localTotalVol};
+    if (rt.nfMesh.isDistributed())
     {
-        NeoN::mpi::Environment env;
-        NeoN::scalar sums[3] = {globalAbsVolSum, globalSignedVolSum, totalVol};
-        MPI_Allreduce(
-            MPI_IN_PLACE,
-            sums,
-            3,
-            NeoN::mpi::getType<NeoN::scalar>(),
-            MPI_SUM,
-            env.comm()
-        );
-        globalAbsVolSum = sums[0];
-        globalSignedVolSum = sums[1];
-        totalVol = sums[2];
+        NeoN::mpi::allReduce(std::span(sums), NeoN::mpi::ReduceOp::Sum);
     }
-#endif
+    const auto [absVolSum, signedVolSum, totalVol] = sums;
 
-    return {dt * globalAbsVolSum / totalVol, dt * globalSignedVolSum / totalVol};
+    return {dt * absVolSum / totalVol, dt * signedVolSum / totalVol};
 }
 
 /**
