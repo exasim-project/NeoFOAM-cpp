@@ -108,6 +108,12 @@ int main(int argc, char* argv[])
     Catch::Session session;
 #include "setRootCase.H"
 #include "createTime.H"
+    // the distributed tests run once per processor boundary mode, see neofoam_unit_test
+    if (const char* mode = std::getenv("NEOFOAM_PROCESSOR_BOUNDARY_MODE"))
+    {
+        const_cast<Foam::dictionary&>(runTime.controlDict())
+            .set("processorBoundaryMode", Foam::word(mode));
+    }
 
     NeoN::initialize(argc, argv);
     {

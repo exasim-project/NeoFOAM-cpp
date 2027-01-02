@@ -600,6 +600,13 @@ auto readVolBoundaryConditions(const NeoN::UnstructuredMesh& nfMesh, const FoamT
             patchi++;
         }
     }
+    // with ProcessorBoundaryMode::patches the processor patches follow the physical ones
+    for (NeoN::localIdx p = 0; p < NeoN::localIdx(nfMesh.boundaryMesh().nProcBoundaryPatches());
+         ++p)
+    {
+        bcs.emplace_back(nfMesh, NeoN::Dictionary({{"type", std::string("processor")}}), patchi);
+        patchi++;
+    }
     return bcs;
 }
 
@@ -677,6 +684,16 @@ auto readSurfaceBoundaryConditions(
             patchi++;
         }
     }
+    // with ProcessorBoundaryMode::patches the processor patches follow the physical ones
+    for (NeoN::localIdx p = 0; p < NeoN::localIdx(uMesh.boundaryMesh().nProcBoundaryPatches()); ++p)
+    {
+        bcs.push_back(fvcc::SurfaceBoundary<type_primitive_t>(
+            uMesh,
+            NeoN::Dictionary({{"type", std::string("processor")}}),
+            patchi
+        ));
+        patchi++;
+    }
     return bcs;
 }
 
@@ -700,7 +717,9 @@ auto patchValues(const BoundaryField& boundaryField, bool processor)
 
 // NeoN orders the faces [internal | processor | physical], each part in patch order: a surface
 // field holds the internal and the processor faces in its internal vector, the physical patches in
-// its boundary data. On the processor patches a volume field has ghost cells instead.
+// its boundary data. On the processor patches a volume field has ghost cells instead. With
+// ProcessorBoundaryMode::patches the processor patches follow the physical ones in the boundary
+// data instead, see boundaryValues.
 
 /* @brief the values of a boundary field on the physical patches */
 template<typename BoundaryField>
@@ -725,6 +744,20 @@ auto internalAndProcessorValues(const SurfaceFieldType& field)
     return values;
 }
 
+/* @brief the values of a boundary field on the boundary patches of mesh: the physical patches,
+ * followed by the processor patches if mesh has them as patches
+ */
+template<typename BoundaryField>
+auto boundaryValues(const NeoN::UnstructuredMesh& mesh, const BoundaryField& boundaryField)
+{
+    auto values = physicalPatchValues(boundaryField);
+    if (mesh.processorBoundaryMode() == NeoN::ProcessorBoundaryMode::patches)
+    {
+        values.append(processorPatchValues(boundaryField));
+    }
+    return values;
+}
+
 template<class FoamFieldType>
 auto constructFrom(
     const NeoN::Executor exec,
@@ -742,7 +775,8 @@ auto constructFrom(
         // fills
         const auto owned = fromFoamField(exec, in.primitiveField());
         NeoN::setContainer(out.internalVector(), owned.view(), {0, out.nOwned()});
-        out.boundaryData().value() = fromFoamField(exec, physicalPatchValues(in.boundaryField()));
+        out.boundaryData().value() =
+            fromFoamField(exec, boundaryValues(nfMesh, in.boundaryField()));
         NF_ASSERT_EQUAL(out.boundaryData().value().size(), nfMesh.boundaryMesh().offset().back());
         out.correctBoundaryConditions();
         return out;
@@ -750,8 +784,16 @@ auto constructFrom(
     else if constexpr (NeoFOAM::detail::isSurfaceField<ContainerType>)
     {
         ContainerType out(exec, in.name(), nfMesh, readSurfaceBoundaryConditions(nfMesh, in));
-        out.internalVector() = fromFoamField(exec, internalAndProcessorValues(in));
-        out.boundaryData().value() = fromFoamField(exec, physicalPatchValues(in.boundaryField()));
+        if (nfMesh.processorBoundaryMode() == NeoN::ProcessorBoundaryMode::patches)
+        {
+            out.internalVector() = fromFoamField(exec, in.primitiveField());
+        }
+        else
+        {
+            out.internalVector() = fromFoamField(exec, internalAndProcessorValues(in));
+        }
+        out.boundaryData().value() =
+            fromFoamField(exec, boundaryValues(nfMesh, in.boundaryField()));
         NF_ASSERT_EQUAL(out.internalVector().size(), nfMesh.nInternalAndProcFaces());
         NF_ASSERT_EQUAL(out.boundaryData().value().size(), nfMesh.boundaryMesh().offset().back());
         return out;

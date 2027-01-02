@@ -17,26 +17,36 @@ namespace NeoFOAM
 {
 
 template<typename FieldT>
-FieldT flatBCField(const Foam::fvMesh& mesh, std::function<FieldT(const Foam::fvPatch&)> f)
+FieldT flatBCField(
+    const Foam::fvMesh& mesh,
+    std::function<FieldT(const Foam::fvPatch&)> f,
+    bool withProcessorPatches
+)
 {
-    FieldT result(computeOffset(mesh).back());
-    const Foam::fvBoundaryMesh& bMesh = mesh.boundary();
-    Foam::label idx = 0;
-    forAll(bMesh, patchI)
+    // the physical patches, then the processor patches if asked for
+    Foam::DynamicList<typename FieldT::value_type> result;
+    for (const bool processor : {false, true})
     {
-        const Foam::fvPatch& patch = bMesh[patchI];
-        if (Foam::isA<Foam::processorFvPatch>(patch))
+        if (processor && !withProcessorPatches) break;
+        for (const auto& patch : mesh.boundary())
         {
-            continue;
-        }
-        auto pResult = f(patch);
-        forAll(pResult, i)
-        {
-            result[idx] = pResult[i];
-            idx++;
+            if (bool(Foam::isA<Foam::processorFvPatch>(patch)) != processor) continue;
+            result.push_back(f(patch));
         }
     }
-    return result;
+    return FieldT(std::move(result));
+}
+
+NeoN::ProcessorBoundaryMode readProcessorBoundaryMode(const Foam::Time& runTime)
+{
+    const auto mode =
+        runTime.controlDict().getOrDefault<Foam::word>("processorBoundaryMode", "ghostCells");
+    if (mode == "ghostCells") return NeoN::ProcessorBoundaryMode::ghostCells;
+    if (mode == "patches") return NeoN::ProcessorBoundaryMode::patches;
+    FatalErrorInFunction << "processorBoundaryMode " << mode
+                         << " in controlDict, expected ghostCells or patches"
+                         << Foam::exit(Foam::FatalError);
+    return NeoN::ProcessorBoundaryMode::ghostCells;
 }
 
 defineTypeNameAndDebug(MeshAdapter, 0);
@@ -128,9 +138,17 @@ Foam::Field<Type> permuted(const Foam::UList<Type>& values, const std::vector<Fo
 
 }
 
-NeoN::UnstructuredMesh
-readOpenFOAMMesh(const NeoN::Executor exec, const Foam::fvMesh& mesh, bool fullMeshOnGPU)
+NeoN::UnstructuredMesh readOpenFOAMMesh(
+    const NeoN::Executor exec,
+    const Foam::fvMesh& mesh,
+    bool fullMeshOnGPU,
+    std::optional<NeoN::ProcessorBoundaryMode> procMode
+)
 {
+    const auto mode = procMode.value_or(readProcessorBoundaryMode(mesh.time()));
+    // with processor patches the boundary mesh holds them after the physical patches
+    const bool patches = mode == NeoN::ProcessorBoundaryMode::patches;
+
     // Executor of "optional" fields
     const NeoN::Executor optExec = fullMeshOnGPU ? exec : NeoN::SerialExecutor {};
 
@@ -138,37 +156,62 @@ readOpenFOAMMesh(const NeoN::Executor exec, const Foam::fvMesh& mesh, bool fullM
 
     Foam::labelList faceCells = flatBCField<Foam::labelList>(
         mesh,
-        [](const Foam::fvPatch& patch) { return patch.faceCells(); }
+        [](const Foam::fvPatch& patch) { return patch.faceCells(); },
+        patches
     );
-    Foam::vectorField cf =
-        flatBCField<Foam::vectorField>(mesh, [](const Foam::fvPatch& patch) { return patch.Cf(); });
+    Foam::vectorField cf = flatBCField<Foam::vectorField>(
+        mesh,
+        [](const Foam::fvPatch& patch) { return patch.Cf(); },
+        patches
+    );
     Foam::vectorField cn = flatBCField<Foam::vectorField>(
         mesh,
-        [](const Foam::fvPatch& patch) { return Foam::vectorField(patch.Cn()); }
+        [](const Foam::fvPatch& patch) { return Foam::vectorField(patch.Cn()); },
+        patches
     );
-    Foam::vectorField sf =
-        flatBCField<Foam::vectorField>(mesh, [](const Foam::fvPatch& patch) { return patch.Sf(); });
+    Foam::vectorField sf = flatBCField<Foam::vectorField>(
+        mesh,
+        [](const Foam::fvPatch& patch) { return patch.Sf(); },
+        patches
+    );
     Foam::scalarField magSf = flatBCField<Foam::scalarField>(
         mesh,
-        [](const Foam::fvPatch& patch) { return patch.magSf(); }
+        [](const Foam::fvPatch& patch) { return patch.magSf(); },
+        patches
     );
     Foam::vectorField nf = flatBCField<Foam::vectorField>(
         mesh,
-        [](const Foam::fvPatch& patch) { return Foam::vectorField(patch.nf()); }
+        [](const Foam::fvPatch& patch) { return Foam::vectorField(patch.nf()); },
+        patches
     );
     Foam::vectorField delta = flatBCField<Foam::vectorField>(
         mesh,
-        [](const Foam::fvPatch& patch) { return Foam::vectorField(patch.delta()); }
+        [](const Foam::fvPatch& patch) { return Foam::vectorField(patch.delta()); },
+        patches
     );
     Foam::scalarField weights = flatBCField<Foam::scalarField>(
         mesh,
-        [](const Foam::fvPatch& patch) { return patch.weights(); }
+        [](const Foam::fvPatch& patch) { return patch.weights(); },
+        patches
     );
     Foam::scalarField deltaCoeffs = flatBCField<Foam::scalarField>(
         mesh,
-        [](const Foam::fvPatch& patch) { return patch.deltaCoeffs(); }
+        [](const Foam::fvPatch& patch) { return patch.deltaCoeffs(); },
+        patches
     );
     std::vector<NeoN::localIdx> offset = computeOffset(mesh);
+    auto procPatches = computeProcessorPatches(mesh);
+    procPatches.mode = mode;
+    if (patches)
+    {
+        for (NeoN::localIdx p = 0; p < procPatches.nPatches(); ++p)
+        {
+            offset.push_back(
+                offset.back() + procPatches.offset[static_cast<std::size_t>(p + 1)]
+                - procPatches.offset[static_cast<std::size_t>(p)]
+            );
+        }
+    }
     NeoN::BoundaryMesh bMesh(
         exec,
         fromFoamField(exec, faceCells),
@@ -180,15 +223,49 @@ readOpenFOAMMesh(const NeoN::Executor exec, const Foam::fvMesh& mesh, bool fullM
         fromFoamField(exec, delta),
         fromFoamField(exec, weights),
         fromFoamField(exec, deltaCoeffs),
-        offset
+        offset,
+        patches ? procPatches.nPatches() : 0
     );
 
     // The faces in NeoN's order [internal | processor | physical]: OpenFOAM's processor patches
     // become internal faces whose neighbour is the ghost cell nCells + g, in patch order. Their
     // geometry is the processorFvPatch's, for parity with OpenFOAM.
-    const auto faces = computeFacePermutation(mesh);
-    auto procPatches = computeProcessorPatches(mesh);
+    // With processor patches the faces stay in OpenFOAM's order and the neighbours are those of
+    // the internal faces.
     const Foam::label nProcFaces = procPatches.nProcFaces();
+    if (patches)
+    {
+        std::optional<NeoN::ProcessorFaceGeometry> procGeometry;
+        if (nProcFaces > 0)
+        {
+            procGeometry = NeoN::ProcessorFaceGeometry {
+                fromFoamField(exec, processorPatchValues(mesh.weights().boundaryField())),
+                fromFoamField(
+                    exec,
+                    processorPatchValues(mesh.nonOrthDeltaCoeffs().boundaryField())
+                ),
+                fromFoamField(
+                    exec,
+                    processorPatchValues(mesh.nonOrthCorrectionVectors().boundaryField())
+                )
+            };
+        }
+        return NeoN::UnstructuredMesh(
+            exec,
+            fromFoamField(optExec, mesh.points()),
+            fromFoamField(exec, mesh.cellVolumes()),
+            fromFoamField(exec, mesh.cellCentres()),
+            fromFoamField(exec, mesh.faceAreas()),
+            fromFoamField(exec, mesh.faceCentres()),
+            fromFoamField(exec, magFaceAreas),
+            fromFoamField(exec, mesh.faceOwner()),
+            fromFoamField(exec, mesh.faceNeighbour()),
+            bMesh,
+            std::move(procPatches),
+            std::move(procGeometry)
+        );
+    }
+    const auto faces = computeFacePermutation(mesh);
     Foam::labelList neighbours(mesh.nInternalFaces() + nProcFaces);
     forAll(neighbours, facei)
     {

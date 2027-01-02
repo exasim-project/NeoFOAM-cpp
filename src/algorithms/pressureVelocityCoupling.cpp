@@ -267,6 +267,23 @@ std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>> computeRAUand
         },
         "computeHbyAProcFaces"
     );
+    // with ProcessorBoundaryMode::patches the neighbour values are the processor patch values
+    const auto nB = static_cast<NeoN::localIdx>(mesh.nBoundaryFaces());
+    if (const auto nPB = static_cast<NeoN::localIdx>(mesh.nProcBoundaryFaces()); nPB > 0)
+    {
+        const auto [bOwners, uB] =
+            views(mesh.boundaryMesh().faceOwners(), u.boundaryData().value());
+        NeoN::parallelFor(
+            expr.exec(),
+            {0, nPB},
+            NEON_LAMBDA(const NeoN::localIdx procFacei) {
+                const auto bfi = nB + procFacei;
+                const auto own = bOwners[bfi];
+                atomic(hByAV[own]) -= coeffs(procFacei) * rAUV[own] / volV[own] * uB[bfi];
+            },
+            "computeHbyAProcBoundary"
+        );
+    }
 
     rAU.correctBoundaryConditions();
     hByA.correctBoundaryConditions();
@@ -323,6 +340,19 @@ computeRAtU(PDESolver<Vec3>& expr, const nnfvcc::VolumeField<scalar>& rAU)
         },
         "computeRAtUProcFaces"
     );
+    if (const auto nPB = static_cast<NeoN::localIdx>(mesh.nProcBoundaryFaces()); nPB > 0)
+    {
+        const auto nB = static_cast<NeoN::localIdx>(mesh.nBoundaryFaces());
+        const auto bOwners = mesh.boundaryMesh().faceOwners().view();
+        NeoN::parallelFor(
+            expr.exec(),
+            {0, nPB},
+            NEON_LAMBDA(const NeoN::localIdx procFacei) {
+                atomic(sumOffV[bOwners[nB + procFacei]]) += coeffs(procFacei);
+            },
+            "computeRAtUProcBoundary"
+        );
+    }
 
     const auto volV = mesh.cellVolumes().view();
     const auto rAUV = rAU.internalVector().view();
@@ -425,9 +455,10 @@ void addConsistentFluxCorrection(
             mesh.boundaryMesh().faceAreas()
         );
         auto phiB = phiHbyA.boundaryData().value().view();
+        // the physical patches, then the processor patches with ProcessorBoundaryMode::patches
         NeoN::parallelFor(
             exec,
-            {0, mesh.nBoundaryFaces()},
+            {0, static_cast<NeoN::localIdx>(mesh.nBoundaryFaces() + mesh.nProcBoundaryFaces())},
             NEON_LAMBDA(const NeoN::localIdx bfacei) {
                 phiB[bfacei] += dfB[bfacei] * sgB[bfacei] * magSfB[bfacei];
             },
@@ -519,8 +550,10 @@ void updateFaceVelocity(
     // orthogonal / uncorrected scheme ⇒ no correction.
     const auto& ffcPtr = ls.faceFluxCorrection();
     // the internal faces, then the processor faces
+    // (with ProcessorBoundaryMode::patches the processor patch faces follow the internal faces)
     const bool hasCorrection =
-        (ffcPtr != nullptr) && (ffcPtr->size() == mesh.nInternalAndProcFaces());
+        (ffcPtr != nullptr)
+        && (ffcPtr->size() == mesh.nInternalAndProcFaces() + mesh.nProcBoundaryFaces());
     NeoN::Vector<scalar> noCorrection(exec, 0);
     const auto ffc = hasCorrection ? ffcPtr->view() : noCorrection.view();
 
@@ -573,13 +606,32 @@ void updateFaceVelocity(
         {0, faces.nProcFaces},
         NEON_LAMBDA(const NeoN::localIdx procFacei) {
             const auto facei = faces.nInternalFaces + procFacei;
-            const scalar pFlux = coeffs(procFacei) * internalP[faces.neighbour(facei)]
-                               - mValue.values[nBoundaryFaces + procFacei]
-                                     * internalP[faces.owner(facei)];
+            const scalar pFlux =
+                coeffs(procFacei) * internalP[faces.neighbour(facei)]
+                - mValue.values[nBoundaryFaces + procFacei] * internalP[faces.owner(facei)];
             const scalar corrFlux = hasCorrection ? ffc[facei] : scalar(0);
             iPhi[facei] = iPredPhi[facei] - pFlux - corrFlux;
         }
     );
+    // the same for the processor patches of ProcessorBoundaryMode::patches, whose neighbour values
+    // are the patch values of p
+    if (const auto nPB = static_cast<NeoN::localIdx>(mesh.nProcBoundaryFaces()); nPB > 0)
+    {
+        const auto pB = p.boundaryData().value().view();
+        const auto nIF = static_cast<NeoN::localIdx>(nInternalFaces);
+        const auto nBF = static_cast<NeoN::localIdx>(nBoundaryFaces);
+        NeoN::parallelFor(
+            exec,
+            {0, nPB},
+            NEON_LAMBDA(const NeoN::localIdx procFacei) {
+                const auto bfi = nBF + procFacei;
+                const scalar pFlux =
+                    coeffs(procFacei) * pB[bfi] - mValue.values[bfi] * internalP[faceCells[bfi]];
+                const scalar corrFlux = hasCorrection ? ffc[nIF + procFacei] : scalar(0);
+                bvalue[bfi] = bPredValue[bfi] - pFlux - corrFlux;
+            }
+        );
+    }
 }
 
 void updateVelocity(
@@ -661,6 +713,27 @@ nnfvcc::SurfaceField<scalar> flux(const nnfvcc::VolumeField<Vec3>& volField)
             bvalue[faceBCI] = bSf[faceBCI] & volFieldBc[faceBCI];
         }
     );
+
+    // the processor patches of ProcessorBoundaryMode::patches: their patch values are the
+    // neighbour cell values, interpolated like on an internal face
+    if (const auto nPB = static_cast<NeoN::sizeType>(mesh.nProcBoundaryFaces()); nPB > 0)
+    {
+        const auto [bOwners, weightB] =
+            views(mesh.boundaryMesh().faceOwners(), weight.boundaryData().value());
+        const auto nB = static_cast<NeoN::sizeType>(nBoundaryFaces);
+        NeoN::parallelFor(
+            exec,
+            {0, nPB},
+            NEON_LAMBDA(const NeoN::sizeType procFacei) {
+                const auto bfi = nB + procFacei;
+                const auto own = bOwners[bfi];
+                bvalue[bfi] =
+                    bSf[bfi]
+                    & (weightB[bfi] * (volFieldIn[own] - volFieldBc[bfi]) + volFieldBc[bfi]);
+            },
+            "fluxProcBoundary"
+        );
+    }
 
     return faceFlux;
 }

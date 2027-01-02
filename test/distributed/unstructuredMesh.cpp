@@ -31,28 +31,33 @@ TEST_CASE("Distributed UnstructuredMesh")
     auto rt = nf::createAdapterRunTime(runTime, exec);
     auto& mesh = rt.mesh;
 
+    const bool patches = rt.nfMesh.processorBoundaryMode() == NeoN::ProcessorBoundaryMode::patches;
+    const auto& bMesh = rt.nfMesh.boundaryMesh();
+    const auto& procPatches = rt.nfMesh.procPatches();
+
     SECTION("Parallel mesh sanity check")
     {
         REQUIRE(rt.nfMesh.nCells() == 9);
-        REQUIRE(rt.nfMesh.boundaryMesh().isDistributed() == true);
+        REQUIRE(rt.nfMesh.isDistributed());
     }
+    // the processor faces are internal faces with ghost cells, or processor patches after the
+    // physical patches
     SECTION_IF(rt.mpiEnvironment.rank() == 1, "Correct boundary Mesh on rank 1")
     {
-        REQUIRE(rt.nfMesh.boundaryMesh().nBoundaries() == 5);
-        REQUIRE(rt.nfMesh.boundaryMesh().nProcBoundaryPatches() == 2);
-        REQUIRE(rt.nfMesh.boundaryMesh().nBoundaryFaces() == 12);
-        REQUIRE(rt.nfMesh.boundaryMesh().nProcBoundaryFaces() == 18);
-
-        REQUIRE(rt.nfMesh.boundaryMesh().neighbourRank()[0] == 0);
-        REQUIRE(rt.nfMesh.boundaryMesh().neighbourRank()[1] == 2);
+        REQUIRE(bMesh.nBoundaries() == (patches ? 5 : 3));
+        REQUIRE(bMesh.nProcBoundaryPatches() == (patches ? 2 : 0));
+        REQUIRE(bMesh.nBoundaryFaces() == 12);
+        REQUIRE(rt.nfMesh.nProcBoundaryFaces() == (patches ? 18 : 0));
+        REQUIRE(rt.nfMesh.nProcFaces() == (patches ? 0 : 18));
+        REQUIRE(procPatches.neighbourRank == std::vector<NeoN::localIdx> {0, 2});
     }
     SECTION_IF(rt.mpiEnvironment.rank() != 1, "Correct boundaryMesh on !rank 1")
     {
-        REQUIRE(rt.nfMesh.boundaryMesh().nBoundaries() == 4);
-        REQUIRE(rt.nfMesh.boundaryMesh().nProcBoundaryPatches() == 1);
-        REQUIRE(rt.nfMesh.boundaryMesh().nBoundaryFaces() == 21);
-        REQUIRE(rt.nfMesh.boundaryMesh().nProcBoundaryFaces() == 9);
-
-        REQUIRE(rt.nfMesh.boundaryMesh().neighbourRank()[0] == 1);
+        REQUIRE(bMesh.nBoundaries() == (patches ? 4 : 3));
+        REQUIRE(bMesh.nProcBoundaryPatches() == (patches ? 1 : 0));
+        REQUIRE(bMesh.nBoundaryFaces() == 21);
+        REQUIRE(rt.nfMesh.nProcBoundaryFaces() == (patches ? 9 : 0));
+        REQUIRE(rt.nfMesh.nProcFaces() == (patches ? 0 : 9));
+        REQUIRE(procPatches.neighbourRank == std::vector<NeoN::localIdx> {1});
     }
 }

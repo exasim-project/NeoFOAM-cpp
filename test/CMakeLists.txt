@@ -157,6 +157,15 @@ function(neofoam_unit_test TEST SETUP_DIRECTORY)
       WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/test/${SETUP_DIRECTORY})
     set_tests_properties(neofoam_test_${TEST} PROPERTIES TIMEOUT 60)
     set_tests_properties(neofoam_test_${TEST} PROPERTIES PROCESSORS ${NEOFOAM_MPI_SIZE})
+    # again with the processor faces as processor patches instead of ghost cells
+    add_test(
+      NAME neofoam_test_${TEST}_patches
+      COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} ${NEOFOAM_MPI_SIZE}
+              ${NEOFOAM_WORKING_DIRECTORY}/${NEOFOAM_COMMAND} -parallel
+      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/test/${SETUP_DIRECTORY})
+    set_tests_properties(
+      neofoam_test_${TEST}_patches PROPERTIES TIMEOUT 60 PROCESSORS ${NEOFOAM_MPI_SIZE} ENVIRONMENT
+                                              NEOFOAM_PROCESSOR_BOUNDARY_MODE=patches)
     if(${MPIEXEC_MAX_NUMPROCS} LESS NEOFOAM_MPI_SIZE)
       message(WARNING "Test <${TEST}> requested <${NEOFOAM_MPI_SIZE}> processors, "
                       "but only <${MPIEXEC_MAX_NUMPROCS}> are available. Disabling test "

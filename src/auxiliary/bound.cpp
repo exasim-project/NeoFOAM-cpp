@@ -136,6 +136,29 @@ bool bound(
         "bound::averageBoundary"
     );
 
+    // ProcessorBoundaryMode::patches: the processor patch values are the neighbour cell values,
+    // interpolated with the face weight as on an internal face
+    if (const auto nProcFaces = static_cast<localIdx>(mesh.nProcBoundaryFaces()); nProcFaces > 0)
+    {
+        const auto wB = geo->weights().boundaryData().value().view();
+        const auto nB = static_cast<localIdx>(nBoundaryFaces);
+        NeoN::parallelFor(
+            exec,
+            {0, nProcFaces},
+            NEON_LAMBDA(const localIdx proci) {
+                const auto bfi = nB + proci;
+                const auto own = bOwners[bfi];
+                const scalar bOwn = Kokkos::max(vsfV[own], lowerBound);
+                const scalar bNei = Kokkos::max(bVsfV[bfi], lowerBound);
+                const scalar faceValue = wB[bfi] * bOwn + (scalar(1) - wB[bfi]) * bNei;
+                const scalar aSf = bAreas[bfi];
+                Kokkos::atomic_add(&numV[own], aSf * faceValue);
+                if (buildSum) Kokkos::atomic_add(&denV[own], aSf);
+            },
+            "bound::averageProcBoundary"
+        );
+    }
+
     // max(max(vsf, average * pos0(-vsf)), lowerBound): the average only replaces cells that are
     // zero or negative; everything else keeps its value and is merely floored.
     // Kokkos::max takes its arguments by const reference, and binding one to the namespace-scope
