@@ -55,6 +55,60 @@ void constrainHbyA(
     }
 }
 
+namespace
+{
+
+/** @brief Add the per-component diagonal of slip/symmetry patches to rAU and HbyA.
+ *
+ * The momentum solve uses diag - diagCmpt[c] for component c. A has to be one scalar per cell,
+ * so the component average goes into A and the rest into H (same split as OpenFOAM's
+ * fvMatrix::A() and H()):
+ *   A = diag - mean(diagCmpt), H_c += (diagCmpt[c] - mean) U_c
+ *
+ * @param hByA H / diag on entry, nullptr to correct rAU only
+ */
+void addDiagCmptToRAUandHbyA(
+    const PDE<Vec3>& expr,
+    nnfvcc::VolumeField<scalar>& rAU,
+    nnfvcc::VolumeField<Vec3>* hByA
+)
+{
+    const auto& ls = expr.linearSystem();
+    if (!ls.diagCmpt() || ls.diagCmpt()->size() == 0)
+    {
+        return;
+    }
+    const auto& u = expr.getField();
+    const auto [diagCV, volV, uV] =
+        views(*ls.diagCmpt(), u.mesh().cellVolumes(), u.internalVector());
+    auto rAUV = rAU.internalVector().view();
+    const bool withH = hByA != nullptr;
+    auto hByAV = withH ? hByA->internalVector().view() : NeoN::View<Vec3>();
+
+    NeoN::parallelFor(
+        expr.exec(),
+        {0, static_cast<NeoN::localIdx>(rAUV.size())},
+        NEON_LAMBDA(const NeoN::localIdx celli) {
+            const auto dc = diagCV[celli];
+            const scalar avg = (dc[0] + dc[1] + dc[2]) / scalar(3);
+            const scalar aOld = volV[celli] / rAUV[celli];
+            const scalar aNew = aOld - avg;
+            rAUV[celli] = volV[celli] / aNew;
+            if (withH)
+            {
+                for (int k = 0; k < 3; ++k)
+                {
+                    hByAV[celli][k] =
+                        (hByAV[celli][k] * aOld + (dc[k] - avg) * uV[celli][k]) / aNew;
+                }
+            }
+        },
+        "addDiagCmptToRAUandHbyA"
+    );
+}
+
+} // namespace
+
 bool needReference(const nnfvcc::VolumeField<scalar>& p)
 {
     bool needRef = true;
@@ -213,6 +267,7 @@ nnfvcc::VolumeField<scalar> computeRAU(PDE<Vec3>& expr)
         mesh.cellVolumes(),
         rAU.internalVector()
     );
+    addDiagCmptToRAUandHbyA(expr, rAU, nullptr);
     rAU.correctBoundaryConditions();
     return rAU;
 }
@@ -287,6 +342,9 @@ std::tuple<nnfvcc::VolumeField<scalar>, nnfvcc::VolumeField<Vec3>> computeRAUand
             "computeHbyAProcBoundary"
         );
     }
+
+    // needs the complete H, so after the processor faces
+    addDiagCmptToRAUandHbyA(expr, rAU, &hByA);
 
     rAU.correctBoundaryConditions();
     hByA.correctBoundaryConditions();

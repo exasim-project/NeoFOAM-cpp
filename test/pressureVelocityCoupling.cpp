@@ -1016,3 +1016,141 @@ TEST_CASE("PressureVelocityCoupling")
         REQUIRE_THAT(nfP.boundaryData(), EqualsBoundary(ofp, ApproxScalar(1e-12)));
     }
 }
+
+TEST_CASE("PressureVelocityCoupling with a slip patch")
+{
+    // slip walls add a per-component diagonal (diagCmpt), check that rAU and HbyA include it
+    Foam::Time& runTime = *timePtr;
+
+    auto [execName, exec] = GENERATE(allAvailableExecutor());
+
+    auto rt = nf::createAdapterRunTime(runTime, exec);
+    auto& mesh = rt.mesh;
+    auto& schemesDict = rt.fvSchemesDict;
+    schemesDict = nf::mapFvSchemes(schemesDict);
+
+    // same U as in the setup case, but with slip walls
+    const Foam::label wallId = mesh.boundaryMesh().findPatchID("fixedWalls");
+    REQUIRE(wallId >= 0);
+    Foam::volVectorField ofURead(
+        Foam::IOobject(
+            "U",
+            runTime.timeName(),
+            mesh,
+            Foam::IOobject::MUST_READ,
+            Foam::IOobject::NO_WRITE
+        ),
+        mesh
+    );
+    Foam::wordList patchTypes(ofURead.boundaryField().types());
+    patchTypes[wallId] = "slip";
+    Foam::volVectorField ofU(
+        Foam::IOobject(
+            "U",
+            runTime.timeName(),
+            mesh,
+            Foam::IOobject::NO_READ,
+            Foam::IOobject::NO_WRITE
+        ),
+        mesh,
+        Foam::dimensionedVector("U", Foam::dimVelocity, Foam::Zero),
+        patchTypes
+    );
+    REQUIRE(ofU.boundaryField()[wallId].type() == "slip");
+    forAll(ofU.boundaryField(), patchi)
+    {
+        if (patchi != wallId)
+        {
+            ofU.boundaryFieldRef()[patchi] == ofURead.boundaryField()[patchi];
+        }
+    }
+    std::mt19937 gen(42);
+    std::uniform_real_distribution<> dis(1.0, 2.0);
+    forAll(ofU, celli)
+    {
+        ofU[celli] = Foam::vector(dis(gen), dis(gen), dis(gen));
+    }
+    ofU.correctBoundaryConditions();
+    auto& oldOfU = ofU.oldTime();
+    oldOfU.primitiveFieldRef() = Foam::vector(0.0, 0.0, 0.0);
+    oldOfU.correctBoundaryConditions();
+
+    Foam::surfaceScalarField ofPhi(
+        Foam::IOobject(
+            "phi",
+            runTime.timeName(),
+            mesh,
+            Foam::IOobject::NO_READ,
+            Foam::IOobject::NO_WRITE
+        ),
+        fvc::flux(ofU)
+    );
+    Foam::surfaceScalarField ofNu(
+        Foam::IOobject(
+            "nu",
+            runTime.timeName(),
+            mesh,
+            Foam::IOobject::NO_READ,
+            Foam::IOobject::NO_WRITE
+        ),
+        mesh,
+        Foam::dimensionedScalar("nu", Foam::dimensionSet(0, 2, -1, 0, 0), 0.01)
+    );
+
+    auto nfPhi = NeoFOAM::constructFrom(rt.exec, rt.nfMesh, ofPhi);
+    auto nfNu = NeoFOAM::constructFrom(rt.exec, rt.nfMesh, ofNu);
+
+    Foam::fvVectorMatrix ofUEqn(fvm::ddt(ofU) + fvm::div(ofPhi, ofU) - fvm::laplacian(ofNu, ofU));
+    Foam::volScalarField forAU("rAU", 1.0 / ofUEqn.A());
+    Foam::volVectorField ofHbyA("HbyA", forAU * ofUEqn.H());
+
+    auto& vectorCollection = nnfvcc::VectorCollection::instance(rt.db, "VectorCollection");
+    auto& nfU = NeoFOAM::constructAndRegister(vectorCollection, rt, ofU);
+    auto& nfOldU = fvcc::oldTime(nfU);
+    NeoN::fill(nfOldU.internalVector(), NeoN::Vec3(0.0, 0.0, 0.0));
+    nfOldU.correctBoundaryConditions();
+
+    nf::PDE<NeoN::Vec3> nfUEqn(
+        dsl::imp::ddt(nfU) + dsl::imp::div(nfPhi, nfU) - dsl::imp::laplacian(nfNu, nfU),
+        nfU,
+        rt
+    );
+    nfUEqn.assemble();
+
+    // ApproxScalar also accepts a relative error of 1e-5, too loose for rAU
+    const auto absTol = [](double a, double b) { return std::abs(a - b) < 1e-12; };
+
+    SECTION("the slip patch fills the per-component diagonal on " + execName)
+    {
+        // make sure diagCmpt is actually used in this setup
+        const auto& diagCmpt = nfUEqn.linearSystem().diagCmpt();
+        REQUIRE(diagCmpt);
+        const auto diagCmptHost = diagCmpt->copyToHost();
+        const auto dc = diagCmptHost.view();
+        NeoN::scalar maxSpread = 0.0;
+        for (NeoN::localIdx celli = 0; celli < dc.size(); ++celli)
+        {
+            const auto lo = std::min({dc[celli][0], dc[celli][1], dc[celli][2]});
+            const auto hi = std::max({dc[celli][0], dc[celli][1], dc[celli][2]});
+            maxSpread = std::max(maxSpread, hi - lo);
+        }
+        REQUIRE(maxSpread > 0.0);
+    }
+
+    SECTION("rAU on " + execName)
+    {
+        auto nfrAU = nf::computeRAU(nfUEqn);
+
+        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, absTol));
+        REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, absTol));
+    }
+
+    SECTION("rAU and HbyA on " + execName)
+    {
+        auto [nfrAU, nfHbyA] = nf::computeRAUandHByA(nfUEqn);
+
+        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, absTol));
+        REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, absTol));
+        REQUIRE_THAT(nfHbyA, EqualsInternal(ofHbyA, ApproxVector(1e-10)));
+    }
+}
