@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classNeoFOAM_1_1FvOptions" kind="class" language="C++" prot="public">
+    <compoundname>NeoFOAM::FvOptions</compoundname>
+    <includes refid="fvOptions_8hpp" local="no">fvOptions.hpp</includes>
+    <innerclass refid="structNeoFOAM_1_1FvOptions_1_1VelocityDamping" prot="private">NeoFOAM::FvOptions::VelocityDamping</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classNeoFOAM_1_1FvOptions_1a0f8a29cccace74607f2e3705f2995ec3" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; VelocityDamping &gt;</type>
+        <definition>std::vector&lt;VelocityDamping&gt; NeoFOAM::FvOptions::velocityDampings_</definition>
+        <argsstring></argsstring>
+        <name>velocityDampings_</name>
+        <qualifiedname>NeoFOAM::FvOptions::velocityDampings_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp" line="79" column="17" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1FvOptions_1ad31ceb375911bbca406944bb3536513e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>NeoFOAM::FvOptions::FvOptions</definition>
+        <argsstring>(RunTime &amp;rt)</argsstring>
+        <name>FvOptions</name>
+        <qualifiedname>NeoFOAM::FvOptions::FvOptions</qualifiedname>
+        <param>
+          <type><ref refid="structNeoFOAM_1_1RunTime" kindref="compound">RunTime</ref> &amp;</type>
+          <declname>rt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp" line="48" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1FvOptions_1a04b16cc450fe615fc78a3c716b6f3c55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void NeoFOAM::FvOptions::constrain</definition>
+        <argsstring>(PDE&lt; NeoN::Vec3 &gt; &amp;eqn)</argsstring>
+        <name>constrain</name>
+        <qualifiedname>NeoFOAM::FvOptions::constrain</qualifiedname>
+        <param>
+          <type><ref refid="classNeoFOAM_1_1PDE" kindref="compound">PDE</ref>&lt; NeoN::Vec3 &gt; &amp;</type>
+          <declname>eqn</declname>
+        </param>
+        <briefdescription>
+<para>As OpenFOAM&apos;s <computeroutput>fvOptions.constrain(eqn)</computeroutput>: the options that apply to the equation&apos;s field and are active constrain its system after relaxation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Registers the constraint with <ref refid="classNeoFOAM_1_1PDE_1a87f3e231001f4ab8c5dc44bc973b39ea" kindref="member">PDE::setPostRelaxConstraint</ref>, so it runs when the equation is assembled and relaxed (by its solve or by computeRAUandHByA); the field name and whether an option is active are checked then. Call it after <computeroutput>eqn.relax()</computeroutput>, like OpenFOAM. Replaces a post-relaxation constraint set before. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp" line="59" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classNeoFOAM_1_1FvOptions_1a0b45f7d27810ed3d6896b43c7c914f8b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t NeoFOAM::FvOptions::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>NeoFOAM::FvOptions::size</qualifiedname>
+        <briefdescription>
+<para>The number of options of a supported type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp" line="62" column="18" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp" bodystart="62" bodyend="62"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classNeoFOAM_1_1FvOptions_1acdb12084ecd6daf267dbf764925c6554" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void NeoFOAM::FvOptions::constrain</definition>
+        <argsstring>(PDE&lt; NeoN::Vec3 &gt;::LinearSystem &amp;ls, const PDE&lt; NeoN::Vec3 &gt;::VolumeField &amp;psi)</argsstring>
+        <name>constrain</name>
+        <qualifiedname>NeoFOAM::FvOptions::constrain</qualifiedname>
+        <param>
+          <type><ref refid="classNeoFOAM_1_1PDE" kindref="compound">PDE</ref>&lt; NeoN::Vec3 &gt;::LinearSystem &amp;</type>
+          <declname>ls</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classNeoFOAM_1_1PDE" kindref="compound">PDE</ref>&lt; NeoN::Vec3 &gt;::VolumeField &amp;</type>
+          <declname>psi</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp" line="77" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="namespaceNeoFOAM" kindref="compound">NeoFOAM</ref>&apos;s counterpart of OpenFOAM&apos;s fvOptions (<computeroutput>#include "createFvOptions.H"</computeroutput>). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Reads the case&apos;s fvOptions with OpenFOAM&apos;s own fv::options, so the file lookup (constant/fvOptions, else system/fvOptions), the cell selection (all, cellZone, cellSet, points, geometric, ...), the time window (timeStart, duration), <computeroutput>active</computeroutput> and the fields an option applies to are OpenFOAM&apos;s. Options of a supported type are applied to <ref refid="namespaceNeoN" kindref="compound">NeoN</ref> equations; the others are reported at construction as not applied.</para>
+<para>Supported: velocityDampingConstraint (constrain, see applyVelocityDamping).</para>
+<para>Use it as OpenFOAM&apos;s solvers use fvOptions: <programlisting><codeline><highlight class="normal">nf::FvOptions<sp/>fvOptions(rt);</highlight></codeline>
+<codeline><highlight class="normal">...</highlight></codeline>
+<codeline><highlight class="normal">UEqn.relax();</highlight></codeline>
+<codeline><highlight class="normal">fvOptions.constrain(UEqn);</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp" line="44" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/fvOptions/fvOptions.hpp" bodystart="45" bodyend="80"/>
+    <listofallmembers>
+      <member refid="classNeoFOAM_1_1FvOptions_1a04b16cc450fe615fc78a3c716b6f3c55" prot="public" virt="non-virtual"><scope>NeoFOAM::FvOptions</scope><name>constrain</name></member>
+      <member refid="classNeoFOAM_1_1FvOptions_1acdb12084ecd6daf267dbf764925c6554" prot="private" virt="non-virtual"><scope>NeoFOAM::FvOptions</scope><name>constrain</name></member>
+      <member refid="classNeoFOAM_1_1FvOptions_1ad31ceb375911bbca406944bb3536513e" prot="public" virt="non-virtual"><scope>NeoFOAM::FvOptions</scope><name>FvOptions</name></member>
+      <member refid="classNeoFOAM_1_1FvOptions_1a0b45f7d27810ed3d6896b43c7c914f8b" prot="public" virt="non-virtual"><scope>NeoFOAM::FvOptions</scope><name>size</name></member>
+      <member refid="classNeoFOAM_1_1FvOptions_1a0f8a29cccace74607f2e3705f2995ec3" prot="private" virt="non-virtual"><scope>NeoFOAM::FvOptions</scope><name>velocityDampings_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

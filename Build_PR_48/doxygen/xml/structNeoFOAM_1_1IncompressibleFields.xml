@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structNeoFOAM_1_1IncompressibleFields" kind="struct" language="C++" prot="public">
+    <compoundname>NeoFOAM::IncompressibleFields</compoundname>
+    <includes refid="incompressibleFields_8hpp" local="no">incompressibleFields.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structNeoFOAM_1_1IncompressibleFields_1a17ec8b040727fdc88110fe98d63889cf" prot="public" static="no" mutable="no">
+        <type>NeoN::finiteVolume::cellCentred::VolumeField&lt; NeoN::scalar &gt; &amp;</type>
+        <definition>NeoN::finiteVolume::cellCentred::VolumeField&lt;NeoN::scalar&gt;&amp; NeoFOAM::IncompressibleFields::p</definition>
+        <argsstring></argsstring>
+        <name>p</name>
+        <qualifiedname>NeoFOAM::IncompressibleFields::p</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp" line="29" column="50" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structNeoFOAM_1_1IncompressibleFields_1a33e5ea799ae76285d6cdad03d0300ffc" prot="public" static="no" mutable="no">
+        <type>NeoN::finiteVolume::cellCentred::SurfaceField&lt; NeoN::scalar &gt; &amp;</type>
+        <definition>NeoN::finiteVolume::cellCentred::SurfaceField&lt;NeoN::scalar&gt;&amp; NeoFOAM::IncompressibleFields::phi</definition>
+        <argsstring></argsstring>
+        <name>phi</name>
+        <qualifiedname>NeoFOAM::IncompressibleFields::phi</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp" line="30" column="51" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structNeoFOAM_1_1IncompressibleFields_1a8e6e79ef3e4d53f79531e41a2a645363" prot="public" static="no" mutable="no">
+        <type>NeoN::finiteVolume::cellCentred::VolumeField&lt; NeoN::Vec3 &gt; &amp;</type>
+        <definition>NeoN::finiteVolume::cellCentred::VolumeField&lt;NeoN::Vec3&gt;&amp; NeoFOAM::IncompressibleFields::U</definition>
+        <argsstring></argsstring>
+        <name>U</name>
+        <qualifiedname>NeoFOAM::IncompressibleFields::U</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp" line="31" column="50" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>References to the primary fields of an incompressible solver. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The members are references to the fields owned by the run time&apos;s VectorCollection, so a structured binding such as <computeroutput>auto [<ref refid="structNeoFOAM_1_1IncompressibleFields_1a17ec8b040727fdc88110fe98d63889cf" kindref="member">p</ref>, <ref refid="structNeoFOAM_1_1IncompressibleFields_1a33e5ea799ae76285d6cdad03d0300ffc" kindref="member">phi</ref>, <ref refid="structNeoFOAM_1_1IncompressibleFields_1a8e6e79ef3e4d53f79531e41a2a645363" kindref="member">U</ref>] = createIncompressibleFields(...)</computeroutput> binds p, phi and U to the registered fields without copying them. </para>
+    </detaileddescription>
+    <location file="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp" line="27" column="1" bodyfile="/home/runner/work/NeoFOAM-cpp/NeoFOAM-cpp/include/NeoFOAM/auxiliary/incompressibleFields.hpp" bodystart="28" bodyend="32"/>
+    <listofallmembers>
+      <member refid="structNeoFOAM_1_1IncompressibleFields_1a17ec8b040727fdc88110fe98d63889cf" prot="public" virt="non-virtual"><scope>NeoFOAM::IncompressibleFields</scope><name>p</name></member>
+      <member refid="structNeoFOAM_1_1IncompressibleFields_1a33e5ea799ae76285d6cdad03d0300ffc" prot="public" virt="non-virtual"><scope>NeoFOAM::IncompressibleFields</scope><name>phi</name></member>
+      <member refid="structNeoFOAM_1_1IncompressibleFields_1a8e6e79ef3e4d53f79531e41a2a645363" prot="public" virt="non-virtual"><scope>NeoFOAM::IncompressibleFields</scope><name>U</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

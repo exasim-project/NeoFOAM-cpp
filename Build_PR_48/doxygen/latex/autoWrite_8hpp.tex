@@ -1,0 +1,31 @@
+\doxysection{/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/auxiliary/auto\+Write.hpp File Reference}
+\hypertarget{autoWrite_8hpp}{}\label{autoWrite_8hpp}\index{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/autoWrite.hpp@{/home/runner/work/NeoFOAM-\/cpp/NeoFOAM-\/cpp/include/NeoFOAM/auxiliary/autoWrite.hpp}}
+{\ttfamily \#include $<$functional$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}Neo\+N/core/logging.\+hpp"{}}\newline
+{\ttfamily \#include "{}fv\+Mesh.\+H"{}}\newline
+{\ttfamily \#include "{}reg\+IOobject.\+H"{}}\newline
+{\ttfamily \#include "{}Neo\+FOAM/auxiliary/writers.\+hpp"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classNeoFOAM_1_1FieldWriter}{Neo\+FOAM\+::\+Field\+Writer}}
+\begin{DoxyCompactList}\small\item\em Registry entry that writes a \doxylink{namespaceNeoN}{NeoN} field when Open\+FOAM writes the mesh\textquotesingle{}s objects. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceNeoFOAM}{Neo\+FOAM}}
+\item 
+namespace \mbox{\hyperlink{namespaceNeoFOAM_1_1detail}{Neo\+FOAM\+::detail}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{namespaceNeoFOAM_1_1detail_a322bac4a69bb8d61ffb92da8a5ead4ac}{Neo\+FOAM\+::detail\+::store\+Writer}} (const std\+::string \&field\+Name, const void \texorpdfstring{$\ast$}{*}field, const Foam\+::fv\+Mesh \&mesh, std\+::function$<$ void()$>$ write\+Field)
+\item 
+{\footnotesize template$<$typename Field\+Type$>$ }\\void \mbox{\hyperlink{namespaceNeoFOAM_a50c170b2903900fa3e011bd56e195d79}{Neo\+FOAM\+::auto\+Write}} (const Field\+Type \&field, const Foam\+::fv\+Mesh \&mesh)
+\begin{DoxyCompactList}\small\item\em Write field at every write time of {\ttfamily run\+Time.\+write()}, like an AUTO\+\_\+\+WRITE Open\+FOAM field registered in the mesh. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespaceNeoFOAM_a3eaee8e9c6b49fb0f506707cb8ba0ccc}{Neo\+FOAM\+::auto\+Write}} (const fvcc\+::\+Surface\+Field$<$ Neo\+N\+::scalar $>$ \&field, const Foam\+::fv\+Mesh \&mesh, const Foam\+::dimension\+Set \&dimensions, bool oriented)
+\begin{DoxyCompactList}\small\item\em As auto\+Write(field, mesh), for a surface field written with the given dimensions and orientation, e.\+g. those of Open\+FOAM\textquotesingle{}s phi (a \doxylink{namespaceNeoN}{NeoN} field carries neither). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Field\+Type$>$ }\\void \mbox{\hyperlink{namespaceNeoFOAM_a742fd824478d5727952efde2665edd63}{Neo\+FOAM\+::stop\+Auto\+Write}} (const Field\+Type \&field, const Foam\+::fv\+Mesh \&mesh)
+\begin{DoxyCompactList}\small\item\em Stop writing field\+: removes its writer from the mesh\textquotesingle{}s registry. \end{DoxyCompactList}\end{DoxyCompactItemize}
