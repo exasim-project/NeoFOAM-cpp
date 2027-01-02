@@ -1,0 +1,126 @@
+\doxysection{Neo\+FOAM\+::Field\+Writer Class Reference}
+\hypertarget{classNeoFOAM_1_1FieldWriter}{}\label{classNeoFOAM_1_1FieldWriter}\index{NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}}
+
+
+Registry entry that writes a \doxylink{namespaceNeoN}{NeoN} field when Open\+FOAM writes the mesh\textquotesingle{}s objects.  
+
+
+
+
+{\ttfamily \#include $<$auto\+Write.\+hpp$>$}
+
+Inheritance diagram for Neo\+FOAM\+::Field\+Writer\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classNeoFOAM_1_1FieldWriter}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classNeoFOAM_1_1FieldWriter_a7fc37104b66169a820b63e972c88c3eb}{Field\+Writer}} (const std\+::string \&field\+Name, const void \texorpdfstring{$\ast$}{*}field, const Foam\+::fv\+Mesh \&mesh, std\+::function$<$ void()$>$ write\+Field)
+\item 
+bool \mbox{\hyperlink{classNeoFOAM_1_1FieldWriter_afc9e6d9bc04d967e35b018c697568a5f}{writes}} (const void \texorpdfstring{$\ast$}{*}field) const
+\item 
+bool \mbox{\hyperlink{classNeoFOAM_1_1FieldWriter_af21257104ccadb232ccd3f9853573ee5}{write\+Object}} (Foam\+::\+IOstream\+Option, const bool) const override
+\begin{DoxyCompactList}\small\item\em Writes the field as an Open\+FOAM field file into the current time directory. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classNeoFOAM_1_1FieldWriter_adb86d664d18dd3ebe761c70f18b3f165}{write\+Data}} (Foam\+::\+Ostream \&) const override
+\begin{DoxyCompactList}\small\item\em Not used\+: \doxylink{classNeoFOAM_1_1FieldWriter_af21257104ccadb232ccd3f9853573ee5}{write\+Object()} writes the field file itself. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static Foam\+::word \mbox{\hyperlink{classNeoFOAM_1_1FieldWriter_a62fc594dc56ae18f6010e69267e559dd}{registry\+Name}} (const std\+::string \&field\+Name)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Registry entry that writes a \doxylink{namespaceNeoN}{NeoN} field when Open\+FOAM writes the mesh\textquotesingle{}s objects. 
+
+It is registered in the mesh\textquotesingle{}s object\+Registry with AUTO\+\_\+\+WRITE, so {\ttfamily run\+Time.\+write()} calls \doxylink{classNeoFOAM_1_1FieldWriter_af21257104ccadb232ccd3f9853573ee5}{write\+Object()} at every write time (write\+Control, write\+Now, write\+And\+End), which writes the field with \doxylink{namespaceNeoFOAM_a0fdc041fbcfcb89b3d2f87395606b3c7}{Neo\+FOAM\+::write}. Its registry name is "{}\+Neo\+FOAM\+:$<$field name$>$"{}, so it does not hide an Open\+FOAM field of the same name that \doxylink{namespaceNeoFOAM_a0fdc041fbcfcb89b3d2f87395606b3c7}{Neo\+FOAM\+::write} looks up.
+
+It refers to the field\+: the field must outlive any write of the mesh, or be removed with \doxylink{namespaceNeoFOAM_a742fd824478d5727952efde2665edd63}{stop\+Auto\+Write()} before it is destroyed. Create it with \doxylink{namespaceNeoFOAM_a50c170b2903900fa3e011bd56e195d79}{auto\+Write()}. 
+
+Definition at line \mbox{\hyperlink{autoWrite_8hpp_source_l00029}{29}} of file \mbox{\hyperlink{autoWrite_8hpp_source}{auto\+Write.\+hpp}}.
+
+
+
+\label{doc-constructors}
+\Hypertarget{classNeoFOAM_1_1FieldWriter_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classNeoFOAM_1_1FieldWriter_a7fc37104b66169a820b63e972c88c3eb}\index{NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}!FieldWriter@{FieldWriter}}
+\index{FieldWriter@{FieldWriter}!NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}}
+\doxysubsubsection{\texorpdfstring{FieldWriter()}{FieldWriter()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1FieldWriter_a7fc37104b66169a820b63e972c88c3eb} 
+Neo\+FOAM\+::\+Field\+Writer\+::\+Field\+Writer (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{field\+Name}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{field}{, }\item[{const Foam\+::fv\+Mesh \&}]{mesh}{, }\item[{std\+::function$<$ void()$>$}]{write\+Field}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em field\+Name} & name of the written field \\
+\hline
+{\em field} & address of the field, identifies the writer in \doxylink{namespaceNeoFOAM_a742fd824478d5727952efde2665edd63}{stop\+Auto\+Write()} \\
+\hline
+{\em write\+Field} & writes the field into the current time directory \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{autoWrite_8hpp_source_l00043}{43}} of file \mbox{\hyperlink{autoWrite_8hpp_source}{auto\+Write.\+hpp}}.
+
+
+
+\label{doc-func-members}
+\Hypertarget{classNeoFOAM_1_1FieldWriter_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classNeoFOAM_1_1FieldWriter_a62fc594dc56ae18f6010e69267e559dd}\index{NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}!registryName@{registryName}}
+\index{registryName@{registryName}!NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}}
+\doxysubsubsection{\texorpdfstring{registryName()}{registryName()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1FieldWriter_a62fc594dc56ae18f6010e69267e559dd} 
+Foam\+::word Neo\+FOAM\+::\+Field\+Writer\+::registry\+Name (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{field\+Name}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{autoWrite_8hpp_source_l00033}{33}} of file \mbox{\hyperlink{autoWrite_8hpp_source}{auto\+Write.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1FieldWriter_adb86d664d18dd3ebe761c70f18b3f165}\index{NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}!writeData@{writeData}}
+\index{writeData@{writeData}!NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}}
+\doxysubsubsection{\texorpdfstring{writeData()}{writeData()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1FieldWriter_adb86d664d18dd3ebe761c70f18b3f165} 
+bool Neo\+FOAM\+::\+Field\+Writer\+::write\+Data (\begin{DoxyParamCaption}\item[{Foam\+::\+Ostream \&}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}}
+
+
+
+Not used\+: \doxylink{classNeoFOAM_1_1FieldWriter_af21257104ccadb232ccd3f9853573ee5}{write\+Object()} writes the field file itself. 
+
+
+
+Definition at line \mbox{\hyperlink{autoWrite_8hpp_source_l00073}{73}} of file \mbox{\hyperlink{autoWrite_8hpp_source}{auto\+Write.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1FieldWriter_af21257104ccadb232ccd3f9853573ee5}\index{NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}!writeObject@{writeObject}}
+\index{writeObject@{writeObject}!NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}}
+\doxysubsubsection{\texorpdfstring{writeObject()}{writeObject()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1FieldWriter_af21257104ccadb232ccd3f9853573ee5} 
+bool Neo\+FOAM\+::\+Field\+Writer\+::write\+Object (\begin{DoxyParamCaption}\item[{Foam\+::\+IOstream\+Option}]{}{, }\item[{const bool}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}}
+
+
+
+Writes the field as an Open\+FOAM field file into the current time directory. 
+
+
+
+Definition at line \mbox{\hyperlink{autoWrite_8hpp_source_l00065}{65}} of file \mbox{\hyperlink{autoWrite_8hpp_source}{auto\+Write.\+hpp}}.
+
+\Hypertarget{classNeoFOAM_1_1FieldWriter_afc9e6d9bc04d967e35b018c697568a5f}\index{NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}!writes@{writes}}
+\index{writes@{writes}!NeoFOAM::FieldWriter@{NeoFOAM::FieldWriter}}
+\doxysubsubsection{\texorpdfstring{writes()}{writes()}}
+{\footnotesize\ttfamily \label{classNeoFOAM_1_1FieldWriter_afc9e6d9bc04d967e35b018c697568a5f} 
+bool Neo\+FOAM\+::\+Field\+Writer\+::writes (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{field}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \mbox{\hyperlink{autoWrite_8hpp_source_l00062}{62}} of file \mbox{\hyperlink{autoWrite_8hpp_source}{auto\+Write.\+hpp}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/runner/work/\+Neo\+FOAM-\/cpp/\+Neo\+FOAM-\/cpp/include/\+Neo\+FOAM/auxiliary/\mbox{\hyperlink{autoWrite_8hpp}{auto\+Write.\+hpp}}\end{DoxyCompactItemize}
