@@ -412,7 +412,8 @@ TEST_CASE("Distributed PressureVelocityCoupling with a slip patch")
             ofU.boundaryFieldRef()[patchi] == ofURead.boundaryField()[patchi];
         }
     }
-    std::mt19937 gen(42);
+    // different values on each rank, so the ghost cells differ from the local ones
+    std::mt19937 gen(42 + Foam::Pstream::myProcNo());
     std::uniform_real_distribution<> dis(1.0, 2.0);
     forAll(ofU, celli)
     {
@@ -465,18 +466,21 @@ TEST_CASE("Distributed PressureVelocityCoupling with a slip patch")
     );
     nfUEqn.assemble();
 
+    // ApproxScalar also accepts a relative error of 1e-5, too loose for rAU
+    const auto absTol = [](double a, double b) { return std::abs(a - b) < 1e-12; };
+
     SECTION("rAU on " + execName)
     {
         auto nfrAU = nf::computeRAU(nfUEqn);
 
-        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, ApproxScalar(1e-12)));
+        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, absTol));
     }
 
     SECTION("rAU and HbyA on " + execName)
     {
         auto [nfrAU, nfHbyA] = nf::computeRAUandHByA(nfUEqn);
 
-        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, ApproxScalar(1e-12)));
+        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, absTol));
         REQUIRE_THAT(nfHbyA, EqualsInternal(ofHbyA, ApproxVector(1e-10)));
     }
 }

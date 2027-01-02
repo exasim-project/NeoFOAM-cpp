@@ -1117,6 +1117,9 @@ TEST_CASE("PressureVelocityCoupling with a slip patch")
     );
     nfUEqn.assemble();
 
+    // ApproxScalar also accepts a relative error of 1e-5, too loose for rAU
+    const auto absTol = [](double a, double b) { return std::abs(a - b) < 1e-12; };
+
     SECTION("the slip patch fills the per-component diagonal on " + execName)
     {
         // make sure diagCmpt is actually used in this setup
@@ -1138,16 +1141,16 @@ TEST_CASE("PressureVelocityCoupling with a slip patch")
     {
         auto nfrAU = nf::computeRAU(nfUEqn);
 
-        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, ApproxScalar(1e-12)));
-        REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, ApproxScalar(1e-12)));
+        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, absTol));
+        REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, absTol));
     }
 
     SECTION("rAU and HbyA on " + execName)
     {
         auto [nfrAU, nfHbyA] = nf::computeRAUandHByA(nfUEqn);
 
-        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, ApproxScalar(1e-12)));
-        REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, ApproxScalar(1e-12)));
+        REQUIRE_THAT(nfrAU, EqualsInternal(forAU, absTol));
+        REQUIRE_THAT(nfrAU.boundaryData(), EqualsBoundary(forAU, absTol));
         REQUIRE_THAT(nfHbyA, EqualsInternal(ofHbyA, ApproxVector(1e-10)));
     }
 }
