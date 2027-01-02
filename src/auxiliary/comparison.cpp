@@ -44,7 +44,7 @@ bool operator==(
     return NeoN::take(cells, {0, nf.nOwned()}) == of.internalField()
         && NeoN::take(cells, {nf.nOwned(), cells.size()})
                == processorPatchValues(of.boundaryField())
-        && nf.boundaryData().value() == physicalPatchValues(of.boundaryField());
+        && nf.boundaryData().value() == boundaryValues(nf.mesh(), of.boundaryField());
 }
 
 #define VOLGEOFIELD_EQUALITY_OPERATOR(NF_TYPE, OF_TYPE)                                            \

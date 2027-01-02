@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <optional>
+
 #include <functional>
 #include <memory>
 
@@ -30,16 +32,31 @@ NeoN::ProcessorPatches computeProcessorPatches(const Foam::fvMesh& mesh);
  */
 std::vector<Foam::label> computeFacePermutation(const Foam::fvMesh& mesh);
 
+/** @brief the values of f on the physical patches, then, if asked for, on the processor patches */
 template<typename FieldT>
-FieldT flatBCField(const Foam::fvMesh& mesh, std::function<FieldT(const Foam::fvPatch&)> f);
+FieldT flatBCField(
+    const Foam::fvMesh& mesh,
+    std::function<FieldT(const Foam::fvPatch&)> f,
+    bool withProcessorPatches = false
+);
+
+/** @brief the processorBoundaryMode entry of the controlDict, ghostCells (default) or patches */
+NeoN::ProcessorBoundaryMode readProcessorBoundaryMode(const Foam::Time& runTime);
 
 /** @brief read OpenFOAM mesh and construct NeoN mesh
  * @param exec the executor where to store mesh data
  * @param mesh the OpenFOAM mesh
  * @param fullMeshOnGPU - if false only owner,neighbour,faceAreas and cellVolumes are placed on GPU
+ * @param procMode how the NeoN mesh stores the processor patches: as internal faces with ghost
+ * cells, or as processor patches after the physical patches; by default the processorBoundaryMode
+ * entry of the controlDict, see readProcessorBoundaryMode
  */
-NeoN::UnstructuredMesh
-readOpenFOAMMesh(const NeoN::Executor exec, const Foam::fvMesh& mesh, bool fullMeshOnGPU = false);
+NeoN::UnstructuredMesh readOpenFOAMMesh(
+    const NeoN::Executor exec,
+    const Foam::fvMesh& mesh,
+    bool fullMeshOnGPU = false,
+    std::optional<NeoN::ProcessorBoundaryMode> procMode = std::nullopt
+);
 
 /** @class MeshAdapter
  */

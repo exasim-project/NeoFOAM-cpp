@@ -15,7 +15,8 @@ namespace
  *
  * The internal vector holds the cells or internal faces, then the values on the processor patches
  * (the ghost cells or the processor faces), the boundary data the physical patches, each in patch
- * order.
+ * order. With ProcessorBoundaryMode::patches the values on the processor patches follow the
+ * physical patches in the boundary data instead.
  */
 template<typename NeoNField, typename FoamField>
 void copyField(const NeoNField& field, FoamField& foamField)
@@ -29,18 +30,24 @@ void copyField(const NeoNField& field, FoamField& foamField)
             value = convert(source[next++]);
         }
     };
+    const bool patches =
+        field.mesh().processorBoundaryMode() == NeoN::ProcessorBoundaryMode::patches;
     NeoN::localIdx nextInternal = 0;
     NeoN::localIdx nextBoundary = 0;
     copyNext(foamField.primitiveFieldRef(), internalHost.view(), nextInternal);
-    for (auto& patchField : foamField.boundaryFieldRef())
+    for (const bool processor : {false, true})
     {
-        if (Foam::isA<Foam::processorFvPatch>(patchField.patch()))
+        for (auto& patchField : foamField.boundaryFieldRef())
         {
-            copyNext(patchField, internalHost.view(), nextInternal);
-        }
-        else
-        {
-            copyNext(patchField, boundaryHost.view(), nextBoundary);
+            if (bool(Foam::isA<Foam::processorFvPatch>(patchField.patch())) != processor) continue;
+            if (processor && !patches)
+            {
+                copyNext(patchField, internalHost.view(), nextInternal);
+            }
+            else
+            {
+                copyNext(patchField, boundaryHost.view(), nextBoundary);
+            }
         }
     }
     NF_ASSERT_EQUAL(nextInternal, internalHost.size());

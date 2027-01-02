@@ -185,6 +185,26 @@ void divDevReff(
         "divDevReff::boundary"
     );
 
+    // ProcessorBoundaryMode::patches: tau's processor patch values are the neighbour stress, from
+    // the neighbour gradient and viscosities; interpolated as on an internal face, the neighbour
+    // cell is updated on its own rank
+    if (const auto nProcFaces = static_cast<localIdx>(mesh.nProcBoundaryFaces()); nProcFaces > 0)
+    {
+        const auto nB = static_cast<localIdx>(mesh.nBoundaryFaces());
+        parallelFor(
+            exec,
+            {0, nProcFaces},
+            NEON_LAMBDA(const localIdx proci) {
+                const localIdx bfi = nB + proci;
+                const scalar w = wB[bfi];
+                const Tensor tauFace = w * tauV[faceCells[bfi]] + (scalar(1) - w) * tauB[bfi];
+                const Vec3 flux = scalar(-1.0) * (tauFace & bSf[bfi]);
+                atomicAddVec3(&rhsV[faceCells[bfi]], flux);
+            },
+            "divDevReff::procBoundary"
+        );
+    }
+
     parallelFor(
         exec,
         {0, mesh.nCells()},
